@@ -734,7 +734,7 @@
     "pymatuning": {
       "checked": "2026-11-03",
       "title": "Pymatuning Lake Fishing: Map, Ramps, Rules | The Night Bite",
-      "description": "Pymatuning Lake fishing on the Ohio side: 20 hp limit, Ohio or PA license rules, five state park ramps, tonight's bite. USGS gauge not reporting. Unofficial.",
+      "description": "Pymatuning Lake fishing, Ohio side: 20 hp limit, Ohio or PA license rules, five state park ramps, tonight's bite. USGS gauge not reporting. Unofficial.",
       "motors": "20 hp limit.",
       "ramps": "Five Ohio state park ramps: Padanaram, Birches Landing, Cabin Beach, New Bowers and the campers only campground ramp. The road from Cabin Beach to Birches Marina is closed for good.",
       "pool": "Summer pool is 1,008 ft, the level the ODNR fishing map is drawn at.",
@@ -882,7 +882,7 @@
     "caesarcreek": {
       "checked": "2026-11-09",
       "title": "Caesar Creek Lake Fishing: Level, Ramps, Rules",
-      "description": "Caesar Creek Lake fishing: live USGS lake level, unlimited hp, four public ramps, 115 ft near the dam, crappie 30 a day and 9 in, tonight's bite. Unofficial.",
+      "description": "Caesar Creek Lake fishing: live USGS lake level, unlimited hp, four ramps, 115 ft near the dam, crappie 30 a day and 9 in, tonight's bite. Unofficial.",
       "motors": "Unlimited horsepower designation (ODNR).",
       "ramps": "ODNR lists four public launch ramps: Wellman Meadows near the dam, Furnas Shores and North Pool off SR 73, and Haines off Young Rd. at the upper end.",
       "pool": "Normal summer pool is 849 ft, the level the ODNR fishing map is drawn at. ODNR calls Caesar Creek the deepest lake in Ohio, 115 ft near the dam.",
@@ -2177,7 +2177,7 @@
     "findlayreservoirs": {
       "checked": "2026-11-16",
       "title": "Findlay Reservoirs Fishing: Map, Ramps, Rules",
-      "description": "Findlay Reservoirs fishing: Reservoir 1 electric only, Reservoir 2 9.9 hp, ramps, floating piers, walleye, saugeye, perch stocked, tonight's bite. Unofficial.",
+      "description": "Findlay Reservoirs fishing: Reservoir 1 electric only, Reservoir 2 9.9 hp, ramps, piers, walleye, saugeye, perch stocked, tonight's bite. Unofficial.",
       "motors": "Reservoir 1: electric motors only. Reservoir 2: gas outboards up to 9.9 hp (ODNR).",
       "ramps": "City operated ramps with floating fishing piers on both reservoirs; restrooms at the Reservoir 2 ramp (ODNR).",
       "pool": "Summer pool is 815 ft, the level the ODNR fishing map is drawn at.",
