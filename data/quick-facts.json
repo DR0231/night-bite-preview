@@ -117,7 +117,7 @@
     "oshaughnessy": {
       "checked": "2026-10-31",
       "title": "O'Shaughnessy Fishing: Level, Ramps, Rules | The Night Bite",
-      "description": "O'Shaughnessy Reservoir fishing: live USGS level, 40 mph by day and 10 mph after sunset, Home Road and Bellepoint ramps, tonight's bite. Unofficial.",
+      "description": "O'Shaughnessy Reservoir fishing: live USGS level, 40 mph by day, 10 mph after sunset, Home Road, Bellepoint ramps, tonight's bite. Unofficial.",
       "motors": "Unlimited horsepower; 40 mph by day. Idle speed within 100 ft of shore and bridges. Boats 22 ft or shorter, no personal watercraft.",
       "ramps": "Home Road ramp and marina, and the Bellepoint ramp. Canoe and kayak launches at Twin Lakes and on the east side.",
       "docks": {
@@ -359,7 +359,7 @@
     "knox": {
       "checked": "2026-11-20",
       "title": "Knox Lake Fishing: Map, Ramps, Rules | The Night Bite",
-      "description": "Knox Lake fishing: over 10 hp at idle or no wake, Buena Vista Road ramp and marina, lake map, tonight's bite and species. No public level gauge. Unofficial.",
+      "description": "Knox Lake fishing: over 10 hp at idle or no wake, Buena Vista Road ramp and marina, lake map, tonight's bite. No public level gauge. Unofficial.",
       "motors": "Motors over 10 hp allowed at idle speed or no wake only.",
       "ramps": "Marina and main ramp off Buena Vista Road and an upper lake ramp. Carry-in access on the east side.",
       "pool": "Summer pool is 1,100 ft, the level the ODNR fishing map is drawn at.",
@@ -383,7 +383,7 @@
     "clearfork": {
       "checked": "2026-10-31",
       "title": "Clear Fork Reservoir Fishing: Map, Rules | The Night Bite",
-      "description": "Clear Fork Reservoir fishing: idle speed, no wake lake, the free south side ramp, night parking rules, tonight's bite. No public level gauge. Unofficial.",
+      "description": "Clear Fork Reservoir fishing: idle speed, no wake lake, free south side ramp, night parking rules, tonight's bite. No public gauge. Unofficial.",
       "motors": "No horsepower limit, but idle speed and no wake on the whole lake (City code). ODNR’s page says 8 mph.",
       "ramps": "Free public ramp and marina on the south side. Shore fishing on the south and west shores only.",
       "pool": "Summer pool is 1,202 ft, the level the ODNR fishing map is drawn at.",
@@ -597,7 +597,7 @@
     "dow": {
       "checked": "2026-10-31",
       "title": "Dow Lake Fishing: Map, Ramps, Rules | The Night Bite",
-      "description": "Dow Lake fishing at Strouds Run: 10 hp limit, one ramp with a courtesy dock, shore fishing by the dam, tonight's bite. No public level gauge. Unofficial.",
+      "description": "Dow Lake fishing at Strouds Run: 10 hp limit, one ramp, courtesy dock, shore fishing by the dam, tonight's bite. No public level gauge. Unofficial.",
       "motors": "10 hp limit.",
       "ramps": "One ramp off Strouds Run Road, with a courtesy dock. Shore fishing by the dam.",
       "pool": "Summer pool is 660 ft, the level the ODNR fishing map is drawn at.",
@@ -699,7 +699,7 @@
     "westbranch": {
       "checked": "2026-11-03",
       "title": "West Branch Reservoir Fishing: Level, Ramps, Rules",
-      "description": "West Branch (Kirwan Reservoir) fishing: live USGS lake level, unlimited hp, five state park ramps, no wake west of Rock Spring Road, tonight's bite. Unofficial.",
+      "description": "West Branch (Kirwan Reservoir) fishing: live USGS level, unlimited hp, five ramps, no wake west of Rock Spring Road, tonight's bite. Unofficial.",
       "motors": "Unlimited horsepower. No wake within 300 ft of shore and everywhere west of the Rock Spring Road causeway.",
       "ramps": "Five state park ramps: East and West (two lanes, lit), the campground ramp, and gravel ramps at Rock Spring Road and Knapp Road. Marina with an accessible fishing pier.",
       "pool": "Summer pool is 985.5 ft, the level the ODNR fishing map is drawn at.",
@@ -987,7 +987,7 @@
     "rockyfork": {
       "checked": "2026-11-09",
       "title": "Rocky Fork Lake Fishing: Level, Ramps, Rules",
-      "description": "Rocky Fork Lake fishing: unlimited hp, six state park ramps, crappie 30 a day and 9 in, the lake map, tonight's bite. No public level gauge. Unofficial.",
+      "description": "Rocky Fork Lake fishing: unlimited hp, six state park ramps, crappie 30 a day and 9 in, lake map, tonight's bite. No public level gauge. Unofficial.",
       "motors": "No horsepower limit (ODNR).",
       "ramps": "Six state park launch ramps, all lighted, plus seasonal docks (ODNR).",
       "pool": "Summer pool is 880 ft, the level the ODNR fishing map is drawn at.",
@@ -1123,7 +1123,7 @@
     "mogadore": {
       "checked": "2026-11-11",
       "title": "Mogadore Reservoir Fishing: Level, Ramps, Rules",
-      "description": "Mogadore Reservoir fishing: electric motors only, bank closures by the dam and roads, ramps, the lake map, tonight's bite. No public level gauge. Unofficial.",
+      "description": "Mogadore Reservoir fishing: electric motors only, bank closures by the dam and roads, ramps, lake map, tonight's bite. No public gauge. Unofficial.",
       "motors": "Electric motors only; no gas motors or external fuel tanks (ODNR).",
       "ramps": "City of Akron boat house on SR 43, Ticknor Rd ramp and a boat stake area on Lansinger Rd (ODNR boating facilities list).",
       "pool": "Summer pool is 1,090 ft, the level the ODNR fishing map is drawn at.",
@@ -1186,7 +1186,7 @@
     "nimisila": {
       "checked": "2026-11-11",
       "title": "Nimisila Reservoir Fishing: Level, Ramps, Rules",
-      "description": "Nimisila Reservoir fishing: electric motors only, the lake is being lowered for a dam study, four ramps, the map, tonight's bite. No level gauge. Unofficial.",
+      "description": "Nimisila Reservoir fishing: electric motors only, being lowered for a dam study, four ramps, the map, tonight's bite. No level gauge. Unofficial.",
       "motors": "Electric motors only (ODNR).",
       "ramps": "Four ramps off Christman Rd and South Main St (ODNR boating facilities list).",
       "pool": "Summer pool is 871 ft, the level the ODNR fishing map is drawn at. ODNR posted on Nov. 3, 2026 that the lake is being lowered for a dam study.",
@@ -1256,7 +1256,7 @@
     "acton": {
       "checked": "2026-11-11",
       "title": "Acton Lake Fishing: Level, Ramps, Rules | The Night Bite",
-      "description": "Acton Lake fishing: boats over 10 hp at no wake, one five lane ramp, bass 4 a day split rule, the lake map, tonight's bite. No public level gauge. Unofficial.",
+      "description": "Acton Lake fishing: boats over 10 hp at no wake, one five lane ramp, bass 4 a day split rule, lake map, tonight's bite. No public gauge. Unofficial.",
       "motors": "Any motor size, but boats over 10 hp must run at no wake speed (ODNR).",
       "ramps": "One five lane launch ramp; the marina has a kayak launch, rentals and fuel (ODNR).",
       "pool": "Summer pool is 863 ft, the level the ODNR fishing map is drawn at.",
@@ -1342,7 +1342,7 @@
     "piedmont": {
       "checked": "2026-11-09",
       "title": "Piedmont Lake Fishing: Level, Ramps, Rules | The Night Bite",
-      "description": "Piedmont Lake fishing: live USGS lake level, MWCD winter drawdown, 10 hp limit, muskie and saugeye stocking, crappie 30 and 9 in, tonight's bite. Unofficial.",
+      "description": "Piedmont Lake fishing: live USGS level, MWCD winter drawdown, 10 hp limit, muskie, saugeye stocking, crappie 30 and 9 in, tonight's bite. Unofficial.",
       "motors": "10 hp limit (MWCD).",
       "ramps": "MWCD lists two public launch ramps, two kayak launches and a fishing pier at the Reynolds Rd ramp, plus Piedmont Marina.",
       "pool": "Summer pool is 913 ft, the level the ODNR fishing map is drawn at.",
@@ -1483,7 +1483,7 @@
     "charlesmill": {
       "checked": "2026-11-09",
       "title": "Charles Mill Lake Fishing: Level, Ramps, Rules",
-      "description": "Charles Mill Lake fishing: live Corps lake level, MWCD winter drawdown, 10 hp limit, saugeye and hybrid striper stocking, ramps, tonight's bite. Unofficial.",
+      "description": "Charles Mill Lake fishing: live Corps level, MWCD winter drawdown, 10 hp limit, saugeye, hybrid striper stocking, ramps, tonight's bite. Unofficial.",
       "motors": "10 hp limit; electric motors only on Sites Lake (MWCD).",
       "ramps": "MWCD lists two public launch ramps, one at the marina and one on SR 430, two kayak launches and an accessible fishing pier.",
       "pool": "Summer pool is 997 ft, the level the ODNR fishing map is drawn at.",
@@ -1530,7 +1530,7 @@
     "pleasanthill": {
       "checked": "2026-11-09",
       "title": "Pleasant Hill Lake Fishing: Level, Ramps, Rules",
-      "description": "Pleasant Hill Lake fishing: live Corps lake level, 8 ft MWCD winter drawdown, unlimited hp, crappie 30 a day and 9 in, the ramp, tonight's bite. Unofficial.",
+      "description": "Pleasant Hill Lake fishing: live Corps level, 8 ft MWCD winter drawdown, unlimited hp, crappie 30 a day and 9 in, ramp, tonight's bite. Unofficial.",
       "motors": "No horsepower limit (MWCD).",
       "ramps": "MWCD lists one public launch ramp by the marina, two accessible kayak ramps and two accessible fishing piers.",
       "pool": "Summer pool is 1,020 ft, the level the ODNR fishing map is drawn at.",
@@ -1620,7 +1620,7 @@
     "wingfoot": {
       "checked": "2026-11-10",
       "title": "Wingfoot Lake Fishing: Level, Ramps, Rules | The Night Bite",
-      "description": "Wingfoot Lake fishing: any motor at idle speed, no wake, bass 3 a day under a 14 to 20 in slot until March 2027, ramp and pier, tonight's bite. Unofficial.",
+      "description": "Wingfoot Lake fishing: any motor at idle, no wake, bass 3 a day under a 14-20 in slot until March 2027, ramp and pier, tonight's bite. Unofficial.",
       "motors": "Any motor, idle speed only, no wake (ODNR).",
       "ramps": "ODNR says two launch ramps are in Wingfoot Lake Wildlife Area next to the park; accessible fishing pier near the canteen.",
       "pool": "Summer pool is 1,162 ft, the level the ODNR fishing map is drawn at.",
@@ -1659,7 +1659,7 @@
     "eastbranch": {
       "checked": "2026-11-11",
       "title": "East Branch Reservoir Fishing: Level, Ramps, Rules",
-      "description": "East Branch Reservoir fishing: electric motors only, bank closures north of US 322 and the east shore, Headwaters Park launch, tonight's bite. Unofficial.",
+      "description": "East Branch Reservoir fishing: electric only, bank closures north of US 322 and the east shore, Headwaters Park launch, tonight's bite. Unofficial.",
       "motors": "Electric motors only; no gas motors or external fuel tanks (OAC 1501:47-5-03). Geauga Park District allows electric motors of 1.5 hp or less.",
       "ramps": "One small craft launch at Headwaters Park, Geauga Park District.",
       "night": "Headwaters Park is open 6 a.m. to 11 p.m. daily (Geauga Park District); check posted signs before a night trip.",
@@ -1697,7 +1697,7 @@
     "guilford": {
       "checked": "2026-11-10",
       "title": "Guilford Lake Fishing: Level, Ramps, Rules | The Night Bite",
-      "description": "Guilford Lake fishing: drawn down about 20 ft for dam work until a spring 2027 refill, 10 hp limit, bass 3 a day under a slot, tonight's bite. Unofficial.",
+      "description": "Guilford Lake fishing: drawn down about 20 ft for dam work, spring 2027 refill, 10 hp limit, bass 3 a day under a slot, tonight's bite. Unofficial.",
       "motors": "10 hp limit (ODNR).",
       "ramps": "Three state park launch ramps and seasonal dock rentals; accessible fishing pier on Hanna Dr (ODNR). The lake is drawn down for dam work.",
       "pool": "Summer pool is 1,090 ft on the ODNR fishing map. ODNR reported the lake 20 ft below normal pool for dam work on Nov. 3, 2026, with refill planned to finish in spring 2027.",
@@ -1768,7 +1768,7 @@
     "punderson": {
       "checked": "2026-11-10",
       "title": "Punderson Lake Fishing: Level, Ramps, Rules | The Night Bite",
-      "description": "Punderson Lake fishing: natural kettle lake 57 ft deep, electric motors only, one ramp, bait at the camp store, stocked trout, tonight's bite. Unofficial.",
+      "description": "Punderson Lake fishing: kettle lake 57 ft deep, electric motors only, one ramp, bait at the camp store, stocked trout, tonight's bite. Unofficial.",
       "motors": "Electric motors only (ODNR).",
       "ramps": "One launch ramp; kayaks, canoes and paddleboards for rent at the camp store, (440) 564-1195 (ODNR).",
       "pool": "Summer pool is 1,144 ft, the level the ODNR fishing map is drawn at.",
@@ -1877,7 +1877,7 @@
     "hargus": {
       "checked": "2026-11-16",
       "title": "Hargus Creek Lake Fishing: Map, Ramps, Rules",
-      "description": "Hargus Creek Lake fishing: electric and hand powered only, A.W. Marion State Park ramp, bass, bluegill, crappie and stocked cats, tonight's bite. Unofficial.",
+      "description": "Hargus Creek Lake fishing: electric and hand powered only, A.W. Marion ramp, bass, bluegill, crappie and stocked cats, tonight's bite. Unofficial.",
       "motors": "Electric motors and hand powered boats only (ODNR).",
       "ramps": "One launch ramp; seasonal boat rentals at the marina, (740) 474-9201 (ODNR).",
       "pool": "Summer pool is 821.5 ft, the level the ODNR fishing map is drawn at.",
@@ -1912,7 +1912,7 @@
     "stonelick": {
       "checked": "2026-11-16",
       "title": "Stonelick Lake Fishing: Map, Ramps, Rules | The Night Bite",
-      "description": "Stonelick Lake fishing: electric and hand powered only, SR 727 ramp, accessible piers off the dam, bass, crappie, bluegill and cats, tonight's bite. Unofficial.",
+      "description": "Stonelick Lake fishing: electric and hand powered only, SR 727 ramp, accessible dam piers, bass, crappie, bluegill, cats, tonight's bite. Unofficial.",
       "motors": "Electric motors and hand powered boats only (ODNR).",
       "ramps": "One launch ramp on SR 727 on the northwest side; hand launches in the campground and behind the Sycamore Day Use Area (ODNR).",
       "pool": "Summer pool is 874.2 ft, the level the ODNR fishing map is drawn at.",
@@ -1947,7 +1947,7 @@
     "grant": {
       "checked": "2026-11-16",
       "title": "Grant Lake Fishing: Map, Ramps, Rules | The Night Bite",
-      "description": "Grant Lake fishing: 10 hp limit, launch off SR 68 near Mt. Orab, accessible pier off Grant Rd, bass, crappie and stocked cats, tonight's bite. Unofficial.",
+      "description": "Grant Lake fishing: 10 hp, launch off SR 68 near Mt. Orab, accessible pier off Grant Rd, bass, crappie and stocked cats, tonight's bite. Unofficial.",
       "motors": "10 hp limit (OAC 1501:47-5-03).",
       "ramps": "Wildlife area launch off SR 68 (ODNR boating facilities layer); accessible fishing pier on the west side off Grant Rd (ODNR).",
       "night": "ODNR's Grant Lake Wildlife Area page lists no hours, so there's no official night rule to show; follow posted signs.",
@@ -1974,7 +1974,7 @@
     "lakewhite": {
       "checked": "2026-11-16",
       "title": "Lake White Fishing: Map, Ramps, Rules | The Night Bite",
-      "description": "Lake White fishing: unlimited horsepower, launch at SR 551 and SR 104, saugeye stocked every year, spotted bass record water, tonight's bite. Unofficial.",
+      "description": "Lake White fishing: unlimited hp, launch at SR 551 and SR 104, saugeye stocked every year, spotted bass record water, tonight's bite. Unofficial.",
       "motors": "Unlimited horsepower (ODNR).",
       "ramps": "One state park launch ramp at SR 551 and SR 104; a private marina offers more access (ODNR).",
       "pool": "Summer pool is 573.75 ft, the level the ODNR fishing map is drawn at.",
@@ -2009,7 +2009,7 @@
     "lakerupert": {
       "checked": "2026-11-16",
       "title": "Lake Rupert Fishing: Map, Ramps, Rules | The Night Bite",
-      "description": "Lake Rupert fishing: any horsepower at no wake, Wellston Wildlife Area ramp on SR 683, saugeye stocked every year, 24 ft deep, tonight's bite. Unofficial.",
+      "description": "Lake Rupert fishing: any hp at no wake, Wellston Wildlife Area ramp on SR 683, saugeye stocked every year, 24 ft deep, tonight's bite. Unofficial.",
       "motors": "No horsepower limit, but motorboats must run at no wake speed (ODNR); over 10 hp only at idle speed (OAC 1501:47-5-03).",
       "ramps": "Wildlife area ramp on SR 683, half a mile north of SR 93 (ODNR boating facilities layer).",
       "pool": "Summer pool is 708 ft, the level the ODNR fishing map is drawn at.",
@@ -2041,7 +2041,7 @@
     "jackson": {
       "checked": "2026-11-16",
       "title": "Jackson Lake Fishing: Map, Ramps, Rules | The Night Bite",
-      "description": "Jackson Lake fishing: 10 hp, bigger motors at no wake, ADA ramp on McCorkle Rd, 12 ft deep at most, bass, crappie, stocked cats, tonight's bite. Unofficial.",
+      "description": "Jackson Lake fishing: 10 hp, bigger motors at no wake, ADA McCorkle Rd ramp, 12 ft at most, bass, crappie, stocked cats, tonight's bite. Unofficial.",
       "motors": "10 hp limit for outboards; bigger motors only without a wake (ODNR fishing area page). The state park page says any horsepower at idle speed.",
       "ramps": "ADA friendly launch ramp on McCorkle Rd just south of SR 279, with a life jacket loaner board (ODNR).",
       "pool": "Summer pool is 700 ft, the level the ODNR fishing map is drawn at.",
@@ -2111,7 +2111,7 @@
     "tycoon": {
       "checked": "2026-11-16",
       "title": "Tycoon Lake Fishing: Map, Ramps, Rules | The Night Bite",
-      "description": "Tycoon Lake fishing: any motor at idle speed, concrete ramp and accessible pier off Tycoon Rd, bass, crappie and stocked cats, tonight's bite. Unofficial.",
+      "description": "Tycoon Lake fishing: any motor at idle, concrete ramp and accessible pier off Tycoon Rd, bass, crappie and stocked cats, tonight's bite. Unofficial.",
       "motors": "Any motor, idle speed only, no wake (ODNR; OAC 1501:47-5-03).",
       "ramps": "Concrete ramp off Tycoon Rd with an accessible fishing pier next to it (ODNR).",
       "pool": "Summer pool is 616.4 ft, the level the ODNR fishing map is drawn at.",
@@ -2143,7 +2143,7 @@
     "lakehope": {
       "checked": "2026-11-16",
       "title": "Lake Hope Fishing: Map, Ramps, Rules | The Night Bite",
-      "description": "Lake Hope fishing: electric and hand powered only, one SR 278 ramp by the dam, boathouse rentals, bluegill, crappie, bass and cats, tonight's bite. Unofficial.",
+      "description": "Lake Hope fishing: electric and hand powered only, one SR 278 dam ramp, boathouse rentals, bluegill, crappie, bass, cats, tonight's bite. Unofficial.",
       "motors": "Electric motors and hand powered boats only (ODNR).",
       "ramps": "One boat ramp on SR 278 by the dam; the boathouse rents canoes, kayaks and pontoons spring to fall, (740) 596-4949 (ODNR).",
       "night": "State park hours are 6 a.m. to 11 p.m.; ODNR allows legitimate recreation, like fishing, outside those hours.",
@@ -2205,7 +2205,7 @@
     "bresler": {
       "checked": "2026-11-16",
       "title": "Bresler Reservoir Fishing: Map, Ramps, Rules",
-      "description": "Bresler Reservoir fishing: electric motors only, ramp off Kemp Rd, upground reservoir 44 ft deep, walleye and yellow perch stocked, tonight's bite. Unofficial.",
+      "description": "Bresler Reservoir fishing: electric motors only, ramp off Kemp Rd, upground, 44 ft deep, walleye, yellow perch stocked, tonight's bite. Unofficial.",
       "motors": "Electric motors only (ODNR).",
       "ramps": "Boat ramp and main parking on the east side off Kemp Rd; more lots off Agerter Rd and Grubb Rd (ODNR).",
       "pool": "Summer pool is 850.5 ft, the level the ODNR fishing map is drawn at.",
@@ -2229,7 +2229,7 @@
     "fergusonmetzger": {
       "checked": "2026-11-16",
       "title": "Ferguson and Metzger Reservoirs Fishing: Map, Ramps, Rules",
-      "description": "Ferguson and Metzger fishing: no gas motors, primitive ramps off Reservoir Rd, walleye, saugeye and perch stocked, crappie 30 a day, 9″ minimum. Unofficial.",
+      "description": "Ferguson and Metzger fishing: no gas motors, primitive ramps off Reservoir Rd, walleye, saugeye and perch stocked, crappie 30 a day, 9″ min. Unofficial.",
       "motors": "Boats allowed on both reservoirs; gasoline motors prohibited (ODNR).",
       "ramps": "Primitive boat ramps on both reservoirs near the Reservoir Rd entrance; two lots off Reservoir Rd and one off North Mumaugh Rd (ODNR).",
       "pool": "Summer pool is 921 ft, the level the ODNR fishing map is drawn at.",
