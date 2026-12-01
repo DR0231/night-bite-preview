@@ -73,8 +73,18 @@ def pool_card(page, pool):
         checked = (f'Checked: <time datetime="{a(S["at"])}">{t(S["when"])}</time>. '
                    f'<a href="{a(pool["gaugeUrl"])}" target="_blank" rel="noopener">Live {t(pool["srcName"])} gauge</a>.')
         # a Corps outflow temp is labelled outflow (never lake surface); a Corps profile only says so (js/lake-snapshot.js)
-        temp = (None if pool.get("temp") else "USACE outflow temp, not lake surface" if pool.get("outflow")
-                else "No live water temp" if pool.get("profile") else "No public water temp gauge")
+        # a lake with its own temp gauge (Griggs, Indian Lake): bake that lake's snapshot °F and time into
+        # #water-temp (same text js/lake-snapshot.js writes). Leaving temp=None used to keep Hoover's number.
+        if pool.get("temp"):
+            tm = re.search(r"·\s*(-?\d+(?:\.\d+)?)\s*°F\s*·", S["line"])
+            if tm:
+                temp = (f'<strong>{t(tm.group(1))} °F</strong> · '
+                        f'<time datetime="{a(S["at"])}">{t(S["when"])}</time>')
+            else:
+                temp = "No water temp in the last check"
+        else:
+            temp = ("USACE outflow temp, not lake surface" if pool.get("outflow")
+                    else "No live water temp" if pool.get("profile") else "No public water temp gauge")
         note = ("" if pool.get("temp") else " USACE outflow temp; it is not lake surface temperature." if pool.get("outflow")
                 else " No live water temp; the Corps posts a temperature profile." if pool.get("profile") else " No public water temp gauge on this lake.")
         status = f'Provisional snapshot; your browser may refresh it from {t(pool["srcName"])}.' + note + " Never invented."
