@@ -50,6 +50,7 @@
   },
   "alum": {
    "name": "Alum Creek",
+   "checked": "2026-12-03",
    "items": [
     {
      "name": "State park docks",
@@ -61,8 +62,8 @@
     {
      "name": "Winter drawdown",
      "status": "unannounced",
-     "label": "2026 not posted",
-     "note": "ODNR&rsquo;s drawdown list still shows last winter: 3 ft, Oct. 1 to Nov. 1, 2025, for flood control, refilled Mar. 15 to Apr. 15, 2026. The Corps of Engineers sets the timing.",
+     "label": "Seasonal, Corps timing",
+     "note": "ODNR&rsquo;s drawdown list shows 3 ft, Oct. 1 to Nov. 1, 2026, for flood control, refilled Mar. 15 to Apr. 15, 2027. The Corps of Engineers sets the timing.",
      "source": "odnr-drawdowns"
     },
     {
@@ -100,6 +101,7 @@
   },
   "buckeye": {
    "name": "Buckeye Lake",
+   "checked": "2026-12-03",
    "items": [
     {
      "name": "State park docks",
@@ -111,8 +113,8 @@
     {
      "name": "Winter drawdown",
      "status": "unannounced",
-     "label": "2026 not posted",
-     "note": "ODNR&rsquo;s drawdown list still shows last winter: 3 ft, Nov. 15 to Dec. 15, 2025, for dock maintenance, seawall repair and shoreline work, refilled Mar. 1 to May 1, 2026.",
+     "label": "Seasonal",
+     "note": "ODNR&rsquo;s drawdown list shows 3 ft, Nov. 15 to Dec. 15, 2026, for dock maintenance, seawall repair and shoreline work, refilled Mar. 1 to May 1, 2027.",
      "source": "odnr-drawdowns"
     }
    ],
@@ -263,6 +265,7 @@
   },
   "delaware": {
    "name": "Delaware Lake",
+   "checked": "2026-12-03",
    "items": [
     {
      "name": "Lease docks",
@@ -284,8 +287,8 @@
     {
      "name": "Winter drawdown",
      "status": "unannounced",
-     "label": "2026 not posted",
-     "note": "ODNR&rsquo;s drawdown list still shows last winter: 5 ft, Oct. 1 to Nov. 1, 2025, for flood control, refilled Mar. 1 to Apr. 1, 2026. ODNR noted the Corps postponed that start to after Dec. 1, 2025 because of drought. The Corps of Engineers sets the timing.",
+     "label": "Seasonal, Corps timing",
+     "note": "ODNR&rsquo;s drawdown list shows 5 ft, Oct. 1 to Nov. 1, 2026, for flood control, refilled Mar. 1 to Apr. 1, 2027. The Corps of Engineers sets the timing.",
      "source": "odnr-drawdowns"
     },
     {
@@ -320,7 +323,7 @@
   },
   "deercreek": {
    "name": "Deer Creek Lake",
-   "checked": "2026-10-30",
+   "checked": "2026-12-03",
    "items": [
     {
      "name": "Marina docks",
@@ -333,7 +336,7 @@
      "name": "Winter drawdown",
      "status": "unannounced",
      "label": "Seasonal, Corps timing",
-     "note": "ODNR&rsquo;s drawdown list shows 14 ft, from the 810 ft standard pool to a 796 ft winter pool, Oct. 1 to Nov. 30, refilled Apr. 1 to May 15. The Corps of Engineers sets the timing. Check the Corps lake level before a trip.",
+     "note": "ODNR&rsquo;s drawdown list shows 14 ft, from the 810 ft standard pool to a 796 ft winter pool, Oct. 1 to Nov. 30, 2026, refilled Apr. 1 to May 15, 2027. The Corps of Engineers sets the timing. Check the Corps lake level before a trip.",
      "source": "odnr-drawdowns"
     },
     {
@@ -517,7 +520,7 @@
   },
   "dillon": {
    "name": "Dillon Lake",
-   "checked": "2026-10-31",
+   "checked": "2026-12-03",
    "items": [
     {
      "name": "Seasonal docks",
@@ -530,7 +533,7 @@
      "name": "Winter drawdown",
      "status": "unannounced",
      "label": "Seasonal, Corps timing",
-     "note": "ODNR&rsquo;s drawdown list still shows last season&rsquo;s dates (2025–26): 3 ft, from the 737 ft pool to 734 ft, Nov. 1 to Dec. 1, refilled Apr. 1 to Apr. 15, for flood control. Last year the Corps of Engineers pushed the start past Dec. 1. The Corps sets the timing; check the Corps lake level before a trip.",
+     "note": "ODNR&rsquo;s drawdown list shows 3 ft, from the 737 ft pool to 734 ft, Nov. 1 to Dec. 1, 2026, refilled Apr. 1 to Apr. 15, 2027, for flood control. The Corps of Engineers sets the timing; check the Corps lake level before a trip.",
      "source": "odnr-drawdowns"
     },
     {
@@ -558,7 +561,7 @@
   },
   "logan": {
    "name": "Lake Logan",
-   "checked": "2026-10-31",
+   "checked": "2026-12-03",
    "items": [
     {
      "name": "Marina docks",
@@ -571,7 +574,7 @@
      "name": "Winter drawdown",
      "status": "unannounced",
      "label": "Seasonal",
-     "note": "ODNR&rsquo;s drawdown list still shows last season&rsquo;s dates (2025–26): 3 ft, from the 759 ft pool to 756 ft, Nov. 1 to Dec. 1, refilled Mar. 15 to Apr. 4, for weed and edge control. No public gauge shows the level.",
+     "note": "ODNR&rsquo;s drawdown list shows 3 ft, from the 759 ft pool to 756 ft, Nov. 1 to Dec. 1, 2026, refilled Mar. 15 to Apr. 4, 2027, for weed and edge control. No public gauge shows the level.",
      "source": "odnr-drawdowns"
     },
     {
@@ -605,7 +608,7 @@
   },
   "saltfork": {
    "name": "Salt Fork Lake",
-   "checked": "2026-10-31",
+   "checked": "2026-12-03",
    "items": [
     {
      "name": "Marina docks",
@@ -618,7 +621,7 @@
      "name": "Winter drawdown",
      "status": "unannounced",
      "label": "Seasonal",
-     "note": "ODNR&rsquo;s drawdown list still shows last season&rsquo;s dates (2025–26): 3 ft, from the 800 ft pool to 797 ft, Nov. 4 to Dec. 1, refilled Mar. 15 to Apr. 1, for flood control. No public gauge shows the level.",
+     "note": "ODNR&rsquo;s drawdown list shows 3 ft, from the 800 ft pool to 797 ft, Nov. 4 to Dec. 1, 2026, refilled Mar. 15 to Apr. 1, 2027, for flood control. No public gauge shows the level.",
      "source": "odnr-drawdowns"
     },
     {
@@ -705,7 +708,7 @@
   },
   "dow": {
    "name": "Dow Lake",
-   "checked": "2026-10-31",
+   "checked": "2026-12-03",
    "items": [
     {
      "name": "Courtesy dock",
@@ -718,7 +721,7 @@
      "name": "Winter drawdown",
      "status": "unannounced",
      "label": "Seasonal",
-     "note": "ODNR&rsquo;s drawdown list still shows last season&rsquo;s dates (2025–26) for Strouds Run: 6 ft (its pool numbers, 660 ft to 658 ft, differ by only 2), ending Dec. 31, refilled Mar. 1 to Apr. 1, to reclaim beach sand, check the ramp and service buoy anchors. No public gauge shows the level.",
+     "note": "ODNR&rsquo;s drawdown list shows, for Strouds Run, 6 ft (its pool numbers, 660 ft to 658 ft, differ by only 2), with drawdown dates listed as Nov. 1, 2022 to Dec. 31, 2026, refilled Mar. 1 to Apr. 1, 2027, to prevent damage to the walkway. No public gauge shows the level.",
      "source": "odnr-drawdowns"
     },
     {

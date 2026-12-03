@@ -246,7 +246,7 @@ Regulations (2026–27, ODNR Fishing Regulations PDF above): the 30 crappie, 9�
 
 ODNR Fish Stocking dashboard (https://analytics.das.ohio.gov/t/DOPPUB/views/ODNR_Fish_Stocking/FishStocking, data updated 10/27/2026, read Oct. 31, 2026), 2016 to 2025: Seneca saugeye every year (2025: 1,836,000 fry and 348,908 fingerlings) and blue catfish advanced fingerlings 2016 to 2020, 2022 and 2024; Dillon saugeye and hybrid striped bass fingerlings every year and blue catfish 2022 to 2025; Lake Logan saugeye every year and channel catfish yearlings in even years; Salt Fork muskellunge advanced fingerlings (1,927 to 3,660 a year) and saugeye every year; Burr Oak blue catfish 2022 to 2025 and channel catfish in even years; Dow saugeye every year, rainbow trout catchables 2016 to 2022 and channel catfish 2017 and 2019. ODNR's Seneca page also links a striped bass stocking report that the dashboard does not list in these ten years.
 
-Dock season and drawdowns (`data/docks.json`, watched by `tools/check-docks.py`): ODNR's lake drawdown list (2025–26 dates, read Oct. 29, 2026) gives Dillon 737 to 734 ft Nov 1 to Dec 1, Lake Logan 759 to 756 ft Nov 1 to Dec 1, Salt Fork 800 to 797 ft Nov 4 to Dec 1, and Strouds Run (Dow) a 6 ft drawdown whose pool numbers (660 to 658 ft) differ by only 2 ft, ending Dec 31. Burr Oak is not on the list (the Corps runs Tom Jenkins Dam). MWCD posts no winter pool date for Seneca.
+Dock season and drawdowns (`data/docks.json`, watched by `tools/check-docks.py`): ODNR's lake drawdown list (2026–27 dates, read Dec. 3, 2026) gives Dillon 737 to 734 ft Nov. 1 to Dec. 1, Lake Logan 759 to 756 ft Nov. 1 to Dec. 1, Salt Fork 800 to 797 ft Nov. 4 to Dec. 1, and Strouds Run (Dow) a 6 ft drawdown whose pool numbers (660 to 658 ft) differ by only 2 ft, with dates listed as Nov. 1, 2022 to Dec. 31, 2026, to prevent damage to the walkway. Burr Oak is not on the list (the Corps runs Tom Jenkins Dam). MWCD posts no winter pool date for Seneca.
 
 Map pins (`js/lake-map-data-seneca.js`, `-dillon.js`, `-logan.js`, `-saltfork.js`, `-burroak.js`, `-dow.js`; shorelines traced from OpenStreetMap, not for navigation; pins read from the ODNR and park maps are marked approximate):
 
@@ -564,10 +564,9 @@ Built from `data/docks.json` by `tools/build-docks.py` (then `tools/stamp-versio
   https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/alum-creek-state-park and https://www.alumcreekmarina.net/docking.html
 - Buckeye Lake: ODNR Buckeye Lake State Park (office 740-527-4218; lottery docks at Fairfield Beach).
   https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/buckeye-lake-state-park
-- Drawdowns: ODNR, Winter Drawdowns at Ohio State Park Lakes (page dated June 24, 2024; table still shows the
-  2025 to 2026 winter on Oct. 28, 2026): Alum Creek 3 ft, 10/01/25 to 11/01/25, refill 03/15/26 to 04/15/26, flood
-  control (Corps of Engineers); Buckeye Lake 3 ft, 11/15/25 to 12/15/25, refill 03/01/26 to 05/01/26, dock maintenance,
-  seawall repair, shoreline maintenance.
+- Drawdowns: ODNR, Winter Drawdowns at Ohio State Park Lakes (2026–27 table, read Dec. 3, 2026): Alum Creek 3 ft,
+  10/01/26 to 11/01/26, refill 03/15/27 to 04/15/27, flood control (Corps of Engineers); Buckeye Lake 3 ft, 11/15/26
+  to 12/15/26, refill 03/01/27 to 05/01/27, dock maintenance, seawall repair, shoreline maintenance.
   https://ohiodnr.gov/discover-and-learn/land-water/inland-lakes/osp-winter-drawdowns
 - Hoover, Nov. 19, 2026: the site owner reported that the marina docks and the public launch courtesy docks are
   pulled for the season. The city and ODNR have not posted a confirmation. That report lives in `data/docks.json`
