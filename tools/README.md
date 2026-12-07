@@ -44,7 +44,7 @@ python3 tools/check-all.py --target local --all-lakes --group 3   # one group on
 * Start each run in the background and wait on it no more than about 5 minutes at a time. One lake group takes about 4 to 5 minutes.
 * `node tools/registry.cjs --changed [REF]` prints the changed lakes and files on their own.
 
-* Checks: check-meta, check-radius, check-docks (report only), check-hours, check-ramp-names, check-lake-isolation, check-glance-bake, check-precache-refs, check-glance, check-glance-fallback, check-live-readings, check-sw-deploys, check-bait, check-waters (the lake scope above), check-picker-flow, check-a11y-settings, check-log-io, check-trip-queue, check-night-rules, check-i18n, check-manifest, check-i18n-browser and sweep.
+* Checks: check-meta, check-radius, check-docks (report only), check-hours, check-ramp-names, check-lake-isolation, check-glance-bake, check-glance-bake-args, check-precache-refs, check-glance, check-glance-fallback, check-live-readings, check-sw-deploys, check-bait, check-waters (the lake scope above), check-picker-flow, check-a11y-settings, check-log-io, check-trip-queue, check-night-rules, check-i18n, check-manifest, check-i18n-browser and sweep.
 * `--skip` leaves checks out.
 * A scoped run takes a few minutes. A full `--all-lakes` run takes over 30 minutes across 62 waters, which is why it is split into groups.
 * Known failures go in `tools/known-failures.json` as `{check, match, target?, why}`. Add an entry only for a failure you have looked at and accepted. Then remove it once the failure is fixed.
@@ -207,6 +207,12 @@ python3 tools/build-tile-charts.py --check         # change nothing; exit 1 if a
   `python3 tools/glance_bake.py hoover/index.html` (or run the normal build). `python3 tools/glance_bake.py --check`
   exits 1 if any lake home's strip is out of step with its pool card. It runs in the GitHub gate and in check-all
   (as check-glance-bake).
+* Write mode needs a named page or `--all`. With no page and no `--all`, `glance_bake.py` refuses and exits 2, so a
+  bare run can never rebake every lake home by accident (on Dec 7, 2026 a bare run moved 61 lake homes' dated sunset
+  from Dec 3 to Dec 7). `--all` rebakes every lake home. `--check` with no page still checks every lake home and
+  changes nothing. The only flags are `--check` and `--all`; any other flag, such as `--lakes`, is rejected with
+  exit 2 and the usage. `tools/check-glance-bake-args.py` tests this in a temp copy (check-glance-bake-args in
+  check-all and in the GitHub gate).
 * `check-glance-fallback.cjs [BASE] [OUT] [--lakes a,b]` loads each lake home with USGS, the Corps and NWS blocked
   and again with JavaScript off, at 320 and 430 px, and fails on any "--", "Loading", "unavailable" or
   "NWS not available" in the strip, a gauge lake without a visible timestamp, a missing "No gauge" state, clipped

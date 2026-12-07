@@ -11,7 +11,13 @@ with that date, and js/glance.js replaces them with the live computation once it
 js/glance.js turns the absolute pool time into "last updated X hours ago" and swaps in live values when they arrive.
 
     python3 tools/glance_bake.py hoover/index.html   # rebake one page from its own snapshot lines (after the routine)
+    python3 tools/glance_bake.py --all               # rebake every lake home (write mode needs a page or --all)
     python3 tools/glance_bake.py --check             # exit 1 if any lake home's strip is out of step with its card
+
+With no page and no --all, write mode refuses and exits 2, so a bare run can never rebake every lake home by accident
+(on Dec 7, 2026 a bare run moved 61 lake homes' dated sunset from Dec 3 to Dec 7). --check with no page still checks
+every lake home and changes nothing. The only flags are --check and --all; any other flag (such as --lakes) is rejected
+with exit 2. tools/check-glance-bake-args.py tests this in a temp copy.
 
 Used by tools/build-lake-pages.py (every lake home and the template) and tools/promote.py (hoover/index.html, after
 live's snapshot lines are kept). Lakes with no public gauge get one intentional "No public gauge" cell linking to the pool
@@ -21,6 +27,10 @@ import datetime, html, json, pathlib, re, subprocess, sys
 from zoneinfo import ZoneInfo
 
 ET = ZoneInfo("America/New_York")
+KNOWN_FLAGS = ("--check", "--all")
+USAGE = ("usage: python3 tools/glance_bake.py PAGE [PAGE ...]   rebake the named lake home(s)\n"
+         "       python3 tools/glance_bake.py --all             rebake every lake home\n"
+         "       python3 tools/glance_bake.py --check [PAGE ...]  check only, change nothing (no page: every lake home)")
 # same pattern as js/glance.js and js/pool-readout.js
 LINE_RE = re.compile(r"^\s*([\d.]+)\s*ft\s*·\s*(?:(-?\d+(?:\.\d+)?)\s*°F(?:\s+outflow)?|no temp|temp —|Corps profile [A-Z][a-z]{2,3}\.? \d{1,2})\s*·\s*~?([\d.]+)\s*ft\s+(above|below)\s+full pool\s*$")
 GLANCE_RE = re.compile(r'[ \t]*<section class="glance" id="glance".*?</section>', re.S)
@@ -231,12 +241,25 @@ def main(argv):
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
     import registry
     R = registry.load(root)
+    unknown = [x for x in argv if x.startswith("-") and x not in KNOWN_FLAGS]
+    if unknown:
+        print("glance_bake: unknown flag " + ", ".join(unknown) + "\n" + USAGE, file=sys.stderr)
+        return 2
     check = "--check" in argv
+    bake_all = "--all" in argv
+    pages = [x for x in argv if not x.startswith("-")]
+    if bake_all and pages:
+        print("glance_bake: use --all or name pages, not both\n" + USAGE, file=sys.stderr)
+        return 2
+    if not pages and not bake_all and not check:
+        print("glance_bake: refusing to write with no page named. Name the page(s) to rebake, e.g. "
+              "hoover/index.html, or pass --all to rebake every lake home.\n" + USAGE, file=sys.stderr)
+        return 2
     import importlib.util
     spec = importlib.util.spec_from_file_location("wrap_dates_mod", pathlib.Path(__file__).resolve().parent / "wrap-dates.py")
     wd = importlib.util.module_from_spec(spec); spec.loader.exec_module(wd)
     wrap_dates = lambda h: wd.wrap(h)[0]
-    files = [x for x in argv if not x.startswith("--")] or [registry.home(l) + "index.html" for l in R["order"]]
+    files = pages or [registry.home(l) + "index.html" for l in R["order"]]
     bad = []
     lakes_geo = [{"id": l, "lat": R["lakes"][l]["lat"], "lng": R["lakes"][l]["lng"]} for l in R["order"] if l in {pathlib.Path(f).parent.name for f in files}]
     sun_by_date = {}
