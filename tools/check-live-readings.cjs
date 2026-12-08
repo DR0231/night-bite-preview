@@ -49,6 +49,16 @@ const etf = (ms, o) => new Intl.DateTimeFormat('en-US', Object.assign({ timeZone
 const etDay = ms => etf(ms, { year: 'numeric', month: 'numeric', day: 'numeric' });
 const etWhen = ms => { const t = etf(ms, { hour: 'numeric', minute: '2-digit' }); return etDay(ms) === etDay(Date.now()) ? t : etf(ms, { weekday: 'short' }) + ' ' + MON[+etf(ms, { month: 'numeric' }) - 1] + ' ' + etf(ms, { day: 'numeric' }) + ', ' + t; };
 const DATED = /(Sun|Mon|Tue|Wed|Thu|Fri|Sat) (Jan\.|Feb\.|Mar\.|Apr\.|May|June|July|Aug\.|Sept\.|Oct\.|Nov\.|Dec\.) \d{1,2}, \d{1,2}:\d{2} [AP]M ET/;
+// The instant ET midnight begins on the ET date of ms (handles EST and EDT: tries both offsets, keeps the one that
+// reads 00:00 on that ET date).
+const etMidnight = ms => {
+  const [m, d, y] = etDay(ms).split('/').map(Number);
+  for (const off of [5, 4]) {
+    const t = Date.UTC(y, m - 1, d, off, 0, 0);
+    if (etDay(t) === etDay(ms) && etf(t, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) === '00:00') return t;
+  }
+  return ms;
+};
 const GAUGE = '03228400:62614:00010';   // js/usgs.js GAUGE_ID for Hoover (site, level and temp parameters)
 const USGS_LATEST = /api\.waterdata\.usgs\.gov\/ogcapi\/v1\/collections\/latest-continuous\//;
 const USGS_SERIES = /api\.waterdata\.usgs\.gov\/ogcapi\/v1\/collections\/continuous\//;
@@ -284,9 +294,13 @@ async function scenario(browser, name, opts, fn) {
   let nwsUp = true;
   // F9: the shared formatter itself, the offline label, and the share image for a reading from 4 days ago
   const d4 = now - 4 * 24 * H;
+  // A reading from today: a minute ago, unless that falls on yesterday's ET date (a run in the first minute after ET
+  // midnight). Then use the ET midnight that starts today, which is today and not after now.
+  const minuteAgo = now - 60e3;
+  const todayReading = etDay(minuteAgo) === etDay(now) ? minuteAgo : etMidnight(now);
   await scenario(browser, 'f9-dates', { latest: () => latest({ t: d4, v: 890.35 }, { t: d4, c: 15 }), snapshotAt: now - 20 * 24 * H }, async page => {
-    const w = await page.evaluate(([a, b]) => ({ today: NightBiteOffline.when(new Date(a)), old: NightBiteOffline.when(new Date(b)), label: NightBiteOffline.label(new Date(b)) }), [now - 60e3, d4]);
-    check('f9-dates: a reading from today is its time only', w.today === etWhen(now - 60e3) + ' ET' && !DATED.test(w.today), w.today);
+    const w = await page.evaluate(([a, b]) => ({ today: NightBiteOffline.when(new Date(a)), old: NightBiteOffline.when(new Date(b)), label: NightBiteOffline.label(new Date(b)) }), [todayReading, d4]);
+    check('f9-dates: a reading from today is its time only', w.today === etWhen(todayReading) + ' ET' && !DATED.test(w.today), w.today);
     check('f9-dates: a 4-day-old reading carries its weekday and date', w.old === etWhen(d4) + ' ET' && DATED.test(w.old), w.old);
     check('f9-dates: the offline label carries the date', w.label === 'Offline. Last updated ' + etWhen(d4) + ' ET.', w.label);
     const r = await read(page);
