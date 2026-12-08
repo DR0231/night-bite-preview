@@ -168,6 +168,14 @@
   }
   // S13: "November" (biting card) and "Hoover, November" (species heading, js/species-lake.js): the lake stays, the month is written with Intl
   var LMON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  // the pool trend's start label is a bare English weekday ("Tue") written by js/pool-trend.js with en-US; write it
+  // with Intl in the picked language (only inside .pool-trend-from, so a stray "Sun" elsewhere is never touched)
+  var WDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  function weekdayT(node, en) {
+    var p = node.parentNode, i = WDAYS.indexOf(norm(en));
+    if (i < 0 || !p || !p.classList || !p.classList.contains("pool-trend-from")) return null;
+    try { return new Intl.DateTimeFormat(cur, { timeZone: "UTC", weekday: "short" }).format(Date.UTC(2026, 10, 1 + i)); } catch (e) { return null; }
+  }
   function monthT(n) {
     var m = /^(?:(.+), )?(January|February|March|April|May|June|July|August|September|October|November|December)$/.exec(n);
     if (!m) return timeT(n);
@@ -190,6 +198,7 @@
       if (!norm(en)) return;
       var out = cur === "en" ? null : split(node, en), want;
       if (out == null && cur !== "en") out = lookup(tbl, en, wide);
+      if (out == null && cur !== "en") out = weekdayT(node, en);
       if (out != null) { want = en.match(/^\s*/)[0] + out + en.match(/\s*$/)[0]; orig.set(node, en); node.__nbOut = want; }
       else { want = en; orig.delete(node); }
       if (node.nodeValue !== want) node.nodeValue = want;
