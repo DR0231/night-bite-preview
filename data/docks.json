@@ -1089,7 +1089,7 @@
   },
   "eastfork": {
    "name": "East Fork Lake",
-   "checked": "2026-11-09",
+   "checked": "2026-12-07",
    "items": [
     {
      "name": "Winter pool",
@@ -1097,6 +1097,13 @@
      "label": "Seasonal",
      "note": "ODNR: the lake is usually lowered to about 729 ft around September and refilled from around March.",
      "source": "odnr-eastfork"
+    },
+    {
+     "name": "Winter drawdown",
+     "status": "unannounced",
+     "label": "Seasonal, Corps timing",
+     "note": "ODNR&rsquo;s drawdown list shows 4 ft, from the 733 ft standard pool to a 729 ft winter pool, Sept. 1 to Dec. 1, 2026, refilled Apr. 1 to May 1, 2027, for flood control. The Corps of Engineers sets the timing.",
+     "source": "odnr-drawdowns"
     },
     {
      "name": "Launch ramps",
@@ -1117,7 +1124,8 @@
     ]
    ],
    "sources": [
-    "odnr-eastfork"
+    "odnr-eastfork",
+    "odnr-drawdowns"
    ]
   },
   "cjbrown": {
