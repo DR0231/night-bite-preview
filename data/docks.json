@@ -1379,7 +1379,7 @@
   },
   "cowan": {
    "name": "Cowan Lake",
-   "checked": "2026-11-09",
+   "checked": "2026-12-08",
    "items": [
     {
      "name": "Lake level",
@@ -1387,6 +1387,13 @@
      "label": "Drawdown",
      "note": "ODNR: the lake is being drawn down 13.5 ft from Nov. 1, 2026 for dam work, with construction from early 2027 to spring 2028 and a refill target of summer 2028.",
      "source": "odnr-cowan"
+    },
+    {
+     "name": "Winter drawdown",
+     "status": "unannounced",
+     "label": "Seasonal",
+     "note": "ODNR&rsquo;s drawdown list shows 5 ft, from the 960 ft standard pool to a 955 ft winter pool, Nov. 15 to Dec. 31, 2026, refilled Mar. 1 to Apr. 1, 2027, for dock, seawall and shoreline maintenance. The table shows ODNR&rsquo;s usual yearly winter drawdown, while ODNR&rsquo;s dam rehab page describes the separate 13.5 ft dam-work drawdown.",
+     "source": "odnr-drawdowns"
     },
     {
      "name": "Launch ramps",
@@ -1407,7 +1414,8 @@
     ]
    ],
    "sources": [
-    "odnr-cowan"
+    "odnr-cowan",
+    "odnr-drawdowns"
    ]
   },
   "acton": {
@@ -1772,7 +1780,7 @@
   },
   "guilford": {
    "name": "Guilford Lake",
-   "checked": "2026-11-10",
+   "checked": "2026-12-08",
    "items": [
     {
      "name": "Lake level",
@@ -1780,6 +1788,13 @@
      "label": "Drawdown",
      "note": "ODNR&rsquo;s Nov. 3, 2026 update: the lake is about 20 ft below normal pool at full drawdown for dam rehabilitation; refill may start before the end of 2026 and should finish in spring 2027, weather permitting.",
      "source": "odnr-guilford-dam"
+    },
+    {
+     "name": "Winter drawdown",
+     "status": "unannounced",
+     "label": "Dam project",
+     "note": "ODNR&rsquo;s drawdown list names the Dam Capital Improvement Project and an expected refill beginning Dec. 31, 2026 to a 1,130 ft winter pool. That 1,130 ft is higher than the 1,090 ft summer pool on ODNR&rsquo;s fishing map, so the figure doesn&rsquo;t line up with ODNR&rsquo;s other numbers.",
+     "source": "odnr-drawdowns"
     },
     {
      "name": "Launch ramps",
@@ -1801,7 +1816,8 @@
    ],
    "sources": [
     "odnr-guilford",
-    "odnr-guilford-dam"
+    "odnr-guilford-dam",
+    "odnr-drawdowns"
    ]
   },
   "highlandtown": {
