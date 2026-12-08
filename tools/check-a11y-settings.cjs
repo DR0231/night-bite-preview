@@ -10,7 +10,7 @@
  * first paint (checked from a script that runs before the stylesheet's first paint); no sideways scroll at XL;
  * Reset clears it. Red light at 390: applies, red text on true black, nothing brighter than the red ceiling, the share card
  * is drawn red, pictures get the red filter and the lantern does not, it persists before paint and turns off cleanly.
- * Touch targets at 390 (page and More menu): every control >= 44x44 except inline text links and the scrollspy rail. Focus: Tab through the
+ * Touch targets at 390 (page and More menu): every control >= 44x44 except inline text links. Focus: Tab through the
  * first 12 stops at 390 and 1280 shows a ring on each.
  * Prints PASS/FAIL lines; exit 1 on any FAIL. Analytics blocked (tools/no-analytics.cjs).
  */
@@ -210,7 +210,6 @@ const sys = f => /system-ui/.test(f) && !/Pixelify|Night Bite Pixel|Source Serif
       if (e.matches('input[type=radio], input[type=checkbox]') && e.closest('label')) continue;   // the label is the target
       let par = e.parentElement; while (par && getComputedStyle(par).display === 'inline') par = par.parentElement;
       if (e.tagName === 'A' && cs.display === 'inline' && par && par.textContent.trim().length > e.textContent.trim().length + 2) continue;
-      if (e.classList.contains('spy-link')) continue;   // scrollspy rail: a shortcut beside the page (sections are reachable by scrolling); slices >= 24px (WCAG 2.5.8), widening it would cover page text
       const z = slop(e, b);
       if (z.w < 43.5 || z.h < 43.5) miss.push((e.className && typeof e.className === 'string' ? e.tagName.toLowerCase() + '.' + e.className.split(' ')[0] : e.tagName.toLowerCase()) + ' "' + (e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 24) + '" ' + Math.round(z.w) + 'x' + Math.round(z.h));
     }

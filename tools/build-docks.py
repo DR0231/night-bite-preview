@@ -202,6 +202,6 @@ if start not in t:
     t = t[:m.end(1)] + f"      {start}\n      {end}" + t[m.start(3):]
 t = re.sub(re.escape(start) + r".*?" + re.escape(end), lambda _: f"{start}\n{block}\n      {end}", t, flags=re.S)
 if 'src="js/docks.js' not in t:
-    t = t.replace('  <script src="js/scrollspy.js', '  <script src="js/docks.js"></script>\n  <script src="js/scrollspy.js', 1)
+    t = t.replace('  <script src="js/a11y.js', '  <script src="js/docks.js"></script>\n  <script src="js/a11y.js', 1)
 page.write_text(t)
 print(f"water.html#docks built from data/docks.json (checked {checked})")
