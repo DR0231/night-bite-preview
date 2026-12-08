@@ -26,6 +26,7 @@ Checks: check-meta (0 errors), check-clean-urls (internal links, sitemap, canoni
 check-night-rules (the chip and a mocked NWS storm banner above the fold at 390, red light and high contrast; browser),
 check-hours (night-rules data has official sources and every chip matches it; static),
 check-ramp-names (one Hoover ramp spelling site-wide, lists match the map pins, every ramp pin has Directions; static),
+check-copy (no spaced dashes, county names, short "Buckeye" or Dockside in any public page's copy, title or description; static),
 check-lake-isolation (each lake home in scope ships only its own blocks, chart and map data, and every gauged lake has
 its own pool snapshot for water.html; static, fast), check-glance-bake (each lake home's glance strip matches its pool
 card; static), check-precache-refs (every script, style and first-paint image a lake home loads is in sw.js PRECACHE;
@@ -63,7 +64,7 @@ TOOLS = pathlib.Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 BASES = {"preview": "https://dr0231.github.io/night-bite-preview/", "live": "https://nightbiteoh.com/"}
 BUILDS = ["build-lakes-boot.py", "build-lake-pages.py", "build-docks.py", "build-summaries.py", "build-meta.py", "clean-url-script.py", "stamp-version.py", "build-updates.py", "footer-social.py", "footer-contact.py", "wrap-dates.py", "stamp-water-count.py", "stamp-assets.py", "i18n-extract.py", "sw-precache.py"]
-CHECKS = ["check-meta", "check-clean-urls", "check-radius", "check-hours", "check-ramp-names", "check-docks", "check-lake-isolation", "check-glance-bake", "check-glance-bake-args", "check-build-idempotent", "check-precache-refs", "check-glance", "check-glance-fallback", "check-live-readings", "check-corps-live", "check-lakes-js-fallback", "check-sw-deploys", "check-bait", "check-waters", "check-picker-flow", "check-a11y-settings", "check-tap-targets", "check-min-font", "check-log-io", "check-trip-queue", "check-night-rules", "check-i18n", "check-manifest", "check-biting-split", "check-sw-precache", "check-promote", "check-asset-revs", "check-i18n-browser", "sweep"]
+CHECKS = ["check-meta", "check-clean-urls", "check-radius", "check-hours", "check-ramp-names", "check-copy", "check-docks", "check-lake-isolation", "check-glance-bake", "check-glance-bake-args", "check-build-idempotent", "check-precache-refs", "check-glance", "check-glance-fallback", "check-live-readings", "check-corps-live", "check-lakes-js-fallback", "check-sw-deploys", "check-bait", "check-waters", "check-picker-flow", "check-a11y-settings", "check-tap-targets", "check-min-font", "check-log-io", "check-trip-queue", "check-night-rules", "check-i18n", "check-manifest", "check-biting-split", "check-sw-precache", "check-promote", "check-asset-revs", "check-i18n-browser", "sweep"]
 BROWSER = {"check-glance", "check-glance-fallback", "check-live-readings", "check-corps-live", "check-lakes-js-fallback", "check-sw-deploys", "check-bait", "check-waters", "check-picker-flow", "check-a11y-settings", "check-tap-targets", "check-min-font", "check-log-io", "check-trip-queue", "check-i18n-browser", "sweep"}
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -243,7 +244,7 @@ log(f"base {base}\n")
 def fail_lines(name, out):
     if name in ("check-meta", "check-clean-urls", "check-manifest"):
         return [l[len("ERROR:"):].strip() for l in out.splitlines() if l.startswith("ERROR:")]
-    if name in ("check-radius", "check-hours", "check-ramp-names"):
+    if name in ("check-radius", "check-hours", "check-ramp-names", "check-copy"):
         return [l[len("ERROR"):].strip() for l in out.splitlines() if l.startswith("ERROR ")]
     return [l[len("FAIL"):].strip() for l in out.splitlines() if l.startswith("FAIL ")]
 
@@ -268,6 +269,7 @@ def cmd_for(name):
         "check-radius": ([py, str(TOOLS / "check-radius.py")], static_env),
         "check-hours": ([py, str(TOOLS / "check-hours.py")], static_env),
         "check-ramp-names": ([py, str(TOOLS / "check-ramp-names.py")], static_env),
+        "check-copy": ([py, str(TOOLS / "check-copy.py")], static_env),
         "check-i18n": ([py, str(TOOLS / "check-i18n.py")], static_env),
         "check-manifest": ([py, str(TOOLS / "check-manifest.py")], static_env),
         "check-biting-split": ([py, str(TOOLS / "biting-split.py"), "--check"], static_env),

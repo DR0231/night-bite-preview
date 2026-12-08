@@ -42,6 +42,7 @@ jobs:
           python3 tools/check-radius.py
           python3 tools/check-hours.py
           python3 tools/check-ramp-names.py
+          python3 tools/check-copy.py
           python3 tools/check-lake-isolation.py
           python3 tools/check-i18n.py
           python3 tools/check-manifest.py
