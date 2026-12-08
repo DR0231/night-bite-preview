@@ -150,7 +150,12 @@
     var r = c(v); if (r != null) return r;
     r = timeT(v); if (r != null) return r;
     if (/^[NSEW]{3}$/.test(v) && c(v[0]) != null && c(v.slice(1)) != null) return c(v[0]) + c(v.slice(1));
-    return lookup1(t, v, true, true);
+    var r2 = lookup1(t, v, true, true); if (r2 != null) return r2;
+    // "60°F outflow" (the correction line's temp part on Corps outflow lakes): the number and unit stay, the word follows
+    // the picked language (pg.outflow_lc)
+    var m = /^(\d+(?:\.\d+)?)\s*°F outflow$/.exec(v);
+    if (m) { var w = lookup1(t, "outflow", true, true); if (w != null) return m[1] + "°F " + w; }
+    return null;
   }
   function lookup1(t, n, wide, part) {
     var k = t.exact[n];
