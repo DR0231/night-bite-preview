@@ -576,6 +576,7 @@
     "glance.profile_only": "Solo profilo di profondità",
     "glance.corps_d": "USACE, {d}",
     "pg.outflow": "Deflusso",
+    "pg.outflow_lc": "Deflusso",
     "pg.usace_out_gauge": "Indicatore di deflusso USACE",
     "pg.miss_out": "temperatura dell'acqua in uscita non disponibile, verificare",
     "pg.live_pool_out": "Aggiornamento {src}: livello aggiornato (provvisorio). Aggiornata la temperatura dell'acqua in uscita USACE; non è la temperatura della superficie del lago.",

@@ -576,6 +576,7 @@
     "glance.profile_only": "Depth profile lang",
     "glance.corps_d": "USACE, {d}",
     "pg.outflow": "Outflow",
+    "pg.outflow_lc": "Outflow",
     "pg.usace_out_gauge": "USACE outflow gauge",
     "pg.miss_out": "hindi magagamit ang temperatura ng pag-agos ng tubig, suriin",
     "pg.live_pool_out": "Live refresh ng {src}: na-update ang lebel (pansamantala). Na-update ang temperatura ng tubig sa labas USACE; hindi ito ang temperatura sa ibabaw ng lawa.",

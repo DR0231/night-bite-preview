@@ -576,6 +576,7 @@
     "glance.profile_only": "Nur Tiefenprofil",
     "glance.corps_d": "USACE, {d}",
     "pg.outflow": "Abfluss",
+    "pg.outflow_lc": "Abfluss",
     "pg.usace_out_gauge": "USACE -Abflussmesser",
     "pg.miss_out": "Auslaufwassertemperatur nicht verfügbar, prüfen",
     "pg.live_pool_out": "Live-Aktualisierung {src}: Pegel aktualisiert (vorläufig). USACE Auslaufwassertemperatur aktualisiert; es ist nicht die Oberflächentemperatur des Sees.",

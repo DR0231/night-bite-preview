@@ -576,6 +576,7 @@
     "glance.profile_only": "深度プロファイルのみ",
     "glance.corps_d": "USACE, {d}",
     "pg.outflow": "流出",
+    "pg.outflow_lc": "流出",
     "pg.usace_out_gauge": "USACE流出ゲージ",
     "pg.miss_out": "流出水温度が不明、確認してください",
     "pg.live_pool_out": "{src} ライブ更新で水位を更新しました（暫定）。USACE流出水温度が更新されました。湖面水温ではありません。",

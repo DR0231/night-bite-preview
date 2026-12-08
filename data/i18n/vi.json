@@ -576,6 +576,7 @@
     "glance.profile_only": "Chỉ hồ sơ độ sâu",
     "glance.corps_d": "USACE, {d}",
     "pg.outflow": "Dòng chảy ra",
+    "pg.outflow_lc": "Dòng chảy ra",
     "pg.usace_out_gauge": "Máy đo lưu lượng USACE",
     "pg.miss_out": "nhiệt độ nước chảy ra không có sẵn, hãy kiểm tra",
     "pg.live_pool_out": "Làm mới {src}: đã cập nhật mực nước (tạm thời). Cập nhật nhiệt độ nước chảy ra USACE; nó không phải là nhiệt độ mặt hồ.",

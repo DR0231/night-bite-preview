@@ -576,6 +576,7 @@
     "glance.profile_only": "Apenas perfil de profundidade",
     "glance.corps_d": "USACE, {d}",
     "pg.outflow": "Fluxo de saída",
+    "pg.outflow_lc": "Fluxo de saída",
     "pg.usace_out_gauge": "Medidor de vazão USACE",
     "pg.miss_out": "temperatura da água de saída indisponível, verifique",
     "pg.live_pool_out": "Atualização ao vivo do {src}: nível atualizado (provisório). Temperatura da água de saída USACE atualizada; não é a temperatura da superfície do lago.",

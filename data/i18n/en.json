@@ -479,6 +479,7 @@
     "glance.profile_only": "Profile only",
     "glance.corps_d": "Corps, {d}",
     "pg.outflow": "Outflow",
+    "pg.outflow_lc": "outflow",
     "pg.usace_out_gauge": "USACE outflow gauge",
     "pg.miss_out": "outflow temp unavailable, check",
     "pg.live_pool_out": "Live {src} refresh updated pool (provisional). USACE outflow temp updated; it is not lake surface temperature.",

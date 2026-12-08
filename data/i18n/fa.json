@@ -577,6 +577,7 @@
     "glance.profile_only": "فقط نمایه عمق",
     "glance.corps_d": "USACE, {d}",
     "pg.outflow": "خروجی",
+    "pg.outflow_lc": "خروجی",
     "pg.usace_out_gauge": "خروجی سنج USACE",
     "pg.miss_out": "دمای آب خروجی در دسترس نیست، بررسی کنید",
     "pg.live_pool_out": "به‌روزرسانی زنده {src} تراز را به‌روز کرد (موقت). دمای آب خروجی USACE به روز شد. دمای سطح دریاچه نیست.",

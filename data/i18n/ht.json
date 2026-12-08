@@ -576,6 +576,7 @@
     "glance.profile_only": "Pwofil pwofondè sèlman",
     "glance.corps_d": "USACE, {d}",
     "pg.outflow": "Koule koule",
+    "pg.outflow_lc": "Koule koule",
     "pg.usace_out_gauge": "kalib ekoulman USACE",
     "pg.miss_out": "ekoulman tanperati dlo a pa disponib, tcheke",
     "pg.live_pool_out": "Mizajou an dirèk {src}: nivo mete ajou (pwovizwa). Tanperati dlo koule USACE mete ajou; se pa tanperati sifas lak la.",

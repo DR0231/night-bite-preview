@@ -576,6 +576,7 @@
     "glance.profile_only": "깊이 프로필만",
     "glance.corps_d": "USACE, {d}",
     "pg.outflow": "유출",
+    "pg.outflow_lc": "유출",
     "pg.usace_out_gauge": "USACE 유출 게이지",
     "pg.miss_out": "유출수 온도 확인 불가, 확인",
     "pg.live_pool_out": "{src} 실시간 새로고침으로 수위 업데이트(잠정). USACE 유출수 온도가 업데이트되었습니다. 호수 표면 온도가 아닙니다.",

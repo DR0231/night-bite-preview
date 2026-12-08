@@ -223,7 +223,7 @@
     } else if (tempEl && outF !== null) {
       // outflow water temperature from the Corps: labelled outflow, linked to the Corps project page
       tempEl.innerHTML =
-        "<strong>" + outF + " °F</strong> outflow (" + out.c.toFixed(1) + " °C) · <time datetime=\"" +
+        "<strong>" + outF + " °F</strong> <span>outflow</span> (" + out.c.toFixed(1) + " °C) · <time datetime=\"" +
         String(out.dateTime).replace(/"/g, "") + "\">" + (formatEt(out.dateTime) || when) + "</time> · " +
         '<a href="' + OUTFLOW.url + '" target="_blank" rel="noopener">USACE outflow gauge</a>';
     }

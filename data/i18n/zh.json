@@ -576,6 +576,7 @@
     "glance.profile_only": "仅深度剖面",
     "glance.corps_d": "USACE, {d}",
     "pg.outflow": "外流",
+    "pg.outflow_lc": "外流",
     "pg.usace_out_gauge": "USACE流量计",
     "pg.miss_out": "出水温度不详，检查",
     "pg.live_pool_out": "{src} 实时刷新已更新水位（临时数据）。USACE流出水温更新；这不是湖面温度。",
