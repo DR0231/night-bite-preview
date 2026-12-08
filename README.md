@@ -17,34 +17,7 @@ Share tags (Open Graph and Twitter Card) are written by `tools/build-meta.py` fr
 
 ## Local preview
 
-From this directory:
-
-```bash
-cd the-night-bite
-python3 -m http.server 8080
-```
-
-Open [http://localhost:8080](http://localhost:8080). A real HTTP server is required so `fetch()` can load `data/community-log.json` and `data/tournaments.json` (file:// will fail those).
-
-Any static server works (`npx serve`, VS Code Live Server, etc.).
-
-## Deploy to GitHub Pages
-
-1. Push this repo (GitHub Pages already used for `nightbiteoh.com`).
-2. **Settings → Pages** → deploy from branch `main` / root (or your existing workflow).
-3. Keep asset paths relative (`css/`, `js/`, `assets/`, `data/`).
-4. Optional: `.nojekyll` at site root if Jekyll interferes.
-
-**Do not commit secrets or PATs.** This site has no API keys. Mailto and the privacy page use the public contact `contact@nightbiteoh.com`.
-
-## Display settings
-
-Text size, readable text, less motion, high contrast and red light (`html[data-light="red"]`, palette tokens only; the share card reads the same tokens): `js/a11y-boot.js` (head) and `js/a11y.js` (panel), saved in localStorage `nb-a11y` on the device only. See tools/README.md "Display settings".
-
-## Nav
-
-Home · Species · Water · Log · Tournaments · Gear · About  
-(Whisperwood stays footer-linked / mentioned on About.)
+`python3 tools/serve.py` serves this checkout the way GitHub Pages does (clean URLs, 404 page). See its docstring.
 
 ## Adding a community trip
 
@@ -89,16 +62,6 @@ Home · Species · Water · Log · Tournaments · Gear · About
 
 3. **Zero invented events.** Empty list is the honest default. This site is not a tournament director.
 
-## Log page (dev notes)
-
-These notes used to sit on the Log page itself; the page now says only "saved on this phone only".
-
-- Community trips load from `data/community-log.json` (`js/community-log.js`). Entries with `"sample": true` are never shown. The Community section stays hidden until a real (non-sample) trip matches the lake filter, and also when the JSON fails to load.
-- Share a trip (folded on the page) sends to the nb-trip-queue Worker (pending until approved; see `workers/trip-queue/README.md` and `tools/trip-queue.py`). If the queue can't be reached, Build email (mailto to `contact@nightbiteoh.com`), Show markdown and GitHub issue stay below it. Text only, public ramp names only.
-- Your trips: `js/log.js`, localStorage `nightbite-log-v1`, user entries only (samples are never stored; `nightbite-samples-seeded-v2` is an old flag that gets removed). Entries without `lake` are Hoover trips. Old Hoover ramp names stay as saved and show as the official names (`spotName` in `js/lakes.js`).
-- Empty states: with no trips the list is hidden, one line says so, and "Add a trip" opens.
-- Backup: "Save a backup" downloads `night-bite-log-YYYY-MM-DD.json` as `{"app":"the-night-bite","kind":"trip-log","version":1,"exported":ISO,"entries":[...]}`. "Open a backup" reads that file, or a bare array (a raw `nightbite-log-v1` copy), with FileReader. Each entry needs a `YYYY-MM-DD` date, a known lake id (missing means `hoover`), string fields only (clipped to the form limits) and at least one of species, spot, bait or notes; samples are dropped. Trips are merged, never replaced: a trip that matches one already saved (same lake, date, spot after the ramp-name mapping, species, bait, keep and notes) is counted as already here. No network. `window.NightBiteLogIO` is the hook `tools/check-log-io.cjs` tests.
-
 ## Water numbers
 
 Hoover's home (`hoover/`) + Water show a **labeled provisional USGS snapshot** (pool param 62614, temp param 00010). `js/water.js` may refresh pool from the public IV JSON; **on failure it keeps the static snapshot and never invents**. Depth map: ODNR 2001 @ 894 ft, PDF linked, not for navigation. No Garmin/Navionics.
@@ -106,23 +69,6 @@ Hoover's home (`hoover/`) + Water show a **labeled provisional USGS snapshot** (
 ## Regs
 
 Limit tables are **reminders only**. Confirm on [HuntFish OH / ODNR licenses](https://ohiodnr.gov/buy-and-apply/hunting-and-fishing-licenses) and [ODNR Fishing Regulations 2026–27 (verify current)](https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/laws-regs-licenses/OhioFishingRegs_English.pdf).
-
-## Pages
-
-| Path | Purpose |
-|------|---------|
-| `index.html` | Pick your water (the site root): every water as a tile (its pixel chart from `assets/tiles/`, north up with no arrow, made by `tools/build-tile-charts.py`; name, area where it adds, gauge line) grouped by region from `js/lakes.js` and `data/quick-facts.json`, region chips, a Find a water box and Last picked (`js/water-picker.js`), Just browsing (`hoover/?browse`, opens Hoover without saving it), Get the app |
-| `hoover/index.html` | Hoover's home page (moved from the root on Nov. 3, 2026): Tonight at a glance, Quick facts, pool snapshot (the USGS snapshot routine's lines), conditions, bait nearby, log |
-| `<lake>/index.html` (`alum/`, `berlin/` and the rest) | Home pages for every other lake, built like `hoover/` from `tools/lake-home.html` (see Lake home pages) |
-| `species/index.html` | Filterable species grid for the active lake: Biting now picks first, then every other species at the lake, then a closed "Not at <lake>" dropdown, ramps and access (`js/species-lake.js`) |
-| `species/*.html` | Per-species Season · Where · Limits · Gear · Bait, with an "at <lake> this month" note under the title |
-| `water.html` | Maps, pool correction, structure, ramps, dock season (from `data/docks.json` via `tools/build-docks.py`; `docks.html` is the short /docks link), link to Ice season |
-| `ice.html` | Ice season: ODNR ice safety, who to call per lake, winter species from the monthly notes. No ice reports |
-| `log.html` | Your trips (this device, backup file), community trips, share a trip, tournaments |
-| `tournaments.html` | Redirect to `log#tournaments` (list + submit now live at the bottom of the Log) |
-| `gear.html` | Short kits (affiliate placeholders) |
-| `whisperwood.html` | Game teaser (kept) |
-| `about.html` | Disclaimer, safety, regs reminders |
 
 ## Clean addresses
 
@@ -172,25 +118,6 @@ python3 tools/indexnow.py --since HEAD~1 --send   # really ping, only after the 
 
 Only URLs listed in `sitemap.xml` are sent. Don't use `--send` from the preview repo before the live site has the change, and don't ping the same unchanged URLs over and over.
 
-## Home tools: Share tonight, Remind me
-
-`js/tonight-tools.js` adds two buttons under the Tonight at a glance strip.
-A one line note under them ("Share tonight's wind, weather, sunset and what's biting") says what the card holds, so
-Share doesn't read as sharing only the strip above. No live thumbnail: at thumbnail size the card's text is unreadable,
-it would wait on the forecast, and it crowds the first screen.
-Share tonight draws a 1200x630 PNG on the phone from what the page shows, angler info first: wind and gusts, air and
-feels like, sky and rain chance (NWS), any NWS watch or warning (event name only), sunset, moonrise and moon (worked out
-on the phone), water temp only where the lake has a public temp gauge (Hoover, Griggs and Indian Lake; the others say "No public temp
-gauge"), and the top 3 picks from the lake's "What's biting now" month notes. Lake level and the bite rating sit on one
-small line. "--" when a value is missing. No URL and no source footer on the image; the sources are listed under it in
-the dialog. Shares with the Web Share API with files where supported, or a download.
-Remind me picks any time of day on a wheel (hour 1 to 12, minutes in 5 minute steps, AM/PM; scroll-snap columns with
-spinbutton roles and arrow keys) or the Sunset button (exact minute). A time that already passed today rolls to tomorrow
-and says so. No push server: a `.ics` calendar file (always works), and a phone notification that uses Notification
-Triggers where the browser has them, otherwise a timer that only runs while the app is open.
-`sw.js` handles `notificationclick` to open the lake's home page. Every URL comes from the page's own origin (`homeFor`,
-the script URL), so the permission prompt names whatever site serves it.
-
 ## What's new (updates.html)
 
 `updates.html` lists new features, improvements and fixes, newest first. Everything comes from one file, `data/updates.json`; `tools/build-updates.py` turns it into the page, so the page reads without JavaScript and search engines see it.
@@ -232,10 +159,6 @@ Our own screenshot, CLS and test runs must never load it, or they show up as vis
   maps both hosts to `0.0.0.0` and `::`, and a Chrome/Chromium policy (`/etc/opt/chrome/policies/managed/` and
   `/etc/chromium/policies/managed/nb-no-analytics.json`, `URLBlocklist`) refuses them.
 - Check a run: no request to `cloudflareinsights.com` should succeed (the CLS and screenshot scripts print a count).
-
-## Fonts
-
-- **Night Bite Pixel**, **Pixelify Sans** and **Source Serif 4**, self-hosted (see `css/styles.css` and `assets/fonts/`).
 
 ## License note
 
