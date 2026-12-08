@@ -428,6 +428,7 @@
     "pg.showing_from": "Se muestra la lectura de {when}.",
     "pg.showing_last": "Se muestra la última lectura.",
     "pg.unavail_check": "no disponible, consulta",
+    "pg.no_forecast_check": "No hay pronóstico ahora. Consulta",
     "pg.miss_pool": "nivel no disponible, consulta",
     "pg.miss_temp": "temperatura no disponible, consulta",
     "pg.feels_at": "{time}, sensación {t}",

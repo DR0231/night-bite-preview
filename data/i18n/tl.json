@@ -428,6 +428,7 @@
     "pg.showing_from": "Ipinapakita ang reading noong {when}.",
     "pg.showing_last": "Ipinapakita ang huling reading.",
     "pg.unavail_check": "hindi available, tingnan ang",
+    "pg.no_forecast_check": "Walang forecast ngayon. Tingnan ang",
     "pg.miss_pool": "hindi available ang lebel, tingnan ang",
     "pg.miss_temp": "hindi available ang temperatura, tingnan ang",
     "pg.feels_at": "{time}, pakiramdam {t}",

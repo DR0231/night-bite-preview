@@ -20,7 +20,7 @@ const HOOVER_GAUGE = /03228400/;
 const HOOVER_WX = /api\.weather\.gov\/gridpoints\/ILN\/89,88|api\.weather\.gov\/points\/40\.11,-82\.88|api\.weather\.gov\/stations\/KCMH|forecast\.weather\.gov\/MapClick\.php\?lat=40\.11/;
 const HOOVER_ALERT_ZONES = /api\.weather\.gov\/alerts\/active\?[^#]*zone=(?:[^&]*?)(OHC041|OHC049|OHZ046|OHZ055)/;
 const LAKES_JS = /\/js\/lakes\.js(\?|$)/;
-const WX_UNAVAILABLE = /Weather unavailable, check weather\.gov/;
+const WX_UNAVAILABLE = /No forecast right now\. Check weather\.gov/;
 const GENERIC_WX = 'https://www.weather.gov/';
 
 function seedHoover() {

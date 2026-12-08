@@ -429,6 +429,7 @@
     "pg.showing_from": "تُعرض قراءة {when}.",
     "pg.showing_last": "تُعرض آخر قراءة.",
     "pg.unavail_check": "غير متاح، راجع",
+    "pg.no_forecast_check": "لا يوجد توقع الآن. راجع",
     "pg.miss_pool": "المنسوب غير متاح، راجع",
     "pg.miss_temp": "الحرارة غير متاحة، راجع",
     "pg.feels_at": "{time}، الإحساس {t}",

@@ -429,6 +429,7 @@
     "pg.showing_from": "نمایش داده‌ی {when}.",
     "pg.showing_last": "نمایش آخرین داده.",
     "pg.unavail_check": "در دسترس نیست، ببینید",
+    "pg.no_forecast_check": "الان پیش‌بینی در دسترس نیست. ببینید",
     "pg.miss_pool": "تراز در دسترس نیست، ببینید",
     "pg.miss_temp": "دما در دسترس نیست، ببینید",
     "pg.feels_at": "{time}، احساس {t}",

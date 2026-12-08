@@ -428,6 +428,7 @@
     "pg.showing_from": "Pokazany odczyt z {when}.",
     "pg.showing_last": "Pokazany ostatni odczyt.",
     "pg.unavail_check": "niedostępne, sprawdź",
+    "pg.no_forecast_check": "Brak prognozy w tej chwili. Sprawdź",
     "pg.miss_pool": "poziom niedostępny, sprawdź",
     "pg.miss_temp": "temperatura niedostępna, sprawdź",
     "pg.feels_at": "{time}, odczuwalna {t}",

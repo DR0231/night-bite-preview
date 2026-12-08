@@ -428,6 +428,7 @@
     "pg.showing_from": "Đang hiển thị số đo lúc {when}.",
     "pg.showing_last": "Đang hiển thị số đo gần nhất.",
     "pg.unavail_check": "không có, xem",
+    "pg.no_forecast_check": "Hiện chưa có dự báo. Xem",
     "pg.miss_pool": "không có mực nước, xem",
     "pg.miss_temp": "không có nhiệt độ, xem",
     "pg.feels_at": "{time}, cảm giác {t}",

@@ -428,6 +428,7 @@
     "pg.showing_from": "Angezeigt wird der Messwert von {when}.",
     "pg.showing_last": "Angezeigt wird der letzte Messwert.",
     "pg.unavail_check": "nicht verfügbar, siehe",
+    "pg.no_forecast_check": "Gerade keine Vorhersage. Siehe",
     "pg.miss_pool": "Pegel nicht verfügbar, siehe",
     "pg.miss_temp": "Temperatur nicht verfügbar, siehe",
     "pg.feels_at": "{time}, gefühlt {t}",

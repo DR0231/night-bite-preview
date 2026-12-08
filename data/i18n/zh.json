@@ -428,6 +428,7 @@
     "pg.showing_from": "显示 {when} 的读数。",
     "pg.showing_last": "显示最近一次读数。",
     "pg.unavail_check": "不可用，请查看",
+    "pg.no_forecast_check": "暂时没有预报。请查看",
     "pg.miss_pool": "水位不可用，请查看",
     "pg.miss_temp": "水温不可用，请查看",
     "pg.feels_at": "{time}，体感 {t}",

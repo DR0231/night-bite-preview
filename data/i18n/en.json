@@ -328,6 +328,7 @@
     "pg.showing_from": "Showing the reading from {when}.",
     "pg.showing_last": "Showing the last reading.",
     "pg.unavail_check": "unavailable, check",
+    "pg.no_forecast_check": "No forecast right now. Check",
     "pg.miss_pool": "pool unavailable, check",
     "pg.miss_temp": "temp unavailable, check",
     "pg.feels_at": "{time}, feels {t}",

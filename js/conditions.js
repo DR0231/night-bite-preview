@@ -8,13 +8,14 @@
  * Also on the card: tonight's hourly strip (sunset to 2 AM), a storm heads up (hourly shortForecast plus the raw gridpoint
  * weather and probabilityOfThunder), feels like and dew point (from the hourly period), which bank the wind pushes into,
  * and a rule of thumb "Tonight's bite" line (rules in biteRating below and in DATA-SOURCES.md).
- * If NWS fails: "Weather unavailable, check weather.gov" with a link. Never invents values.
+ * The NWS requests retry twice with a short backoff (getJson). If they still fail and nothing is saved on the phone:
+ * "No forecast right now. Check weather.gov." with a link to the lake's NWS page (nws.page). Never invents values.
  */
 (function () {
   var card = document.getElementById("conditions");
   if (!card || !window.fetch) return;
   // lake settings from js/lakes.js. Hoover's original values are the fallback only on a Hoover page.
-  // If lakes.js did not load, any other page shows "Weather unavailable" with no lake-specific link:
+  // If lakes.js did not load, any other page shows "No forecast right now" with no lake-specific link:
   // no Hoover forecast, station, cache keys, or bite input from KCMH.
   function pageLake() {
     var id = (window.NightBitePageLake || document.documentElement.getAttribute("data-lake") || "").toLowerCase();
@@ -28,7 +29,10 @@
     var grid = card.querySelector(".cond-grid");
     card.setAttribute("data-state", "error");
     if (statusEl) {
-      statusEl.innerHTML = 'Weather unavailable, check <a href="https://www.weather.gov/" target="_blank" rel="noopener">weather.gov</a>.';
+      statusEl.textContent = "No forecast right now. Check ";   // pg.no_forecast_check
+      var gl = document.createElement("a");
+      gl.href = "https://www.weather.gov/"; gl.target = "_blank"; gl.rel = "noopener"; gl.textContent = "weather.gov";
+      statusEl.appendChild(gl); statusEl.appendChild(document.createTextNode("."));
     }
     ["wind", "air", "rain", "pressure"].forEach(function (k) {
       var c = grid && grid.querySelector('[data-cond="' + k + '"]');
@@ -74,15 +78,40 @@
     return m ? { value: m[1], unit: m[2] + (day ? " " + day : "") } : { value: t, unit: day };
   }
 
-  function getJson(url, ms) {
+  // Retries: a dropped connection (net::ERR_HTTP2_PROTOCOL_ERROR, a reset) or an NWS 5xx often clears on the next try.
+  // Each try has its own timeout. Two retries at most, after 0.8 s and then 2 s. Nothing is retried while the phone is
+  // offline, and a 4xx other than 408/429 is not retried. Only what NWS returns is ever shown.
+  var RETRY_MS = [800, 2000];
+  function wait(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+  function retryable(e) {
+    if (navigator.onLine === false) return false;
+    if (e && e.timedOut) return false;   // a request that hung for its whole timeout is not retried, so the message is not held back
+    var s = e && e.status;
+    if (s && s >= 400 && s < 500 && s !== 408 && s !== 429) return false;
+    return true;
+  }
+  function getJsonOnce(url, ms) {
     var ctrl = window.AbortController ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, ms || 9000) : null;
+    var timedOut = false;
+    var timer = ctrl ? setTimeout(function () { timedOut = true; ctrl.abort(); }, ms || 9000) : null;
     return fetch(url, { headers: { Accept: "application/geo+json" }, signal: ctrl ? ctrl.signal : undefined })
       .then(function (r) {
-        if (timer) clearTimeout(timer);
-        if (!r.ok) throw new Error("nws " + r.status);
+        if (!r.ok) { var err = new Error("nws " + r.status); err.status = r.status; throw err; }
         return r.json();
-      });
+      })
+      .then(function (j) { if (timer) clearTimeout(timer); return j; },
+            function (e) {
+              if (timer) clearTimeout(timer);
+              if (timedOut) { var te = new Error("nws timeout"); te.timedOut = true; throw te; }
+              throw e;
+            });
+  }
+  function getJson(url, ms, attempt) {
+    attempt = attempt || 0;
+    return getJsonOnce(url, ms).catch(function (e) {
+      if (attempt >= RETRY_MS.length || !retryable(e)) throw e;
+      return wait(RETRY_MS[attempt]).then(function () { return getJson(url, ms, attempt + 1); });
+    });
   }
 
   function setCell(key, value, unit, sub) {
@@ -708,10 +737,21 @@
   if (typeof window.NightBiteWaterF === "number") { st.waterF = window.NightBiteWaterF; st.waterAt = window.NightBiteWaterAt || null; }
   if (window.NightBiteAlertsShown) st.stormAlert = window.NightBiteAlertsShown.some(function (a) { return /thunder|tornado/i.test(a.event || ""); });
 
+  // final failure with no forecast on screen and nothing saved: a plain line and the lake's own NWS forecast page.
+  // Built from text nodes, so the sentence and the link text stay separate pieces for js/i18n.js (pg.no_forecast_check).
+  function setNoForecast() {
+    if (!statusEl) return;
+    statusEl.textContent = "No forecast right now. Check ";   // pg.no_forecast_check
+    var a = document.createElement("a");
+    a.href = WX_PAGE; a.target = "_blank"; a.rel = "noopener"; a.textContent = "weather.gov";
+    statusEl.appendChild(a);
+    statusEl.appendChild(document.createTextNode("."));
+  }
+
   function fail() {
     card.setAttribute("data-state", "error");
     if (statusEl) {
-      statusEl.innerHTML = 'Weather unavailable, check <a href="' + WX_PAGE + '" target="_blank" rel="noopener">weather.gov</a>.';
+      setNoForecast();
     }
     ["wind", "air", "rain", "pressure"].forEach(function (k) {
       var c = grid.querySelector('[data-cond="' + k + '"]');
@@ -797,8 +837,10 @@
     sunMoon();
     var cached = force ? null : readCache();
     var startIso = new Date(Date.now() - 18 * 36e5).toISOString().replace(/\.\d{3}Z$/, "Z");
-    var hourlyP = cached ? Promise.resolve(cached.hourly) : getJson(HOURLY).catch(function () {
-      // gridpoint ids can change: rediscover from /points once
+    var hourlyP = cached ? Promise.resolve(cached.hourly) : getJson(HOURLY).catch(function (e) {
+      // gridpoint ids can change: rediscover from /points once, but only when NWS answered with an error status.
+      // A dropped connection, timeout or offline phone fails the same way on /points, so skip that extra wait.
+      if (!e || !e.status) throw e;
       return getJson(POINT).then(function (pt) { return getJson(pt.properties.forecastHourly); });
     });
     var obsP = cached ? Promise.resolve(cached.obs) : getJson("https://api.weather.gov/stations/" + STATION + "/observations?start=" + encodeURIComponent(startIso))

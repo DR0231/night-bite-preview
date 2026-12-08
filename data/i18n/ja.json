@@ -428,6 +428,7 @@
     "pg.showing_from": "{when} の測定値を表示しています。",
     "pg.showing_last": "最新の測定値を表示しています。",
     "pg.unavail_check": "利用できません。確認先:",
+    "pg.no_forecast_check": "現在、予報はありません。確認先:",
     "pg.miss_pool": "水位は利用できません。確認先:",
     "pg.miss_temp": "水温は利用できません。確認先:",
     "pg.feels_at": "{time}、体感 {t}",

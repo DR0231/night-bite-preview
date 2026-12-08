@@ -428,6 +428,7 @@
     "pg.showing_from": "{when} की रीडिंग दिखाई जा रही है।",
     "pg.showing_last": "आखिरी रीडिंग दिखाई जा रही है।",
     "pg.unavail_check": "उपलब्ध नहीं, देखें",
+    "pg.no_forecast_check": "अभी पूर्वानुमान नहीं है। देखें",
     "pg.miss_pool": "स्तर उपलब्ध नहीं, देखें",
     "pg.miss_temp": "तापमान उपलब्ध नहीं, देखें",
     "pg.feels_at": "{time}, महसूस {t}",

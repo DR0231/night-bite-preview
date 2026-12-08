@@ -428,6 +428,7 @@
     "pg.showing_from": "N ap montre mezi {when}.",
     "pg.showing_last": "N ap montre dènye mezi a.",
     "pg.unavail_check": "pa disponib, tcheke",
+    "pg.no_forecast_check": "Pa gen previzyon kounye a. Tcheke",
     "pg.miss_pool": "nivo pa disponib, tcheke",
     "pg.miss_temp": "tanperati pa disponib, tcheke",
     "pg.feels_at": "{time}, santi {t}",
