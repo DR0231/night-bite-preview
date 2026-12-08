@@ -64,7 +64,9 @@
     if (profile) readout.appendChild(cell("Corps profile", profile[1], ""));   // dated, never a live reading
     else readout.appendChild(cell(outflow ? "Outflow" : "Water", m[2] !== undefined ? m[2] : "n/a", m[2] !== undefined ? "°F" : ""));
     var correction = cell(m[4] === "above" ? "Above full pool" : "Below full pool", "~" + m[3], "ft");
-    correction.setAttribute("data-nb-keep", "");
+    // only the number and unit stay as written; the "Above/Below full pool" label is UI and follows the picked
+    // language (pg.below_full_pool, pg.above_full_pool)
+    correction.querySelector(".pool-readout-value").setAttribute("data-nb-keep", "");
     readout.appendChild(correction);
     readout.hidden = false;
     line.classList.add("is-mirrored");
