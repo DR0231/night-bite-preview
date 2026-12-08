@@ -52,7 +52,23 @@ import importlib.util  # noqa: E402
 
 REG = registry.load(root)
 _LAKES_GEO = [{"id": l, "lat": REG["lakes"][l]["lat"], "lng": REG["lakes"][l]["lng"]} for l in REG["order"]]
-_SUNSETS = glance_bake.compute_sunsets(root, _LAKES_GEO)
+# Sunset and last light: a rebuild keeps the date already stamped in each page's sunset cell (data-sunset-for), so a
+# plain build never moves every lake home's dated sunset to today (the Dec 7, 2026 glance_bake bare-run mistake, which
+# build-lake-pages and so every promote still made). Only tools/glance_bake.py with a named page or --all rebakes a
+# sunset for today. A page with no stamped sunset yet (a new lake) gets today.
+_SUN_BY_DATE = {}
+
+
+def kept_sunset(lake, existing):
+    date = glance_bake.page_sunset_date(existing) if existing is not None else None
+    key = date or "today"
+    if key not in _SUN_BY_DATE:
+        _SUN_BY_DATE[key] = glance_bake.compute_sunsets(root, _LAKES_GEO, date)
+    return _SUN_BY_DATE[key].get(lake)
+
+
+def read_or_none(path):
+    return path.read_text() if path.exists() else None
 
 # picker tile charts first (assets/tiles/<id>.png and their sw.js PRECACHE lines), so a lake whose chart was just
 # added gets its tile on this build; see tools/build-tile-charts.py
@@ -375,7 +391,7 @@ if _hv.exists():
 # the template's own Quick facts and JSON-LD: Hoover's, so it reads like the page it becomes
 new_src = fill(src, "hoover", "Hoover Reservoir", SITE + "hoover/", LAKES["hoover"]["title"])
 # and its glance strip, baked from Hoover's own pool card lines (tools/glance_bake.py)
-new_src = glance_bake.bake(new_src, REG["lakes"]["hoover"].get("pool") or {}, (REG["lakes"]["hoover"].get("nws") or {}).get("page"), card=False, sun=_SUNSETS.get("hoover"))
+new_src = glance_bake.bake(new_src, REG["lakes"]["hoover"].get("pool") or {}, (REG["lakes"]["hoover"].get("nws") or {}).get("page"), card=False, sun=kept_sunset("hoover", TEMPLATE.read_text()))
 if new_src != TEMPLATE.read_text():
     TEMPLATE.write_text(new_src)
     print("wrote tools/lake-home.html (Hoover quick facts, JSON-LD, snapshot lines)")
@@ -412,7 +428,11 @@ LASTMOD = set()
 
 
 def unstamped(text):
-    return re.sub(r"v\d+-\d{4}-\d\d-\d\d", "", text)
+    # version stamps (?v=v54-2026-12-03) and content-hash stamps on fonts and images (?v=1255b9427df4) are not content:
+    # this build writes pages before stamp-assets.py puts the content hashes back, so counting them would date every
+    # lake home's sitemap <lastmod> today on every build
+    text = re.sub(r"v\d+-\d{4}-\d\d-\d\d", "", text)
+    return re.sub(r"\?v=[0-9a-f]{12}(?![0-9a-zA-Z-])", "", text)
 
 
 for lake, L in LAKES.items():
@@ -435,7 +455,7 @@ for lake, L in LAKES.items():
     # this lake's own snapshot in the pool card (not Hoover's) and the glance strip baked from it, so the first paint,
     # a page with JavaScript off and a page whose USGS or NWS calls fail all show a stamped reading, never "--"
     _c = REG["lakes"][lake]
-    h = glance_bake.bake(h, _c.get("pool") or {}, (_c.get("nws") or {}).get("page"), card=lake != "hoover", sun=_SUNSETS.get(lake))
+    h = glance_bake.bake(h, _c.get("pool") or {}, (_c.get("nws") or {}).get("page"), card=lake != "hoover", sun=kept_sunset(lake, read_or_none(root / lake / "index.html")))
     # in-page links and Home links: with <base href="../"> they would otherwise point at the root page
     h = re.sub(r'href="#', f'href="{lake}/#', h)
     h = re.sub(r'href="\./"', f'href="{lake}/"', h)
