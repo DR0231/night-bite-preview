@@ -599,7 +599,7 @@ var REVISIONS = {
   "js/alerts.js": "713acdc6077f",
   "js/astro.js": "a3ec0945f030",
   "js/night-rules.js": "c14111456232",
-  "js/i18n.js": "64083392b162",
+  "js/i18n.js": "fce8859403a1",
   "js/bait-nearby.js": "b75e87af32d4",
   "js/biting.js": "2035244affef",
   "js/community-log.js": "62217f38aaa5",
