@@ -11,8 +11,9 @@ Every public page (same list as tools/build-meta.py) must have:
   · twitter:card summary_large_image, twitter:title, twitter:description, twitter:image (absolute, file exists)
   · og:title and twitter:title equal to <title>; og/twitter descriptions equal to the meta description
   · every <script type="application/ld+json"> block parses as JSON and has @context https://schema.org and @type
-404.html and offline.html need a title and description only. Warnings (not errors): descriptions over 160
-characters, titles over 70, spaced dashes in title or description, an indexable canonical missing from sitemap.xml.
+404.html and offline.html need a title and description only. Errors: titles over 60 characters, descriptions over 155
+(the limits Site Audit checks; over-long ones were shortened by hand in Oct, Nov and Dec 2026 while this check only
+warned above 70 and 160). Warnings (not errors): spaced dashes in title or description, an indexable canonical missing from sitemap.xml.
 Across pages (errors): two indexable pages with the same <title>, meta description or first <h1> text (404, offline
 and noindex redirect pages left out), so every lake and page can be found and shared on its own.
 Header nav (error): the old two-span labels (nav-label-full + nav-label-short, read as "SpeciesSpecies", "WaterLake")
@@ -110,10 +111,10 @@ for p in sorted(root.rglob("*.html")):
     title = titles[0].strip() if titles else ""
     desc = descs[0] if descs else ""
     dlen, tlen = len(html.unescape(desc)), len(html.unescape(title))
-    if dlen > 160:
-        warnings.append(f"{rel}: description is {dlen} characters (search results cut around 160)")
-    if tlen > 70:
-        warnings.append(f"{rel}: title is {tlen} characters")
+    if dlen > 155:
+        err(f"description is {dlen} characters; keep it to 155 or fewer (search snippets cut around 155 to 160)")
+    if tlen > 60:
+        err(f"title is {tlen} characters; keep it to 60 or fewer")
     for label, text in (("title", title), ("description", desc)):
         if re.search(r" [-\u2013\u2014] ", text):
             warnings.append(f"{rel}: spaced dash in {label}")
