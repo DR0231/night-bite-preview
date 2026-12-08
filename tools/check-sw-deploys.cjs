@@ -147,11 +147,43 @@ async function context() {
   await NA.block(ctx);
   // no live data: the gauges and the forecast are never fetched from the real services in this check
   await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort('failed'));
+  // every evaluate in this context, on pages and workers, gets a time limit (see bounded)
+  const newPage = ctx.newPage.bind(ctx);
+  ctx.newPage = async (...a) => boundEvaluate(await newPage(...a), 'page.evaluate');
+  ctx.on('serviceworker', w => boundEvaluate(w, 'service worker evaluate'));
   return ctx;
 }
 let current = null;
+// Calls after a navigation (page.evaluate and the worker's evaluate) have no timeout of their own in Playwright, so a
+// page stuck after a navigation timeout could hang the run until the job limit. Race each one against STEP_MS and fail
+// the case. The FAIL is logged here, once, so a caller's .catch() cannot swallow it.
+const STEP_MS = 30000;
+function bounded(promise, what) {
+  let timer;
+  const limit = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      check(what, false, 'timed out after ' + STEP_MS + ' ms');
+      const err = new Error(what + ' timed out after ' + STEP_MS + ' ms'); err.nbCounted = true; reject(err);
+    }, STEP_MS);
+  });
+  return Promise.race([promise, limit]).finally(() => clearTimeout(timer));
+}
+function boundEvaluate(target, what) {
+  if (!target || target.__nbBounded) return target;
+  const orig = target.evaluate.bind(target);
+  target.evaluate = (...a) => bounded(orig(...a), what);
+  target.__nbBounded = true;
+  return target;
+}
+// A navigation timeout fails the case (it used to be logged as INFO and the case carried on). Other navigation
+// errors stay INFO.
 async function goto(page, rel, wait = 'load') {
-  try { await page.goto(BASE + rel, { waitUntil: wait, timeout: 30000 }); } catch (e) { log('INFO goto ' + rel + ': ' + e.message.split('\n')[0]); }
+  try { await page.goto(BASE + rel, { waitUntil: wait, timeout: 30000 }); }
+  catch (e) {
+    const msg = e.message.split('\n')[0];
+    if (e.name === 'TimeoutError' || /Timeout \d+ms exceeded/.test(msg)) throw new Error('goto ' + rel + ': ' + msg);
+    log('INFO goto ' + rel + ': ' + msg);
+  }
 }
 // a visitor under deploy d: the worker installed and in control, water.html saved too
 async function visit(browser, d) {
@@ -170,7 +202,7 @@ function countLoads(page) { const c = { n: 0 }; page.on('load', () => c.n++); re
 async function run(name, fn) {
   if (ONLY && !ONLY.includes(name)) return;
   log('--- ' + name);
-  try { await fn(); } catch (e) { check(name + ': ran', false, e.stack.split('\n').slice(0, 3).join(' | ')); }
+  try { await fn(); } catch (e) { if (!(e && e.nbCounted)) check(name + ': ran', false, e.stack.split('\n').slice(0, 3).join(' | ')); }
 }
 
 (async () => {
