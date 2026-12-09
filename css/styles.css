@@ -1113,6 +1113,13 @@ a.sr-only:focus-visible {
 .log-io { margin-top: 0.5rem; }
 .log-io-status { margin: 0.75rem 0 0; padding: 0.5rem 0.75rem; border-inline-start: 3px solid var(--amber); color: var(--cream); }
 html[data-contrast="high"] .log-io-status { border-inline-start-color: currentColor; }
+/* Log: the note when saved trips can't be read (js/log.js). Only shown when something is wrong. */
+.log-guard { margin: 0.75rem 0; padding: 0.75rem 1rem; border: 1px solid var(--amber); border-inline-start-width: 3px; color: var(--cream); }
+.log-guard[hidden] { display: none; }
+.log-guard h3 { margin: 0 0 0.25rem; }
+.log-guard p { margin: 0.25rem 0 0.5rem; }
+.log-guard .form-actions { margin-top: 0.5rem; }
+html[data-contrast="high"] .log-guard { border-color: currentColor; }
 /* Share a trip (js/community-log.js): queue status line, other ways to send, and the honeypot kept off screen */
 .trip-send-status { margin: 0.75rem 0 0; padding: 0.5rem 0.75rem; border-inline-start: 3px solid var(--amber); color: var(--cream); }
 .trip-send-status[data-state="sending"] { border-inline-start-color: var(--muted); }

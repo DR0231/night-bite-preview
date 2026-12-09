@@ -44,7 +44,7 @@ python3 tools/check-all.py --target local --all-lakes --group 3   # one group on
 * Start each run in the background and wait on it no more than about 5 minutes at a time. One lake group takes about 4 to 5 minutes.
 * `node tools/registry.cjs --changed [REF]` prints the changed lakes and files on their own.
 
-* Checks: check-meta, check-radius, check-docks (report only), check-hours, check-ramp-names, check-copy, check-lake-isolation, check-glance-bake, check-glance-bake-args, check-build-idempotent, check-precache-refs, check-glance, check-glance-fallback, check-live-readings, check-sw-deploys, check-bait, check-waters (the lake scope above), check-picker-flow, check-a11y-settings, check-log-io, check-trip-queue, check-night-rules, check-i18n, check-manifest, check-i18n-browser and sweep.
+* Checks: check-meta, check-radius, check-docks (report only), check-hours, check-ramp-names, check-copy, check-lake-isolation, check-glance-bake, check-glance-bake-args, check-build-idempotent, check-precache-refs, check-glance, check-glance-fallback, check-live-readings, check-sw-deploys, check-bait, check-waters (the lake scope above), check-picker-flow, check-a11y-settings, check-log-io, check-log-store, check-trip-queue, check-night-rules, check-i18n, check-manifest, check-i18n-browser and sweep.
 * `--skip` leaves checks out.
 * A scoped run takes a few minutes. A full `--all-lakes` run takes over 30 minutes across 62 waters, which is why it is split into groups.
 * Known failures go in `tools/known-failures.json` as `{check, match, target?, why}`. Add an entry only for a failure you have looked at and accepted. Then remove it once the failure is fixed.
@@ -250,6 +250,14 @@ or across an update, and the kill switch leaves no `nb-` cache behind (SERVICE-W
 - Share a trip on /log posts to the nb-trip-queue Worker (https://nb-trip-queue.nightbiteoh.workers.dev, source and notes in `workers/trip-queue/`). Trips wait as pending in KV; nothing is published by the Worker.
 - `python3 tools/trip-queue.py list` shows pending trips; `approve ID [--write]` marks one approved (and with `--write` adds it to `data/community-log.json`, not committed); `reject ID` deletes it. The admin token is read from `/home/box/.nightbite/trip-queue-admin-token` (chmod 600) and never printed.
 - `node tools/check-trip-queue.cjs <base> [outDir]` (in check-all, about 5 s): CSP allows the Worker, the honeypot is off screen, a blocked queue shows the email/GitHub fallback, then one real trip marked `check: true` with notes "[nb-check] automated test trip" is sent, found pending through the admin list, rejected and confirmed gone. Red light and high contrast keep the status readable. From a local base it sends with the preview's Origin, since the Worker only answers nightbiteoh.com and dr0231.github.io.
+
+## Log storage guard (`check-log-store.cjs`)
+
+- `node tools/check-log-store.cjs <base> [outDir]` (in check-all, about 60 s, phone width, one fresh browser context per case). A spy on `localStorage` records every write.
+- Loading the Log writes nothing and leaves the saved text byte for byte the same, for no log, a good log (with an old trip that has no lake and an Example trip), text that isn't JSON, JSON that isn't a list, a list with a junk item, and a broken Example.
+- With unreadable text: the note shows, the list and "No trips saved" line are hidden, Add a trip is refused and keeps the form, Clear my trips and Open a backup are refused, nothing is written, and "Save the unreadable text" downloads the exact bytes. "Start a new log" copies the bytes to a `nightbite-log-unreadable-` key first (and changes nothing if that copy fails), then a new trip saves and the copy downloads unchanged.
+- Storage full on add and on remove is reported and nothing changes. Blocked storage shows its own note. A good empty phone still saves a trip.
+- It was written first and fails against the old `js/log.js`; it passes on the guarded layer.
 
 ## Log backup (`check-log-io.cjs`)
 

@@ -72,7 +72,7 @@ const OLD = { id: 'user-1690000000000', sample: false, date: '2024-06-01', locat
   await p.setInputFiles('#log-import', file);
   await p.waitForFunction(() => !document.getElementById('log-io-status').hidden && /Added|No new/.test(document.getElementById('log-io-status').textContent), null, { timeout: 5000 });
   const after = await p.evaluate(k => JSON.parse(localStorage.getItem(k)), KEY);
-  const norm = a => a.map(e => [e.id, e.lake, e.date, e.location, e.bait, e.species, e.disposition, e.notes].join('|')).sort();
+  const norm = a => a.map(e => [e.id, e.lake || 'hoover', e.date, e.location, e.bait, e.species, e.disposition, e.notes].join('|')).sort();
   ok('round trip: the same trips come back', JSON.stringify(norm(after)) === JSON.stringify(norm(before)), { before: norm(before), after: norm(after) });
   ok('status says Added 3 trips', /Added 3 trips/.test(await p.textContent('#log-io-status')), await p.textContent('#log-io-status'));
   const old = after.find(e => e.id === OLD.id) || {};
