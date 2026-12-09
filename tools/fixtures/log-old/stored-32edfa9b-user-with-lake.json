@@ -1,0 +1,34 @@
+[
+  {
+    "id": "user-1772000000001",
+    "sample": false,
+    "date": "2026-03-10",
+    "location": "Redbank (middle ramp)",
+    "bait": "Nightcrawlers",
+    "species": "Channel catfish",
+    "disposition": "Kept (1)",
+    "notes": "Fog on the water till 11.",
+    "lake": "hoover"
+  },
+  {
+    "id": "user-1772000000002",
+    "sample": false,
+    "lake": "alum",
+    "date": "2026-03-11",
+    "location": "Redbank (middle ramp)",
+    "bait": "Chicken liver",
+    "species": "Flathead catfish",
+    "disposition": "Released",
+    "notes": "One flathead by the rocks."
+  },
+  {
+    "id": "user-1772000000003",
+    "sample": false,
+    "date": "2026-03-12",
+    "location": "Redbank (middle ramp)",
+    "bait": "Nightcrawlers",
+    "species": "Channel catfish",
+    "disposition": "Kept (1)",
+    "notes": "Old trip from before lakes."
+  }
+]

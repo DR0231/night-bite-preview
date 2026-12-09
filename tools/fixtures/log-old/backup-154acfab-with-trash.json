@@ -1,0 +1,32 @@
+{
+  "app": "the-night-bite",
+  "kind": "trip-log",
+  "version": 1,
+  "exported": "2026-12-08T20:30:00.000Z",
+  "entries": [
+    {
+      "id": "user-1772000000001",
+      "sample": false,
+      "date": "2026-03-10",
+      "location": "Redbank (middle ramp)",
+      "bait": "Nightcrawlers",
+      "species": "Channel catfish",
+      "disposition": "Kept (1)",
+      "notes": "Fog on the water till 11.",
+      "lake": "hoover"
+    }
+  ],
+  "trash": [
+    {
+      "id": "user-1772000000005",
+      "sample": false,
+      "date": "2026-03-14",
+      "location": "Redbank (middle ramp)",
+      "bait": "Wax worms",
+      "species": "Bluegill / sunfish",
+      "disposition": "Kept (1)",
+      "notes": "Removed later.",
+      "trashedAt": "2026-12-08T20:10:00.000Z"
+    }
+  ]
+}

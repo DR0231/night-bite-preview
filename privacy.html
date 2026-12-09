@@ -85,7 +85,7 @@
       The Night Bite and Whisperwood Vale have no accounts, no cookies, and no ads. Visits are only counted, without cookies or anything personal.
       Most of what you do here stays in your own browser.
     </p>
-    <p class="meta">Last updated <time datetime="2026-11-20">November 20, 2026</time>.</p>
+    <p class="meta">Last updated <time datetime="2026-12-08">December 8, 2026</time>.</p>
 
     <h2>What stays in your browser</h2>
     <p>
@@ -93,7 +93,15 @@
       They are not sent to The Night Bite. Clearing this site&rsquo;s data in your browser removes them.
     </p>
     <ul>
-      <li><strong>The Log:</strong> your personal trip entries (<code>nightbite-log-v1</code>). &ldquo;Save a backup&rdquo; writes them to a file on your own phone or computer, and &ldquo;Open a backup&rdquo; reads a file you pick and adds its trips here. Both happen on your device; nothing is uploaded.</li>
+      <li><strong>The Log:</strong> your personal trip entries (<code>nightbite-log-v1</code>) stay only on this device, in your browser. The Log also keeps a few small notes beside them:
+        <ul>
+          <li>the trash, where removed trips wait until you empty it (<code>nightbite-log-trash-v1</code>);</li>
+          <li>kept copies of saved text the Log could not read, so it is never thrown away (<code>nightbite-log-unreadable-</code> and <code>nightbite-log-trash-unreadable-</code>, plus a short name for each copy);</li>
+          <li>backup status: when a backup file was last made and when a backup was last checked with &ldquo;Test my backup&rdquo; (<code>nightbite-log-backup-v1</code>);</li>
+          <li>a marker for a later move of the Log to another kind of storage in your browser (<code>nightbite-log-store-moved</code>). Nothing sets it yet.</li>
+        </ul>
+        None of these is sent to The Night Bite. &ldquo;Save a backup&rdquo; writes your trips and the trash to a file on your own phone or computer. &ldquo;Open a backup&rdquo; and &ldquo;Test my backup&rdquo; read a file you pick; testing saves no trips. All of this happens on your device, and nothing is uploaded.</li>
+      <li><strong>Asking the browser to keep your trips:</strong> after your first saved trip, or when you tap &ldquo;Ask the browser to keep my trips&rdquo;, the Log asks the browser to try not to clear this site&rsquo;s storage. It is a request, not a guarantee, and each browser decides for itself. A backup file is the only copy you control.</li>
       <li><strong>Gear:</strong> your packing checklist ticks (<code>nightbite-pack-v1</code>) and the bank / boat toggle (<code>nightbite-mode-v1</code>).</li>
       <li><strong>Offline readings:</strong> the last pool reading, 7 day pool trend and weather forecast your browser fetched (<code>nb-usgs-last</code>, <code>nb-trend-last</code>, <code>nb-cond-last</code>), so Home can show them, marked &ldquo;Offline&rdquo;, when you have no signal.</li>
       <li><strong>Your water:</strong> the last water you picked or opened (<code>nb-lake</code>, just its short id, like <code>berlin</code>), so the home page opens it first next visit. It is remembered on this device only and never sent anywhere; <a href="./?pick">Pick your water</a> lets you choose another.</li>

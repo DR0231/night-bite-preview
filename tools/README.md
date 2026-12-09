@@ -268,6 +268,11 @@ or across an update, and the kill switch leaves no `nb-` cache behind (SERVICE-W
 - persist(): not on page load. After the first saved trip, or a tap on "Ask the browser to keep my trips", it asks and shows the browser's answer plainly, saying it is not a backup. Whether a browser grants it is up to the browser (unverified here).
 - It was written first and fails on the step 4 code; it passes now.
 
+
+## Old Log formats (`check-log-oldformats.cjs`)
+
+- `node tools/check-log-oldformats.cjs <base> [outDir]` (in check-all, about 30 s, phone width). Fixtures in `tools/fixtures/log-old/` copy every stored-log shape and backup file shape found in the git history of `js/log.js`. Each stored shape is loaded and must show every real trip, not be rewritten on load, and keep every old trip after a new trip is saved. Each backup file is opened with Open a backup, and every real trip in it (list and trash) must be on the phone.
+
 ## Log with several tabs (`check-log-tabs.cjs`)
 
 - `node tools/check-log-tabs.cjs <base> [outDir]` (in check-all, about 60 s, phone width). Two pages of one browser context are two tabs that share `localStorage`. A hook on `localStorage.getItem` can play "the other tab" just before this page's compare-and-swap read.

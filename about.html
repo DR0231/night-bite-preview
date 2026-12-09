@@ -240,7 +240,10 @@
 
     <h2>Privacy on The Log</h2>
     <p>
-      Personal trip entries you add are stored in your browser’s <code>localStorage</code> only.
+      Personal trip entries you add are stored in your browser&rsquo;s <code>localStorage</code>, only on this device.
+      Removed trips wait in a trash on this device until you empty it. If saved text can&rsquo;t be read, the Log keeps a copy of it instead of writing over it.
+      The Log also notes when a backup file was made and when one was checked. Backups include the trash.
+      &ldquo;Ask the browser to keep my trips&rdquo; is a request to the browser, not a guarantee, so keep a backup file.
       Do not type secrets, card numbers, SSNs, or home addresses into notes.
     </p>
 
@@ -262,7 +265,7 @@
         <ul>
           <li>Community list reads <code>data/community-log.json</code>; submit by mailto or GitHub issue. No account needed to read.</li>
           <li>Text trip notes only for now: no photos, likes, Instagram, or logins.</li>
-          <li>Private log key: <code>nightbite-log-v1</code> in this browser only.</li>
+          <li>Private log keys, all in this browser only: <code>nightbite-log-v1</code> (trips), <code>nightbite-log-trash-v1</code> (trash), <code>nightbite-log-unreadable-</code> and <code>nightbite-log-trash-unreadable-</code> (kept copies of unreadable text), <code>nightbite-log-backup-v1</code> (backup status), <code>nightbite-log-store-moved</code> (marker for a later storage move).</li>
         </ul>
       </div>
     </details>
