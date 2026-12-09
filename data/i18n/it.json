@@ -804,7 +804,7 @@
     "pg.log_added_n": "{num} uscite aggiunte.",
     "pg.log_dupe_n1": "{num} uscita era già qui.",
     "pg.log_dupe_n": "{num} uscite erano già qui.",
-    "pg.log_preview_here": "{num} già qui.",
+    "pg.log_preview_here": "{num} sono già qui.",
     "pg.log_look_n1": "1 somiglia a un’altra uscita nel diario. Viene conservata.",
     "pg.log_look_n": "{num} somigliano ad altre uscite nel diario. Vengono conservate.",
     "pg.log_trim_n1": "1 aveva un testo troppo lungo, quindi è stato accorciato.",
@@ -831,6 +831,8 @@
     "pg.log_preview_n1_m1": "Questo file ha {num} nuova uscita e {num2} uscita nel cestino.",
     "pg.log_preview_n1_m": "Questo file ha {num} nuova uscita e {num2} uscite nel cestino.",
     "pg.log_preview_n_m1": "Questo file ha {num} nuove uscite e {num2} uscita nel cestino.",
-    "pg.log_preview_n_m": "Questo file ha {num} nuove uscite e {num2} uscite nel cestino."
+    "pg.log_preview_n_m": "Questo file ha {num} nuove uscite e {num2} uscite nel cestino.",
+    "pg.log_preview_here_n1": "1 è già qui.",
+    "pg.log_skipped_n1": "1 saltata perché non sembrava un’uscita."
   }
 }

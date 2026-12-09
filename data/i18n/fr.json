@@ -804,7 +804,7 @@
     "pg.log_added_n": "{num} sorties ajoutées.",
     "pg.log_dupe_n1": "{num} sortie était déjà là.",
     "pg.log_dupe_n": "{num} sorties étaient déjà là.",
-    "pg.log_preview_here": "{num} déjà là.",
+    "pg.log_preview_here": "{num} sont déjà là.",
     "pg.log_look_n1": "1 ressemble à une autre sortie du journal. Elle est conservée.",
     "pg.log_look_n": "{num} ressemblent à d’autres sorties du journal. Elles sont conservées.",
     "pg.log_trim_n1": "1 avait un texte trop long, il a donc été raccourci.",
@@ -831,6 +831,8 @@
     "pg.log_preview_n1_m1": "Ce fichier contient {num} nouvelle sortie et {num2} sortie dans la corbeille.",
     "pg.log_preview_n1_m": "Ce fichier contient {num} nouvelle sortie et {num2} sorties dans la corbeille.",
     "pg.log_preview_n_m1": "Ce fichier contient {num} nouvelles sorties et {num2} sortie dans la corbeille.",
-    "pg.log_preview_n_m": "Ce fichier contient {num} nouvelles sorties et {num2} sorties dans la corbeille."
+    "pg.log_preview_n_m": "Ce fichier contient {num} nouvelles sorties et {num2} sorties dans la corbeille.",
+    "pg.log_preview_here_n1": "1 est déjà là.",
+    "pg.log_skipped_n1": "1 ignorée, car elle ne ressemblait pas à une sortie."
   }
 }

@@ -804,7 +804,7 @@
     "pg.log_added_n": "{num} Touren hinzugefügt.",
     "pg.log_dupe_n1": "{num} Tour war schon hier.",
     "pg.log_dupe_n": "{num} Touren waren schon hier.",
-    "pg.log_preview_here": "{num} schon hier.",
+    "pg.log_preview_here": "{num} sind schon hier.",
     "pg.log_look_n1": "1 sieht aus wie eine andere Tour im Log. Sie wird behalten.",
     "pg.log_look_n": "{num} sehen aus wie andere Touren im Log. Sie werden behalten.",
     "pg.log_trim_n1": "1 hatte zu langen Text, deshalb wurde er gekürzt.",
@@ -831,6 +831,8 @@
     "pg.log_preview_n1_m1": "Diese Datei hat {num} neue Tour und {num2} Tour aus dem Papierkorb.",
     "pg.log_preview_n1_m": "Diese Datei hat {num} neue Tour und {num2} Touren aus dem Papierkorb.",
     "pg.log_preview_n_m1": "Diese Datei hat {num} neue Touren und {num2} Tour aus dem Papierkorb.",
-    "pg.log_preview_n_m": "Diese Datei hat {num} neue Touren und {num2} Touren aus dem Papierkorb."
+    "pg.log_preview_n_m": "Diese Datei hat {num} neue Touren und {num2} Touren aus dem Papierkorb.",
+    "pg.log_preview_here_n1": "1 ist schon hier.",
+    "pg.log_skipped_n1": "1 übersprungen, das nicht wie eine Tour aussah."
   }
 }

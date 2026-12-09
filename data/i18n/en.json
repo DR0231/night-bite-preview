@@ -731,6 +731,8 @@
     "pg.log_preview_n1_m1": "This file has {num} new trip and {num2} trashed trip.",
     "pg.log_preview_n1_m": "This file has {num} new trip and {num2} trashed trips.",
     "pg.log_preview_n_m1": "This file has {num} new trips and {num2} trashed trip.",
-    "pg.log_preview_n_m": "This file has {num} new trips and {num2} trashed trips."
+    "pg.log_preview_n_m": "This file has {num} new trips and {num2} trashed trips.",
+    "pg.log_preview_here_n1": "1 already here.",
+    "pg.log_skipped_n1": "Skipped 1 that didn't look like a trip."
   }
 }

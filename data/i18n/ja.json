@@ -831,6 +831,8 @@
     "pg.log_preview_n1_m1": "このファイルには新しい釣行が{num} 件、ゴミ箱の釣行が{num2} 件あります。",
     "pg.log_preview_n1_m": "このファイルには新しい釣行が{num} 件、ゴミ箱の釣行が{num2} 件あります。",
     "pg.log_preview_n_m1": "このファイルには新しい釣行が{num} 件、ゴミ箱の釣行が{num2} 件あります。",
-    "pg.log_preview_n_m": "このファイルには新しい釣行が{num} 件、ゴミ箱の釣行が{num2} 件あります。"
+    "pg.log_preview_n_m": "このファイルには新しい釣行が{num} 件、ゴミ箱の釣行が{num2} 件あります。",
+    "pg.log_preview_here_n1": "1 件はすでにここにあります。",
+    "pg.log_skipped_n1": "釣行とは思えない1 件をスキップしました。"
   }
 }

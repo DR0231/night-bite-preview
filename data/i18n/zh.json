@@ -831,6 +831,8 @@
     "pg.log_preview_n1_m1": "此文件有 {num} 个新出钓记录和 {num2} 个回收站中的出钓记录。",
     "pg.log_preview_n1_m": "此文件有 {num} 个新出钓记录和 {num2} 个回收站中的出钓记录。",
     "pg.log_preview_n_m1": "此文件有 {num} 个新出钓记录和 {num2} 个回收站中的出钓记录。",
-    "pg.log_preview_n_m": "此文件有 {num} 个新出钓记录和 {num2} 个回收站中的出钓记录。"
+    "pg.log_preview_n_m": "此文件有 {num} 个新出钓记录和 {num2} 个回收站中的出钓记录。",
+    "pg.log_preview_here_n1": "有 1 个已经在这里。",
+    "pg.log_skipped_n1": "跳过了 1 个看起来不像出钓记录的项目。"
   }
 }

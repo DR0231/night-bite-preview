@@ -804,7 +804,7 @@
     "pg.log_added_n": "{num} pescarias adicionadas.",
     "pg.log_dupe_n1": "{num} pescaria já estava aqui.",
     "pg.log_dupe_n": "{num} pescarias já estavam aqui.",
-    "pg.log_preview_here": "{num} já no registro.",
+    "pg.log_preview_here": "{num} já estão aqui.",
     "pg.log_look_n1": "1 parece outra pescaria no registro. Ela é mantida.",
     "pg.log_look_n": "{num} parecem outras pescarias no registro. Elas são mantidas.",
     "pg.log_trim_n1": "1 tinha texto longo demais, então foi encurtado.",
@@ -831,6 +831,8 @@
     "pg.log_preview_n1_m1": "Este arquivo tem {num} pescaria nova e {num2} pescaria na lixeira.",
     "pg.log_preview_n1_m": "Este arquivo tem {num} pescaria nova e {num2} pescarias na lixeira.",
     "pg.log_preview_n_m1": "Este arquivo tem {num} pescarias novas e {num2} pescaria na lixeira.",
-    "pg.log_preview_n_m": "Este arquivo tem {num} pescarias novas e {num2} pescarias na lixeira."
+    "pg.log_preview_n_m": "Este arquivo tem {num} pescarias novas e {num2} pescarias na lixeira.",
+    "pg.log_preview_here_n1": "1 já está aqui.",
+    "pg.log_skipped_n1": "1 ignorada porque não parecia uma pescaria."
   }
 }

@@ -804,7 +804,7 @@
     "pg.log_added_n": "Dodano {num} wypraw.",
     "pg.log_dupe_n1": "{num} wyprawa już tu była.",
     "pg.log_dupe_n": "{num} wypraw już tu było.",
-    "pg.log_preview_here": "{num} już tutaj.",
+    "pg.log_preview_here": "{num} już tu jest.",
     "pg.log_look_n1": "1 wygląda jak inna wyprawa w dzienniku. Zostaje zachowana.",
     "pg.log_look_n": "{num} wygląda jak inne wyprawy w dzienniku. Zostają zachowane.",
     "pg.log_trim_n1": "1 miała za długi tekst, więc został skrócony.",
@@ -831,6 +831,8 @@
     "pg.log_preview_n1_m1": "Ten plik ma {num} nową wyprawę i {num2} wyprawę z kosza.",
     "pg.log_preview_n1_m": "Ten plik ma {num} nową wyprawę i {num2} wypraw z kosza.",
     "pg.log_preview_n_m1": "Ten plik ma {num} nowych wypraw i {num2} wyprawę z kosza.",
-    "pg.log_preview_n_m": "Ten plik ma {num} nowych wypraw i {num2} wypraw z kosza."
+    "pg.log_preview_n_m": "Ten plik ma {num} nowych wypraw i {num2} wypraw z kosza.",
+    "pg.log_preview_here_n1": "1 już tu jest.",
+    "pg.log_skipped_n1": "Pominięto 1, który nie wyglądał jak wyprawa."
   }
 }
