@@ -324,3 +324,12 @@ or across an update, and the kill switch leaves no `nb-` cache behind (SERVICE-W
 
 - `node tools/check-log-photos.cjs <base> [outDir] [--only store|form|trash|backup]` (in check-all, phone width). Photos live only on this device, in IndexedDB (`nightbite-log-photos`, store `photos`), never in localStorage and never uploaded. `js/log-photos.js` keeps them.
 - store: loading the Log, reading photos and listing them never creates the photo database (an upgrade from nothing is cancelled). A picked photo is drawn on a canvas and saved again as a JPEG, longest side at most 1600 px plus a 400 px thumbnail, turned upright by its EXIF orientation, with no EXIF (and so no GPS) left. A text file or a broken picture is refused with a reason. A save reads back; a full storage refuses the whole save. A photo in a backup file must match its sum.
+- form: Add photos on the Add a trip form (up to 6 a trip). Save trip stores the photos first, then writes the trip with their ids; if the trip can't be written, the photos just saved are deleted. Storage full keeps the form as it was. The card shows thumbnails; a tap opens the larger view; Remove this photo takes it off the trip first, then deletes it, and Undo puts it back.
+- trash: a removed trip keeps its photos in the trash; Empty the trash deletes the photos no other trip, trash entry or kept copy names (photos saved in the last 10 minutes are left alone).
+- backup: Save a backup includes the photos unless unticked; Test my backup counts them; Open a backup brings them back byte for byte, gives a new id to a photo that clashes with a different one here, skips a damaged one, and adds nothing if storage is full. Old backups without photos still open.
+- card: date and water on top, species, then the size line only when a length or weight was typed (optional fields on the form, saved as numbers in `length` and `weight`), then spot, bait, keep or release, notes, photos.
+
+## Log sort, filter and search (`check-log-find.cjs`)
+
+- `node tools/check-log-find.cjs <base> [outDir]` (in check-all, phone width). Newest, oldest or biggest first; filters for water (with All lakes), species, only trips with photos and a date range; a search over notes, spots and bait; a count of matching trips; 20 cards at a time with Show more.
+- The choices are kept in `nightbite-log-view-v1` on this device, written only when the user changes one (never on load). The search text is not kept. Sorting and filtering never rewrite the trips.

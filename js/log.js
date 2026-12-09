@@ -520,11 +520,9 @@
     renderTrash();
     renderBackupStatus();
     staleTestResult();
-    var entries = entriesToShow(st.entries);
-    // Sort by date descending
-    entries.sort(function (a, b) {
-      return (b.date || "").localeCompare(a.date || "");
-    });
+    var scoped = entriesToShow(st.entries);
+    var entries = findTrips(scoped);
+    renderFindBar(st.entries, scoped.length, entries.length);
 
     var empty = document.getElementById("log-empty"), add = document.getElementById("add-private");
     var total = st.entries.length;
@@ -535,11 +533,13 @@
       if (empty) empty.hidden = true;
       return;
     }
+    var moreBtn = byId("log-more");
+    if (moreBtn) moreBtn.hidden = true;
     if (entries.length === 0) {
       list.replaceChildren();
       list.hidden = true;
       if (empty) {
-        empty.textContent = total && !showAll()
+        empty.textContent = scoped.length ? "No trips match. Clear filters shows them all." : total && !showAll()
           ? "No " + lakeShort(LAKE) + " trips saved on this phone yet. All lakes shows your other trips."
           : "No trips saved on this phone yet. Add your first one below.";
         empty.hidden = false;
@@ -550,7 +550,9 @@
     list.hidden = false;
     if (empty) empty.hidden = true;
 
-    list.innerHTML = entries.map(function (e) {
+    var more = entries.length - shownCount;
+    if (moreBtn && more > 0) { moreBtn.textContent = "Show " + Math.min(PAGE, more) + " more"; moreBtn.hidden = false; }
+    list.innerHTML = entries.slice(0, shownCount).map(function (e) {
       var delBtn = staleMarkup() ? "" : '<div class="trip-actions"><button type="button" class="btn btn-danger" data-delete="' +
           escapeAttr(e.id) + '" aria-label="Remove ' + escapeAttr((e.species || "trip") + ", " + dateLabel(e.date)) + '">Remove</button></div>';
       return (
@@ -580,6 +582,97 @@
       btn.addEventListener("click", function () { openViewer(btn.getAttribute("data-trip"), btn.getAttribute("data-photo")); });
     });
     fillThumbs(list);
+  }
+
+  /* ---------- sort, filter and search your trips ---------- */
+  // The choices (not the search text) are kept on this device in VIEW_KEY, written only when the user changes one.
+  // Loading reads them and writes nothing; anything odd in the saved text is ignored. The trips are never rewritten.
+  var VIEW_KEY = "nightbite-log-view-v1", PAGE = 20, shownCount = PAGE;
+  var DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+  function cleanView(v) {
+    v = v && typeof v === "object" ? v : {};
+    var str = function (x, max) { return typeof x === "string" && x.length <= max ? x : ""; };
+    return {
+      sort: v.sort === "old" || v.sort === "big" ? v.sort : "new",
+      water: /^[a-z0-9-]{1,40}$/.test(str(v.water, 40)) ? v.water : "",
+      species: str(v.species, 80),
+      photos: v.photos === true,
+      from: DAY_RE.test(str(v.from, 10)) ? v.from : "",
+      to: DAY_RE.test(str(v.to, 10)) ? v.to : ""
+    };
+  }
+  var view = (function () { try { return cleanView(JSON.parse(localStorage.getItem(VIEW_KEY))); } catch (e) { return cleanView(null); } })();
+  var findText = "";
+  function saveView() { try { localStorage.setItem(VIEW_KEY, JSON.stringify(view)); } catch (e) { /* not remembered; still works on this visit */ } }
+  function filtersOn() { return !!((showAll() && view.water) || view.species || view.photos || view.from || view.to || findText.trim()); }
+  function findTrips(entries) {
+    var q = findText.trim().toLowerCase();
+    var out = entries.filter(function (e) {
+      if (showAll() && view.water && (e.lake || "hoover") !== view.water) return false;
+      if (view.species && e.species !== view.species) return false;
+      if (view.photos && !photoIdsOf(e).length) return false;
+      if (view.from && !((e.date || "") >= view.from)) return false;
+      if (view.to && !((e.date || "") && e.date <= view.to)) return false;
+      if (q && [e.notes, e.bait, spotName(e), e.species].join(" ").toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    var byDate = function (a, b) { return (b.date || "").localeCompare(a.date || ""); };
+    out.sort(view.sort === "old" ? function (a, b) { return byDate(b, a); } : view.sort === "big" ? function (a, b) {
+      return (sizeOf(b, "length") - sizeOf(a, "length")) || (sizeOf(b, "weight") - sizeOf(a, "weight")) || byDate(a, b);
+    } : byDate);
+    return out;
+  }
+  function fillSelect(sel, first, values, label) {
+    if (!sel) return;
+    var want = sel === byId("log-find-water") ? view.water : view.species;
+    if (want && values.indexOf(want) < 0) values = values.concat([want]);
+    var key = JSON.stringify(values);
+    if (sel.getAttribute("data-opts") !== key) {
+      sel.textContent = "";
+      [""].concat(values).forEach(function (v) { var o = document.createElement("option"); o.value = v; o.textContent = v ? label(v) : first; sel.appendChild(o); });
+      sel.setAttribute("data-opts", key);
+    }
+    sel.value = want;
+  }
+  function renderFindBar(all, inScope, matched) {
+    var bar = byId("log-find");
+    if (!bar) return;
+    bar.hidden = all.length < 2;
+    var uniq = function (f) { var seen = {}; return all.map(f).filter(function (v) { if (!v || seen[v]) return false; seen[v] = 1; return true; }); };
+    var waters = uniq(function (e) { return e.lake || "hoover"; }).sort(function (a, b) { return lakeShort(a).localeCompare(lakeShort(b)); });
+    fillSelect(byId("log-find-water"), "All waters", waters, lakeShort);
+    fillSelect(byId("log-find-species"), "Any species", uniq(function (e) { return typeof e.species === "string" ? e.species : ""; }).sort(), function (v) { return v; });
+    var wr = byId("log-find-water-row");
+    if (wr) wr.hidden = !showAll();
+    byId("log-find-sort").value = view.sort;
+    byId("log-find-photos").checked = view.photos;
+    byId("log-find-from").value = view.from;
+    byId("log-find-to").value = view.to;
+    var on = filtersOn();
+    byId("log-find-count").textContent = (on ? matched + " of " : "") + inScope + (inScope === 1 ? " trip" : " trips");
+    byId("log-find-clear").hidden = !on;
+  }
+  function initFind() {
+    var bar = byId("log-find");
+    if (!bar) return;
+    var changed = function (save) { shownCount = PAGE; if (save) saveView(); renderList(); };
+    byId("log-find-q").addEventListener("input", function () { findText = this.value.slice(0, 80); changed(false); });
+    byId("log-find-sort").addEventListener("change", function () { view.sort = cleanView({ sort: this.value }).sort; changed(true); });
+    byId("log-find-water").addEventListener("change", function () { view.water = this.value; changed(true); });
+    byId("log-find-species").addEventListener("change", function () { view.species = this.value; changed(true); });
+    byId("log-find-photos").addEventListener("change", function () { view.photos = this.checked; changed(true); });
+    ["from", "to"].forEach(function (k) {
+      byId("log-find-" + k).addEventListener("change", function () { view[k] = DAY_RE.test(this.value) ? this.value : ""; changed(true); });
+    });
+    byId("log-find-clear").addEventListener("click", function () {
+      findText = ""; byId("log-find-q").value = "";
+      view = cleanView({ sort: view.sort });
+      changed(true);
+    });
+    var moreBtn = byId("log-more");
+    if (moreBtn) moreBtn.addEventListener("click", function () { shownCount += PAGE; renderList(); });
+    var fold = byId("log-find-more");
+    if (fold && (view.water || view.species || view.photos || view.from || view.to)) fold.open = true;
   }
 
   // the biggest fish, as the user typed it: length in inches, weight in pounds. Nothing is shown when neither was given.
@@ -1675,6 +1768,7 @@
     lakeSpots();
     issueLake();
     initLakeFilter();
+    initFind();
     renderList();
     if (staleMarkup()) holdOutOfDatePage();
     else { initForm(); initPhotoPicker(); initViewer(); initBackup(); initBackupStatus(); }

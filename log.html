@@ -103,11 +103,54 @@
         <span id="log-toast-text"></span>
         <button type="button" class="btn btn-ghost" id="log-toast-undo" hidden>Undo</button>
       </div>
+      <div class="log-find" id="log-find" hidden>
+        <div class="log-find-top">
+          <div class="form-row log-find-q">
+            <label for="log-find-q">Search notes, spots and bait</label>
+            <input type="search" id="log-find-q" autocomplete="off" maxlength="80" placeholder="fog, full moon, cut shad…">
+          </div>
+          <div class="form-row log-find-sort">
+            <label for="log-find-sort">Order</label>
+            <select id="log-find-sort">
+              <option value="new">Newest first</option>
+              <option value="old">Oldest first</option>
+              <option value="big">Biggest first</option>
+            </select>
+          </div>
+        </div>
+        <details class="how-to-read log-find-more" id="log-find-more">
+          <summary>Filters</summary>
+          <div class="log-find-grid">
+            <div class="form-row" id="log-find-water-row" hidden>
+              <label for="log-find-water">Water</label>
+              <select id="log-find-water"><option value="">All waters</option></select>
+            </div>
+            <div class="form-row">
+              <label for="log-find-species">Species</label>
+              <select id="log-find-species"><option value="">Any species</option></select>
+            </div>
+            <div class="form-row">
+              <label for="log-find-from">From</label>
+              <input type="date" id="log-find-from">
+            </div>
+            <div class="form-row">
+              <label for="log-find-to">To</label>
+              <input type="date" id="log-find-to">
+            </div>
+          </div>
+          <label class="log-check"><input type="checkbox" id="log-find-photos"> Only trips with photos</label>
+        </details>
+        <div class="log-find-foot">
+          <p class="meta" id="log-find-count" role="status" aria-live="polite"></p>
+          <button type="button" class="btn btn-ghost" id="log-find-clear" hidden>Clear filters</button>
+        </div>
+      </div>
       <div id="log-list" aria-live="polite" data-user-entry>
         <noscript>
           <p class="meta">Turn on JavaScript to save trips on this phone.</p>
         </noscript>
       </div>
+      <button type="button" class="btn btn-ghost log-more" id="log-more" hidden>Show 20 more</button>
 
       <dialog class="tt-dialog log-viewer" id="log-photo-viewer" aria-labelledby="log-viewer-h">
         <h2 id="log-viewer-h">Photo</h2>

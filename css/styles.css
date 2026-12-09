@@ -1154,6 +1154,17 @@ html[data-contrast="high"] .log-guard { border-color: currentColor; }
 .form-pair > .form-label { flex: 0 0 100%; }
 .form-pair-in { flex: 1 1 8rem; min-width: 0; }
 .form-pair-in label { font-size: var(--text-label); color: var(--muted); }
+/* Log: sort, filter and search your trips (js/log.js) */
+.log-find { margin: 0 0 var(--space-md); }
+.log-find[hidden], .log-find .form-row[hidden], .log-find .btn[hidden], .log-more[hidden] { display: none; }
+.log-find-top, .log-find-grid { display: flex; flex-wrap: wrap; gap: 0 0.75rem; }
+.log-find-q { flex: 2 1 14rem; min-width: 0; margin-bottom: 0.5rem; }
+.log-find-sort { flex: 1 1 9rem; min-width: 0; margin-bottom: 0.5rem; }
+.log-find-grid > .form-row { flex: 1 1 9rem; min-width: 0; margin-bottom: 0.75rem; }
+.log-find-more { margin: 0 0 0.25rem; }
+.log-find-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 0.75rem; min-height: 44px; }
+.log-find-foot .meta { margin: 0; }
+.log-more { display: block; margin: var(--space-md) auto 0; }
 .log-check input { width: 1.25rem; height: 1.25rem; accent-color: var(--amber); }
 /* Share a trip (js/community-log.js): queue status line, other ways to send, and the honeypot kept off screen */
 .trip-send-status { margin: 0.75rem 0 0; padding: 0.5rem 0.75rem; border-inline-start: 3px solid var(--amber); color: var(--cream); }
