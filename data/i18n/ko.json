@@ -934,6 +934,12 @@
     "pg.log_test_ph_out_n": "이 휴대폰의 사진 {num}장이 그 파일에 없어요.",
     "pg.log_test_not_checked": "이 백업은 확인되지 않았어요.",
     "pg.log_test_save_new": "사진을 넣어 새 백업을 저장하세요.",
-    "pg.log_test_changed": "파일을 확인하는 동안 저장된 출조 기록이 바뀌었어요. 다시 테스트하세요."
+    "pg.log_test_changed": "파일을 확인하는 동안 저장된 출조 기록이 바뀌었어요. 다시 테스트하세요.",
+    "pg.log_add_photos_n1": "사진 {num}장 추가",
+    "pg.log_add_photos_n": "사진 {num}장 추가",
+    "pg.log_imp_here_1": "이미 여기 있는 출조 기록의 사진 1장이 파일에 있고, 이 휴대폰에는 없어요.",
+    "pg.log_imp_here_n": "이미 여기 있는 출조 기록의 사진 {num}장이 파일에 있고, 이 휴대폰에는 없어요.",
+    "pg.log_imp_here_added_1": "이미 여기 있는 출조 기록에 사진 1장을 추가했어요.",
+    "pg.log_imp_here_added_n": "이미 여기 있는 출조 기록에 사진 {num}장을 추가했어요."
   }
 }

@@ -934,6 +934,12 @@
     "pg.log_test_ph_out_n": "这部手机上有 {num} 张照片不在那个文件里。",
     "pg.log_test_not_checked": "这个备份没有经过检查。",
     "pg.log_test_save_new": "保存一个包含照片的新备份。",
-    "pg.log_test_changed": "检查文件时，已保存的记录发生了变化。请再测试一次。"
+    "pg.log_test_changed": "检查文件时，已保存的记录发生了变化。请再测试一次。",
+    "pg.log_add_photos_n1": "添加 {num} 张照片",
+    "pg.log_add_photos_n": "添加 {num} 张照片",
+    "pg.log_imp_here_1": "文件里有 1 张已经在这里的出钓记录的照片，这台手机上没有。",
+    "pg.log_imp_here_n": "文件里有 {num} 张已经在这里的出钓记录的照片，这台手机上没有。",
+    "pg.log_imp_here_added_1": "为已经在这里的出钓记录添加了 1 张照片。",
+    "pg.log_imp_here_added_n": "为已经在这里的出钓记录添加了 {num} 张照片。"
   }
 }

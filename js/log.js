@@ -367,6 +367,20 @@
   // photo saved in the last 10 minutes is never touched (another tab may be about to write the trip that names it). If any
   // saved text can't be read, nothing is deleted.
   var SWEEP_GRACE_MS = 10 * 60 * 1000;
+  // the saved texts that can name a photo: the log, the trash and every kept unreadable copy. null if one can't be read.
+  function savedTexts() {
+    var keys = [STORAGE_KEY, TRASH_KEY].concat(copyKeys(COPY_PREFIX), copyKeys(TRASH_COPY_PREFIX)), texts = [];
+    for (var i = 0; i < keys.length; i++) { var r = rawOf(keys[i]); if (!r.ok) return null; texts.push(r.raw || ""); }
+    return texts.join("\n");
+  }
+  // delete these photos only if no saved text names them (and the store hasn't moved). Used to undo a failed step.
+  function removeLoosePhotos(ids) {
+    if (!PH || !ids.length || movedState()) return Promise.resolve();
+    var all = savedTexts();
+    if (all === null) return Promise.resolve();
+    var loose = ids.filter(function (id) { return all.indexOf(JSON.stringify(id)) < 0; });
+    return loose.length ? PH.remove(loose).catch(function () {}) : Promise.resolve();
+  }
   function sweepPhotos() {
     if (!PH || movedState()) return Promise.resolve(0);
     var keys = [STORAGE_KEY, TRASH_KEY].concat(copyKeys(COPY_PREFIX), copyKeys(TRASH_COPY_PREFIX)), texts = [];
@@ -384,9 +398,13 @@
 
   // the undo toast and the confirm panels live outside #log-list, so a redraw of the list can't remove them
   var toastTimer = null;
-  function hideToast() { var t = byId("log-toast"); if (t) t.hidden = true; clearTimeout(toastTimer); }
+  function hideToast() { ["log-toast", "log-viewer-toast"].forEach(function (id) { var t = byId(id); if (t) t.hidden = true; }); clearTimeout(toastTimer); }
+  // while the photo viewer (a modal dialog) is open, the toast goes inside it, so Undo can be reached
+  function toastInViewer() { var d = byId("log-photo-viewer"); return !!(d && d.open && byId("log-viewer-toast")); }
   function showToast(text, undoFn) {
-    var t = byId("log-toast"), tx = byId("log-toast-text"), u = byId("log-toast-undo");
+    var pre = toastInViewer() ? "log-viewer-toast" : "log-toast";
+    var t = byId(pre), tx = byId(pre + "-text"), u = byId(pre + "-undo");
+    var other = byId(pre === "log-toast" ? "log-viewer-toast" : "log-toast"); if (other) other.hidden = true;
     if (!t || !tx || !u) return;
     tx.textContent = text; u.hidden = !undoFn;
     u.onclick = undoFn ? function () { hideToast(); undoFn(); } : null;
@@ -637,7 +655,7 @@
   function renderFindBar(all, inScope, matched) {
     var bar = byId("log-find");
     if (!bar) return;
-    bar.hidden = all.length < 2;
+    bar.hidden = all.length < 2 && !filtersOn();   // a saved filter that hides trips always leaves Clear filters reachable
     var uniq = function (f) { var seen = {}; return all.map(f).filter(function (v) { if (!v || seen[v]) return false; seen[v] = 1; return true; }); };
     var waters = uniq(function (e) { return e.lake || "hoover"; }).sort(function (a, b) { return lakeShort(a).localeCompare(lakeShort(b)); });
     fillSelect(byId("log-find-water"), "All waters", waters, lakeShort);
@@ -771,7 +789,7 @@
       list[at] = copy;
       var sv = saveEntries(list, st.raw);
       if (!sv.ok) { showSaveStatus(failText(sv.reason, "photo")); return; }
-      if (PH) PH.remove([photoId]).catch(function () { /* left over at worst; Empty the trash tidies up */ });
+      if (PH) removeLoosePhotos([photoId]);   // kept if a trash entry or a kept copy still names it
       thumbCache.delete(photoId);
       showSaveStatus("");
       renderList();
@@ -786,13 +804,13 @@
     if (mv) { showSaveStatus(failText(mv, "photoback")); return Promise.resolve(); }
     return PH.put([rec]).then(function () {
       var st = readState(), at = findTrip(st, tripId);
-      if (st.status !== "ok" || at < 0) { PH.remove([rec.id]).catch(function () {}); showSaveStatus("That trip isn't in the log any more, so the photo couldn't go back."); renderList(); return; }
+      if (st.status !== "ok" || at < 0) { removeLoosePhotos([rec.id]); showSaveStatus("That trip isn't in the log any more, so the photo couldn't go back."); renderList(); return; }
       var e = st.entries[at], copy = {}, list = st.entries.slice(), ids = photoIdsOf(e);
       Object.keys(e).forEach(function (k) { copy[k] = e[k]; });
       if (ids.indexOf(rec.id) < 0) ids.splice(Math.min(pos, ids.length), 0, rec.id);
       copy.photos = ids; list[at] = copy;
       var sv = saveEntries(list, st.raw);
-      if (!sv.ok) { PH.remove([rec.id]).catch(function () {}); showSaveStatus(failText(sv.reason, "photoback")); renderList(); return; }
+      if (!sv.ok) { removeLoosePhotos([rec.id]); showSaveStatus(failText(sv.reason, "photoback")); renderList(); return; }
       showSaveStatus(""); renderList(); showToast("The photo is back.");
     }, function (err) { showSaveStatus(photoFailText(err && err.reason, "back")); });
   }
@@ -810,7 +828,16 @@
         ["Cancel", true, function () { closeAsk("log-ask-photo"); }]
       ]);
     });
-    d.addEventListener("close", function () { closeAsk("log-ask-photo"); viewer.trip = null; });
+    d.addEventListener("close", function () {
+      closeAsk("log-ask-photo"); viewer.trip = null;
+      // a toast shown inside the viewer (Photo removed, with Undo) moves out to the page toast, so Undo stays reachable
+      var vt = byId("log-viewer-toast");
+      if (vt && !vt.hidden) {
+        var undo = byId("log-viewer-toast-undo"), fn = undo && !undo.hidden ? undo.onclick : null, text = byId("log-viewer-toast-text").textContent;
+        vt.hidden = true;
+        showToast(text, fn ? function () { fn(); } : null);
+      }
+    });
   }
 
   // why photos couldn't be saved (what: "add" for a new trip, "back" for Undo of a removed photo)
@@ -889,7 +916,7 @@
       data.photos = recs.map(function (r) { return r.id; });
       var res = addEntry(data);
       if (res.ok) return res;
-      return PH.remove(data.photos).then(function () { return res; }, function () { return res; });
+      return removeLoosePhotos(data.photos).then(function () { return res; });
     }, function (err) { return { ok: false, photoReason: (err && err.reason) || "failed" }; });
   }
 
@@ -1144,16 +1171,19 @@
     }
     var inList = new Set();   // id + content of every trip in the file's list, as the file has it
     var fromFile = [];        // the new trips as the file has them (not ones that came back out of this phone's trash)
+    var here = [];            // [index in the list here or null, index in r.entries here or null, the file's trip]: trips already here
     list.forEach(function (raw) {
       var c = prepare(raw, noId);
       if (!c) return;
       var e = c.e, k = c.k;
       inList.add(e.id + "\u0000" + k);
-      if (claim(byIdx, keyOf, used, e, k) >= 0) { r.dupes++; return; }
+      var li = claim(byIdx, keyOf, used, e, k);
+      if (li >= 0) { r.dupes++; here.push([li, null, e]); return; }
       var ti = claim(tByIdx, tKeyOf, tUsed, e, k);
       if (ti >= 0) {
         // this trip is in the trash here: bring it back out instead of adding a second copy
         var t = tr.entries[ti], back = stripTrash(t);
+        here.push([null, r.entries.length, e]);
         if (activeIds.has(back.id)) { var alt = altId(back.id, k), id = alt, m = 2; while (taken.has(id) || activeIds.has(id)) id = alt + "-" + m++; back.id = id; }
         activeIds.add(back.id); taken.add(back.id);
         r.restoreKeys.push(trashKeyOf(t)); r.restored++;
@@ -1183,6 +1213,7 @@
       fromFile.push(e);
     });
     planPhotos(r, fromFile, ctx);
+    photosForTripsHere(r, here, st.entries, tr.status === "ok" ? tr.entries : [], ctx);
     r.have = have;
     r.listRaw = st.raw; r.trashRaw = tr.raw;   // the saved texts this plan was worked out from
     r.changes = r.added + r.trashAdded;
@@ -1222,6 +1253,25 @@
       });
     });
   }
+  // Photos in the file for trips that are already here (in the log, or brought back out of the trash). Only a photo whose
+  // id the trip here already names is added, and only when it isn't on this phone: the trips here are never rewritten, so a
+  // photo the user took off a trip doesn't come back. here: [list index or null, r.entries index or null, file trip].
+  function photosForTripsHere(r, here, list, trashList, ctx) {
+    r.photosHere = 0;
+    var fp = ctx && ctx.filePhotos, have = ctx && ctx.have;
+    if (!fp || !PH || !have || !here.length) return;
+    var planned = new Set(r.photoRecs.map(function (x) { return x.id; }));
+    here.forEach(function (h) {
+      var local = h[0] != null ? list[h[0]] : r.entries[h[1]];
+      var mine = photoIdsOf(local);
+      photoIdsOf(h[2]).forEach(function (pid) {
+        if (mine.indexOf(pid) < 0 || have.has(pid) || planned.has(pid) || !own(fp, pid)) return;
+        var rec = PH.decodeFromFile(pid, fp[pid]);
+        if (!rec) { r.photosBad++; return; }
+        planned.add(pid); r.photoRecs.push(rec); r.photosHere++;
+      });
+    });
+  }
   // A backup text -> a plan, with the file's photos checked against the store first (that part is asynchronous)
   function planWithPhotos(text) {
     if (typeof text !== "string" || text.length > MAX_CHARS) return Promise.resolve({ error: TOO_BIG });
@@ -1238,7 +1288,7 @@
   // Write a plan that brings photos: the photos go into the store first (all or none, read back), then the trips as before.
   // If the trips can't be written, the photos just saved are deleted again.
   function applyWithPhotos(r) {
-    if (!r.changes || !r.photoRecs || !r.photoRecs.length) return Promise.resolve(applyPlan(r));
+    if (!r.photoRecs || !r.photoRecs.length) return Promise.resolve(applyPlan(r));
     var st = readState(), tr = readTrash();
     if (st.status === "unreadable" || st.status === "blocked") return Promise.resolve({ error: importError(st.status) });
     if (tr.status === "unreadable") return Promise.resolve({ error: importError("trash") });
@@ -1248,8 +1298,9 @@
     var ids = r.photoRecs.map(function (x) { return x.id; });
     return PH.put(r.photoRecs).then(function () {
       var res = applyPlan(r);
-      if (!res.error) { res.photoRecs = []; return res; }
-      return PH.remove(ids).then(function () { return res; }, function () { return res; });
+      if (!res.error) { if (!r.changes) res.photosHereAdded = r.photosHere; res.photoRecs = []; return res; }
+      // only photos no saved text names (another tab may have written trips that name the same file photos)
+      return removeLoosePhotos(ids).then(function () { return res; }, function () { return res; });
     }, function (err) {
       var why = err && err.reason;
       return { error: why === "full" ? ["There isn't room on this phone for the photos in that file, so nothing was added.", "Free some space, or open a backup saved without photos."]
@@ -1338,6 +1389,8 @@
     if (r.trashStuck) p.push("Couldn't clear " + (r.trashStuck === 1 ? "one trip" : r.trashStuck + " trips") + " from the trash. They're safe in both places.");
     if (r.skipped) p.push("Skipped " + r.skipped + " that didn't look like a trip.");
     if (r.photos) p.push(r.photos === 1 ? "1 photo comes with them." : r.photos + " photos come with them.");
+    if (r.photosHere) p.push(r.photosHere === 1 ? "1 photo for trips already here is in the file and not on this phone." : r.photosHere + " photos for trips already here are in the file and not on this phone.");
+    if (r.photosHereAdded) p.push(r.photosHereAdded === 1 ? "1 photo was added for trips already here." : r.photosHereAdded + " photos were added for trips already here.");
     if (r.photosMissing) p.push(r.photosMissing === 1 ? "1 photo the trips name isn't in the file. It shows as Not on this phone." : r.photosMissing + " photos the trips name aren't in the file. They show as Not on this phone.");
     if (r.photosBad) p.push(r.photosBad === 1 ? "1 photo in the file is damaged, so it wasn't added." : r.photosBad + " photos in the file are damaged, so they weren't added.");
     if (r.photosNoStore) p.push("This browser won't let the Log keep photos, so the file's photos weren't added.");
@@ -1425,10 +1478,11 @@
           input.value = "";
           planWithPhotos(text).then(function (p) {
             text = null;
-            if (p.error || !p.changes) { say(summary(p)); return; }
-            say(previewText(p));
+            var photosOnly = !p.changes && p.photosHere > 0;   // no new trips, but photos for trips already here
+            if (p.error || (!p.changes && !photosOnly)) { say(summary(p)); return; }
+            say(photosOnly ? notes(p).concat(["Nothing is saved until you tap Add."]) : previewText(p));
             buttons([
-              [p.added ? "Add " + plural(p.added, "trip") : "Add " + plural(p.trashAdded, "trashed trip"), false, function () {
+              [photosOnly ? "Add " + plural(p.photosHere, "photo") : p.added ? "Add " + plural(p.added, "trip") : "Add " + plural(p.trashAdded, "trashed trip"), false, function () {
                 buttons([]);
                 // the plan the dry run showed; refused if the saved trips changed since, in any tab
                 applyWithPhotos(p).then(function (res) {
@@ -1591,12 +1645,18 @@
   }
   // every photo the log and the trash name that is in the store here, as [id, sum]. Photos named but not here can't be in
   // any backup made on this phone, so they aren't counted.
+  var photoSums = new Map();
   function currentPhotoPairs() {
     var st = readState(), tr = readTrash();
     if (!PH || st.status !== "ok" && st.status !== "empty") return Promise.resolve([]);
     var ids = photoIdsIn([st.entries, tr.status === "ok" ? tr.entries.map(stripTrash) : []]);
     if (!ids.length) return Promise.resolve([]);
-    return PH.info(ids).then(function (m) { var out = []; ids.forEach(function (id) { var x = m.get(id); if (x) out.push([id, x.sum]); }); return out; });
+    // a photo's sum never changes for its id, so sums already read are kept in memory: typing in the search box redraws
+    // the list on every key, and reading every picture again each time would be slow. Ids not found are asked again.
+    var need = ids.filter(function (id) { return !photoSums.has(id); });
+    var pairs = function () { var out = []; ids.forEach(function (id) { if (photoSums.has(id)) out.push([id, photoSums.get(id)]); }); return out; };
+    if (!need.length) return Promise.resolve(pairs());
+    return PH.info(need).then(function (m) { m.forEach(function (x, id) { photoSums.set(id, x.sum); }); return pairs(); });
   }
   // Test my backup with photos: the trips as before, and every photo here must be in the file with the same bytes
   function testBackupWithPhotos(text) {

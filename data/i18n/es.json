@@ -934,6 +934,12 @@
     "pg.log_test_ph_out_n": "{num} fotos de este teléfono no están en ese archivo.",
     "pg.log_test_not_checked": "Este respaldo no está comprobado.",
     "pg.log_test_save_new": "Guarda un respaldo nuevo con las fotos dentro.",
-    "pg.log_test_changed": "Las salidas guardadas cambiaron mientras se comprobaba el archivo. Vuelve a probarlo."
+    "pg.log_test_changed": "Las salidas guardadas cambiaron mientras se comprobaba el archivo. Vuelve a probarlo.",
+    "pg.log_add_photos_n1": "Añadir {num} foto",
+    "pg.log_add_photos_n": "Añadir {num} fotos",
+    "pg.log_imp_here_1": "El archivo tiene 1 foto de salidas que ya están aquí, y no está en este teléfono.",
+    "pg.log_imp_here_n": "El archivo tiene {num} fotos de salidas que ya están aquí, y no están en este teléfono.",
+    "pg.log_imp_here_added_1": "Se añadió 1 foto para salidas que ya están aquí.",
+    "pg.log_imp_here_added_n": "Se añadieron {num} fotos para salidas que ya están aquí."
   }
 }

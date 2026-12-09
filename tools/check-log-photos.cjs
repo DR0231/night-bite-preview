@@ -433,6 +433,55 @@ const MAKE = () => {
     await ctx.close();
   });
 
+  await runCase('review', async () => {
+    // 2: removing a photo from a trip keeps it if a kept unreadable copy (or the trash) still names it
+    const { ctx, p } = await open({});
+    const [a, b] = await seed(p, { n: 2 });
+    await setLists(p, [T('user-1', { photos: [a, b] })], null, { 'nightbite-log-unreadable-2026-01-01T00-00-00-000Z': '[{"id":"x","photos":["' + a + '"]' });
+    await reload(p);
+    await p.click('#log-list .trip-photo[data-photo="' + a + '"]');
+    await p.click('#log-viewer-remove');
+    await p.click('#log-ask-photo button:has-text("Remove the photo")');
+    await waitFor(p, a => !(JSON.parse(localStorage.getItem('nightbite-log-v1'))[0].photos || []).includes(a), a);
+    await p.waitForTimeout(400);
+    ok('Remove this photo: the trip no longer names it, but a kept unreadable copy that names it keeps the photo', !(await getL(p, LK))[0].photos.includes(a) && (await allIds(p)).includes(a), await allIds(p));
+    // 1: the Undo for a removed photo is reachable while the viewer is open
+    const st = await p.evaluate(() => { const d = document.getElementById('log-photo-viewer'), vt = document.getElementById('log-viewer-toast'); return { open: d.open, inDialog: !!(vt && d.contains(vt) && !vt.hidden && !vt.querySelector('#log-viewer-toast-undo').hidden), page: !document.getElementById('log-toast').hidden }; });
+    ok('with the viewer still open (the trip has another photo), the Photo removed toast with Undo is inside the viewer', st.open && st.inDialog && !st.page, st);
+    await p.click('#log-viewer-toast-undo');
+    await waitFor(p, a => (JSON.parse(localStorage.getItem('nightbite-log-v1'))[0].photos || []).includes(a), a);
+    ok('Undo inside the viewer puts the photo back on the trip', (await getL(p, LK))[0].photos.includes(a));
+    await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+    await ctx.close();
+  });
+
+  await runCase('import-here', async () => {
+    const s = await open({});
+    const [a, b] = await seed(s.p, { n: 2 });
+    await setLists(s.p, [T('user-1', { photos: [a] }), T('user-2', { species: 'Walleye', photos: [b] })]);
+    await reload(s.p);
+    const full = await dl(s.p, 'here-full');
+    await s.ctx.close();
+    // the same trips here, naming the same photos, but the photos are gone from this phone
+    const m = await open({ list: [T('user-1', { photos: [a] }), T('user-2', { species: 'Walleye', photos: [b] })] });
+    const before = await m.p.evaluate(() => localStorage.getItem('nightbite-log-v1'));
+    const pv = await openFile(m.p, full);
+    ok('opening a backup whose trips are already here, with photos this phone lacks: it offers to add the photos', /2 photos for trips already here/.test(pv) && await m.p.locator('#log-io-actions button:has-text("Add 2 photos")').count() === 1, pv);
+    await m.p.click('#log-io-actions button:has-text("Add 2 photos")');
+    await waitFor(m.p, () => NightBiteLogPhotos.allIds().then(k => k.length === 2));
+    const after = await m.p.evaluate(() => localStorage.getItem('nightbite-log-v1'));
+    ok('Add saves those photos, and the trips are not rewritten', (await allIds(m.p)).length === 2 && after === before && /2 photos were added for trips already here/.test(await io(m.p)), await io(m.p));
+    await m.ctx.close();
+    // the trip here no longer names the photo (taken off): it does not come back
+    const k = await open({ list: [T('user-1'), T('user-2', { species: 'Walleye', photos: [b] })] });
+    const pv2 = await openFile(k.p, full);
+    const addBtn = await k.p.locator('#log-io-actions button:has-text("Add")').count();
+    if (addBtn) await k.p.click('#log-io-actions button:has-text("Add")');
+    await k.p.waitForTimeout(600);
+    ok('a photo the trip here no longer names is not brought back', !(await allIds(k.p)).includes(a), { pv2, ids: await allIds(k.p) });
+    await k.ctx.close();
+  });
+
   ok('no page errors', !errs.length, errs);
   await br.close();
   console.log(`check-log-photos: ${passes} pass, ${fails} fail`);

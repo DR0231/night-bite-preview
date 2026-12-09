@@ -124,6 +124,15 @@ const INIT = ({ list, view }) => {
   } catch (e) { ok('one trip: ran without crashing', false, e.message.split('\n')[0]); }
 
   try {
+    const { ctx, p } = await open({ list: [T('user-a', { notes: 'Fog' })], view: JSON.stringify({ photos: true }) });
+    await p.waitForTimeout(300);
+    ok('1 trip hidden by a saved filter: the find bar stays, with Clear filters', await p.isVisible('#log-find') && await p.isVisible('#log-find-clear') && /No trips match/.test(await p.textContent('#log-empty')), await p.textContent('#log-empty'));
+    await p.click('#log-find-clear');
+    ok('Clear filters shows the trip again', (await ids(p)) === 'a' && (await writes(p)).length === 1, [await ids(p), await writes(p)]);
+    await ctx.close();
+  } catch (e) { ok('saved filter, 1 trip: ran without crashing', false, e.message.split('\n')[0]); }
+
+  try {
     const many = []; for (let i = 0; i < 45; i++) many.push(T('user-' + String(i).padStart(2, '0'), { date: '2026-' + String(1 + (i % 12)).padStart(2, '0') + '-' + String(1 + (i % 28)).padStart(2, '0') }));
     const { ctx, p } = await open({ list: many });
     const n = () => p.evaluate(() => document.querySelectorAll('#log-list article[data-id]').length);

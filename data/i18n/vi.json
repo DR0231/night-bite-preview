@@ -934,6 +934,12 @@
     "pg.log_test_ph_out_n": "{num} ảnh trên điện thoại này không có trong tệp đó.",
     "pg.log_test_not_checked": "Bản sao lưu này chưa được kiểm tra.",
     "pg.log_test_save_new": "Lưu một bản sao lưu mới có kèm ảnh.",
-    "pg.log_test_changed": "Các chuyến đi đã lưu thay đổi trong lúc kiểm tra tệp. Hãy kiểm tra lại."
+    "pg.log_test_changed": "Các chuyến đi đã lưu thay đổi trong lúc kiểm tra tệp. Hãy kiểm tra lại.",
+    "pg.log_add_photos_n1": "Thêm {num} ảnh",
+    "pg.log_add_photos_n": "Thêm {num} ảnh",
+    "pg.log_imp_here_1": "Tệp có 1 ảnh của các chuyến đi đã có ở đây, và điện thoại này không có ảnh đó.",
+    "pg.log_imp_here_n": "Tệp có {num} ảnh của các chuyến đi đã có ở đây, và điện thoại này không có những ảnh đó.",
+    "pg.log_imp_here_added_1": "Đã thêm 1 ảnh cho các chuyến đi đã có ở đây.",
+    "pg.log_imp_here_added_n": "Đã thêm {num} ảnh cho các chuyến đi đã có ở đây."
   }
 }

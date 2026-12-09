@@ -934,6 +934,12 @@
     "pg.log_test_ph_out_n": "{num} Fotos auf diesem Handy sind nicht in dieser Datei.",
     "pg.log_test_not_checked": "Diese Sicherung ist nicht geprüft.",
     "pg.log_test_save_new": "Speichere eine neue Sicherung mit den Fotos darin.",
-    "pg.log_test_changed": "Die gespeicherten Touren haben sich geändert, während die Datei geprüft wurde. Prüf sie noch einmal."
+    "pg.log_test_changed": "Die gespeicherten Touren haben sich geändert, während die Datei geprüft wurde. Prüf sie noch einmal.",
+    "pg.log_add_photos_n1": "{num} Foto hinzufügen",
+    "pg.log_add_photos_n": "{num} Fotos hinzufügen",
+    "pg.log_imp_here_1": "Die Datei enthält 1 Foto zu Touren, die schon hier sind, das nicht auf diesem Handy ist.",
+    "pg.log_imp_here_n": "Die Datei enthält {num} Fotos zu Touren, die schon hier sind, die nicht auf diesem Handy sind.",
+    "pg.log_imp_here_added_1": "1 Foto für Touren, die schon hier sind, wurde hinzugefügt.",
+    "pg.log_imp_here_added_n": "{num} Fotos für Touren, die schon hier sind, wurden hinzugefügt."
   }
 }

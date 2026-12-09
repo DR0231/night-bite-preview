@@ -934,6 +934,12 @@
     "pg.log_test_ph_out_n": "Zdjęć z tego telefonu nie ma w tym pliku: {num}.",
     "pg.log_test_not_checked": "Ta kopia nie jest sprawdzona.",
     "pg.log_test_save_new": "Zapisz nową kopię ze zdjęciami.",
-    "pg.log_test_changed": "Zapisane wyprawy zmieniły się podczas sprawdzania pliku. Sprawdź go jeszcze raz."
+    "pg.log_test_changed": "Zapisane wyprawy zmieniły się podczas sprawdzania pliku. Sprawdź go jeszcze raz.",
+    "pg.log_add_photos_n1": "Dodaj {num} zdjęcie",
+    "pg.log_add_photos_n": "Dodaj {num} zdjęć",
+    "pg.log_imp_here_1": "W pliku jest 1 zdjęcie do wypraw, które już tu są, a nie ma go w tym telefonie.",
+    "pg.log_imp_here_n": "W pliku są zdjęcia do wypraw, które już tu są: {num}, a nie ma ich w tym telefonie.",
+    "pg.log_imp_here_added_1": "Dodano 1 zdjęcie do wypraw, które już tu są.",
+    "pg.log_imp_here_added_n": "Dodano zdjęcia do wypraw, które już tu są: {num}."
   }
 }

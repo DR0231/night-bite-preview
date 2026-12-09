@@ -934,6 +934,12 @@
     "pg.log_test_ph_out_n": "Wala sa file na iyon ang {num} larawan sa teleponong ito.",
     "pg.log_test_not_checked": "Hindi nasuri ang backup na ito.",
     "pg.log_test_save_new": "Mag-save ng bagong backup na kasama ang mga larawan.",
-    "pg.log_test_changed": "Nagbago ang mga naka-save na trip habang sinusuri ang file. Subukan ulit ito."
+    "pg.log_test_changed": "Nagbago ang mga naka-save na trip habang sinusuri ang file. Subukan ulit ito.",
+    "pg.log_add_photos_n1": "Idagdag ang {num} larawan",
+    "pg.log_add_photos_n": "Idagdag ang {num} larawan",
+    "pg.log_imp_here_1": "May 1 larawan sa file para sa mga trip na narito na, at wala ito sa teleponong ito.",
+    "pg.log_imp_here_n": "May {num} larawan sa file para sa mga trip na narito na, at wala ang mga ito sa teleponong ito.",
+    "pg.log_imp_here_added_1": "Nagdagdag ng 1 larawan para sa mga trip na narito na.",
+    "pg.log_imp_here_added_n": "Nagdagdag ng {num} larawan para sa mga trip na narito na."
   }
 }

@@ -1142,6 +1142,7 @@ html[data-contrast="high"] .log-guard { border-color: currentColor; }
 .log-viewer img { display: block; width: 100%; height: auto; max-height: 62vh; object-fit: contain; background: var(--navy); border-radius: var(--radius); }
 .log-viewer h2 { margin: 0 0 0.25rem; }
 .log-viewer .btn[hidden] { display: none; }
+.log-viewer .log-toast[hidden] { display: none; }
 .log-check { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; margin: 0.5rem 0 0; color: var(--cream); cursor: pointer; }
 .log-check[hidden] { display: none; }
 /* Log trip card (js/log.js): date and water on top, the fish and its size, details, notes, photos */

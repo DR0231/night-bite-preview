@@ -934,6 +934,12 @@
     "pg.log_test_ph_out_n": "{num} foto ki sou telefòn sa a pa nan fichye sa a.",
     "pg.log_test_not_checked": "Bakap sa a pa verifye.",
     "pg.log_test_save_new": "Anrejistre yon nouvo bakap ak foto yo ladan l.",
-    "pg.log_test_changed": "Vwayaj ki anrejistre yo chanje pandan yo t ap verifye fichye a. Teste l ankò."
+    "pg.log_test_changed": "Vwayaj ki anrejistre yo chanje pandan yo t ap verifye fichye a. Teste l ankò.",
+    "pg.log_add_photos_n1": "Ajoute {num} foto",
+    "pg.log_add_photos_n": "Ajoute {num} foto",
+    "pg.log_imp_here_1": "Fichye a gen 1 foto pou vwayaj ki deja la, e li pa sou telefòn sa a.",
+    "pg.log_imp_here_n": "Fichye a gen {num} foto pou vwayaj ki deja la, e yo pa sou telefòn sa a.",
+    "pg.log_imp_here_added_1": "1 foto te ajoute pou vwayaj ki deja la.",
+    "pg.log_imp_here_added_n": "{num} foto te ajoute pou vwayaj ki deja la."
   }
 }

@@ -934,6 +934,12 @@
     "pg.log_test_ph_out_n": "{num} photos de ce téléphone ne sont pas dans ce fichier.",
     "pg.log_test_not_checked": "Cette sauvegarde n’est pas vérifiée.",
     "pg.log_test_save_new": "Enregistrez une nouvelle sauvegarde avec les photos dedans.",
-    "pg.log_test_changed": "Les sorties enregistrées ont changé pendant la vérification du fichier. Testez-le à nouveau."
+    "pg.log_test_changed": "Les sorties enregistrées ont changé pendant la vérification du fichier. Testez-le à nouveau.",
+    "pg.log_add_photos_n1": "Ajouter {num} photo",
+    "pg.log_add_photos_n": "Ajouter {num} photos",
+    "pg.log_imp_here_1": "Le fichier contient 1 photo de sorties déjà là, qui n’est pas sur ce téléphone.",
+    "pg.log_imp_here_n": "Le fichier contient {num} photos de sorties déjà là, qui ne sont pas sur ce téléphone.",
+    "pg.log_imp_here_added_1": "1 photo a été ajoutée pour des sorties déjà là.",
+    "pg.log_imp_here_added_n": "{num} photos ont été ajoutées pour des sorties déjà là."
   }
 }

@@ -934,6 +934,12 @@
     "pg.log_test_ph_out_n": "{num} foto su questo telefono non sono in quel file.",
     "pg.log_test_not_checked": "Questo backup non è verificato.",
     "pg.log_test_save_new": "Salva un nuovo backup con dentro le foto.",
-    "pg.log_test_changed": "Le uscite salvate sono cambiate mentre il file veniva verificato. Provalo di nuovo."
+    "pg.log_test_changed": "Le uscite salvate sono cambiate mentre il file veniva verificato. Provalo di nuovo.",
+    "pg.log_add_photos_n1": "Aggiungi {num} foto",
+    "pg.log_add_photos_n": "Aggiungi {num} foto",
+    "pg.log_imp_here_1": "Il file contiene 1 foto di uscite già qui, che non è su questo telefono.",
+    "pg.log_imp_here_n": "Il file contiene {num} foto di uscite già qui, che non sono su questo telefono.",
+    "pg.log_imp_here_added_1": "È stata aggiunta 1 foto per uscite già qui.",
+    "pg.log_imp_here_added_n": "Sono state aggiunte {num} foto per uscite già qui."
   }
 }

@@ -834,6 +834,12 @@
     "pg.log_test_ph_out_n": "{num} photos on this phone are not in that file.",
     "pg.log_test_not_checked": "This backup is not checked.",
     "pg.log_test_save_new": "Save a new backup with the photos in it.",
-    "pg.log_test_changed": "The saved trips changed while the file was being checked. Test it again."
+    "pg.log_test_changed": "The saved trips changed while the file was being checked. Test it again.",
+    "pg.log_add_photos_n1": "Add {num} photo",
+    "pg.log_add_photos_n": "Add {num} photos",
+    "pg.log_imp_here_1": "1 photo for trips already here is in the file and not on this phone.",
+    "pg.log_imp_here_n": "{num} photos for trips already here are in the file and not on this phone.",
+    "pg.log_imp_here_added_1": "1 photo was added for trips already here.",
+    "pg.log_imp_here_added_n": "{num} photos were added for trips already here."
   }
 }

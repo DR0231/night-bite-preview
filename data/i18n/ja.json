@@ -934,6 +934,12 @@
     "pg.log_test_ph_out_n": "この端末の写真 {num} 枚がそのファイルに入っていません。",
     "pg.log_test_not_checked": "このバックアップは確認済みではありません。",
     "pg.log_test_save_new": "写真を入れて新しいバックアップを保存してください。",
-    "pg.log_test_changed": "ファイルの確認中に保存済みの釣行が変わりました。もう一度テストしてください。"
+    "pg.log_test_changed": "ファイルの確認中に保存済みの釣行が変わりました。もう一度テストしてください。",
+    "pg.log_add_photos_n1": "写真 {num} 枚を追加",
+    "pg.log_add_photos_n": "写真 {num} 枚を追加",
+    "pg.log_imp_here_1": "すでにここにある釣行の写真1枚がファイルに入っていて、このスマホにはありません。",
+    "pg.log_imp_here_n": "すでにここにある釣行の写真 {num} 枚がファイルに入っていて、このスマホにはありません。",
+    "pg.log_imp_here_added_1": "すでにここにある釣行に写真1枚を追加しました。",
+    "pg.log_imp_here_added_n": "すでにここにある釣行に写真 {num} 枚を追加しました。"
   }
 }

@@ -934,6 +934,12 @@
     "pg.log_test_ph_out_n": "{num} fotos deste celular não estão nesse arquivo.",
     "pg.log_test_not_checked": "Este backup não está verificado.",
     "pg.log_test_save_new": "Salve um backup novo com as fotos dentro.",
-    "pg.log_test_changed": "As pescarias salvas mudaram enquanto o arquivo era verificado. Teste de novo."
+    "pg.log_test_changed": "As pescarias salvas mudaram enquanto o arquivo era verificado. Teste de novo.",
+    "pg.log_add_photos_n1": "Adicionar {num} foto",
+    "pg.log_add_photos_n": "Adicionar {num} fotos",
+    "pg.log_imp_here_1": "O arquivo tem 1 foto de pescarias que já estão aqui, e ela não está neste telefone.",
+    "pg.log_imp_here_n": "O arquivo tem {num} fotos de pescarias que já estão aqui, e elas não estão neste telefone.",
+    "pg.log_imp_here_added_1": "1 foto foi adicionada para pescarias que já estão aqui.",
+    "pg.log_imp_here_added_n": "{num} fotos foram adicionadas para pescarias que já estão aqui."
   }
 }
