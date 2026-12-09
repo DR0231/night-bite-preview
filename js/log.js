@@ -446,6 +446,8 @@
     var st = readState();
     renderGuard(st);
     renderTrash();
+    renderBackupStatus();
+    staleTestResult();
     var entries = entriesToShow(st.entries);
     // Sort by date descending
     entries.sort(function (a, b) {
@@ -568,7 +570,7 @@
       notes: data.notes
     });
     var res = saveEntries(entries, st.raw);
-    if (res.ok) renderList();
+    if (res.ok) { renderList(); askPersistOnce(); }   // after a saved trip, inside that tap
     return res;
   }
 
@@ -882,8 +884,11 @@
     var a = document.createElement("a"); a.href = url; a.download = name;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-    say("Saved " + (n && nt ? plural(n, "trip") + " and " + nt + " in the trash" : n ? plural(n, "trip") : plural(nt, "trip") + " from the trash") + " to " + name + "." +
-      (tr.status === "unreadable" ? " The trash can't be read, so it isn't in the file." : ""));
+    var noteSaved = noteCreated(name);
+    renderBackupStatus();
+    say("Backup file created: " + name + " (" + (n && nt ? plural(n, "trip") + " and " + nt + " in the trash" : n ? plural(n, "trip") : plural(nt, "trip") + " from the trash") + "). This page can't tell if it reached your files. Use Test my backup to check it." +
+      (tr.status === "unreadable" ? " The trash can't be read, so it isn't in the file." : "") +
+      (noteSaved ? "" : " The record of your backups couldn't be updated."));
   }
   function initBackup() {
     var out = document.getElementById("log-export"), btn = document.getElementById("log-import-btn"),
@@ -935,6 +940,196 @@
   }
   window.NightBiteLogIO = { exportData: exportData, exportText: exportText, importText: importText, previewImport: previewImport, undoImport: undoImport,
     fileName: fileName, summary: summary, limits: { chars: MAX_CHARS, trips: MAX_TRIPS } };
+
+
+  /* ---------- backup status and persist() ---------- */
+  // Its own small key: { v: 1, created?: { at, name }, checked?: { at, trips: [[id, contentKey], ...] } }.
+  // "created" means a backup file was made (the page can't know it reached the disk). "checked" means Test my backup
+  // passed on a file the user picked. An unreadable status key is never written over.
+  var BACKUP_KEY = "nightbite-log-backup-v1";
+  function readBackupStatus() {
+    var raw;
+    try { raw = localStorage.getItem(BACKUP_KEY); } catch (e) { return { status: "blocked" }; }
+    if (raw === null) return { status: "empty", data: {} };
+    var d;
+    try { d = JSON.parse(raw); } catch (e) { return { status: "unreadable" }; }
+    if (!d || typeof d !== "object" || Array.isArray(d) || d.v !== 1) return { status: "unreadable" };
+    if (d.checked !== undefined && (!d.checked || typeof d.checked !== "object" || !Array.isArray(d.checked.trips))) return { status: "unreadable" };
+    return { status: "ok", data: d };
+  }
+  function writeBackupStatus(data) {
+    var st = readBackupStatus();
+    if (st.status === "unreadable" || st.status === "blocked") return false;
+    try {
+      var text = JSON.stringify(data);
+      localStorage.setItem(BACKUP_KEY, text);
+      return localStorage.getItem(BACKUP_KEY) === text;
+    } catch (e) { return false; }
+  }
+  // [id, a short hash of the content]: small to store. Same id and same content give the same pair.
+  function pairOf(e) { return [String(e.id), hash(contentKey(e))]; }
+  function countPairs(list, into) {
+    var c = new Map();
+    list.forEach(function (e) { var k = JSON.stringify(pairOf(e)); c.set(k, (c.get(k) || 0) + 1); });
+    c.forEach(function (n, k) { into.set(k, Math.max(into.get(k) || 0, n)); });   // a trip in both log and trash counts once
+  }
+  // every trip on this phone, log and trash, as [id, hash] pairs. Copies inside one list count one for one; a trip that is
+  // in both lists counts once. Returns an array of pairs, or null when the log can't be read.
+  function currentPairs() {
+    var st = readState(), tr = readTrash(), counts = new Map(), out = [];
+    if (st.status === "unreadable" || st.status === "blocked") return null;
+    countPairs(st.entries, counts);
+    if (tr.status === "ok") countPairs(tr.entries.map(stripTrash), counts);
+    counts.forEach(function (n, k) { var p = JSON.parse(k); for (var i = 0; i < n; i++) out.push(p); });
+    out.trashUnreadable = tr.status === "unreadable" || tr.status === "blocked";
+    out.copiesKept = copyKeys(COPY_PREFIX).length + copyKeys(TRASH_COPY_PREFIX).length > 0;
+    return out;
+  }
+  // how many of `want` are not matched in `pool`, counting copies one for one (same id and same content)
+  function missingCount(want, pool) {
+    var left = new Map(), n = 0;
+    pool.forEach(function (p) { var k = JSON.stringify(p); left.set(k, (left.get(k) || 0) + 1); });
+    want.forEach(function (p) { var k = JSON.stringify(p), c = left.get(k) || 0; if (c > 0) left.set(k, c - 1); else n++; });
+    return n;
+  }
+  function renderBackupStatus() {
+    var box = byId("log-backup-status");
+    if (!box) return;
+    box.textContent = "";
+    var bs = readBackupStatus(), cur;
+    try { cur = currentPairs(); } catch (e) { cur = undefined; }
+    if (bs.status === "blocked") { box.appendChild(mkP("This browser won't let the page read the record of your backups.")); return; }
+    if (bs.status === "unreadable") { box.appendChild(mkP("The record of your backups can't be read, so this page can't say whether your trips are in a checked backup. Your trips are not affected.")); return; }
+    if (!cur) { box.appendChild(mkP("The saved trips can't be read, so this page can't say whether they are in a backup.")); return; }
+    var caveat = cur.trashUnreadable || cur.copiesKept;
+    var d = bs.data, total = cur.length;
+    if (!total) {
+      box.appendChild(mkP(caveat ? "No trips this page can read are saved on this phone." : "No trips saved on this phone yet."));
+      if (cur.trashUnreadable) box.appendChild(mkP("The trash can't be read, so trips in it are not counted.", "meta"));
+      if (cur.copiesKept) box.appendChild(mkP("Unreadable text kept on this phone is not in any backup.", "meta"));
+      return;
+    }
+    var lines = [];
+    if (d.checked) {
+      var missing = missingCount(cur, d.checked.trips);
+      lines.push(missing ? plural(missing, "trip") + (missing === 1 ? " is" : " are") + " not in a checked backup."
+        : caveat ? "Every trip this page can read is in a checked backup." : "All " + plural(total, "trip") + " " + (total === 1 ? "is" : "are") + " in a checked backup.");
+      lines.push("Last checked backup: " + whenText(d.checked.at) + ".");
+    } else {
+      lines.push(plural(total, "trip") + (total === 1 ? " is" : " are") + " not in a checked backup. No backup has been checked yet.");
+    }
+    if (d.created) lines.push("Last backup file created: " + whenText(d.created.at) + ". Creating a file is not a check.");
+    lines.forEach(function (t) { box.appendChild(mkP(t)); });
+    if (cur.trashUnreadable) box.appendChild(mkP("The trash can't be read, so trips in it are not counted.", "meta"));
+    if (cur.copiesKept) box.appendChild(mkP("Unreadable text kept on this phone is not in any backup.", "meta"));
+  }
+  function whenText(iso) {
+    var m0 = typeof iso === "string" && /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+    var d = m0 ? new Date(+m0[1], +m0[2] - 1, +m0[3], 12) : new Date(iso);
+    if (isNaN(d.getTime())) return "unknown";
+    var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    var h = d.getHours(), m = d.getMinutes();
+    return months[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear() + ", " + ((h % 12) || 12) + ":" + (m < 10 ? "0" : "") + m + (h < 12 ? " AM" : " PM");
+  }
+  function noteCreated(name) {
+    var bs = readBackupStatus();
+    if (bs.status !== "ok" && bs.status !== "empty") return false;
+    var d = bs.data; d.v = 1; d.created = { at: new Date().toISOString(), name: name };
+    return writeBackupStatus(d);
+  }
+  // Read a picked file and say whether every current trip, log and trash, is in it. Saves no trips.
+  function testBackupText(text) {
+    if (typeof text !== "string" || text.length > MAX_CHARS) return { error: TOO_BIG };
+    if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+    var data;
+    try { data = JSON.parse(text); } catch (e) { return { error: "That file isn't a Night Bite backup (it isn't JSON)." }; }
+    var list = Array.isArray(data) ? data : (data && typeof data === "object" && Array.isArray(data.entries) ? data.entries : null);
+    if (!list || (data && data.app && data.app !== "the-night-bite")) return { error: "That file isn't a Night Bite backup." };
+    if (!Array.isArray(data) && data.version !== undefined) {
+      if (typeof data.version !== "number" || !isFinite(data.version) || data.version < 1) return { error: "That file isn't a Night Bite backup." };
+      if (data.version > FILE_VERSION) return { error: "That backup was made by a newer version of the Log. This backup can't be checked. Reload this page to get the latest version, then try again." };
+    }
+    var fileTrash = !Array.isArray(data) && Array.isArray(data.trash) ? data.trash : [];
+    if (list.length + fileTrash.length > MAX_TRIPS) return { error: "That backup has more trips than this page can open." };
+    var cur = currentPairs();
+    if (!cur) return { error: "The saved trips can't be read, so this file can't be tested against them." };
+    var pool = [];
+    list.concat(fileTrash).forEach(function (raw) {
+      var c = clean(raw);
+      if (c) pool.push(pairOf(c.entry));
+    });
+    var missing = missingCount(cur, pool);
+    return { total: cur.length, missing: missing, ok: missing === 0 && !cur.trashUnreadable && !cur.copiesKept, cur: cur,
+      trashUnreadable: !!cur.trashUnreadable, copiesKept: !!cur.copiesKept };
+  }
+  function testResultText(r) {
+    if (r.error) return r.error;
+    if (!r.total) return "There are no trips on this phone to check.";
+    if (r.missing && (r.trashUnreadable || r.copiesKept)) return plural(r.missing, "trip") + " on this phone " + (r.missing === 1 ? "is" : "are") + " not in that file. " +
+      (r.trashUnreadable ? "The trash can't be read" : "Unreadable text is kept on this phone") + ", so this backup can't be checked.";
+    if (!r.ok && !r.missing && (r.trashUnreadable || r.copiesKept)) return "Every trip this page can read is in that file, but " +
+      (r.trashUnreadable ? "the trash can't be read" : "unreadable text is kept on this phone") + ", so this backup can't be checked.";
+    if (r.ok) return "All " + plural(r.total, "trip") + " on this phone, trash included, " + (r.total === 1 ? "is" : "are") + " in that file. This backup is checked.";
+    return plural(r.missing, "trip") + " on this phone " + (r.missing === 1 ? "is" : "are") + " not in that file. This backup is not checked. Save a new backup.";
+  }
+
+  // persist(): ask the browser to try to keep this site's storage. Only after the first saved trip or a tap. The answer is
+  // shown as the browser gave it. It is not a backup, and whether a browser grants it is up to the browser.
+  var persistAsked = false;
+  function showPersist(text) { var el = byId("log-persist"); if (el) { el.textContent = text; el.hidden = false; } }
+  function askPersist() {
+    var s = navigator.storage;
+    persistAsked = true;
+    if (!s || typeof s.persist !== "function") { showPersist("This browser can't tell us whether it will keep your trips. Keep a backup file."); return; }
+    var done = function (granted) {
+      showPersist(granted
+        ? "The browser agreed to try to keep your trips on this phone. It can still clear them, so this is not a backup. Keep a backup file."
+        : "The browser did not agree to keep your trips on this phone. It may clear them. Keep a backup file.");
+    };
+    try { s.persist().then(done, function () { showPersist("This browser couldn't answer whether it will keep your trips. Keep a backup file."); }); }
+    catch (e) { showPersist("This browser couldn't answer whether it will keep your trips. Keep a backup file."); }
+  }
+  function askPersistOnce() { if (!persistAsked) askPersist(); }
+  var testShown = null;   // the saved texts when the last test result was shown
+  // hide the last test result once the trips or the trash changed, so it can't say "checked" about trips that changed
+  function staleTestResult() {
+    var out = byId("log-test-status");
+    if (!testShown || !out || out.hidden) return;
+    if (rawOf(STORAGE_KEY).raw !== testShown.list || rawOf(TRASH_KEY).raw !== testShown.trash) { out.hidden = true; out.textContent = ""; testShown = null; }
+  }
+  function initBackupStatus() {
+    var testBtn = byId("log-test-btn"), testInput = byId("log-test-input"), pBtn = byId("log-persist-btn");
+    if (testBtn && testInput) {
+      testBtn.addEventListener("click", function () { testInput.value = ""; testInput.click(); });
+      testInput.addEventListener("change", function () {
+        var f = testInput.files && testInput.files[0];
+        if (!f) return;
+        var out = byId("log-test-status");
+        var say = function (t) { if (out) { out.textContent = t; out.hidden = false; } };
+        if (f.size > MAX_CHARS * 4) { say(TOO_BIG); return; }
+        var r = new FileReader();
+        r.onload = function () {
+          testInput.value = "";
+          var res = testBackupText(String(r.result)), msg = testResultText(res);
+          if (!res.error && res.ok && res.total) {
+            var bs = readBackupStatus();
+            if (bs.status === "unreadable" || bs.status === "blocked") msg += " The record of your backups can't be read, so this result wasn't saved.";
+            else {
+              var cur = Array.prototype.slice.call(res.cur), d = bs.data; d.v = 1; d.checked = { at: new Date().toISOString(), trips: cur };
+              if (!writeBackupStatus(d)) msg += " The result couldn't be saved.";
+            }
+          }
+          say(msg);
+          testShown = { list: rawOf(STORAGE_KEY).raw, trash: rawOf(TRASH_KEY).raw };
+          renderBackupStatus();
+        };
+        r.onerror = function () { say("Couldn't read that file."); };
+        r.readAsText(f);
+      });
+    }
+    if (pBtn) pBtn.addEventListener("click", askPersist);
+    renderBackupStatus();
+  }
 
   // Boot
   // "This lake" and "All lakes" chips: one filter for the community list and your private trips
@@ -989,6 +1184,7 @@
     renderList();
     initForm();
     initBackup();
+    initBackupStatus();
   }
   document.addEventListener("nb-lang", function () { renderList(); });
 
@@ -996,8 +1192,9 @@
   // Another tab (or window) changed the log, the trash or the store-moved marker: redraw from the saved text, and close any
   // open question, dry run or undo, because each was tied to the text as it was. Nothing is written here.
   function onOtherTabChange(ev) {
-    if (ev.key !== null && ev.key !== STORAGE_KEY && ev.key !== TRASH_KEY && ev.key !== MOVED_KEY) return;
+    if (ev.key !== null && ev.key !== STORAGE_KEY && ev.key !== TRASH_KEY && ev.key !== MOVED_KEY && ev.key !== BACKUP_KEY) return;
     if (ev.key !== null && ev.oldValue === ev.newValue) return;
+    if (ev.key === BACKUP_KEY) { renderBackupStatus(); return; }   // only the backup record changed: no trip changed
     var closed = false;
     ["log-ask-clear", "log-ask-trash", "log-ask-new-log", "log-ask-new-trash"].forEach(function (id) { var b = byId(id); if (b && !b.hidden) { closeAsk(id); closed = true; } });
     askClearRaw = null; askTrashRaw = null; askFreshRaw = {};

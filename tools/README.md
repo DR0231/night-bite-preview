@@ -44,7 +44,7 @@ python3 tools/check-all.py --target local --all-lakes --group 3   # one group on
 * Start each run in the background and wait on it no more than about 5 minutes at a time. One lake group takes about 4 to 5 minutes.
 * `node tools/registry.cjs --changed [REF]` prints the changed lakes and files on their own.
 
-* Checks: check-meta, check-radius, check-docks (report only), check-hours, check-ramp-names, check-copy, check-lake-isolation, check-glance-bake, check-glance-bake-args, check-build-idempotent, check-precache-refs, check-glance, check-glance-fallback, check-live-readings, check-sw-deploys, check-bait, check-waters (the lake scope above), check-picker-flow, check-a11y-settings, check-log-io, check-log-store, check-log-import, check-log-trash, check-log-tabs, check-trip-queue, check-night-rules, check-i18n, check-manifest, check-i18n-browser and sweep.
+* Checks: check-meta, check-radius, check-docks (report only), check-hours, check-ramp-names, check-copy, check-lake-isolation, check-glance-bake, check-glance-bake-args, check-build-idempotent, check-precache-refs, check-glance, check-glance-fallback, check-live-readings, check-sw-deploys, check-bait, check-waters (the lake scope above), check-picker-flow, check-a11y-settings, check-log-io, check-log-store, check-log-import, check-log-trash, check-log-tabs, check-log-backup, check-trip-queue, check-night-rules, check-i18n, check-manifest, check-i18n-browser and sweep.
 * `--skip` leaves checks out.
 * A scoped run takes a few minutes. A full `--all-lakes` run takes over 30 minutes across 62 waters, which is why it is split into groups.
 * Known failures go in `tools/known-failures.json` as `{check, match, target?, why}`. Add an entry only for a failure you have looked at and accepted. Then remove it once the failure is fixed.
@@ -258,6 +258,15 @@ or across an update, and the kill switch leaves no `nb-` cache behind (SERVICE-W
 - With unreadable text: the note shows, the list and "No trips saved" line are hidden, Add a trip is refused and keeps the form, Clear my trips and Open a backup are refused, nothing is written, and "Save the unreadable text" downloads the exact bytes. "Start a new log" copies the bytes to a `nightbite-log-unreadable-` key first (and changes nothing if that copy fails), then a new trip saves and the copy downloads unchanged.
 - Storage full on add and on remove is reported and nothing changes. Blocked storage shows its own note. A good empty phone still saves a trip.
 - It was written first and fails against the old `js/log.js`; it passes on the guarded layer.
+
+## Log backup status (`check-log-backup.cjs`)
+
+- `node tools/check-log-backup.cjs <base> [outDir]` (in check-all, about 60 s, phone width).
+- "Save a backup" says "Backup file created", never "Saved": the page can't know the file reached the disk. It records `created` in `nightbite-log-backup-v1`, its own small key.
+- The status counts trips (log and trash, a trip in both counted once) not in a checked backup, not days. Only a passing "Test my backup" (pick a file; every current trip, trash included, is in it, copies counted one for one; saves no trips) records `checked`.
+- An unreadable status key is never written over and is reported; the trips are not affected.
+- persist(): not on page load. After the first saved trip, or a tap on "Ask the browser to keep my trips", it asks and shows the browser's answer plainly, saying it is not a backup. Whether a browser grants it is up to the browser (unverified here).
+- It was written first and fails on the step 4 code; it passes now.
 
 ## Log with several tabs (`check-log-tabs.cjs`)
 

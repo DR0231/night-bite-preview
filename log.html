@@ -190,6 +190,16 @@
           </div>
           <p class="meta log-io-status" id="log-io-status" role="status" aria-live="polite" hidden></p>
           <div class="form-actions" id="log-io-actions" hidden></div>
+          <div class="log-backup-state" id="log-backup-status"></div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="log-test-btn">Test my backup</button>
+            <input type="file" id="log-test-input" accept=".json,application/json" hidden>
+          </div>
+          <p class="meta log-io-status" id="log-test-status" role="status" aria-live="polite" hidden></p>
+          <p class="meta" id="log-persist" role="status" aria-live="polite" hidden></p>
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="log-persist-btn">Ask the browser to keep my trips</button>
+          </div>
           <div class="form-actions">
             <button type="button" class="btn btn-ghost btn-danger" id="clear-user-entries">Clear my trips</button>
           </div>
