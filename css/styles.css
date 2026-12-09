@@ -1120,6 +1120,10 @@ html[data-contrast="high"] .log-io-status { border-inline-start-color: currentCo
 .log-guard p { margin: 0.25rem 0 0.5rem; }
 .log-guard .form-actions { margin-top: 0.5rem; }
 #log-io-actions[hidden] { display: none; }
+.log-toast { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin: 0.75rem 0; padding: 0.5rem 0.75rem; border-inline-start: 3px solid var(--amber); color: var(--cream); }
+.log-toast[hidden], #log-trash[hidden] { display: none; }
+html[data-contrast="high"] .log-toast { border-inline-start-color: currentColor; }
+#log-trash-list .paper-card { margin: 0.5rem 0; }
 #log-io-actions { margin-top: 0.5rem; }
 html[data-contrast="high"] .log-guard { border-color: currentColor; }
 /* Share a trip (js/community-log.js): queue status line, other ways to send, and the honeypot kept off screen */

@@ -180,6 +180,15 @@ const INIT = ({ seed }) => { if (seed && !sessionStorage.getItem('nb-seeded')) {
     await v.ctx.close();
   });
 
+
+  await runCase('long trip', async () => {
+    const long = T('user-L', { notes: 'n'.repeat(600) });
+    const { ctx, p } = await open([long]);
+    const a = await imp(p, file([long]));
+    ok('a trip longer than the limits matches its own shortened copy: nothing added, no look-alike', a.r.added === 0 && a.r.dupes === 1 && a.saved.length === 1, a.r);
+    await ctx.close();
+  });
+
   await runCase('dialog', async () => {
     const { ctx, p } = await open([A()]);
     const f1 = path.join(OUT, 'b1.json');
@@ -209,7 +218,7 @@ const INIT = ({ seed }) => { if (seed && !sessionStorage.getItem('nb-seeded')) {
     ok('Undo this import is still there after the list redraws', await p.$('#log-io-actions button:has-text("Undo this import")') !== null);
     await p.click('#log-io-actions button:has-text("Undo this import")');
     const after = await saved(p);
-    ok('Undo removes only the imported trips; the old one and the new one stay', after.length === 2 && after.some(e => e.id === 'user-100') && after.some(e => e.date === '2026-11-05') && /Removed 2 trips/.test(await p.textContent('#log-io-status')), after.map(e => e.id));
+    ok('Undo moves only the imported trips to the trash; the old one and the new one stay', after.length === 2 && after.some(e => e.id === 'user-100') && after.some(e => e.date === '2026-11-05') && /2 trips are in the trash/.test(await p.textContent('#log-io-status')), after.map(e => e.id));
     const f2 = path.join(OUT, 'b2.json'); fs.writeFileSync(f2, file([T('user-9')], { version: 2 }));
     const keep = await rawText(p);
     await p.setInputFiles('#log-import', []); await p.setInputFiles('#log-import', f2);

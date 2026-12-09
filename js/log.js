@@ -9,10 +9,15 @@
  * on "Add" saves the new trips (never replaces; "Undo this import" takes them back). A trip is skipped only when a trip
  * here has the same id and the same content; look-alikes are kept, ids are kept, unknown waters and extra fields are
  * kept. No network. window.NightBiteLogIO is used by tools/check-log-io.cjs.
+ * Trash: Remove, Clear and "Undo this import" copy the trips to nightbite-log-trash-v1 first, read that back, and only
+ * then take them out of the list. If the trash can't be written nothing is removed. The trash stays until the user empties
+ * it. Restore writes the list first and clears the trash second. nightbite-log-v1 stays a plain list of trips.
  */
 (function () {
   var STORAGE_KEY = "nightbite-log-v1";
+  var TRASH_KEY = "nightbite-log-trash-v1";
   var COPY_PREFIX = "nightbite-log-unreadable-";
+  var TRASH_COPY_PREFIX = "nightbite-log-trash-unreadable-";
   // lakes (js/lakes.js): every entry carries a lake; entries saved before lakes existed are Hoover trips
   var LK = window.NightBiteLake, LAKES = window.NightBiteLakes;
   var LAKE = LK ? LK.id : "hoover";
@@ -28,9 +33,9 @@
   // Read the saved text and say what state it is in. Never returns an empty list for text it couldn't read.
   //   empty: nothing saved yet · ok: a list of trips · unreadable: text is there but isn't a list of trips ·
   //   blocked: the browser won't let this page read its storage
-  function readState() {
+  function readList(key) {
     var raw;
-    try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) { return { status: "blocked", entries: [], raw: null }; }
+    try { raw = localStorage.getItem(key); } catch (e) { return { status: "blocked", entries: [], raw: null }; }
     if (raw === null) return { status: "empty", entries: [], raw: null };
     var parsed, bad = { status: "unreadable", entries: [], raw: raw };
     try { parsed = JSON.parse(raw); } catch (e) { return bad; }
@@ -38,30 +43,39 @@
     for (var i = 0; i < parsed.length; i++) {
       if (!parsed[i] || typeof parsed[i] !== "object" || Array.isArray(parsed[i])) return bad;
     }
+    return { status: "ok", entries: parsed, raw: raw };
+  }
+  function readState() {
+    var st = readList(STORAGE_KEY);
+    if (st.status !== "ok") return st;
     // SAMPLE demos are never shown or kept; entries saved before lakes existed are Hoover trips (in memory only)
-    var entries = parsed.filter(function (e) { return !e.sample; }).map(function (e) {
+    st.entries = st.entries.filter(function (e) { return !e.sample; }).map(function (e) {
       if (!e.lake) e.lake = "hoover";
       return e;
     });
-    return { status: "ok", entries: entries, raw: raw };
+    return st;
   }
+  function readTrash() { return readList(TRASH_KEY); }
   function loadEntries() { return readState().entries; }
 
+  // Write a list, read it back, and put the old text back if anything went wrong. true when it stuck.
+  function writeList(key, list, prevRaw) {
+    try {
+      var text = JSON.stringify(list);
+      localStorage.setItem(key, text);
+      if (localStorage.getItem(key) !== text) throw new Error("readback");
+    } catch (e) {
+      if (prevRaw !== null) { try { localStorage.setItem(key, prevRaw); } catch (e2) { /* nothing more to do */ } }
+      return false;
+    }
+    return true;
+  }
   // The only place that writes the trips. Returns { ok: true } or { ok: false, reason: "unreadable" | "blocked" | "failed" }.
   // It re-reads first, so it never writes over text it couldn't read, and reads back after to be sure it stuck.
   function saveEntries(entries) {
     var st = readState();
     if (st.status === "unreadable" || st.status === "blocked") return { ok: false, reason: st.status };
-    var text;
-    try {
-      text = JSON.stringify(entries);
-      localStorage.setItem(STORAGE_KEY, text);
-      if (localStorage.getItem(STORAGE_KEY) !== text) throw new Error("readback");
-    } catch (e) {
-      if (st.raw !== null) { try { localStorage.setItem(STORAGE_KEY, st.raw); } catch (e2) { /* nothing more to do */ } }
-      return { ok: false, reason: "failed" };
-    }
-    return { ok: true };
+    return writeList(STORAGE_KEY, entries, st.raw) ? { ok: true } : { ok: false, reason: "failed" };
   }
 
   function entriesToShow(entries) {
@@ -70,8 +84,11 @@
 
   function byId(id) { return document.getElementById(id); }
   function failText(reason, what) {
-    var head = what === "remove" ? "That trip wasn't removed." : what === "clear" ? "Nothing was cleared." : "That trip wasn't saved.";
+    var head = what === "remove" ? "That trip wasn't removed." : what === "clear" ? "Nothing was cleared."
+      : what === "restore" ? "Nothing was brought back." : what === "empty" ? "The trash wasn't emptied." : "That trip wasn't saved.";
     var tail = reason === "unreadable" ? " The saved trips can't be read, so nothing can change until that's sorted out. See the note above."
+      : reason === "trash" ? " The trash can't be read, so nothing was changed. See the note under Trash."
+      : reason === "changed" ? " The trash changed after you were asked. Look at it again, then try again."
       : reason === "blocked" ? " This browser won't let the Log save anything."
       : " This browser said no, maybe because its storage is full.";
     return head + tail + (what === "add" ? " Your answers are still in the form." : "");
@@ -91,22 +108,30 @@
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
   }
-  function copyKeys() {
+  function copyKeys(prefix) {
     var out = [];
-    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(COPY_PREFIX) === 0) out.push(k); } } catch (e) { /* storage unavailable */ }
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(prefix) === 0) out.push(k); } } catch (e) { /* storage unavailable */ }
     return out.sort();
   }
   function mkBtn(label, ghost, fn) {
     var b = document.createElement("button"); b.type = "button"; b.className = "btn" + (ghost ? " btn-ghost" : ""); b.textContent = label;
     b.addEventListener("click", fn); return b;
   }
+  // a button that appears where a finger just was can't take the second tap of a double tap
+  function settle(btns) {
+    var list = btns && btns.length !== undefined ? Array.prototype.slice.call(btns) : [btns];
+    list.forEach(function (b) { b.disabled = true; });
+    setTimeout(function () { list.forEach(function (b) { b.disabled = false; }); }, 500);
+    return btns;
+  }
   function mkP(text, cls) { var p = document.createElement("p"); if (cls) p.className = cls; p.textContent = text; return p; }
-  // Start a new log: copy the old text to its own key, read it back, and only then reset the log. Never without the copy.
-  function startNewLog() {
-    var st = readState();
+  // Start a new list: copy the old text to its own key, read it back, and only then reset the list. Never without the copy.
+  function startFresh(o) {
+    var st = o.read();
     if (st.status !== "unreadable") return;
-    if (!window.confirm("Start a new log? The old text stays on this phone and you can still save it to a file.")) return;
-    var key = COPY_PREFIX + new Date().toISOString().replace(/[:.]/g, "-");
+    if (!window.confirm(o.confirm)) return;
+    if (o.read().raw !== st.raw) { showSaveStatus("The saved text changed while you were deciding, so nothing was done. Look at it again."); renderList(); return; }
+    var key = o.prefix + new Date().toISOString().replace(/[:.]/g, "-");
     try {
       localStorage.setItem(key, st.raw);
       if (localStorage.getItem(key) !== st.raw) throw new Error("readback");
@@ -115,15 +140,23 @@
       showSaveStatus("The old text couldn't be copied, so nothing was changed. Save it to a file first.");
       return;
     }
-    try { localStorage.setItem(STORAGE_KEY, "[]"); } catch (e) { showSaveStatus("Nothing was changed. This browser said no."); return; }
-    showSaveStatus("Started a new log. The old text is kept on this phone.");
+    try { localStorage.setItem(o.key, "[]"); } catch (e) { showSaveStatus("Nothing was changed. This browser said no."); return; }
+    showSaveStatus(o.done);
     renderList();
+  }
+  function startNewLog() {
+    startFresh({ read: readState, key: STORAGE_KEY, prefix: COPY_PREFIX, done: "Started a new log. The old text is kept on this phone.",
+      confirm: "Start a new log? The old text stays on this phone and you can still save it to a file." });
+  }
+  function startNewTrash() {
+    startFresh({ read: readTrash, key: TRASH_KEY, prefix: TRASH_COPY_PREFIX, done: "Started a new trash. The old text is kept on this phone.",
+      confirm: "Start a new trash? The old text stays on this phone and you can still save it to a file." });
   }
   // the note at the top of Your trips: only shown when something is wrong, or an unreadable copy is being kept
   function renderGuard(st) {
     var box = byId("log-guard");
     if (!box) return;
-    var copies = copyKeys();
+    var copies = copyKeys(COPY_PREFIX);
     box.textContent = "";
     if (st.status !== "unreadable" && st.status !== "blocked" && !copies.length) { box.hidden = true; return; }
     if (st.status === "unreadable") {
@@ -148,6 +181,172 @@
       box.appendChild(row2);
     }
     box.hidden = false;
+  }
+
+
+  /* ---------- ids, trash and undo ---------- */
+  function randomTail() {
+    try { var a = new Uint32Array(1); window.crypto.getRandomValues(a); return a[0].toString(36); }
+    catch (e) { return Math.floor(Math.random() * 4294967296).toString(36); }
+  }
+  // user-<time>-<random>: two trips saved in the same millisecond still get different ids
+  function newId(taken) {
+    var id;
+    do { id = "user-" + Date.now() + "-" + randomTail(); } while (taken && taken.has(id));
+    return id;
+  }
+  function idSet(list) { var set = new Set(); list.forEach(function (e) { set.add(e.id); }); return set; }
+  function trashKeyOf(t) { return JSON.stringify([t.id, t.trashedAt]); }
+  function stripTrash(t) { var e = {}; Object.keys(t).forEach(function (k) { if (k !== "trashedAt") e[k] = t[k]; }); return e; }
+  function putBack(key, st) {
+    try { if (st.raw !== null) localStorage.setItem(key, st.raw); else localStorage.removeItem(key); } catch (e) { /* nothing more to do */ }
+  }
+
+  // Move trips (by id) to the trash. The trash copy is written and read back first; only then do the trips leave the
+  // list. If either write fails the trash goes back as it was and the trips stay. { ok, moved } or { ok: false, reason }.
+  function moveToTrash(ids) {
+    var st = readState();
+    if (st.status === "unreadable" || st.status === "blocked") return { ok: false, reason: st.status };
+    var tr = readTrash();
+    if (tr.status === "unreadable") return { ok: false, reason: "trash" };
+    if (tr.status === "blocked") return { ok: false, reason: "blocked" };
+    var want = new Set(ids.map(String)), moved = [], keep = [], at = new Date().toISOString();
+    st.entries.forEach(function (e) {
+      if (want.has(String(e.id))) { var t = {}; Object.keys(e).forEach(function (k) { t[k] = e[k]; }); t.trashedAt = at; moved.push(t); } else keep.push(e);
+    });
+    if (!moved.length) return { ok: true, moved: [] };
+    if (!writeList(TRASH_KEY, tr.entries.concat(moved), tr.raw)) return { ok: false, reason: "failed" };
+    if (!saveEntries(keep).ok) { putBack(TRASH_KEY, tr); return { ok: false, reason: "failed" }; }
+    return { ok: true, moved: moved };
+  }
+  // Bring trips back (keys from trashKeyOf, or null for all). The list is written first, the trash second, so a failure
+  // between them leaves a trip in both places and never in neither.
+  function restoreFromTrash(keys) {
+    var st = readState();
+    if (st.status === "unreadable" || st.status === "blocked") return { ok: false, reason: st.status };
+    var tr = readTrash();
+    if (tr.status === "unreadable") return { ok: false, reason: "trash" };
+    if (tr.status === "blocked") return { ok: false, reason: "blocked" };
+    var pick = [], rest = [], want = keys ? new Set(keys) : null;
+    tr.entries.forEach(function (t) { (!want || want.has(trashKeyOf(t)) ? pick : rest).push(t); });
+    if (!pick.length) return { ok: true, restored: 0, gone: true };
+    var have = st.entries, keyOf = have.map(contentKey), used = [], taken = idSet(have), back = [], already = 0;
+    pick.forEach(function (t) {
+      var e = stripTrash(t), k = contentKey(e), hit = false;
+      for (var i = 0; i < have.length && !hit; i++) if (!used[i] && have[i].id === e.id && keyOf[i] === k) { used[i] = true; hit = true; }
+      if (hit) { already++; return; }   // it is already in the list, so the trash copy is just a leftover
+      if (taken.has(e.id)) { var alt = altId(e.id, k), q = 2, id = alt; while (taken.has(id)) id = alt + "-" + q++; e.id = id; }
+      taken.add(e.id); back.push(e);
+    });
+    if (back.length && !saveEntries(have.concat(back)).ok) return { ok: false, reason: "failed" };
+    if (!writeList(TRASH_KEY, rest, tr.raw)) return { ok: true, restored: back.length, stuck: pick.length };
+    return { ok: true, restored: back.length, already: already };
+  }
+  function emptyTrash(expectRaw) {
+    var tr = readTrash();
+    if (tr.status === "unreadable") return { ok: false, reason: "trash" };
+    if (tr.status === "blocked") return { ok: false, reason: "blocked" };
+    if (!tr.entries.length) return { ok: true, removed: 0 };
+    if (expectRaw !== undefined && tr.raw !== expectRaw) return { ok: false, reason: "changed" };   // not what the user was shown
+    if (!writeList(TRASH_KEY, [], tr.raw)) return { ok: false, reason: "failed" };
+    return { ok: true, removed: tr.entries.length };
+  }
+
+  // the undo toast and the confirm panels live outside #log-list, so a redraw of the list can't remove them
+  var toastTimer = null;
+  function hideToast() { var t = byId("log-toast"); if (t) t.hidden = true; clearTimeout(toastTimer); }
+  function showToast(text, undoFn) {
+    var t = byId("log-toast"), tx = byId("log-toast-text"), u = byId("log-toast-undo");
+    if (!t || !tx || !u) return;
+    tx.textContent = text; u.hidden = !undoFn;
+    u.onclick = undoFn ? function () { hideToast(); undoFn(); } : null;
+    t.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.hidden = true; }, 20000);
+  }
+  function askIn(id, text, buttons) {
+    var box = byId(id);
+    if (!box) return;
+    box.textContent = "";
+    box.appendChild(mkP(text));
+    var row = document.createElement("div"); row.className = "form-actions";
+    buttons.forEach(function (b) { row.appendChild(mkBtn(b[0], b[1], b[2])); });
+    box.appendChild(row); box.hidden = false;
+  }
+  function closeAsk(id) { var box = byId(id); if (box) { box.hidden = true; box.textContent = ""; } }
+
+  function undoMove(keys) {
+    var r = restoreFromTrash(keys);
+    renderList();
+    if (!r.ok) { showSaveStatus(failText(r.reason, "restore")); return; }
+    showSaveStatus("");
+    showToast(r.stuck ? "Brought them back, but couldn't clear the trash. They're safe in both places."
+      : r.gone ? "Those trips aren't in the trash any more."
+      : r.restored ? "Brought back " + plural(r.restored, "trip") + "." : "Those trips were already back.");
+  }
+  function removedToast(res, text) {
+    var keys = res.moved.map(trashKeyOf);
+    showToast(text, function () { undoMove(keys); });
+  }
+
+  var askTrashRaw = null;   // the trash text the "Empty the trash?" question was asked about
+  function renderTrash() {
+    var box = byId("log-trash");
+    if (!box) return;
+    var tr = readTrash(), sum = byId("log-trash-sum"), list = byId("log-trash-list"), acts = byId("log-trash-actions"), note = byId("log-trash-note");
+    list.textContent = ""; acts.textContent = ""; note.hidden = true; note.textContent = "";
+    if (askTrashRaw !== null && askTrashRaw !== tr.raw) { closeAsk("log-ask-trash"); askTrashRaw = null; }   // the question is out of date
+    var copies = copyKeys(TRASH_COPY_PREFIX);
+    function copyBtn() {
+      var last = copies[copies.length - 1];
+      acts.appendChild(mkBtn("Save the unreadable trash copy", true, function () {
+        var t = null; try { t = localStorage.getItem(last); } catch (e) { /* storage unavailable */ }
+        if (t !== null) saveTextFile(t, "night-bite-trash-unreadable-" + today() + ".txt");
+      }));
+    }
+    if (tr.status === "blocked" || ((tr.status === "empty" || (tr.status === "ok" && !tr.entries.length)) && !copies.length)) { box.hidden = true; closeAsk("log-ask-trash"); return; }
+    box.hidden = false;
+    if (tr.status !== "unreadable" && !tr.entries.length) {   // empty, but an unreadable copy from an earlier problem is still kept
+      sum.textContent = "Trash (0)";
+      note.textContent = "An unreadable copy of an old trash is kept on this phone.";
+      note.hidden = false; copyBtn(); closeAsk("log-ask-trash");
+      return;
+    }
+    if (tr.status === "unreadable") {
+      sum.textContent = "Trash (can't be read)";
+      note.textContent = "Something changed the text saved for the trash. Nothing was erased, and nothing will be saved over it. Save the text to a file first, then you can start a new trash. Until then no trip can be removed.";
+      note.hidden = false;
+      acts.appendChild(mkBtn("Save the unreadable text", false, function () { saveTextFile(tr.raw, "night-bite-trash-unreadable-" + today() + ".txt"); }));
+      acts.appendChild(mkBtn("Start a new trash", true, startNewTrash));
+      if (copies.length) copyBtn();
+      return;
+    }
+    sum.textContent = "Trash (" + tr.entries.length + ")";
+    tr.entries.slice().sort(function (a, b) { return String(b.trashedAt || "").localeCompare(String(a.trashedAt || "")); }).forEach(function (t) {
+      var card = document.createElement("article"); card.className = "paper-card";
+      var h = document.createElement("h3"); h.textContent = t.species || "Unknown"; card.appendChild(h);
+      card.appendChild(mkP([dateLabel(t.date), lakeShort(t.lake), spotName(t) || "Not listed"].join(" · "), "meta"));
+      var row = document.createElement("div"); row.className = "trip-actions";
+      var b = mkBtn("Restore", true, function () { var r0 = [trashKeyOf(t)]; undoMove(r0); });
+      b.setAttribute("aria-label", "Restore " + (t.species || "trip") + ", " + dateLabel(t.date));
+      row.appendChild(b); card.appendChild(row); list.appendChild(card);
+    });
+    if (copies.length) { note.textContent = "An unreadable copy of an old trash is kept on this phone."; note.hidden = false; }
+    acts.appendChild(mkBtn("Restore all", false, function () { undoMove(null); }));
+    acts.appendChild(mkBtn("Empty the trash", true, function () {
+      askTrashRaw = tr.raw;
+      askIn("log-ask-trash", "Empty the trash? " + plural(tr.entries.length, "trip") + " will be gone for good. Save a backup first if you might want them.", [
+        ["Save a backup first", true, function () { doExport(showSaveStatus); }],
+        ["Empty the trash", false, function () {
+          var r = emptyTrash(tr.raw);
+          closeAsk("log-ask-trash");
+          renderList();
+          if (!r.ok) { showSaveStatus(failText(r.reason, "empty")); return; }
+          showSaveStatus(""); showToast("The trash is empty.");
+        }],
+        ["Cancel", true, function () { closeAsk("log-ask-trash"); }]
+      ]);
+    }));
+    if (copies.length) copyBtn();
   }
 
   function formatDate(iso) {
@@ -176,6 +375,7 @@
     if (!list) return;
     var st = readState();
     renderGuard(st);
+    renderTrash();
     var entries = entriesToShow(st.entries);
     // Sort by date descending
     entries.sort(function (a, b) {
@@ -247,26 +447,41 @@
   }
 
   function deleteUserEntry(id) {
-    // Only remove non-sample entries matching id
-    var entries = loadEntries().filter(function (e) {
-      if (e.id === id && !e.sample) return false;
-      return true;
-    });
-    var res = saveEntries(entries);
-    showSaveStatus(res.ok ? "" : failText(res.reason, "remove"));
+    var res = moveToTrash([id]);
+    if (!res.ok) { showSaveStatus(failText(res.reason, "remove")); renderList(); return; }
+    showSaveStatus("");
     renderList();
+    settle(document.querySelectorAll("#log-list [data-delete]"));   // the next card slides under the finger
+    if (res.moved.length) removedToast(res, "Trip removed. It's in the trash.");
   }
 
+  // Clear covers every water, not only the one shown. Everything goes to the trash first.
   function clearUserEntries() {
-    var res = saveEntries([]);
-    showSaveStatus(res.ok ? "" : failText(res.reason, "clear"));
+    var st = readState();
+    var res = (st.status === "unreadable" || st.status === "blocked") ? { ok: false, reason: st.status } : moveToTrash(st.entries.map(function (e) { return String(e.id); }));
+    if (!res.ok) { showSaveStatus(failText(res.reason, "clear")); renderList(); return; }
+    showSaveStatus("");
     renderList();
+    if (res.moved.length) removedToast(res, plural(res.moved.length, "trip") + " moved to the trash.");
+  }
+  function askClear() {
+    var st = readState();
+    if (st.status === "unreadable" || st.status === "blocked") { showSaveStatus(failText(st.status, "clear")); return; }
+    var n = st.entries.length;
+    if (!n) { showSaveStatus("There are no trips to clear."); return; }
+    showSaveStatus("");
+    askIn("log-ask-clear", "Clear every trip? This covers every water, not just the one shown. All " + plural(n, "trip") + " go to the trash, and you can bring them back from there.", [
+      ["Save a backup first", true, function () { doExport(showSaveStatus); }],
+      ["Move them to the trash", false, function () { closeAsk("log-ask-clear"); clearUserEntries(); }],
+      ["Cancel", true, function () { closeAsk("log-ask-clear"); }]
+    ]);
   }
 
   function addEntry(data) {
-    var entries = loadEntries();
+    var entries = loadEntries(), taken = idSet(entries), tr = readTrash();
+    if (tr.status === "ok") tr.entries.forEach(function (t) { taken.add(t.id); });
     entries.push({
-      id: "user-" + Date.now(),
+      id: newId(taken),
       sample: false,
       lake: LAKE,
       date: data.date,
@@ -302,22 +517,18 @@
       // Set default date to today after reset
       var dateInput = form.querySelector('[name="date"]');
       if (dateInput) {
-        dateInput.value = new Date().toISOString().slice(0, 10);
+        dateInput.value = today();
       }
     });
 
     var clearBtn = document.getElementById("clear-user-entries");
     if (clearBtn) {
-      clearBtn.addEventListener("click", function () {
-        if (window.confirm("Remove all the trips saved on this phone?")) {
-          clearUserEntries();
-        }
-      });
+      clearBtn.addEventListener("click", askClear);
     }
 
     var dateInput = form.querySelector('[name="date"]');
     if (dateInput && !dateInput.value) {
-      dateInput.value = new Date().toISOString().slice(0, 10);
+      dateInput.value = today();
     }
   }
 
@@ -336,8 +547,12 @@
     var d = new Date();
     return "night-bite-log-" + today() + "-" + z2(d.getHours()) + z2(d.getMinutes()) + z2(d.getSeconds()) + ".json";
   }
+  // the trash goes in the file as its own list (version stays 1: older readers just don't look at it)
   function exportData() {
-    return { app: "the-night-bite", kind: "trip-log", version: FILE_VERSION, exported: new Date().toISOString(), entries: loadEntries() };
+    var d = { app: "the-night-bite", kind: "trip-log", version: FILE_VERSION, exported: new Date().toISOString(), entries: loadEntries() };
+    var tr = readTrash();
+    if (tr.status === "ok" && tr.entries.length) d.trash = tr.entries;
+    return d;
   }
   function exportText() { return JSON.stringify(exportData(), null, 2); }
 
@@ -347,8 +562,10 @@
   // character in the text can run two fields together. The id and any extra fields are not part of it.
   function contentKey(e) {
     var lake = e.lake || "hoover";
-    var spot = LAKES && LAKES.spotName ? LAKES.spotName(lake, e.location) : e.location;
-    return JSON.stringify([lake, e.date, norm(spot), norm(e.species), norm(e.bait), norm(e.disposition), norm(e.notes)]);
+    var cut = function (v, f) { return typeof v === "string" ? v.slice(0, LIMITS[f]) : v; };   // a long trip matches its own shortened copy
+    var loc = cut(e.location, "location");
+    var spot = LAKES && LAKES.spotName ? LAKES.spotName(lake, loc) : loc;
+    return JSON.stringify([lake, e.date, norm(spot), norm(cut(e.species, "species")), norm(cut(e.bait, "bait")), norm(cut(e.disposition, "disposition")), norm(cut(e.notes, "notes"))]);
   }
   // 53-bit text hash, so a trip with no id gets the same id every time the same file is opened
   function hash(str) {
@@ -358,7 +575,7 @@
     h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
     return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
   }
-  function altId(id, k) { return id.slice(0, 80) + "-r" + hash(k); }
+  function altId(id, k) { return String(id).slice(0, 80) + "-r" + hash(k); }
   function knownLake(id) { return !!(LAKES && own(LAKES.all, id)); }
 
   // one entry from a file -> { entry, trimmed } with every field kept, or null when it isn't a trip
@@ -386,6 +603,8 @@
   // A file trip is skipped only when a trip here has the same id AND the same content (each trip here matches at most one
   // file trip, so copies in a file are kept). Look-alikes with another id are kept. A trip whose id belongs to a different
   // trip gets a new id made from its own content, so the same file opened again adds nothing.
+  // The file's trash list is handled the same way. A trip in the file's list that is in this phone's trash comes back out of
+  // the trash; a trip in the file's trash that is already in the list or the trash is skipped. So no trip lands in both.
   function plan(text) {
     if (typeof text !== "string" || text.length > MAX_CHARS) return { error: TOO_BIG };
     if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
@@ -397,41 +616,86 @@
       if (typeof data.version !== "number" || !isFinite(data.version) || data.version < 1) return { error: "That file isn't a Night Bite backup." };
       if (data.version > FILE_VERSION) return { error: "That backup was made by a newer version of the Log. Nothing was added. Reload this page to get the latest version, then try again." };
     }
-    if (list.length > MAX_TRIPS) return { error: "That backup has more trips than this page can open." };
+    var fileTrash = !Array.isArray(data) && Array.isArray(data.trash) ? data.trash : [];
+    if (list.length + fileTrash.length > MAX_TRIPS) return { error: "That backup has more trips than this page can open." };
     var st = readState();
     if (st.status === "unreadable") return { error: "The saved trips can't be read, so nothing was added. See the note at the top of Your trips." };
     if (st.status === "blocked") return { error: "This browser won't let the Log save anything, so nothing was added." };
+    var tr = readTrash();
+    if (tr.status === "unreadable") return { error: "The trash can't be read, so nothing was added. See the note under Trash." };
+    if (tr.status === "blocked") return { error: "This browser won't let the Log save anything, so nothing was added." };
 
-    var have = st.entries, keyOf = have.map(contentKey), used = [], byIdx = new Map(), taken = new Set(), seen = new Set(keyOf), noId = new Map();
+    var have = st.entries, trash = tr.entries.map(function (t) { return stripTrash(t); });
+    var keyOf = have.map(contentKey), used = [], byIdx = new Map(), taken = new Set(), seen = new Set(keyOf), noId = new Map();
+    var tKeyOf = trash.map(contentKey), tUsed = [], tByIdx = new Map(), activeIds = idSet(have);
     have.forEach(function (e, i) { taken.add(e.id); if (!byIdx.has(e.id)) byIdx.set(e.id, []); byIdx.get(e.id).push(i); });
-    function claim(id, k) {
-      var c = byIdx.get(id) || [];
-      for (var j = 0; j < c.length; j++) if (!used[c[j]] && keyOf[c[j]] === k) { used[c[j]] = true; return true; }
-      return false;
+    trash.forEach(function (e, i) { taken.add(e.id); if (!tByIdx.has(e.id)) tByIdx.set(e.id, []); tByIdx.get(e.id).push(i); });
+    // find an unused trip with this id (or the ids a repeat of it was given: alt, alt-2, ...) and this content
+    function claimIn(idx, keys, usedFlags, id, k) {
+      var c = idx.get(id) || [];
+      for (var j = 0; j < c.length; j++) if (!usedFlags[c[j]] && keys[c[j]] === k) { usedFlags[c[j]] = true; return c[j]; }
+      return -1;
     }
-    var r = { added: 0, dupes: 0, skipped: 0, lookalikes: 0, trimmed: 0, newIds: 0, unknownLakes: 0, elsewhere: 0, total: list.length, entries: [], ids: [] };
-    list.forEach(function (raw) {
+    function claim(idx, keys, usedFlags, e, k) {
+      var alt = altId(e.id, k), at = claimIn(idx, keys, usedFlags, e.id, k);
+      if (at < 0) at = claimIn(idx, keys, usedFlags, alt, k);
+      for (var q = 2; at < 0 && idx.has(alt + "-" + q); q++) at = claimIn(idx, keys, usedFlags, alt + "-" + q, k);
+      return at;
+    }
+    var r = { added: 0, dupes: 0, skipped: 0, lookalikes: 0, trimmed: 0, newIds: 0, unknownLakes: 0, elsewhere: 0, restored: 0, trashAdded: 0,
+      total: list.length + fileTrash.length, entries: [], ids: [], trashEntries: [], restoreKeys: [] };
+    function prepare(raw, noId) {
       var c = clean(raw);
-      if (!c) { if (!(raw && raw.sample)) r.skipped++; return; }
+      if (!c) { if (!(raw && raw.sample)) r.skipped++; return null; }
       var e = c.entry, k = contentKey(e);
       if (!e.id) { var n = noId.get(k) || 0; noId.set(k, n + 1); e.id = "user-import-" + hash(k) + (n ? "-" + (n + 1) : ""); }
-      var alt = altId(e.id, k);
-      // the trip may be here under its own id or under the ids a repeat of it was given (alt, alt-2, ...)
-      var found = claim(e.id, k) || claim(alt, k);
-      for (var q = 2; !found && byIdx.has(alt + "-" + q); q++) found = claim(alt + "-" + q, k);
-      if (found) { r.dupes++; return; }
-      if (taken.has(e.id)) {
-        var id = alt, m = 2;
-        while (taken.has(id)) id = alt + "-" + m++;
-        e.id = id; r.newIds++;
+      return { e: e, k: k, trimmed: c.trimmed };
+    }
+    function freshId(e, k) {
+      if (!taken.has(e.id)) return;
+      var alt = altId(e.id, k), id = alt, m = 2;
+      while (taken.has(id)) id = alt + "-" + m++;
+      e.id = id; r.newIds++;
+    }
+    var inList = new Set();   // id + content of every trip in the file's list, as the file has it
+    list.forEach(function (raw) {
+      var c = prepare(raw, noId);
+      if (!c) return;
+      var e = c.e, k = c.k;
+      inList.add(e.id + "\u0000" + k);
+      if (claim(byIdx, keyOf, used, e, k) >= 0) { r.dupes++; return; }
+      var ti = claim(tByIdx, tKeyOf, tUsed, e, k);
+      if (ti >= 0) {
+        // this trip is in the trash here: bring it back out instead of adding a second copy
+        var t = tr.entries[ti], back = stripTrash(t);
+        if (activeIds.has(back.id)) { var alt = altId(back.id, k), id = alt, m = 2; while (taken.has(id) || activeIds.has(id)) id = alt + "-" + m++; back.id = id; }
+        activeIds.add(back.id); taken.add(back.id);
+        r.restoreKeys.push(trashKeyOf(t)); r.restored++;
+        r.entries.push(back); r.ids.push({ id: back.id, key: k }); r.added++;
+        return;
       }
+      freshId(e, k);
       if (seen.has(k)) r.lookalikes++;
       if (c.trimmed) r.trimmed++;
       if (!knownLake(e.lake)) r.unknownLakes++; else if (e.lake !== LAKE) r.elsewhere++;
-      seen.add(k); taken.add(e.id);
+      seen.add(k); taken.add(e.id); activeIds.add(e.id);
       r.entries.push(e); r.ids.push({ id: e.id, key: k }); r.added++;
     });
+    var stamp = typeof data.exported === "string" ? data.exported : new Date().toISOString();
+    var noIdTrash = new Map();   // its own counter, so a no-id trip in both lists gets the same id in each and is seen as one
+    fileTrash.forEach(function (raw) {
+      var c = prepare(raw, noIdTrash);
+      if (!c) return;
+      var e = c.e, k = c.k;
+      if (inList.has(e.id + "\u0000" + k)) { r.dupes++; return; }   // the file lists it in both places: the list wins
+      if (claim(byIdx, keyOf, used, e, k) >= 0 || claim(tByIdx, tKeyOf, tUsed, e, k) >= 0) { r.dupes++; return; }
+      freshId(e, k);
+      if (typeof e.trashedAt !== "string") e.trashedAt = stamp;
+      taken.add(e.id);
+      r.trashEntries.push(e); r.trashAdded++;
+    });
     r.have = have;
+    r.changes = r.added + r.trashAdded;
     return r;
   }
   function previewImport(text) {
@@ -441,27 +705,37 @@
     return r;
   }
   // text of a backup file -> { added, dupes, ... } or { error }; merges, never replaces. Saves only when something is new.
+  // Order: the file's trash is added to the trash first (additions only), then the list is written, then trips that came
+  // back out of the trash are cleared from it. A failure in between leaves a trip in two places, never in none.
   function importText(text) {
     var r = plan(text);
     if (r.error) return r;
-    if (r.added && !saveEntries(r.have.concat(r.entries)).ok) return { error: "This browser wouldn't save the trips (storage is full or blocked)." };
+    var have = r.have;
     delete r.have;
-    if (r.added) renderList();
+    if (!r.changes) return r;
+    var tr = readTrash(), restore = new Set(r.restoreKeys);
+    var fail = { error: "This browser wouldn't save the trips (storage is full or blocked)." };
+    if (r.trashEntries.length && !writeList(TRASH_KEY, tr.entries.concat(r.trashEntries), tr.raw)) return fail;
+    if (r.entries.length && !saveEntries(have.concat(r.entries)).ok) { if (r.trashEntries.length) putBack(TRASH_KEY, tr); return fail; }
+    if (restore.size) {
+      var cur = readTrash();
+      if (cur.status !== "ok" || !writeList(TRASH_KEY, cur.entries.filter(function (t) { return !restore.has(trashKeyOf(t)); }), cur.raw)) r.trashStuck = restore.size;
+    }
+    renderList();
     return r;
   }
-  // take back what one import added: only those trips, only while they are still as they were added
+  // take back what one import added: those trips go to the trash, only while they are still as they were added
   function undoImport(ids) {
     var st = readState();
     if (st.status === "unreadable") return { error: "The saved trips can't be read, so nothing was changed." };
     if (st.status === "blocked") return { error: "This browser won't let the Log save anything, so nothing was changed." };
-    var want = new Map(ids.map(function (a) { return [a.id, a.key]; })), removed = 0;
-    var keep = st.entries.filter(function (e) {
-      if (want.has(e.id) && want.get(e.id) === contentKey(e)) { removed++; return false; }
-      return true;
-    });
-    if (removed && !saveEntries(keep).ok) return { error: "This browser wouldn't save that change, so the import is still here." };
+    var want = new Map(ids.map(function (a) { return [a.id, a.key]; })), mine = [];
+    st.entries.forEach(function (e) { if (want.has(e.id) && want.get(e.id) === contentKey(e)) mine.push(e.id); });
+    if (!mine.length) return { removed: 0 };
+    var res = moveToTrash(mine);
+    if (!res.ok) return { error: res.reason === "trash" ? "The trash can't be read, so the import is still here." : "This browser wouldn't save that change, so the import is still here." };
     renderList();
-    return { removed: removed };
+    return { removed: res.moved.length };
   }
 
   function plural(n, one) { return n + " " + one + (n === 1 ? "" : "s"); }
@@ -471,21 +745,39 @@
     if (r.trimmed) p.push(r.trimmed === 1 ? "1 had text that was too long, so it was shortened." : r.trimmed + " had text that was too long, so it was shortened.");
     if (r.unknownLakes) p.push(r.unknownLakes === 1 ? "1 is from a water this page doesn't list. It's kept." : r.unknownLakes + " are from waters this page doesn't list. They're kept.");
     if (r.elsewhere && !showAll()) p.push(r.elsewhere === 1 ? "1 is for another water. All lakes shows it." : r.elsewhere + " are for other waters. All lakes shows them.");
+    if (r.restored) p.push(r.restored === 1 ? "1 was in your trash, so it's back in the log." : r.restored + " were in your trash, so they're back in the log.");
+    if (r.trashAdded) p.push(r.trashAdded === 1 ? "1 trip from the file's trash went into your trash." : r.trashAdded + " trips from the file's trash went into your trash.");
+    if (r.trashStuck) p.push("Couldn't clear " + (r.trashStuck === 1 ? "one trip" : r.trashStuck + " trips") + " from the trash. They're safe in both places.");
     if (r.skipped) p.push("Skipped " + r.skipped + " that didn't look like a trip.");
     return p;
   }
   function dupeLine(r) { return plural(r.dupes, "trip") + " " + (r.dupes === 1 ? "was" : "were") + " already here."; }
   function summary(r) {
     if (r.error) return r.error;
-    var parts = [r.added ? "Added " + plural(r.added, "trip") + "." : "No new trips in that file."];
+    var parts = [r.added ? "Added " + plural(r.added, "trip") + "." : r.trashAdded ? "No new trips for the log." : "No new trips in that file."];
     if (r.dupes) parts.push(dupeLine(r));
     return parts.concat(notes(r)).join(" ");
   }
   // the dry run: what opening the file would do, before anything is written
   function previewText(r) {
-    var parts = ["This file has " + plural(r.added, "new trip") + "."];
+    var parts = ["This file has " + plural(r.added, "new trip") + (r.trashAdded ? " and " + plural(r.trashAdded, "trashed trip") : "") + "."];
     if (r.dupes) parts.push(r.dupes + " already here.");
     return parts.concat(notes(r), ["Nothing is saved until you tap Add."]).join(" ");
+  }
+  // Save a backup file: the trips and the trash. Works when only the trash has trips.
+  function doExport(say) {
+    var st = readState(), tr = readTrash(), n = st.entries.length, nt = tr.status === "ok" ? tr.entries.length : 0;
+    if (st.status === "unreadable") { say("The saved trips can't be read. Use Save the unreadable text in the note at the top of Your trips."); return; }
+    if (st.status === "blocked") { say("This browser won't let the Log read what's saved, so there's nothing to back up from here."); return; }
+    if (!n && !nt) { say("No trips saved on this phone yet, so there's nothing to back up."); return; }
+    var text = exportText(), name = fileName();
+    if (n + nt > MAX_TRIPS || text.length > MAX_CHARS) { say("This log is too big for one backup file that this page can open again."); return; }
+    var url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+    var a = document.createElement("a"); a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    say("Saved " + (n && nt ? plural(n, "trip") + " and " + nt + " in the trash" : n ? plural(n, "trip") : plural(nt, "trip") + " from the trash") + " to " + name + "." +
+      (tr.status === "unreadable" ? " The trash can't be read, so it isn't in the file." : ""));
   }
   function initBackup() {
     var out = document.getElementById("log-export"), btn = document.getElementById("log-import-btn"),
@@ -495,45 +787,33 @@
     function buttons(list) {
       if (!acts) return;
       acts.replaceChildren();
-      list.forEach(function (b) { acts.appendChild(mkBtn(b[0], b[1], b[2])); });
+      list.forEach(function (b) { acts.appendChild(settle(mkBtn(b[0], b[1], b[2]))); });
       acts.hidden = !list.length;
     }
     function offerUndo(r) {
       buttons([["Undo this import", true, function () {
         var u = undoImport(r.ids);
-        say(u.error || "Undid that import. Removed " + plural(u.removed, "trip") + ".");
+        say(u.error || ((u.removed ? "Undid that import. " + plural(u.removed, "trip") + (u.removed === 1 ? " is" : " are") + " in the trash." : "Nothing to undo. Those trips are already gone from the log.") +
+          (r.trashAdded ? " The " + plural(r.trashAdded, "trip") + " from the file's trash " + (r.trashAdded === 1 ? "is" : "are") + " still in your trash." : "")));
         buttons([]);
       }]]);
     }
-    if (out) out.addEventListener("click", function () {
-      buttons([]);
-      var st = readState(), n = st.entries.length;
-      if (st.status === "unreadable") { say("The saved trips can't be read. Use Save the unreadable text in the note at the top of Your trips."); return; }
-      if (st.status === "blocked") { say("This browser won't let the Log read what's saved, so there's nothing to back up from here."); return; }
-      if (!n) { say("No trips saved on this phone yet, so there's nothing to back up."); return; }
-      var text = exportText(), name = fileName();
-      if (n > MAX_TRIPS || text.length > MAX_CHARS) { say("This log is too big for one backup file that this page can open again."); return; }
-      var url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
-      var a = document.createElement("a"); a.href = url; a.download = name;
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-      say("Saved " + plural(n, "trip") + " to " + name + ".");
-    });
+    if (out) out.addEventListener("click", function () { buttons([]); doExport(say); });
     if (btn && input) {
       btn.addEventListener("click", function () { input.value = ""; input.click(); });
       input.addEventListener("change", function () {
         var f = input.files && input.files[0];
         if (!f) return;
         buttons([]);
-        if (f.size > MAX_CHARS) { say(TOO_BIG); return; }
+        if (f.size > MAX_CHARS * 4) { say(TOO_BIG); return; }   // bytes; the character limit is checked on the text itself
         var r = new FileReader();
         r.onload = function () {
           var text = String(r.result), p = previewImport(text);
           input.value = "";
-          if (p.error || !p.added) { say(summary(p)); return; }
+          if (p.error || !p.changes) { say(summary(p)); return; }
           say(previewText(p));
           buttons([
-            ["Add " + plural(p.added, "trip"), false, function () {
+            [p.added ? "Add " + plural(p.added, "trip") : "Add " + plural(p.trashAdded, "trashed trip"), false, function () {
               var res = importText(text);
               say(summary(res));
               if (res.error || !res.added) buttons([]); else offerUndo(res);

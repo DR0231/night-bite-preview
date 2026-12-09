@@ -44,7 +44,7 @@ python3 tools/check-all.py --target local --all-lakes --group 3   # one group on
 * Start each run in the background and wait on it no more than about 5 minutes at a time. One lake group takes about 4 to 5 minutes.
 * `node tools/registry.cjs --changed [REF]` prints the changed lakes and files on their own.
 
-* Checks: check-meta, check-radius, check-docks (report only), check-hours, check-ramp-names, check-copy, check-lake-isolation, check-glance-bake, check-glance-bake-args, check-build-idempotent, check-precache-refs, check-glance, check-glance-fallback, check-live-readings, check-sw-deploys, check-bait, check-waters (the lake scope above), check-picker-flow, check-a11y-settings, check-log-io, check-log-store, check-log-import, check-trip-queue, check-night-rules, check-i18n, check-manifest, check-i18n-browser and sweep.
+* Checks: check-meta, check-radius, check-docks (report only), check-hours, check-ramp-names, check-copy, check-lake-isolation, check-glance-bake, check-glance-bake-args, check-build-idempotent, check-precache-refs, check-glance, check-glance-fallback, check-live-readings, check-sw-deploys, check-bait, check-waters (the lake scope above), check-picker-flow, check-a11y-settings, check-log-io, check-log-store, check-log-import, check-log-trash, check-trip-queue, check-night-rules, check-i18n, check-manifest, check-i18n-browser and sweep.
 * `--skip` leaves checks out.
 * A scoped run takes a few minutes. A full `--all-lakes` run takes over 30 minutes across 62 waters, which is why it is split into groups.
 * Known failures go in `tools/known-failures.json` as `{check, match, target?, why}`. Add an entry only for a failure you have looked at and accepted. Then remove it once the failure is fixed.
@@ -258,6 +258,16 @@ or across an update, and the kill switch leaves no `nb-` cache behind (SERVICE-W
 - With unreadable text: the note shows, the list and "No trips saved" line are hidden, Add a trip is refused and keeps the form, Clear my trips and Open a backup are refused, nothing is written, and "Save the unreadable text" downloads the exact bytes. "Start a new log" copies the bytes to a `nightbite-log-unreadable-` key first (and changes nothing if that copy fails), then a new trip saves and the copy downloads unchanged.
 - Storage full on add and on remove is reported and nothing changes. Blocked storage shows its own note. A good empty phone still saves a trip.
 - It was written first and fails against the old `js/log.js`; it passes on the guarded layer.
+
+## Log trash and undo (`check-log-trash.cjs`)
+
+- `node tools/check-log-trash.cjs <base> [outDir]` (in check-all, about 60 s, phone width, one fresh browser context per case, a spy on `localStorage` records the order of writes and can fail writes to one key).
+- Remove, Clear and Undo this import copy the trips to `nightbite-log-trash-v1` first (written and read back), then take them out of `nightbite-log-v1`. If the trash write fails nothing is removed; if the list write fails the trash goes back as it was. The trash stays until the user empties it. `nightbite-log-v1` stays a plain list.
+- Undo toast: outside `#log-list`, survives a redraw. Clear asks first, says it covers every water, offers a backup first, and moves every trip on every water to the trash.
+- Trash view: count, Restore one, Restore all (list written first, trash second; a failure between leaves the trip in both places, never in neither; an id clash keeps both), Empty the trash asks first and offers a backup. Trash text that can't be read is kept, offered as a download and blocks removing until "Start a new trash" (copies it first).
+- Backups carry the trash as a top-level `trash` list (file version stays 1); Save a backup works when only the trash has trips; opening a file never puts a trip in both lists.
+- Date and ids: the form's default date is the local date (11:30 PM in New York is still that day); new ids are `user-<time>-<random>`.
+- It was written first and fails on the step 2 code; it passes now.
 
 ## Log backup files (`check-log-import.cjs`)
 

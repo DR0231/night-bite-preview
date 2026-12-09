@@ -65,8 +65,8 @@ const OLD = { id: 'user-1690000000000', sample: false, date: '2024-06-01', locat
   const data = JSON.parse(fs.readFileSync(file, 'utf8'));
   ok('backup file has app, version and all three trips', data.app === 'the-night-bite' && data.version === 1 && Array.isArray(data.entries) && data.entries.length === 3, data);
 
-  p.once('dialog', d => d.accept());
   await p.click('#clear-user-entries');
+  await p.click('#log-ask-clear button:has-text("Move them to the trash")');   // Clear asks first
   ok('Clear empties the saved trips', await p.evaluate(k => JSON.parse(localStorage.getItem(k) || '[]').length === 0, KEY));
 
   await p.setInputFiles('#log-import', file);

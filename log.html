@@ -98,6 +98,10 @@
       <p class="meta" id="log-empty" hidden>No trips saved on this phone yet. Add your first one below.</p>
       <div class="log-guard" id="log-guard" role="alert" hidden></div>
       <p class="meta log-io-status" id="log-save-status" role="alert" hidden></p>
+      <div class="log-toast" id="log-toast" role="status" aria-live="polite" hidden>
+        <span id="log-toast-text"></span>
+        <button type="button" class="btn btn-ghost" id="log-toast-undo" hidden>Undo</button>
+      </div>
       <div id="log-list" aria-live="polite" data-user-entry>
         <noscript>
           <p class="meta">Turn on JavaScript to save trips on this phone.</p>
@@ -188,7 +192,19 @@
           <div class="form-actions">
             <button type="button" class="btn btn-ghost btn-danger" id="clear-user-entries">Clear my trips</button>
           </div>
-          <p class="meta">Clear removes only the trips saved on this phone. Save a backup first if you want to keep them.</p>
+          <div class="log-guard" id="log-ask-clear" role="alert" hidden></div>
+          <p class="meta">Clear covers every water. The trips go to the trash, so you can bring them back.</p>
+        </div>
+      </details>
+
+      <details class="how-to-read log-fold" id="log-trash" hidden>
+        <summary id="log-trash-sum">Trash</summary>
+        <div class="how-to-read-body">
+          <p class="meta">Removed trips wait here until you empty the trash.</p>
+          <p class="meta" id="log-trash-note" hidden></p>
+          <div id="log-trash-list"></div>
+          <div class="form-actions" id="log-trash-actions"></div>
+          <div class="log-guard" id="log-ask-trash" role="alert" hidden></div>
         </div>
       </details>
     </section>
