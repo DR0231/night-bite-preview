@@ -833,6 +833,7 @@
     "pg.log_preview_n_m1": "Este arquivo tem {num} pescarias novas e {num2} pescaria na lixeira.",
     "pg.log_preview_n_m": "Este arquivo tem {num} pescarias novas e {num2} pescarias na lixeira.",
     "pg.log_preview_here_n1": "1 já está aqui.",
-    "pg.log_skipped_n1": "1 ignorada porque não parecia uma pescaria."
+    "pg.log_skipped_n1": "1 ignorada porque não parecia uma pescaria.",
+    "pg.log_out_of_date": "Esta página está desatualizada. Recarregue-a antes de alterar suas pescarias."
   }
 }

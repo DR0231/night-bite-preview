@@ -833,6 +833,7 @@
     "pg.log_preview_n_m1": "Este archivo tiene {num} salidas nuevas y {num2} salida de la papelera.",
     "pg.log_preview_n_m": "Este archivo tiene {num} salidas nuevas y {num2} salidas de la papelera.",
     "pg.log_preview_here_n1": "1 ya está aquí.",
-    "pg.log_skipped_n1": "Se omitió 1 que no parecía una salida."
+    "pg.log_skipped_n1": "Se omitió 1 que no parecía una salida.",
+    "pg.log_out_of_date": "Esta página está desactualizada. Vuelve a cargarla antes de cambiar tus salidas."
   }
 }

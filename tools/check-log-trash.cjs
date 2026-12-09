@@ -316,6 +316,35 @@ const INIT = ({ list, trash, rawList, rawTrash, freeze }) => {
     ok('right after a Remove the Remove buttons are held for a moment (no second tap on the next card)', await n.p.evaluate(() => { const b = document.querySelectorAll('#log-list [data-delete]'); return b.length > 0 && Array.prototype.every.call(b, x => x.disabled); }));
     await n.ctx.close();
 
+    // no id, or the same id twice, and word for word the same: each trip is still its own trip (review: Remove took them all
+    // and Restore brought one back, so a trip was in neither list)
+    const D1 = () => { const e = T('x', { species: 'Gar' }); delete e.id; return e; };
+    const m = await open({ list: [D1(), D1(), T1()] });
+    await openAll(m.p);
+    const m0 = await m.p.evaluate(k => localStorage.getItem(k), LK);
+    ok('load: ids for no-id trips are made in memory only, nothing is written', m0 === JSON.stringify([D1(), D1(), T1()]), m0);
+    await m.p.locator('#log-list article:has-text("Gar") [data-delete]').first().click();
+    ok('Remove on one of two identical no-id trips moves only that one', (await get(m.p, LK)).length === 2 && (await get(m.p, TK)).length === 1, { l: (await get(m.p, LK) || []).length, t: (await get(m.p, TK) || []).length });
+    await m.p.click('#log-toast-undo');
+    ok('Undo brings it back: both copies in the log, trash empty', (await get(m.p, LK)).length === 3 && (await get(m.p, TK)).length === 0, { l: (await get(m.p, LK) || []).length, t: (await get(m.p, TK) || []).length });
+    await m.p.waitForTimeout(1300);
+    await m.p.locator('#log-list article:has-text("Gar") [data-delete]').first().click(); await m.p.waitForTimeout(1300);
+    await m.p.locator('#log-list article:has-text("Gar") [data-delete]').first().click(); await m.p.waitForTimeout(600);
+    ok('both copies in the trash, one trip left in the log', (await get(m.p, LK)).length === 1 && (await get(m.p, TK)).length === 2, { l: (await get(m.p, LK) || []).length, t: (await get(m.p, TK) || []).length });
+    await m.p.evaluate(() => { const d = document.getElementById('log-trash'); if (d) d.open = true; });
+    await m.p.locator('#log-trash-list button:has-text("Restore")').first().click(); await m.p.waitForTimeout(600);
+    await m.p.locator('#log-trash-list button:has-text("Restore")').first().click(); await m.p.waitForTimeout(600);
+    ok('Restore one by one brings both identical trips back, none lost', (await get(m.p, LK)).length === 3 && (await get(m.p, TK)).length === 0, { l: (await get(m.p, LK) || []).length, t: (await get(m.p, TK) || []).length });
+    ok('every trip has its own id after that', new Set((await get(m.p, LK)).map(e => e.id)).size === 3, (await get(m.p, LK)).map(e => e.id));
+    await m.ctx.close();
+
+    const dup = await open({ list: [T('user-9', { species: 'Gar' }), T('user-9', { species: 'Carp', bait: 'Corn' })] });
+    await openAll(dup.p);
+    await dup.p.locator('#log-list article:has-text("Gar") [data-delete]').first().click();
+    const dl_ = await get(dup.p, LK), dt_ = await get(dup.p, TK);
+    ok('two trips with the same id: Remove takes only the one tapped', dl_.length === 1 && dl_[0].species === 'Carp' && dt_.length === 1 && dt_[0].species === 'Gar', { dl_: dl_.map(e => e.species), dt_: (dt_ || []).map(e => e.species) });
+    await dup.ctx.close();
+
     const s = await open({ list: [T1(), T2()] });
     await s.p.click('#log-list article[data-id="user-1"] [data-delete]');
     await s.p.evaluate(k => localStorage.setItem(k, '[]'), TK);   // "another tab" emptied the trash

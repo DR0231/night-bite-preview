@@ -833,6 +833,7 @@
     "pg.log_preview_n_m1": "Fichye sa a gen {num} nouvo vwayaj ak {num2} vwayaj nan poubèl.",
     "pg.log_preview_n_m": "Fichye sa a gen {num} nouvo vwayaj ak {num2} vwayaj nan poubèl.",
     "pg.log_preview_here_n1": "1 deja la.",
-    "pg.log_skipped_n1": "1 sote paske li pa t sanble yon vwayaj."
+    "pg.log_skipped_n1": "1 sote paske li pa t sanble yon vwayaj.",
+    "pg.log_out_of_date": "Paj sa a pa ajou. Rechaje l anvan ou chanje vwayaj ou yo."
   }
 }

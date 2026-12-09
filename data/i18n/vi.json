@@ -833,6 +833,7 @@
     "pg.log_preview_n_m1": "Tệp này có {num} chuyến đi mới và {num2} chuyến đi trong thùng rác.",
     "pg.log_preview_n_m": "Tệp này có {num} chuyến đi mới và {num2} chuyến đi trong thùng rác.",
     "pg.log_preview_here_n1": "1 đã có ở đây từ trước.",
-    "pg.log_skipped_n1": "Đã bỏ qua 1 mục không giống một chuyến đi."
+    "pg.log_skipped_n1": "Đã bỏ qua 1 mục không giống một chuyến đi.",
+    "pg.log_out_of_date": "Trang này đã cũ. Hãy tải lại trang trước khi thay đổi các chuyến đi của bạn."
   }
 }

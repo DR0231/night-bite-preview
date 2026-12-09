@@ -833,6 +833,7 @@
     "pg.log_preview_n_m1": "May {num} bagong trip at {num2} trip sa basurahan ang file na ito.",
     "pg.log_preview_n_m": "May {num} bagong trip at {num2} trip sa basurahan ang file na ito.",
     "pg.log_preview_here_n1": "1 ang narito na dati.",
-    "pg.log_skipped_n1": "Nilaktawan ang 1 na hindi mukhang trip."
+    "pg.log_skipped_n1": "Nilaktawan ang 1 na hindi mukhang trip.",
+    "pg.log_out_of_date": "Luma na ang page na ito. I-reload ito bago mo baguhin ang mga trip mo."
   }
 }

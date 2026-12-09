@@ -833,6 +833,7 @@
     "pg.log_preview_n_m1": "Ten plik ma {num} nowych wypraw i {num2} wyprawę z kosza.",
     "pg.log_preview_n_m": "Ten plik ma {num} nowych wypraw i {num2} wypraw z kosza.",
     "pg.log_preview_here_n1": "1 już tu jest.",
-    "pg.log_skipped_n1": "Pominięto 1, który nie wyglądał jak wyprawa."
+    "pg.log_skipped_n1": "Pominięto 1, który nie wyglądał jak wyprawa.",
+    "pg.log_out_of_date": "Ta strona jest nieaktualna. Odśwież ją, zanim zmienisz swoje wyprawy."
   }
 }

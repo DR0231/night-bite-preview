@@ -833,6 +833,7 @@
     "pg.log_preview_n_m1": "Diese Datei hat {num} neue Touren und {num2} Tour aus dem Papierkorb.",
     "pg.log_preview_n_m": "Diese Datei hat {num} neue Touren und {num2} Touren aus dem Papierkorb.",
     "pg.log_preview_here_n1": "1 ist schon hier.",
-    "pg.log_skipped_n1": "1 übersprungen, das nicht wie eine Tour aussah."
+    "pg.log_skipped_n1": "1 übersprungen, das nicht wie eine Tour aussah.",
+    "pg.log_out_of_date": "Diese Seite ist veraltet. Lade sie neu, bevor du deine Touren änderst."
   }
 }

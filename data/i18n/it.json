@@ -833,6 +833,7 @@
     "pg.log_preview_n_m1": "Questo file ha {num} nuove uscite e {num2} uscita nel cestino.",
     "pg.log_preview_n_m": "Questo file ha {num} nuove uscite e {num2} uscite nel cestino.",
     "pg.log_preview_here_n1": "1 è già qui.",
-    "pg.log_skipped_n1": "1 saltata perché non sembrava un’uscita."
+    "pg.log_skipped_n1": "1 saltata perché non sembrava un’uscita.",
+    "pg.log_out_of_date": "Questa pagina non è aggiornata. Ricaricala prima di modificare le tue uscite."
   }
 }

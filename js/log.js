@@ -57,7 +57,25 @@
       if (!e.lake) e.lake = "hoover";
       return e;
     });
+    giveUniqueIds(st.entries);
     return st;
+  }
+  // Every trip needs an id of its own, because Remove, Clear, Restore and Undo find trips by id. A trip with no usable id
+  // (missing, empty, a number is turned into text, an odd shape), or an id another trip already has, gets one in memory (user-legacy-<hash of its content>, then -2, -3 if two trips are
+  // word for word the same). Nothing is written here; the id is saved the next time the user's own action saves the list,
+  // and an older js/log.js reads it fine. Without this, Remove on one id-less trip would take every id-less trip.
+  function giveUniqueIds(list) {
+    var taken = new Set(), loose = [];
+    list.forEach(function (e) {
+      if (typeof e.id === "number" && isFinite(e.id)) e.id = String(e.id);   // 101 and "101" are one id to Remove and Undo
+      // the same shape of id that Open a backup and Test my backup accept, so a saved trip and its copy in a file match
+      if (typeof e.id === "string" && /^[\w-]{1,100}$/.test(e.id) && !taken.has(e.id)) taken.add(e.id); else loose.push(e);
+    });
+    loose.forEach(function (e) {
+      var base = "user-legacy-" + hash(contentKey(e)), id = base, n = 2;
+      while (taken.has(id)) id = base + "-" + n++;
+      taken.add(id); e.id = id;
+    });
   }
   function readTrash() { return readList(TRASH_KEY); }
   function loadEntries() { return readState().entries; }
@@ -496,7 +514,7 @@
 
     list.innerHTML = entries.map(function (e) {
       var badge = '<span class="meta">Your trip</span>';
-      var delBtn = '<div class="trip-actions"><button type="button" class="btn btn-danger" data-delete="' +
+      var delBtn = staleMarkup() ? "" : '<div class="trip-actions"><button type="button" class="btn btn-danger" data-delete="' +
           escapeAttr(e.id) + '" aria-label="Remove ' + escapeAttr((e.species || "trip") + ", " + dateLabel(e.date)) + '">Remove</button></div>';
       return (
         '<article class="paper-card" data-id="' + escapeAttr(e.id) + '">' +
@@ -893,6 +911,7 @@
     var st = readState(), tr = readTrash(), n = st.entries.length, nt = tr.status === "ok" ? tr.entries.length : 0;
     if (st.status === "unreadable") { say("The saved trips can't be read. Use Save the unreadable text in the note at the top of Your trips."); return; }
     if (st.status === "blocked") { say("This browser won't let the Log read what's saved, so there's nothing to back up from here."); return; }
+    if (movedState() === "moved") { say([MOVED_NOTE]); return; }   // the trips live somewhere else now: a file from this page would be out of date
     if (!n && !nt) { say("No trips saved on this phone yet, so there's nothing to back up."); return; }
     var text = exportText(), name = fileName();
     if (n + nt > MAX_TRIPS || text.length > MAX_CHARS) { say("This log is too big for one backup file that this page can open again."); return; }
@@ -914,7 +933,7 @@
     function say(t) { if (status) { putText(status, t); status.hidden = false; } }
     function buttons(list) {
       if (!acts) return;
-      acts.replaceChildren();
+      acts.replaceChildren(); acts.removeAttribute("data-dry");
       list.forEach(function (b) { acts.appendChild(settle(mkBtn(b[0], b[1], b[2]))); });
       acts.hidden = !list.length;
     }
@@ -949,6 +968,7 @@
             }],
             ["Cancel", true, function () { say("Nothing was added."); buttons([]); }]
           ]);
+          acts.setAttribute("data-dry", "");
         };
         r.onerror = function () { say("Couldn't read that file."); };
         r.readAsText(f);
@@ -1013,6 +1033,7 @@
     var box = byId("log-backup-status");
     if (!box) return;
     box.textContent = "";
+    if (movedState() === "moved") { box.appendChild(mkP(MOVED_NOTE)); return; }   // no "checked" claim about trips this page no longer holds
     var bs = readBackupStatus(), cur;
     try { cur = currentPairs(); } catch (e) { cur = undefined; }
     if (bs.status === "blocked") { box.appendChild(mkP("This browser won't let the page read the record of your backups.")); return; }
@@ -1057,6 +1078,7 @@
   // Read a picked file and say whether every current trip, log and trash, is in it. Saves no trips.
   function testBackupText(text) {
     if (typeof text !== "string" || text.length > MAX_CHARS) return { error: TOO_BIG };
+    if (movedState() === "moved") return { error: MOVED_NOTE };   // this page's copy of the trips is out of date
     if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
     var data;
     try { data = JSON.parse(text); } catch (e) { return { error: "That file isn't a Night Bite backup (it isn't JSON)." }; }
@@ -1112,7 +1134,7 @@
   function staleTestResult() {
     var out = byId("log-test-status");
     if (!testShown || !out || out.hidden) return;
-    if (rawOf(STORAGE_KEY).raw !== testShown.list || rawOf(TRASH_KEY).raw !== testShown.trash) { out.hidden = true; out.textContent = ""; testShown = null; }
+    if (movedState() === "moved" || rawOf(STORAGE_KEY).raw !== testShown.list || rawOf(TRASH_KEY).raw !== testShown.trash) { out.hidden = true; out.textContent = ""; testShown = null; }
   }
   function initBackupStatus() {
     var testBtn = byId("log-test-btn"), testInput = byId("log-test-input"), pBtn = byId("log-persist-btn");
@@ -1193,15 +1215,35 @@
     });
   }
 
+  // log.html and js/log.js are one release. If an old copy of the page (from a cache) is running this script, the places that
+  // show a failure, a question, the undo or the trash aren't there, so nothing that changes trips is wired: the page only
+  // shows the trips and says to reload.
+  var NEEDED_MARKUP = ["log-guard", "log-save-status", "log-toast", "log-io-actions", "log-trash", "log-trash-list", "log-ask-clear"];
+  function staleMarkup() {
+    return NEEDED_MARKUP.some(function (id) { return !byId(id); });
+  }
+  function holdOutOfDatePage() {
+    var list = byId("log-list");
+    if (list && list.parentNode) {
+      var note = document.createElement("p"); note.className = "meta"; note.setAttribute("role", "alert");
+      note.textContent = "This page is out of date. Reload it before you change your trips.";
+      list.parentNode.insertBefore(note, list);
+    }
+    ["clear-user-entries", "log-import-btn", "log-export", "log-test-btn", "log-persist-btn"].forEach(function (id) { var b = byId(id); if (b) b.disabled = true; });
+    var form = byId("trip-form");
+    if (form) {
+      form.addEventListener("submit", function (e) { e.preventDefault(); });
+      [].forEach.call(form.querySelectorAll("button, input[type=submit]"), function (b) { b.disabled = true; });
+    }
+  }
   if (document.getElementById("log-list")) {
     window.NightBiteLogFilter = window.NightBiteLogFilter || "lake";
     lakeSpots();
     issueLake();
     initLakeFilter();
     renderList();
-    initForm();
-    initBackup();
-    initBackupStatus();
+    if (staleMarkup()) holdOutOfDatePage();
+    else { initForm(); initBackup(); initBackupStatus(); }
   }
   document.addEventListener("nb-lang", function () { renderList(); });
 
@@ -1230,7 +1272,7 @@
   // out before that, so close it
   function dropDryRun() {
     var acts = byId("log-io-actions");
-    if (!acts || acts.hidden || !acts.children.length || !/^Add /.test(acts.children[0].textContent)) return;
+    if (!acts || acts.hidden || !acts.children.length || !acts.hasAttribute("data-dry")) return;   // marked, not matched on the button's words (they can be translated)
     acts.replaceChildren(); acts.hidden = true;
     var io = byId("log-io-status");
     if (io) { io.textContent = "The saved trips changed after this file was checked, so the preview was closed. Open the file again."; io.hidden = false; }

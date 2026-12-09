@@ -97,6 +97,32 @@ const has = (pool, t) => pool.some(e => e && e.date === t.date && (e.notes || ''
       await ctx.close();
     } catch (e) { ok(f + ': ran without crashing', false, e.message.split('\n')[0]); }
   }
+  // an OLD log.html (from a cache) with the NEW js/log.js: the places for failures, questions, undo and trash are missing, so
+  // nothing that changes trips may be wired. The trips still show, the page says to reload, and nothing is written.
+  try {
+    const raw = fs.readFileSync(path.join(FIX, 'stored-32edfa9b-user-with-lake.json'), 'utf8');
+    const ctx = await br.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+    await na.block(ctx);
+    await ctx.route(/\/log(\.html)?(\?.*)?$/, async route => {
+      const res = await route.fetch(); let html = await res.text();
+      html = html.replace(/<div class="log-toast"[\s\S]*?<\/div>/, '').replace(/<details[^>]*id="log-trash"[\s\S]*?<\/details>/, '').replace(/ id="log-save-status"/, '');
+      await route.fulfill({ response: res, body: html });
+    });
+    const p = await ctx.newPage();
+    p.on('pageerror', e => errs.push(e.message));
+    await p.addInitScript(([k, r]) => { if (!sessionStorage.getItem('nb-seeded')) { sessionStorage.setItem('nb-seeded', '1'); localStorage.setItem(k, r); } window.__w = []; const P = Storage.prototype, st = P.setItem, rm = P.removeItem; P.setItem = function (a, b) { if (this === window.localStorage) window.__w.push(a); return st.call(this, a, b); }; P.removeItem = function (a) { if (this === window.localStorage) window.__w.push(a); return rm.call(this, a); }; }, [KEY, raw]);
+    await p.goto(B + 'log', { waitUntil: 'networkidle' });
+    await p.click('[data-log-filter="all"]');
+    const want = tripsOf(JSON.parse(raw));
+    const shown = await p.evaluate(() => document.getElementById('log-list').textContent);
+    ok('old markup + new script: every trip is still shown', want.every(t => shown.includes(t.notes)), want.length);
+    ok('old markup + new script: no Remove buttons, Clear and Open a backup are off, the page says to reload', await p.evaluate(() => !document.querySelector('#log-list [data-delete]') && document.getElementById('clear-user-entries').disabled && document.getElementById('log-import-btn').disabled && /out of date\. Reload/.test(document.getElementById('my-trips').textContent)));
+    await p.evaluate(() => { const d = document.getElementById('add-private'); if (d) d.open = true; });
+    await p.locator('#trip-form').evaluate(f => f.requestSubmit && f.requestSubmit());
+    await p.waitForTimeout(500);
+    ok('old markup + new script: nothing is written, the saved text is untouched', (await p.evaluate(() => window.__w.filter(k => /^nightbite-log/.test(k)))).length === 0 && (await rawOf(p, KEY)) === raw, await p.evaluate(() => window.__w));
+    await ctx.close();
+  } catch (e) { ok('old markup + new script: ran without crashing', false, e.message.split('\n')[0]); }
   ok('no page errors', errs.length === 0, errs);
   await br.close();
   console.log(`check-log-oldformats: ${passes} pass, ${fails} fail`);

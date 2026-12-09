@@ -33,10 +33,11 @@ const T1 = () => T('user-1'), T2 = () => T('user-2', { species: 'Black crappie',
 const tr = (e, at) => Object.assign({}, e, { trashedAt: at || '2026-11-02T12:00:00.000Z' });
 const file = (entries, extra) => JSON.stringify(Object.assign({ app: 'the-night-bite', kind: 'trip-log', version: 1, entries }, extra || {}));
 
-const INIT = ({ list, trash, backup, rawBackup, persist }) => {
+const INIT = ({ list, trash, backup, rawBackup, persist, moved }) => {
   if (!sessionStorage.getItem('nb-seeded')) {
     sessionStorage.setItem('nb-seeded', '1');
     if (list) localStorage.setItem('nightbite-log-v1', JSON.stringify(list));
+    if (moved) localStorage.setItem('nightbite-log-store-moved', '1');
     if (trash) localStorage.setItem('nightbite-log-trash-v1', JSON.stringify(trash));
     if (rawBackup != null) localStorage.setItem('nightbite-log-backup-v1', rawBackup); else if (backup) localStorage.setItem('nightbite-log-backup-v1', JSON.stringify(backup));
   }
@@ -272,6 +273,53 @@ const INIT = ({ list, trash, backup, rawBackup, persist }) => {
     await n.p.waitForTimeout(400);
     ok('no Storage API: says it can\'t tell, no crash', /can't tell|cannot tell/i.test(await txt(n.p, 'log-persist')), await txt(n.p, 'log-persist'));
     await n.ctx.close();
+  });
+
+  // review: a trip with no id (or an id the file reader would change) must still pass Test my backup on its own backup file
+  await runCase('ids', async () => {
+    const N = o => { const e = T('x', o); delete e.id; return e; };
+    const { ctx, p } = await open({ list: [N({ species: 'Gar' }), N({ species: 'Gar' }), T('user 5!', { species: 'Carp' }), T(101, { species: 'Bowfin', bait: 'Worm' }), T1()] });
+    await openAll(p);
+    const f = await dl(p, '#log-export', 'ids');
+    const ids = JSON.parse(fs.readFileSync(f, 'utf8')).entries.map(e => e.id);
+    ok('the backup file gives every trip its own id of a shape the file reader keeps', new Set(ids).size === 5 && ids.every(i => typeof i === 'string' && /^[\w-]{1,100}$/.test(i)), ids);
+    await clearW(p);
+    await p.setInputFiles('#log-test-input', f);
+    await p.waitForTimeout(700);
+    ok('Test my backup passes on that file (no-id, odd-id and numeric-id trips)', /This backup is checked/.test(await txt(p, 'log-test-status')), await txt(p, 'log-test-status'));
+    await ctx.close();
+
+    const q = await open({ list: [T(101, { species: 'Catfish' })] });
+    await openAll(q.p);
+    const g = file([T('101', { species: 'Bass', bait: 'Jig', date: '2026-11-04' })]);
+    const gf = path.join(OUT, 'num.json'); fs.writeFileSync(gf, g);
+    await q.p.setInputFiles('#log-import', gf);
+    await q.p.locator('#log-io-actions button:has-text("Add")').first().click();
+    await q.p.waitForTimeout(500);
+    const after = await get(q.p, LK);
+    ok('a numeric id 101 and an imported "101" are told apart', new Set(after.map(e => String(e.id))).size === 2, after.map(e => e.id));
+    await q.p.locator('#log-list article:has-text("Bass") [data-delete]').first().click();
+    const l2 = await get(q.p, LK), t2 = await get(q.p, TK);
+    ok('Remove on the imported trip leaves the other one in the log', l2.length === 1 && l2[0].species === 'Catfish' && t2.length === 1 && t2[0].species === 'Bass', { l2: l2.map(e => e.species), t2: (t2 || []).map(e => e.species) });
+    await q.ctx.close();
+  });
+
+  // review: after the store has moved (a later slice), this page must not claim a checked backup, make a file from its stale
+  // copy, or record a test
+  await runCase('moved', async () => {
+    const { ctx, p } = await open({ list: [T1(), T2()], moved: true, backup: { v: 1, checked: { at: '2026-12-08T21:05:00', trips: [['user-1', 'x'], ['user-2', 'y']] } } });
+    await openAll(p);
+    const st = await txt(p, STATUS);
+    ok('moved: the status says the trips are kept in a new place, not "checked"', /new place/.test(st) && !/checked/.test(st), st);
+    await clearW(p);
+    let got = null;
+    try { got = await dl(p, '#log-export', 'moved'); } catch (e) { got = null; }
+    ok('moved: Save a backup makes no file and says why', got === null && /new place/.test(await txt(p, 'log-io-status')), await txt(p, 'log-io-status'));
+    const f = path.join(OUT, 'moved-test.json'); fs.writeFileSync(f, file([T1(), T2()]));
+    await p.setInputFiles('#log-test-input', f);
+    await p.waitForTimeout(700);
+    ok('moved: Test my backup says why and records nothing', /new place/.test(await txt(p, 'log-test-status')) && !(await writes(p)).some(w => /backup-v1/.test(w)), { s: await txt(p, 'log-test-status'), w: await writes(p) });
+    await ctx.close();
   });
 
   ok('no page errors', !errs.length, errs);

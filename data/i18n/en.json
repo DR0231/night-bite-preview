@@ -733,6 +733,7 @@
     "pg.log_preview_n_m1": "This file has {num} new trips and {num2} trashed trip.",
     "pg.log_preview_n_m": "This file has {num} new trips and {num2} trashed trips.",
     "pg.log_preview_here_n1": "1 already here.",
-    "pg.log_skipped_n1": "Skipped 1 that didn't look like a trip."
+    "pg.log_skipped_n1": "Skipped 1 that didn't look like a trip.",
+    "pg.log_out_of_date": "This page is out of date. Reload it before you change your trips."
   }
 }

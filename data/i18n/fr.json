@@ -833,6 +833,7 @@
     "pg.log_preview_n_m1": "Ce fichier contient {num} nouvelles sorties et {num2} sortie dans la corbeille.",
     "pg.log_preview_n_m": "Ce fichier contient {num} nouvelles sorties et {num2} sorties dans la corbeille.",
     "pg.log_preview_here_n1": "1 est déjà là.",
-    "pg.log_skipped_n1": "1 ignorée, car elle ne ressemblait pas à une sortie."
+    "pg.log_skipped_n1": "1 ignorée, car elle ne ressemblait pas à une sortie.",
+    "pg.log_out_of_date": "Cette page est périmée. Rechargez-la avant de modifier vos sorties."
   }
 }
