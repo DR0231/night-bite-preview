@@ -7,6 +7,13 @@
  *     EXIF left, plus a 400 px thumbnail. A see-through PNG becomes a JPEG. A text file and a broken JPEG are refused with a
  *     reason. Saving reads back; get and remove work; a full storage refuses the save and leaves nothing half saved. Photos
  *     in a backup file are checked against their sums.
+ *  form: Add photos on the Add a trip form. Picked photos show as thumbnails before saving and can be taken off; a text
+ *     file is refused; only 6 fit on a trip. Save trip puts the photos in the store first, then writes the trip with their
+ *     ids (a trip with no photos is saved at once, as before). Storage full: the trip isn't saved, the form keeps its
+ *     answers and no photo is left behind; a failed trip write deletes the photos it just saved; the store-moved marker
+ *     refuses before anything is saved. The card shows the thumbnails; a tap opens the larger view (1600 px), Previous and
+ *     Next move between photos; Remove this photo asks, takes it off the trip first, then deletes it, and Undo puts it back.
+ *     A photo that isn't on this phone shows as "Not on this phone". Loading writes nothing and creates no database.
  * Prints PASS/FAIL lines; exit 1 on any FAIL. Analytics blocked (tools/no-analytics.cjs). Its own browser profile.
  */
 const fs = require('fs'), path = require('path'), os = require('os');
@@ -149,6 +156,106 @@ const MAKE = () => {
     ok('a photo goes into a backup file and comes back byte for byte', file.same && file.sum, file);
     ok('a photo whose bytes don\'t match its sum, or with an odd id, is refused', file.bent === null && file.badId === null && file.bentSum === '', file);
     await ctx.close();
+  });
+
+  const jpeg = async (p, w, h) => Buffer.from(await p.evaluate(async ([w, h]) => {
+    const f = await window.__makeJpeg(w, h, 1, 'GPSLatitude=40.1234N'); const b = new Uint8Array(await f.arrayBuffer());
+    let s = ''; for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s);
+  }, [w, h]), 'base64');
+  const pick = async (p, files) => p.setInputFiles('#log-photo-input', files);
+  const pendingN = p => p.evaluate(() => document.querySelectorAll('#log-photo-pending figure').length);
+  const waitFor = async (p, fn, arg, ms) => { const t = Date.now() + (ms || 8000); while (Date.now() < t) { if (await p.evaluate(fn, arg)) return true; await p.waitForTimeout(100); } return false; };
+  const fillForm = async p => {
+    await p.evaluate(() => { document.getElementById('add-private').open = true; });
+    await p.selectOption('#location', 'Twin Bridges ramp'); await p.fill('#bait', 'Jig'); await p.selectOption('#species', 'Black crappie'); await p.selectOption('#disposition', 'Released'); await p.fill('#notes', 'Two on the jig');
+  };
+  const getL = (p, k) => p.evaluate(k => { const t = localStorage.getItem(k); return t === null ? null : JSON.parse(t); }, k);
+  const status = p => p.evaluate(() => { const e = document.getElementById('log-save-status'); return e.hidden ? '' : e.textContent; });
+  const allIds = p => p.evaluate(() => NightBiteLogPhotos.allIds());
+
+  await runCase('form', async () => {
+    const { ctx, p } = await open({ list: [T('user-1')] });
+    await fillForm(p);
+    const a = await jpeg(p, 3000, 2000), b = await jpeg(p, 1200, 1600);
+    await pick(p, [{ name: 'a.jpg', mimeType: 'image/jpeg', buffer: a }, { name: 'b.jpg', mimeType: 'image/jpeg', buffer: b }, { name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('hi') }]);
+    await waitFor(p, () => document.querySelectorAll('#log-photo-pending figure').length === 2 && !document.getElementById('log-photo-status').hidden);
+    ok('two picked photos show as thumbnails before saving; the text file is refused with a note', await pendingN(p) === 2 && /isn't a picture/.test(await p.textContent('#log-photo-status')), await p.textContent('#log-photo-status'));
+    ok('picking photos saves nothing yet: no trip written, no database', (await p.evaluate(() => window.__w.length)) === 0 && !(await p.evaluate(() => window.__dbs())).includes(PDB));
+    await p.click('#log-photo-pending figure:nth-child(2) button');
+    ok('Remove on a picked photo takes it off the form', await pendingN(p) === 1);
+    const six = []; for (let i = 0; i < 6; i++) six.push({ name: 'x' + i + '.jpg', mimeType: 'image/jpeg', buffer: b });
+    await pick(p, six);
+    await waitFor(p, () => /up to 6/.test(document.getElementById('log-photo-status').textContent));
+    ok('only 6 photos fit on a trip; the rest are refused with a note', await pendingN(p) === 6 && /so 1 wasn't added/.test(await p.textContent('#log-photo-status')), [await pendingN(p), await p.textContent('#log-photo-status')]);
+    for (let i = 0; i < 4; i++) await p.click('#log-photo-pending figure:last-child button');
+    await p.click('#trip-form button[type=submit]');
+    await waitFor(p, () => { const l = JSON.parse(localStorage.getItem('nightbite-log-v1') || '[]'); return l.length === 2; });
+    const list = await getL(p, LK), t = list.find(e => e.id !== 'user-1');
+    const stored = await allIds(p);
+    ok('Save trip writes the trip with its 2 photo ids, and both photos are in the store', t && Array.isArray(t.photos) && t.photos.length === 2 && t.photos.every(id => stored.includes(id)) && stored.length === 2, { t, stored });
+    ok('nightbite-log-v1 is still a plain list of trips; the photos are not in it', Array.isArray(list) && (await p.evaluate(() => localStorage.getItem('nightbite-log-v1').length)) < 2000);
+    const clean = await p.evaluate(async ids => { const m = await NightBiteLogPhotos.get(ids); return [...m.values()].map(r => [r.w, r.h, window.__hasText(r.full, 'Exif') || window.__hasText(r.full, 'GPSLatitude')]); }, t.photos);
+    ok('saved photos are at most 1600 px and have no EXIF or GPS', clean.every(x => Math.max(x[0], x[1]) === 1600 && !x[2]), clean);
+    ok('after saving, the form is empty and has no photos waiting', await pendingN(p) === 0 && await p.inputValue('#notes') === '');
+    await waitFor(p, () => [...document.querySelectorAll('#log-list .trip-photo img')].filter(i => /^data:image\/jpeg/.test(i.src)).length === 2);
+    ok('the card shows the 2 thumbnails', (await p.evaluate(() => [...document.querySelectorAll('#log-list .trip-photo img')].filter(i => /^data:image\/jpeg/.test(i.src) && i.naturalWidth > 0).length)) === 2);
+    await p.click('#log-list .trip-photo >> nth=0');
+    await waitFor(p, () => { const i = document.getElementById('log-viewer-img'); return document.getElementById('log-photo-viewer').open && i.naturalWidth > 0; });
+    ok('a tap opens the larger view with the full photo and its place in the set', await p.evaluate(() => document.getElementById('log-photo-viewer').open && document.getElementById('log-viewer-img').naturalWidth === 1600 && document.getElementById('log-viewer-count').textContent === 'Photo 1 of 2'), await p.evaluate(() => [document.getElementById('log-viewer-img').naturalWidth, document.getElementById('log-viewer-count').textContent]));
+    await p.click('#log-viewer-next');
+    await waitFor(p, () => document.getElementById('log-viewer-count').textContent === 'Photo 2 of 2' && document.getElementById('log-viewer-img').naturalWidth > 0);
+    ok('Next shows the second photo', await p.evaluate(() => document.getElementById('log-viewer-img').naturalHeight === 1600), await p.evaluate(() => [document.getElementById('log-viewer-img').naturalWidth, document.getElementById('log-viewer-img').naturalHeight]));
+    const second = t.photos[1];
+    await p.click('#log-viewer-remove');
+    ok('Remove this photo asks first, and nothing changes yet', await p.evaluate(() => !document.getElementById('log-ask-photo').hidden) && (await allIds(p)).length === 2);
+    await p.evaluate(() => { window.__w.length = 0; });
+    await p.click('#log-ask-photo button:has-text("Remove the photo")');
+    await waitFor(p, id => NightBiteLogPhotos.allIds().then(k => !k.includes(id)), second);
+    const l2 = await getL(p, LK), t2 = l2.find(e => e.id === t.id), k2 = await allIds(p);
+    ok('the photo comes off the trip first, then out of the store; the other stays', t2.photos.join() === t.photos[0] && !k2.includes(second) && k2.includes(t.photos[0]), { t2, k2 });
+    ok('the larger view moves to the photo that is left', await p.evaluate(() => document.getElementById('log-photo-viewer').open && document.getElementById('log-viewer-count').textContent === ''));
+    await p.click('#log-viewer-close');
+    ok('Close closes the larger view', await p.evaluate(() => !document.getElementById('log-photo-viewer').open));
+    await p.click('#log-toast-undo');
+    await waitFor(p, id => NightBiteLogPhotos.allIds().then(k => k.includes(id)), second);
+    const l3 = await getL(p, LK), t3 = l3.find(e => e.id === t.id);
+    ok('Undo saves the photo again and puts it back in its place on the trip', t3.photos.join() === t.photos.join() && (await allIds(p)).includes(second), t3);
+    await ctx.close();
+  });
+
+  await runCase('form-fail', async () => {
+    const { ctx, p } = await open({ list: [T('user-1')] });
+    await fillForm(p);
+    const a = await jpeg(p, 800, 600);
+    await pick(p, [{ name: 'a.jpg', mimeType: 'image/jpeg', buffer: a }, { name: 'b.jpg', mimeType: 'image/jpeg', buffer: a }]);
+    await waitFor(p, () => document.querySelectorAll('#log-photo-pending figure').length === 2);
+    const before = await p.evaluate(() => localStorage.getItem('nightbite-log-v1'));
+    await p.evaluate(() => { const put = IDBObjectStore.prototype.put; IDBObjectStore.prototype.put = function () { if (this.name === 'photos') throw new DOMException('full', 'QuotaExceededError'); return put.apply(this, arguments); }; window.__unfull = () => { IDBObjectStore.prototype.put = put; }; });
+    await p.click('#trip-form button[type=submit]');
+    await waitFor(p, () => !document.getElementById('log-save-status').hidden);
+    ok('storage full: the trip isn\'t saved and it says there isn\'t room', (await p.evaluate(() => localStorage.getItem('nightbite-log-v1'))) === before && /isn't room/.test(await status(p)) && /still in the form/.test(await status(p)), await status(p));
+    ok('storage full: the form keeps its answers and its photos, and no photo is left in the store', await p.inputValue('#notes') === 'Two on the jig' && await pendingN(p) === 2 && (await allIds(p)).length === 0);
+    await p.evaluate(() => window.__unfull());
+    await p.evaluate(() => { const s = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k === 'nightbite-log-v1') throw new DOMException('full', 'QuotaExceededError'); return s.call(this, k, v); }; window.__unfail = () => { Storage.prototype.setItem = s; }; });
+    await p.click('#trip-form button[type=submit]');
+    await waitFor(p, () => /maybe because its storage is full/.test(document.getElementById('log-save-status').textContent));
+    await p.waitForTimeout(300);
+    ok('the trip write fails after the photos were saved: the trip isn\'t saved and the photos just saved are deleted again', (await p.evaluate(() => localStorage.getItem('nightbite-log-v1'))) === before && (await allIds(p)).length === 0 && /wasn't saved/.test(await status(p)), [await status(p), await allIds(p)]);
+    await p.evaluate(() => window.__unfail());
+    await p.evaluate(() => localStorage.setItem('nightbite-log-store-moved', '1'));
+    await p.click('#trip-form button[type=submit]');
+    await waitFor(p, () => /new place/.test(document.getElementById('log-save-status').textContent));
+    ok('the store-moved marker refuses before any photo is saved', (await p.evaluate(() => localStorage.getItem('nightbite-log-v1'))) === before && (await allIds(p)).length === 0 && /new place/.test(await status(p)), await status(p));
+    await p.evaluate(() => localStorage.removeItem('nightbite-log-store-moved'));
+    await p.click('#trip-form button[type=submit]');
+    await waitFor(p, () => JSON.parse(localStorage.getItem('nightbite-log-v1')).length === 2);
+    ok('once the problem is gone the same form saves the trip with both photos', (await getL(p, LK)).length === 2 && (await allIds(p)).length === 2 && await status(p) === '');
+    await ctx.close();
+    const g = await open({ list: [T('user-1', { photos: ['photo-gone-1'] }), T('user-2', { photos: 'not a list' })] });
+    await waitFor(g.p, () => !!document.querySelector('#log-list .trip-photo.is-missing'));
+    ok('a photo that isn\'t on this phone shows as "Not on this phone"; an odd photos field is ignored', await g.p.evaluate(() => document.querySelectorAll('#log-list .trip-photo').length === 1 && /Not on this phone/.test(document.querySelector('#log-list .trip-photo').textContent)));
+    ok('loading trips with photos writes nothing and creates no database', (await g.p.evaluate(() => window.__w.length)) === 0 && !(await g.p.evaluate(() => window.__dbs())).includes(PDB));
+    await g.ctx.close();
   });
 
   ok('no page errors', !errs.length, errs);

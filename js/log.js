@@ -25,6 +25,12 @@
   // lakes (js/lakes.js): every entry carries a lake; entries saved before lakes existed are Hoover trips
   var LK = window.NightBiteLake, LAKES = window.NightBiteLakes;
   var LAKE = LK ? LK.id : "hoover";
+  // photos (js/log-photos.js): kept in IndexedDB on this device; a trip lists its photo ids in "photos"
+  var PH = window.NightBiteLogPhotos || null, MAX_PHOTOS = 6;
+  function photoIdsOf(e) {
+    if (!e || !Array.isArray(e.photos)) return [];
+    return e.photos.filter(function (id) { return typeof id === "string" && /^[\w-]{1,100}$/.test(id); });
+  }
   // a water this page doesn't list shows under its own name, never as Hoover
   function lakeShort(id) {
     var l = LAKES && LAKES.all && Object.prototype.hasOwnProperty.call(LAKES.all, id) ? LAKES.all[id] : null;
@@ -129,6 +135,7 @@
   // the sentences of a failed save: what didn't happen, then why (one span each, see putText)
   function failText(reason, what) {
     var head = what === "remove" ? "That trip wasn't removed." : what === "clear" ? "Nothing was cleared."
+      : what === "photo" ? "That photo wasn't removed." : what === "photoback" ? "That photo wasn't put back."
       : what === "restore" ? "Nothing was brought back." : what === "empty" ? "The trash wasn't emptied." : "That trip wasn't saved.";
     var tail = reason === "unreadable" ? ["The saved trips can't be read, so nothing can change until that's sorted out. See the note above."]
       : reason === "trash" ? ["The trash can't be read, so nothing was changed. See the note under Trash."]
@@ -527,6 +534,7 @@
         "<dt>Bait</dt><dd>" + (e.bait ? escapeHtml(e.bait) : "Not<!-- --> listed") + "</dd>" +
         "<dt>Keep?</dt><dd>" + (e.disposition ? escapeHtml(e.disposition) : "Not<!-- --> listed") + "</dd>" +
         "</dl>" +
+        photoStrip(e) +
         (e.notes ? "<p>" + escapeHtml(e.notes) + "</p>" : "") +
         delBtn +
         "</article>"
@@ -538,6 +546,219 @@
         deleteUserEntry(btn.getAttribute("data-delete"));
       });
     });
+    list.querySelectorAll(".trip-photo[data-photo]").forEach(function (btn) {
+      btn.addEventListener("click", function () { openViewer(btn.getAttribute("data-trip"), btn.getAttribute("data-photo")); });
+    });
+    fillThumbs(list);
+  }
+
+  /* ---------- photos on a card, the larger view, and the form's picker ---------- */
+  // a strip of buttons; the pictures are filled in after (fillThumbs), read only from the photo store
+  function photoStrip(e) {
+    var ids = photoIdsOf(e);
+    if (!ids.length) return "";
+    return '<div class="trip-photos">' + ids.map(function (id, i) {
+      return '<button type="button" class="trip-photo" data-trip="' + escapeAttr(e.id) + '" data-photo="' + escapeAttr(id) + '" aria-label="' +
+        escapeAttr("Open photo " + (i + 1) + " of " + ids.length + ", " + (e.species || "trip")) + '"><img alt="" width="72" height="72"></button>';
+    }).join("") + "</div>";
+  }
+  var thumbCache = new Map();   // photo id -> data URL of its thumbnail, only for photos on the cards shown
+  function markMissing(btn, text) {
+    btn.classList.add("is-missing"); btn.textContent = "";
+    var sp = document.createElement("span"); sp.textContent = text; btn.appendChild(sp);
+  }
+  function fillThumbs(root) {
+    var btns = Array.prototype.slice.call(root.querySelectorAll(".trip-photo[data-photo]"));
+    var ids = []; btns.forEach(function (b) { var id = b.getAttribute("data-photo"); if (ids.indexOf(id) < 0) ids.push(id); });
+    var keep = new Map(); ids.forEach(function (id) { if (thumbCache.has(id)) keep.set(id, thumbCache.get(id)); }); thumbCache = keep;
+    if (!ids.length) return;
+    if (!PH) { btns.forEach(function (b) { markMissing(b, "Can't be shown here"); }); return; }
+    var want = ids.filter(function (id) { return !thumbCache.has(id); });
+    function paint(found) {
+      btns.forEach(function (b) {
+        var id = b.getAttribute("data-photo"), url = thumbCache.get(id), img = b.querySelector("img");
+        if (url && img) img.src = url;
+        else if (!url && found && !found.has(id)) markMissing(b, "Not on this phone");
+      });
+    }
+    paint(null);
+    if (!want.length) return;
+    PH.get(want).then(function (m) {
+      m.forEach(function (rec, id) { thumbCache.set(id, PH.dataUrl(rec.thumb || rec.full, rec.thumb ? "image/jpeg" : rec.type)); });
+      paint(m);
+    }, function () { btns.forEach(function (b) { if (!thumbCache.has(b.getAttribute("data-photo"))) markMissing(b, "Can't be shown here"); }); });
+  }
+
+  var viewer = { trip: null, ids: [], i: 0 };
+  function findTrip(st, id) { for (var i = 0; i < st.entries.length; i++) if (st.entries[i].id === id) return i; return -1; }
+  function openViewer(tripId, photoId) {
+    var d = byId("log-photo-viewer"), st = readState(), at = findTrip(st, tripId);
+    if (!d || at < 0) return;
+    viewer.trip = tripId; viewer.ids = photoIdsOf(st.entries[at]); viewer.i = Math.max(0, viewer.ids.indexOf(photoId)); viewer.e = st.entries[at];
+    closeAsk("log-ask-photo");
+    showViewerPhoto();
+    if (!d.open) { if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", ""); }
+  }
+  function closeViewer() {
+    var d = byId("log-photo-viewer");
+    if (!d) return;
+    closeAsk("log-ask-photo");
+    if (d.open) { if (typeof d.close === "function") d.close(); else d.removeAttribute("open"); }
+    var img = byId("log-viewer-img"); if (img) img.removeAttribute("src");
+    viewer.trip = null;
+  }
+  function showViewerPhoto() {
+    var n = viewer.ids.length, id = viewer.ids[viewer.i], img = byId("log-viewer-img"), cnt = byId("log-viewer-count");
+    if (!n) { closeViewer(); return; }
+    byId("log-viewer-prev").hidden = n < 2; byId("log-viewer-next").hidden = n < 2;
+    cnt.textContent = n > 1 ? "Photo " + (viewer.i + 1) + " of " + n : "";
+    img.removeAttribute("src"); img.hidden = false;
+    img.alt = (viewer.e.species || "Trip") + ", " + dateLabel(viewer.e.date);
+    if (!PH) { img.hidden = true; cnt.textContent = "Photos can't be shown in this browser."; return; }
+    PH.get([id]).then(function (m) {
+      if (viewer.ids[viewer.i] !== id) return;
+      var rec = m.get(id);
+      if (rec) img.src = PH.dataUrl(rec.full, rec.type);
+      else { img.hidden = true; cnt.textContent = "This photo isn't on this phone."; }
+    }, function () { if (viewer.ids[viewer.i] === id) { img.hidden = true; cnt.textContent = "This photo can't be shown here."; } });
+  }
+  function stepViewer(d) { var n = viewer.ids.length; if (n < 2) return; viewer.i = (viewer.i + d + n) % n; closeAsk("log-ask-photo"); showViewerPhoto(); }
+  // Remove one photo: the trip's list of photos is written first (compare and swap), then the photo is deleted from the
+  // store. Undo saves it again from memory and puts it back on the trip, while the trip is still there.
+  function removePhoto(tripId, photoId) {
+    var st = readState();
+    if (st.status === "unreadable" || st.status === "blocked") { showSaveStatus(failText(st.status, "photo")); return Promise.resolve(); }
+    var at = findTrip(st, tripId);
+    if (at < 0 || photoIdsOf(st.entries[at]).indexOf(photoId) < 0) { showSaveStatus("That photo isn't on the trip any more."); return Promise.resolve(); }
+    var keep = PH ? PH.get([photoId]).then(function (m) { return m.get(photoId) || null; }, function () { return null; }) : Promise.resolve(null);
+    return keep.then(function (rec) {
+      var e = st.entries[at], copy = {}, list = st.entries.slice(), pos = e.photos.indexOf(photoId);
+      Object.keys(e).forEach(function (k) { copy[k] = e[k]; });
+      copy.photos = e.photos.filter(function (x) { return x !== photoId; });
+      if (!copy.photos.length) delete copy.photos;
+      list[at] = copy;
+      var sv = saveEntries(list, st.raw);
+      if (!sv.ok) { showSaveStatus(failText(sv.reason, "photo")); return; }
+      if (PH) PH.remove([photoId]).catch(function () { /* left over at worst; Empty the trash tidies up */ });
+      thumbCache.delete(photoId);
+      showSaveStatus("");
+      renderList();
+      viewer.ids = photoIdsOf(copy); viewer.e = copy;
+      if (viewer.i >= viewer.ids.length) viewer.i = 0;
+      if (viewer.trip === tripId && viewer.ids.length) showViewerPhoto(); else closeViewer();
+      showToast("Photo removed.", rec ? function () { putPhotoBack(tripId, rec, pos); } : null);
+    });
+  }
+  function putPhotoBack(tripId, rec, pos) {
+    var mv = movedState();
+    if (mv) { showSaveStatus(failText(mv, "photoback")); return Promise.resolve(); }
+    return PH.put([rec]).then(function () {
+      var st = readState(), at = findTrip(st, tripId);
+      if (st.status !== "ok" || at < 0) { PH.remove([rec.id]).catch(function () {}); showSaveStatus("That trip isn't in the log any more, so the photo couldn't go back."); renderList(); return; }
+      var e = st.entries[at], copy = {}, list = st.entries.slice(), ids = photoIdsOf(e);
+      Object.keys(e).forEach(function (k) { copy[k] = e[k]; });
+      if (ids.indexOf(rec.id) < 0) ids.splice(Math.min(pos, ids.length), 0, rec.id);
+      copy.photos = ids; list[at] = copy;
+      var sv = saveEntries(list, st.raw);
+      if (!sv.ok) { PH.remove([rec.id]).catch(function () {}); showSaveStatus(failText(sv.reason, "photoback")); renderList(); return; }
+      showSaveStatus(""); renderList(); showToast("The photo is back.");
+    }, function (err) { showSaveStatus(photoFailText(err && err.reason, "back")); });
+  }
+  function initViewer() {
+    var d = byId("log-photo-viewer");
+    if (!d) return;
+    byId("log-viewer-close").addEventListener("click", closeViewer);
+    byId("log-viewer-prev").addEventListener("click", function () { stepViewer(-1); });
+    byId("log-viewer-next").addEventListener("click", function () { stepViewer(1); });
+    byId("log-viewer-remove").addEventListener("click", function () {
+      var trip = viewer.trip, id = viewer.ids[viewer.i];
+      if (!trip || !id) return;
+      askIn("log-ask-photo", "Remove this photo? It's deleted from this phone. The trip stays.", [
+        ["Remove the photo", false, function () { closeAsk("log-ask-photo"); removePhoto(trip, id); }],
+        ["Cancel", true, function () { closeAsk("log-ask-photo"); }]
+      ]);
+    });
+    d.addEventListener("close", function () { closeAsk("log-ask-photo"); viewer.trip = null; });
+  }
+
+  // why photos couldn't be saved (what: "add" for a new trip, "back" for Undo of a removed photo)
+  function photoFailText(reason, what) {
+    var head = what === "back" ? "That photo wasn't put back." : "That trip wasn't saved.";
+    var tail = reason === "full" ? ["There isn't room on this phone for these photos.", "Remove a photo or two, or free some space, then try again."]
+      : reason === "blocked" ? ["This browser won't let the Log keep photos.", "Remove the photos to save the trip without them."]
+      : reason === "newer" ? ["A newer version of the Log keeps the photos now.", "Reload this page, then try again."]
+      : reason === "moved" ? [MOVED_NOTE]
+      : ["The photos couldn't be saved.", "Try again."];
+    return [head].concat(tail, what === "back" ? [] : ["Your answers are still in the form."]);
+  }
+  var pending = [], preparing = Promise.resolve(), busy = 0;
+  function photoStatus(lines) {
+    var el = byId("log-photo-status");
+    if (!el) return;
+    if (!lines.length) { el.hidden = true; el.textContent = ""; return; }
+    putText(el, lines); el.hidden = false;
+  }
+  function renderPending() {
+    var box = byId("log-photo-pending"), btn = byId("log-photo-btn");
+    if (!box) return;
+    box.textContent = "";
+    pending.forEach(function (rec, i) {
+      var fig = document.createElement("figure"), img = document.createElement("img");
+      img.src = PH.dataUrl(rec.thumb, "image/jpeg"); img.alt = "Photo " + (i + 1); img.width = 72; img.height = 72;
+      fig.appendChild(img);
+      var rm = mkBtn("Remove", true, function () { pending.splice(pending.indexOf(rec), 1); renderPending(); photoStatus([]); });
+      rm.setAttribute("aria-label", "Remove photo " + (i + 1));
+      fig.appendChild(rm); box.appendChild(fig);
+    });
+    box.hidden = !pending.length;
+    if (btn) btn.textContent = pending.length ? "Add more photos" : "Add photos";
+  }
+  function addPending(files) {
+    var over = 0, notPic = 0, bad = 0, taken = new Set(pending.map(function (r) { return r.id; }));
+    busy++;
+    return files.reduce(function (p, f) {
+      return p.then(function () {
+        if (pending.length >= MAX_PHOTOS) { over++; return; }
+        return PH.prepare(f, taken).then(function (rec) { pending.push(rec); taken.add(rec.id); },
+          function (err) { if (err && err.reason === "notimage") notPic++; else bad++; });
+      });
+    }, Promise.resolve()).then(function () {
+      busy--;
+      renderPending();
+      var lines = [];
+      if (over) lines.push(over === 1 ? "A trip can have up to 6 photos, so 1 wasn't added." : "A trip can have up to 6 photos, so " + over + " weren't added.");
+      if (notPic) lines.push(notPic === 1 ? "1 file isn't a picture, so it wasn't added." : notPic + " files aren't pictures, so they weren't added.");
+      if (bad) lines.push(bad === 1 ? "1 photo couldn't be read, so it wasn't added." : bad + " photos couldn't be read, so they weren't added.");
+      photoStatus(lines);
+    });
+  }
+  function initPhotoPicker() {
+    var btn = byId("log-photo-btn"), input = byId("log-photo-input"), row = btn && btn.closest(".log-photo-row");
+    if (!btn || !input) return;
+    if (!PH || !PH.supported()) { if (row) row.hidden = true; return; }
+    btn.addEventListener("click", function () { input.value = ""; input.click(); });
+    input.addEventListener("change", function () {
+      var files = Array.prototype.slice.call(input.files || []);
+      input.value = "";
+      if (!files.length) return;
+      preparing = preparing.then(function () { return addPending(files); });
+    });
+  }
+  // Save a trip that has photos: the photos go into the store first (all or none, read back), then the trip is written with
+  // their ids (compare and swap). If the trip can't be written, the photos just saved are deleted again.
+  function saveTripWithPhotos(data) {
+    var recs = pending.slice();
+    if (!recs.length) return Promise.resolve(addEntry(data));
+    var st = readState();
+    if (st.status === "unreadable" || st.status === "blocked") return Promise.resolve({ ok: false, reason: st.status });
+    var mv = movedState();
+    if (mv) return Promise.resolve({ ok: false, reason: mv });
+    return PH.put(recs).then(function () {
+      data.photos = recs.map(function (r) { return r.id; });
+      var res = addEntry(data);
+      if (res.ok) return res;
+      return PH.remove(data.photos).then(function () { return res; }, function () { return res; });
+    }, function (err) { return { ok: false, photoReason: (err && err.reason) || "failed" }; });
   }
 
   function escapeHtml(str) {
@@ -603,6 +824,7 @@
       disposition: data.disposition,
       notes: data.notes
     });
+    if (data.photos && data.photos.length) entries[entries.length - 1].photos = data.photos.slice();
     var res = saveEntries(entries, st.raw);
     if (res.ok) { renderList(); askPersistOnce(); }   // after a saved trip, inside that tap
     return res;
@@ -612,25 +834,37 @@
     var form = document.getElementById("trip-form");
     if (!form) return;
 
+    var saving = false;
+    function done(res) {
+      if (!res.ok) { showSaveStatus(res.photoReason ? photoFailText(res.photoReason, "add") : failText(res.reason, "add")); return; }   // the form keeps what was typed
+      showSaveStatus("");
+      form.reset();
+      pending = []; renderPending(); photoStatus([]);
+      // Set default date to today after reset
+      var dateInput = form.querySelector('[name="date"]');
+      if (dateInput) {
+        dateInput.value = today();
+      }
+    }
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (saving) return;
       var fd = new FormData(form);
-      var res = addEntry({
+      var data = {
         date: fd.get("date") || "",
         location: fd.get("location") || "",
         bait: fd.get("bait") || "",
         species: fd.get("species") || "",
         disposition: fd.get("disposition") || "",
         notes: fd.get("notes") || ""
-      });
-      if (!res.ok) { showSaveStatus(failText(res.reason, "add")); return; }   // the form keeps what was typed
-      showSaveStatus("");
-      form.reset();
-      // Set default date to today after reset
-      var dateInput = form.querySelector('[name="date"]');
-      if (dateInput) {
-        dateInput.value = today();
-      }
+      };
+      if (!pending.length && !busy) { done(addEntry(data)); return; }   // no photos: saved right away, as before
+      var sub = form.querySelector('button[type="submit"]');
+      saving = true; if (sub) sub.disabled = true;
+      preparing.then(function () { return saveTripWithPhotos(data); }).then(function (res) {
+        saving = false; if (sub) sub.disabled = false;
+        done(res);
+      }, function () { saving = false; if (sub) sub.disabled = false; done({ ok: false, photoReason: "failed" }); });
     });
 
     var clearBtn = document.getElementById("clear-user-entries");
@@ -1218,7 +1452,8 @@
   // log.html and js/log.js are one release. If an old copy of the page (from a cache) is running this script, the places that
   // show a failure, a question, the undo or the trash aren't there, so nothing that changes trips is wired: the page only
   // shows the trips and says to reload.
-  var NEEDED_MARKUP = ["log-guard", "log-save-status", "log-toast", "log-io-actions", "log-trash", "log-trash-list", "log-ask-clear"];
+  var NEEDED_MARKUP = ["log-guard", "log-save-status", "log-toast", "log-io-actions", "log-trash", "log-trash-list", "log-ask-clear",
+    "log-photo-input", "log-photo-pending", "log-photo-viewer", "log-ask-photo"];
   function staleMarkup() {
     return NEEDED_MARKUP.some(function (id) { return !byId(id); });
   }
@@ -1229,7 +1464,7 @@
       note.textContent = "This page is out of date. Reload it before you change your trips.";
       list.parentNode.insertBefore(note, list);
     }
-    ["clear-user-entries", "log-import-btn", "log-export", "log-test-btn", "log-persist-btn"].forEach(function (id) { var b = byId(id); if (b) b.disabled = true; });
+    ["clear-user-entries", "log-import-btn", "log-export", "log-test-btn", "log-persist-btn", "log-photo-btn"].forEach(function (id) { var b = byId(id); if (b) b.disabled = true; });
     var form = byId("trip-form");
     if (form) {
       form.addEventListener("submit", function (e) { e.preventDefault(); });
@@ -1243,7 +1478,7 @@
     initLakeFilter();
     renderList();
     if (staleMarkup()) holdOutOfDatePage();
-    else { initForm(); initBackup(); initBackupStatus(); }
+    else { initForm(); initPhotoPicker(); initViewer(); initBackup(); initBackupStatus(); }
   }
   document.addEventListener("nb-lang", function () { renderList(); });
 
@@ -1255,6 +1490,11 @@
     if (ev.key !== null && ev.oldValue === ev.newValue) return;
     if (ev.key === BACKUP_KEY) { renderBackupStatus(); return; }   // only the backup record changed: no trip changed
     var closed = false;
+    if (viewer.trip) {   // the open photo may be gone now
+      var vs = readState(), va = findTrip(vs, viewer.trip);
+      if (va < 0 || photoIdsOf(vs.entries[va]).indexOf(viewer.ids[viewer.i]) < 0) { closeViewer(); closed = true; }
+      else if (!byId("log-ask-photo").hidden) { closeAsk("log-ask-photo"); closed = true; }
+    }
     ["log-ask-clear", "log-ask-trash", "log-ask-new-log", "log-ask-new-trash"].forEach(function (id) { var b = byId(id); if (b && !b.hidden) { closeAsk(id); closed = true; } });
     askClearRaw = null; askTrashRaw = null; askFreshRaw = {};
     var acts = byId("log-io-actions");

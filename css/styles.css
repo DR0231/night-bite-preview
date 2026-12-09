@@ -1128,6 +1128,20 @@ html[data-contrast="high"] .log-toast { border-inline-start-color: currentColor;
 #log-trash-list .paper-card { margin: 0.5rem 0; }
 #log-io-actions { margin-top: 0.5rem; }
 html[data-contrast="high"] .log-guard { border-color: currentColor; }
+/* Log photos (js/log-photos.js, js/log.js): the form's picker, the strip on a card and the larger view */
+.form-row .form-label { display: block; font-family: var(--font-display); font-variant-ligatures: none; font-size: 0.8125rem; letter-spacing: 0.04em; color: var(--cream-dark); margin-bottom: 0.4rem; }
+.log-photo-row .meta { margin: 0 0 0.5rem; }
+.log-photo-pending { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.75rem; }
+.log-photo-pending[hidden] { display: none; }
+.log-photo-pending figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
+.log-photo-pending img, .trip-photo img { display: block; width: 72px; height: 72px; object-fit: cover; border-radius: var(--radius); background: var(--navy); }
+.log-photo-pending .btn { font-size: var(--text-label); padding: 0.3rem 0.6rem; min-height: 44px; }
+.trip-photos { display: flex; gap: 0.5rem; overflow-x: auto; margin: 0.5rem 0 0.75rem; padding-bottom: 0.25rem; }
+.trip-photo { flex: 0 0 auto; padding: 0; border: 1px solid rgb(var(--navy-rgb) / 0.35); border-radius: var(--radius); background: var(--navy); cursor: pointer; min-width: 44px; min-height: 44px; }
+.trip-photo.is-missing { width: 72px; height: 72px; display: grid; place-items: center; font-size: var(--text-label); line-height: 1.2; color: var(--cream-dark); padding: 0.25rem; text-align: center; cursor: default; }
+.log-viewer img { display: block; width: 100%; height: auto; max-height: 62vh; object-fit: contain; background: var(--navy); border-radius: var(--radius); }
+.log-viewer h2 { margin: 0 0 0.25rem; }
+.log-viewer .btn[hidden] { display: none; }
 /* Share a trip (js/community-log.js): queue status line, other ways to send, and the honeypot kept off screen */
 .trip-send-status { margin: 0.75rem 0 0; padding: 0.5rem 0.75rem; border-inline-start: 3px solid var(--amber); color: var(--cream); }
 .trip-send-status[data-state="sending"] { border-inline-start-color: var(--muted); }

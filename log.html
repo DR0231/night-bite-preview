@@ -109,6 +109,19 @@
         </noscript>
       </div>
 
+      <dialog class="tt-dialog log-viewer" id="log-photo-viewer" aria-labelledby="log-viewer-h">
+        <h2 id="log-viewer-h">Photo</h2>
+        <p class="meta" id="log-viewer-count"></p>
+        <img id="log-viewer-img" alt="">
+        <div class="tt-actions">
+          <button type="button" class="btn btn-ghost" id="log-viewer-prev">Previous</button>
+          <button type="button" class="btn btn-ghost" id="log-viewer-next">Next</button>
+          <button type="button" class="btn btn-danger" id="log-viewer-remove">Remove this photo</button>
+          <button type="button" class="btn" id="log-viewer-close">Close</button>
+        </div>
+        <div class="log-guard" id="log-ask-photo" role="alert" hidden></div>
+      </dialog>
+
       <details class="how-to-read log-fold" id="add-private">
         <summary>Add a trip</summary>
         <div class="how-to-read-body">
@@ -171,6 +184,14 @@
               <div class="form-row">
                 <label for="notes">Notes</label>
                 <textarea id="notes" name="notes" maxlength="500" placeholder="Weather, moon, what worked…"></textarea>
+              </div>
+              <div class="form-row log-photo-row" role="group" aria-labelledby="log-photo-label">
+                <span class="form-label" id="log-photo-label">Photos</span>
+                <p class="meta" id="log-photo-help">Up to 6. They stay on this phone, made smaller, without the camera&rsquo;s location.</p>
+                <div class="log-photo-pending" id="log-photo-pending" hidden></div>
+                <button type="button" class="btn btn-ghost" id="log-photo-btn">Add photos</button>
+                <input type="file" id="log-photo-input" accept="image/*" multiple hidden>
+                <p class="meta log-io-status" id="log-photo-status" role="status" aria-live="polite" hidden></p>
               </div>
               <div class="form-actions">
                 <button type="submit" class="btn">Save trip</button>
