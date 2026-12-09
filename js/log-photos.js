@@ -4,7 +4,7 @@
  * js/log.js and by tools/check-log-photos.cjs.
  * A picked photo is drawn onto a canvas and saved again as a JPEG (longest side at most 1600 px, plus a 400 px thumbnail),
  * so the camera's hidden details (EXIF, including GPS) are not kept. Each record:
- *   { id, type: "image/jpeg", w, h, bytes, sum, added, full: ArrayBuffer, thumb: ArrayBuffer, tw, th }
+ *   { id, type: "image/jpeg", w, h, bytes, sum, added, saved, full: ArrayBuffer, thumb: ArrayBuffer, tw, th }
  * sum is a checksum of the full photo's bytes (length + two 32-bit hashes), so a backup can be checked photo by photo.
  * Photos are shown as data: URLs (the page's rules allow data: pictures, not blob: ones).
  * Opening the database to show photos never creates it: if it isn't there, the upgrade is cancelled and null comes back.
@@ -64,6 +64,8 @@
   // Save records in one transaction (all or none), then read them back and compare sizes and sums.
   function put(records) {
     if (!records.length) return Promise.resolve();
+    var now = new Date().toISOString();
+    records.forEach(function (r) { r.saved = now; });   // when it went into the store: a tidy-up never touches a photo saved in the last few minutes
     return open(true).then(function (db) {
       var tx;
       try { tx = db.transaction(STORE, "readwrite"); } catch (e) { throw fail(kind(e)); }
@@ -88,6 +90,20 @@
       ids.forEach(function (id) {
         var q = store.get(id);
         q.onsuccess = function () { if (q.result) out.set(id, q.result); };
+      });
+      return done(tx).then(function () { return out; });
+    });
+  }
+  // Map id -> { sum, saved } without keeping the pictures in memory
+  function info(ids) {
+    var out = new Map();
+    if (!ids.length) return Promise.resolve(out);
+    return open(false).then(function (db) {
+      if (!db) return out;
+      var tx = db.transaction(STORE, "readonly"), store = tx.objectStore(STORE);
+      ids.forEach(function (id) {
+        var q = store.get(id);
+        q.onsuccess = function () { var r = q.result; if (r) out.set(id, { sum: r.sum, saved: r.saved || r.added || "" }); };
       });
       return done(tx).then(function () { return out; });
     });
@@ -222,7 +238,7 @@
   window.NightBiteLogPhotos = {
     DB: DB, STORE: STORE, MAX_EDGE: MAX_EDGE, THUMB_EDGE: THUMB_EDGE, MAX_INPUT_BYTES: MAX_INPUT_BYTES,
     dataUrl: function (buf, type) { return "data:" + (type || "image/jpeg") + ";base64," + toB64(buf); },
-    supported: supported, open: open, put: put, get: get, remove: remove, allIds: allIds,
+    supported: supported, open: open, put: put, get: get, info: info, remove: remove, allIds: allIds,
     prepare: prepare, newId: newId, sumOf: sumOf, encode: encode, decodeFromFile: decodeFromFile, fileSum: fileSum,
     validId: function (id) { return typeof id === "string" && /^[\w-]{1,100}$/.test(id); }
   };

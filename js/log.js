@@ -31,6 +31,12 @@
     if (!e || !Array.isArray(e.photos)) return [];
     return e.photos.filter(function (id) { return typeof id === "string" && /^[\w-]{1,100}$/.test(id); });
   }
+  // every photo id the given lists of trips name, once each, in order
+  function photoIdsIn(lists) {
+    var out = [], seen = new Set();
+    lists.forEach(function (l) { (l || []).forEach(function (e) { photoIdsOf(e).forEach(function (id) { if (!seen.has(id)) { seen.add(id); out.push(id); } }); }); });
+    return out;
+  }
   // a water this page doesn't list shows under its own name, never as Hoover
   function lakeShort(id) {
     var l = LAKES && LAKES.all && Object.prototype.hasOwnProperty.call(LAKES.all, id) ? LAKES.all[id] : null;
@@ -356,6 +362,26 @@
     return { ok: true, removed: tr.entries.length };
   }
 
+  // After the trash is emptied: delete the photos that no saved text names any more. "Saved text" is the log, the trash and
+  // every kept unreadable copy, read as plain text, so a photo named anywhere (even in text that can't be read) stays. A
+  // photo saved in the last 10 minutes is never touched (another tab may be about to write the trip that names it). If any
+  // saved text can't be read, nothing is deleted.
+  var SWEEP_GRACE_MS = 10 * 60 * 1000;
+  function sweepPhotos() {
+    if (!PH || movedState()) return Promise.resolve(0);
+    var keys = [STORAGE_KEY, TRASH_KEY].concat(copyKeys(COPY_PREFIX), copyKeys(TRASH_COPY_PREFIX)), texts = [];
+    for (var i = 0; i < keys.length; i++) { var r = rawOf(keys[i]); if (!r.ok) return Promise.resolve(0); texts.push(r.raw || ""); }
+    var all = texts.join("\n");
+    return PH.allIds().then(function (ids) {
+      var loose = ids.filter(function (id) { return all.indexOf(JSON.stringify(id)) < 0; });
+      if (!loose.length) return 0;
+      return PH.info(loose).then(function (m) {
+        var old = loose.filter(function (id) { var x = m.get(id), t = x ? Date.parse(x.saved) : NaN; return !x || !(t > Date.now() - SWEEP_GRACE_MS); });
+        return PH.remove(old).then(function () { return old.length; });
+      });
+    }).catch(function () { return 0; });
+  }
+
   // the undo toast and the confirm panels live outside #log-list, so a redraw of the list can't remove them
   var toastTimer = null;
   function hideToast() { var t = byId("log-toast"); if (t) t.hidden = true; clearTimeout(toastTimer); }
@@ -371,7 +397,7 @@
     var box = byId(id);
     if (!box) return;
     box.textContent = "";
-    box.appendChild(mkP(text));
+    var q = document.createElement("p"); putText(q, text); box.appendChild(q);
     var row = document.createElement("div"); row.className = "form-actions";
     buttons.forEach(function (b) { row.appendChild(mkBtn(b[0], b[1], b[2])); });
     box.appendChild(row); box.hidden = false;
@@ -434,6 +460,8 @@
       var spot = spotName(t);
       if (spot) meta.appendChild(document.createTextNode(spot));
       else { var nl = document.createElement("span"); nl.textContent = "Not listed"; meta.appendChild(nl); }
+      var np = photoIdsOf(t).length;
+      if (np) { meta.appendChild(document.createTextNode(" · ")); var ps = document.createElement("span"); ps.textContent = plural(np, "photo"); meta.appendChild(ps); }
       card.appendChild(meta);
       var row = document.createElement("div"); row.className = "trip-actions";
       var b = mkBtn("Restore", true, function () { var r0 = [trashKeyOf(t)]; undoMove(r0); });
@@ -444,7 +472,9 @@
     acts.appendChild(mkBtn("Restore all", false, function () { undoMove(null); }));
     acts.appendChild(mkBtn("Empty the trash", true, function () {
       askTrashRaw = tr.raw;
-      askIn("log-ask-trash", "Empty the trash? " + plural(tr.entries.length, "trip") + " will be gone for good. Save a backup first if you might want them.", [
+      var nPh = photoIdsIn([tr.entries]).length;
+      askIn("log-ask-trash", ["Empty the trash? " + plural(tr.entries.length, "trip") + " will be gone for good. Save a backup first if you might want them."]
+        .concat(nPh ? [nPh === 1 ? "Its 1 photo goes too." : "Their " + nPh + " photos go too."] : []), [
         ["Save a backup first", true, function () { doExport(showSaveStatus); }],
         ["Empty the trash", false, function () {
           var r = emptyTrash(tr.raw);
@@ -452,6 +482,7 @@
           renderList();
           if (!r.ok) { showSaveStatus(failText(r.reason, "empty")); return; }
           showSaveStatus(""); showToast("The trash is empty.");
+          sweepPhotos();
         }],
         ["Cancel", true, function () { closeAsk("log-ask-trash"); }]
       ]);
@@ -881,7 +912,8 @@
   /* ---------- backup: export and import (on this device, no network) ---------- */
   var LIMITS = { location: 120, bait: 120, species: 80, disposition: 40, notes: 500 };
   // one pair of limits for both directions: a file this page saves can always be opened again
-  var MAX_CHARS = 12000000, MAX_TRIPS = 50000, FILE_VERSION = 1;
+  // a file with photos is mostly the photos (about 400 kB each as text), so the limit is set by them
+  var MAX_CHARS = 250000000, MAX_TRIPS = 50000, FILE_VERSION = 1;
   var TOO_BIG = "That file is too big to be a Night Bite backup.";
   function z2(n) { return (n < 10 ? "0" : "") + n; }
   function today() {
@@ -942,6 +974,7 @@
     }
     if (!out.species && !out.location && !out.bait && !out.notes) return null;
     out.id = typeof e.id === "string" && /^[\w-]{1,100}$/.test(e.id) ? e.id : "";
+    if (own(out, "photos")) { var ph = photoIdsOf(out).slice(0, 50); if (ph.length) out.photos = ph; else delete out.photos; }   // only a list of photo ids is kept
     return { entry: out, trimmed: trimmed };
   }
 
@@ -951,11 +984,12 @@
   // trip gets a new id made from its own content, so the same file opened again adds nothing.
   // The file's trash list is handled the same way. A trip in the file's list that is in this phone's trash comes back out of
   // the trash; a trip in the file's trash that is already in the list or the trash is skipped. So no trip lands in both.
-  function plan(text) {
+  function plan(text, ctx) {
     if (typeof text !== "string" || text.length > MAX_CHARS) return { error: TOO_BIG };
     if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
     var data;
-    try { data = JSON.parse(text); } catch (e) { return { error: "That file isn't a Night Bite backup (it isn't JSON)." }; }
+    if (ctx && ctx.data !== undefined) data = ctx.data;
+    else { try { data = JSON.parse(text); } catch (e) { return { error: "That file isn't a Night Bite backup (it isn't JSON)." }; } }
     var list = Array.isArray(data) ? data : (data && typeof data === "object" && Array.isArray(data.entries) ? data.entries : null);
     if (!list || (data && data.app && data.app !== "the-night-bite")) return { error: "That file isn't a Night Bite backup." };
     if (!Array.isArray(data) && data.version !== undefined) {
@@ -1004,6 +1038,7 @@
       e.id = id; r.newIds++;
     }
     var inList = new Set();   // id + content of every trip in the file's list, as the file has it
+    var fromFile = [];        // the new trips as the file has them (not ones that came back out of this phone's trash)
     list.forEach(function (raw) {
       var c = prepare(raw, noId);
       if (!c) return;
@@ -1021,6 +1056,7 @@
         return;
       }
       freshId(e, k);
+      fromFile.push(e);
       if (seen.has(k)) r.lookalikes++;
       if (c.trimmed) r.trimmed++;
       if (!knownLake(e.lake)) r.unknownLakes++; else if (e.lake !== LAKE) r.elsewhere++;
@@ -1039,11 +1075,82 @@
       if (typeof e.trashedAt !== "string") e.trashedAt = stamp;
       taken.add(e.id);
       r.trashEntries.push(e); r.trashAdded++;
+      fromFile.push(e);
     });
+    planPhotos(r, fromFile, ctx);
     r.have = have;
     r.listRaw = st.raw; r.trashRaw = tr.raw;   // the saved texts this plan was worked out from
     r.changes = r.added + r.trashAdded;
     return r;
+  }
+  // The photos the new trips name, from the file's "photos" (ctx.filePhotos) checked against the store (ctx.have: id -> sum
+  // of the photos already on this phone, or null when the store can't be used). A photo already here (same id, same sum)
+  // isn't saved again; a different photo with an id that is taken here gets a new id, and the trip names that. A photo the
+  // file names but doesn't hold, or whose bytes don't match its sum, keeps its id on the trip and shows "Not on this phone".
+  function planPhotos(r, trips, ctx) {
+    r.photos = 0; r.photosMissing = 0; r.photosBad = 0; r.photosNoStore = 0; r.photoRecs = [];
+    var fp = ctx && ctx.filePhotos;
+    if (!fp || !PH) {
+      if (!fp) trips.forEach(function (e) { r.photosMissing += photoIdsOf(e).length; });
+      else trips.forEach(function (e) { r.photosNoStore += photoIdsOf(e).length; });
+      return;
+    }
+    var have = ctx.have, taken = new Set(have ? Array.from(have.keys()) : []), final = new Map();
+    trips.forEach(function (e) {
+      var ids = photoIdsOf(e);
+      if (!ids.length) return;
+      e.photos = ids.map(function (pid) {
+        if (final.has(pid)) return final.get(pid);
+        var o = own(fp, pid) ? fp[pid] : null, id = pid;
+        if (!o) r.photosMissing++;
+        else if (!have) r.photosNoStore++;
+        else {
+          var rec = PH.decodeFromFile(pid, o);
+          if (!rec) r.photosBad++;
+          else if (have.get(pid) !== rec.sum) {
+            if (have.has(pid) || taken.has(pid)) rec.id = PH.newId(taken);
+            id = rec.id; taken.add(id); r.photoRecs.push(rec); r.photos++;
+          }
+        }
+        final.set(pid, id);
+        return id;
+      });
+    });
+  }
+  // A backup text -> a plan, with the file's photos checked against the store first (that part is asynchronous)
+  function planWithPhotos(text) {
+    if (typeof text !== "string" || text.length > MAX_CHARS) return Promise.resolve({ error: TOO_BIG });
+    var t = text.charCodeAt(0) === 0xFEFF ? text.slice(1) : text, data;
+    try { data = JSON.parse(t); } catch (e) { return Promise.resolve(plan(text)); }
+    var fp = data && typeof data === "object" && !Array.isArray(data) && data.photos && typeof data.photos === "object" && !Array.isArray(data.photos) ? data.photos : null;
+    if (!fp || !PH) return Promise.resolve(plan(text, { data: data, filePhotos: fp }));
+    var ids = Object.keys(fp).filter(function (id) { return /^[\w-]{1,100}$/.test(id); });
+    return PH.info(ids).then(function (m) {
+      var have = new Map(); m.forEach(function (x, id) { have.set(id, x.sum); });
+      return plan(text, { data: data, filePhotos: fp, have: have });
+    }, function () { return plan(text, { data: data, filePhotos: fp, have: null }); });
+  }
+  // Write a plan that brings photos: the photos go into the store first (all or none, read back), then the trips as before.
+  // If the trips can't be written, the photos just saved are deleted again.
+  function applyWithPhotos(r) {
+    if (!r.changes || !r.photoRecs || !r.photoRecs.length) return Promise.resolve(applyPlan(r));
+    var st = readState(), tr = readTrash();
+    if (st.status === "unreadable" || st.status === "blocked") return Promise.resolve({ error: importError(st.status) });
+    if (tr.status === "unreadable") return Promise.resolve({ error: importError("trash") });
+    var mv = movedState();
+    if (mv) return Promise.resolve({ error: importError(mv) });
+    if (st.raw !== r.listRaw || tr.raw !== r.trashRaw) return Promise.resolve({ error: importError("changed") });
+    var ids = r.photoRecs.map(function (x) { return x.id; });
+    return PH.put(r.photoRecs).then(function () {
+      var res = applyPlan(r);
+      if (!res.error) { res.photoRecs = []; return res; }
+      return PH.remove(ids).then(function () { return res; }, function () { return res; });
+    }, function (err) {
+      var why = err && err.reason;
+      return { error: why === "full" ? ["There isn't room on this phone for the photos in that file, so nothing was added.", "Free some space, or open a backup saved without photos."]
+        : why === "blocked" ? ["This browser won't let the Log keep photos, so nothing was added."]
+        : ["The photos in that file couldn't be saved, so nothing was added.", "Try again."] };
+    });
   }
   function previewImport(text) {
     var r = plan(text);
@@ -1087,7 +1194,7 @@
   // text of a backup file -> { added, dupes, ... } or { error }; merges, never replaces. Saves only when something is new.
   // Order: the file's trash is added to the trash first (additions only), then the list is written, then trips that came
   // back out of the trash are cleared from it. A failure in between leaves a trip in two places, never in none.
-  function stripPlan(r) { delete r.have; delete r.listRaw; delete r.trashRaw; return r; }
+  function stripPlan(r) { delete r.have; delete r.listRaw; delete r.trashRaw; delete r.photoRecs; return r; }
   function importText(text) {
     var r = plan(text);
     if (r.error) return r;
@@ -1125,6 +1232,10 @@
     if (r.trashAdded) p.push(r.trashAdded === 1 ? "1 trip from the file's trash went into your trash." : r.trashAdded + " trips from the file's trash went into your trash.");
     if (r.trashStuck) p.push("Couldn't clear " + (r.trashStuck === 1 ? "one trip" : r.trashStuck + " trips") + " from the trash. They're safe in both places.");
     if (r.skipped) p.push("Skipped " + r.skipped + " that didn't look like a trip.");
+    if (r.photos) p.push(r.photos === 1 ? "1 photo comes with them." : r.photos + " photos come with them.");
+    if (r.photosMissing) p.push(r.photosMissing === 1 ? "1 photo the trips name isn't in the file. It shows as Not on this phone." : r.photosMissing + " photos the trips name aren't in the file. They show as Not on this phone.");
+    if (r.photosBad) p.push(r.photosBad === 1 ? "1 photo in the file is damaged, so it wasn't added." : r.photosBad + " photos in the file are damaged, so they weren't added.");
+    if (r.photosNoStore) p.push("This browser won't let the Log keep photos, so the file's photos weren't added.");
     return p;
   }
   function dupeLine(r) { return plural(r.dupes, "trip") + " " + (r.dupes === 1 ? "was" : "were") + " already here."; }
@@ -1147,16 +1258,32 @@
     if (st.status === "blocked") { say("This browser won't let the Log read what's saved, so there's nothing to back up from here."); return; }
     if (movedState() === "moved") { say([MOVED_NOTE]); return; }   // the trips live somewhere else now: a file from this page would be out of date
     if (!n && !nt) { say("No trips saved on this phone yet, so there's nothing to back up."); return; }
-    var text = exportText(), name = fileName();
-    if (n + nt > MAX_TRIPS || text.length > MAX_CHARS) { say("This log is too big for one backup file that this page can open again."); return; }
+    var d = exportData(), ids = photoIdsIn([d.entries, d.trash]), box = byId("log-export-photos");
+    var withPhotos = !box || box.checked;   // photos go in unless the user leaves them out
+    if (!ids.length || !PH) { writeBackup(say, d, { left: 0, count: 0, missing: 0 }); return; }
+    if (!withPhotos) { writeBackup(say, d, { left: ids.length, count: 0, missing: 0 }); return; }
+    PH.get(ids).then(function (m) {
+      d.photos = {};
+      ids.forEach(function (id) { var rec = m.get(id); if (rec) d.photos[id] = PH.encode(rec); });
+      writeBackup(say, d, { left: 0, count: m.size, missing: ids.length - m.size });
+    }, function () { say(["The photos couldn't be read, so no file was made.", "Try again, or leave the photos out."]); });
+  }
+  // the file itself: made, downloaded, and noted in the backup record. ph: { count, left, missing } photos
+  function writeBackup(say, d, ph) {
+    var st = readState(), tr = readTrash(), n = d.entries.length, nt = d.trash ? d.trash.length : 0;
+    var text = JSON.stringify(d, null, 2), name = fileName();
+    if (n + nt > MAX_TRIPS || text.length > MAX_CHARS) { say(["This log is too big for one backup file that this page can open again."].concat(ph.count ? ["Try again and leave the photos out."] : [])); return; }
     var url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
     var a = document.createElement("a"); a.href = url; a.download = name;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
     var noteSaved = noteCreated(name);
     renderBackupStatus();
-    say(["Backup file created: " + name + " (" + (n && nt ? plural(n, "trip") + " and " + nt + " in the trash" : n ? plural(n, "trip") : plural(nt, "trip") + " from the trash") + ").",
-      "This page can't tell if it reached your files. Use Test my backup to check it."]
+    say(["Backup file created: " + name + " (" + (n && nt ? plural(n, "trip") + " and " + nt + " in the trash" : n ? plural(n, "trip") : plural(nt, "trip") + " from the trash") + ")."]
+      .concat(ph.count ? [ph.count === 1 ? "It has 1 photo." : "It has " + ph.count + " photos."] : [])
+      .concat(ph.left ? [ph.left === 1 ? "The 1 photo was left out." : "The " + ph.left + " photos were left out."] : [])
+      .concat(ph.missing ? [ph.missing === 1 ? "1 photo isn't on this phone, so it isn't in the file." : ph.missing + " photos aren't on this phone, so they aren't in the file."] : [])
+      .concat(["This page can't tell if it reached your files. Use Test my backup to check it."])
       .concat(tr.status === "unreadable" ? ["The trash can't be read, so it isn't in the file."] : [])
       .concat(noteSaved ? [] : ["The record of your backups couldn't be updated."]));
   }
@@ -1189,20 +1316,26 @@
         if (f.size > MAX_CHARS * 4) { say(TOO_BIG); return; }   // bytes; the character limit is checked on the text itself
         var r = new FileReader();
         r.onload = function () {
-          var text = String(r.result), p = plan(text);
+          var text = String(r.result);
           input.value = "";
-          if (p.error || !p.changes) { say(summary(p)); return; }
-          say(previewText(p));
-          buttons([
-            [p.added ? "Add " + plural(p.added, "trip") : "Add " + plural(p.trashAdded, "trashed trip"), false, function () {
-              var res = applyPlan(p);   // the plan the dry run showed; refused if the saved trips changed since, in any tab
-              if (!res.error) { stripPlan(res); renderList(); }
-              say(summary(res));
-              if (res.error || !res.added) buttons([]); else offerUndo(res);
-            }],
-            ["Cancel", true, function () { say("Nothing was added."); buttons([]); }]
-          ]);
-          acts.setAttribute("data-dry", "");
+          planWithPhotos(text).then(function (p) {
+            text = null;
+            if (p.error || !p.changes) { say(summary(p)); return; }
+            say(previewText(p));
+            buttons([
+              [p.added ? "Add " + plural(p.added, "trip") : "Add " + plural(p.trashAdded, "trashed trip"), false, function () {
+                buttons([]);
+                // the plan the dry run showed; refused if the saved trips changed since, in any tab
+                applyWithPhotos(p).then(function (res) {
+                  if (!res.error) { stripPlan(res); renderList(); }
+                  say(summary(res));
+                  if (res.error || !res.added) buttons([]); else offerUndo(res);
+                });
+              }],
+              ["Cancel", true, function () { say("Nothing was added."); buttons([]); p = null; }]
+            ]);
+            acts.setAttribute("data-dry", "");
+          });
         };
         r.onerror = function () { say("Couldn't read that file."); };
         r.readAsText(f);
@@ -1268,6 +1401,8 @@
     if (!box) return;
     box.textContent = "";
     if (movedState() === "moved") { box.appendChild(mkP(MOVED_NOTE)); return; }   // no "checked" claim about trips this page no longer holds
+    var lbl = byId("log-export-photos-row");
+    if (lbl) { var ls = readState(), lt = readTrash(); lbl.hidden = !PH || !photoIdsIn([ls.entries, lt.status === "ok" ? lt.entries : []]).length; }
     var bs = readBackupStatus(), cur;
     try { cur = currentPairs(); } catch (e) { cur = undefined; }
     if (bs.status === "blocked") { box.appendChild(mkP("This browser won't let the page read the record of your backups.")); return; }
@@ -1294,7 +1429,18 @@
     lines.forEach(function (t) { box.appendChild(mkP(t)); });
     if (cur.trashUnreadable) box.appendChild(mkP("The trash can't be read, so trips in it are not counted.", "meta"));
     if (cur.copiesKept) box.appendChild(mkP("Unreadable text kept on this phone is not in any backup.", "meta"));
+    // photos: read from the store after the lines above, so the line comes a moment later
+    var token = ++statusToken, checkedPhotos = d.checked && Array.isArray(d.checked.photos) ? d.checked.photos : [];
+    currentPhotoPairs().then(function (mine) {
+      if (token !== statusToken || !mine.length) return;
+      var miss = missingCount(mine, checkedPhotos);
+      var line = mkP(miss ? (miss === 1 ? "1 photo is not in a checked backup." : miss + " photos are not in a checked backup.")
+        : mine.length === 1 ? "The 1 photo is in a checked backup." : "All " + mine.length + " photos are in a checked backup.");
+      line.setAttribute("data-photo-status", "");
+      box.insertBefore(line, box.children[1] || null);
+    }, function () {});
   }
+  var statusToken = 0;
   function whenText(iso) {
     var m0 = typeof iso === "string" && /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
     var d = m0 ? new Date(+m0[1], +m0[2] - 1, +m0[3], 12) : new Date(iso);
@@ -1332,10 +1478,46 @@
       if (c) pool.push(pairOf(c.entry));
     });
     var missing = missingCount(cur, pool);
+    // the file's photos as [id, sum], each checked against its own bytes (a damaged photo counts as not there)
+    var fp = !Array.isArray(data) && data.photos && typeof data.photos === "object" && !Array.isArray(data.photos) ? data.photos : null, photoPool = [];
+    if (fp && PH) Object.keys(fp).forEach(function (id) { var sum = PH.fileSum(fp[id]); if (sum) photoPool.push([id, sum]); });
     return { total: cur.length, missing: missing, ok: missing === 0 && !cur.trashUnreadable && !cur.copiesKept, cur: cur,
-      trashUnreadable: !!cur.trashUnreadable, copiesKept: !!cur.copiesKept };
+      trashUnreadable: !!cur.trashUnreadable, copiesKept: !!cur.copiesKept, photoPool: photoPool };
+  }
+  // every photo the log and the trash name that is in the store here, as [id, sum]. Photos named but not here can't be in
+  // any backup made on this phone, so they aren't counted.
+  function currentPhotoPairs() {
+    var st = readState(), tr = readTrash();
+    if (!PH || st.status !== "ok" && st.status !== "empty") return Promise.resolve([]);
+    var ids = photoIdsIn([st.entries, tr.status === "ok" ? tr.entries.map(stripTrash) : []]);
+    if (!ids.length) return Promise.resolve([]);
+    return PH.info(ids).then(function (m) { var out = []; ids.forEach(function (id) { var x = m.get(id); if (x) out.push([id, x.sum]); }); return out; });
+  }
+  // Test my backup with photos: the trips as before, and every photo here must be in the file with the same bytes
+  function testBackupWithPhotos(text) {
+    var r = testBackupText(text);
+    if (r.error) return Promise.resolve(r);
+    r.tripOk = r.ok;
+    return currentPhotoPairs().then(function (mine) {
+      r.photoTotal = mine.length; r.photoMissing = missingCount(mine, r.photoPool); r.photoPairs = mine;
+      if (r.photoMissing) r.ok = false;
+      delete r.photoPool;
+      return r;
+    }, function () { r.ok = false; r.photoError = true; delete r.photoPool; return r; });
   }
   function testResultText(r) {
+    var base = testTripText(r);
+    if (r.error || !r.total) return base;
+    if (r.photoError) return r.tripOk ? ["All " + plural(r.total, "trip") + " on this phone, trash included, " + (r.total === 1 ? "is" : "are") + " in that file.", "The photos on this phone couldn't be read, so this backup can't be checked."]
+      : [base, "The photos on this phone couldn't be read, so this backup can't be checked."];
+    if (!r.photoTotal) return base;
+    if (!r.photoMissing) return r.ok ? [base, r.photoTotal === 1 ? "The 1 photo is in it too." : "All " + r.photoTotal + " photos are in it too."] : base;
+    var ph = r.photoMissing === 1 ? "1 photo on this phone is not in that file." : r.photoMissing + " photos on this phone are not in that file.";
+    if (!r.missing && !r.trashUnreadable && !r.copiesKept) return ["All " + plural(r.total, "trip") + " on this phone, trash included, " + (r.total === 1 ? "is" : "are") + " in that file.", ph, "This backup is not checked.", "Save a new backup with the photos in it."];
+    return [base, ph];
+  }
+  function testTripText(r) {
+    if (r.tripOk !== undefined) { var c = {}; Object.keys(r).forEach(function (k) { c[k] = r[k]; }); c.ok = r.tripOk; delete c.tripOk; r = c; }
     if (r.error) return r.error;
     if (!r.total) return "There are no trips on this phone to check.";
     if (r.missing && (r.trashUnreadable || r.copiesKept)) return plural(r.missing, "trip") + " on this phone " + (r.missing === 1 ? "is" : "are") + " not in that file. " +
@@ -1378,23 +1560,28 @@
         var f = testInput.files && testInput.files[0];
         if (!f) return;
         var out = byId("log-test-status");
-        var say = function (t) { if (out) { out.textContent = t; out.hidden = false; } };
+        var say = function (t) { if (out) { putText(out, t); out.hidden = false; } };
         if (f.size > MAX_CHARS * 4) { say(TOO_BIG); return; }
         var r = new FileReader();
         r.onload = function () {
           testInput.value = "";
-          var res = testBackupText(String(r.result)), msg = testResultText(res);
-          if (!res.error && res.ok && res.total) {
-            var bs = readBackupStatus();
-            if (bs.status === "unreadable" || bs.status === "blocked") msg += " The record of your backups can't be read, so this result wasn't saved.";
-            else {
-              var cur = Array.prototype.slice.call(res.cur), d = bs.data; d.v = 1; d.checked = { at: new Date().toISOString(), trips: cur };
-              if (!writeBackupStatus(d)) msg += " The result couldn't be saved.";
+          var asked = { list: rawOf(STORAGE_KEY).raw, trash: rawOf(TRASH_KEY).raw };
+          testBackupWithPhotos(String(r.result)).then(function (res) {
+            var msg = [].concat(testResultText(res));
+            // the trips changed while the photos were being read: say so rather than record a check of other trips
+            if (rawOf(STORAGE_KEY).raw !== asked.list || rawOf(TRASH_KEY).raw !== asked.trash) { say("The saved trips changed while the file was being checked. Test it again."); return; }
+            if (!res.error && res.ok && res.total) {
+              var bs = readBackupStatus();
+              if (bs.status === "unreadable" || bs.status === "blocked") msg.push("The record of your backups can't be read, so this result wasn't saved.");
+              else {
+                var cur = Array.prototype.slice.call(res.cur), d = bs.data; d.v = 1; d.checked = { at: new Date().toISOString(), trips: cur, photos: res.photoPairs || [] };
+                if (!writeBackupStatus(d)) msg.push("The result couldn't be saved.");
+              }
             }
-          }
-          say(msg);
-          testShown = { list: rawOf(STORAGE_KEY).raw, trash: rawOf(TRASH_KEY).raw };
-          renderBackupStatus();
+            say(msg);
+            testShown = asked;
+            renderBackupStatus();
+          });
         };
         r.onerror = function () { say("Couldn't read that file."); };
         r.readAsText(f);

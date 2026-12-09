@@ -14,6 +14,15 @@
  *     refuses before anything is saved. The card shows the thumbnails; a tap opens the larger view (1600 px), Previous and
  *     Next move between photos; Remove this photo asks, takes it off the trip first, then deletes it, and Undo puts it back.
  *     A photo that isn't on this phone shows as "Not on this phone". Loading writes nothing and creates no database.
+ *  trash: Remove puts the trip in the trash with its photos named (the photos stay in the store), the trash card counts
+ *     them, Undo brings them back. Empty the trash says the photos go too and deletes them; a photo another trip names, one
+ *     named only in a kept unreadable copy, and one saved in the last minutes all stay. Clear and Restore all keep photos.
+ *  backup: Save a backup puts the photos in the file (with their sums) unless "Put the photos in the backup" is unticked,
+ *     and says how many. Test my backup counts the photos: a file without them, or with a damaged one, is not checked; the
+ *     backup status says whether the photos are in a checked backup. Open a backup on a fresh phone brings the photos back
+ *     byte for byte; again adds nothing; a file without photos still opens and its trips show "Not on this phone"; a
+ *     different photo here under the same id is kept and the file's photo gets a new id; a damaged photo is not added;
+ *     storage full adds nothing and leaves no photo behind.
  * Prints PASS/FAIL lines; exit 1 on any FAIL. Analytics blocked (tools/no-analytics.cjs). Its own browser profile.
  */
 const fs = require('fs'), path = require('path'), os = require('os');
@@ -256,6 +265,145 @@ const MAKE = () => {
     ok('a photo that isn\'t on this phone shows as "Not on this phone"; an odd photos field is ignored', await g.p.evaluate(() => document.querySelectorAll('#log-list .trip-photo').length === 1 && /Not on this phone/.test(document.querySelector('#log-list .trip-photo').textContent)));
     ok('loading trips with photos writes nothing and creates no database', (await g.p.evaluate(() => window.__w.length)) === 0 && !(await g.p.evaluate(() => window.__dbs())).includes(PDB));
     await g.ctx.close();
+  });
+
+  // seed the store from the page: n photos (w x h), then list/trash written and the page reloaded. age: mark them saved long ago
+  const seed = async (p, o) => {
+    const ids = await p.evaluate(async o => {
+      const out = [];
+      for (let i = 0; i < o.n; i++) { const r = await NightBiteLogPhotos.prepare(await window.__makeJpeg(640 + i * 10, 480)); await NightBiteLogPhotos.put([r]); out.push(r.id); }
+      return out;
+    }, o);
+    if (o.age !== false) await age(p, ids);
+    return ids;
+  };
+  const age = (p, ids, when) => p.evaluate(async ([ids, when]) => {
+    const db = await NightBiteLogPhotos.open(true);
+    await new Promise((res, rej) => { const tx = db.transaction('photos', 'readwrite'), st = tx.objectStore('photos');
+      ids.forEach(id => { const q = st.get(id); q.onsuccess = () => { if (q.result) { q.result.saved = when; st.put(q.result); } }; });
+      tx.oncomplete = res; tx.onerror = rej; });
+  }, [ids, when || '2026-01-01T00:00:00.000Z']);
+  const setLists = (p, list, trash, extra) => p.evaluate(([l, t, x]) => {
+    localStorage.setItem('nightbite-log-v1', JSON.stringify(l)); if (t) localStorage.setItem('nightbite-log-trash-v1', JSON.stringify(t));
+    Object.keys(x || {}).forEach(k => localStorage.setItem(k, x[k]));
+  }, [list, trash, extra]);
+  const reload = async p => { await p.reload({ waitUntil: 'networkidle' }); await p.evaluate(() => { window.__w.length = 0; }); };
+
+  await runCase('trash', async () => {
+    const { ctx, p } = await open({});
+    const [a, b, c, z, y, q] = await seed(p, { n: 6 });
+    await age(p, [y], new Date().toISOString());
+    await setLists(p, [T('user-1', { photos: [a, b] }), T('user-2', { photos: [c], species: 'Walleye' })], null, { 'nightbite-log-unreadable-2026-01-01T00-00-00-000Z': '[{"id":"x","photos":["' + q + '"]' });
+    await reload(p);
+    await p.click('#log-list article[data-id="user-1"] [data-delete]');
+    const tr1 = await getL(p, TK);
+    ok('Remove: the trip goes to the trash with its photos named, and the photos stay in the store', tr1.length === 1 && tr1[0].photos.join() === [a, b].join() && (await allIds(p)).includes(a) && (await allIds(p)).includes(b), tr1);
+    ok('the trash card says how many photos the trip has', /2 photos/.test(await p.textContent('#log-trash-list')), await p.textContent('#log-trash-list'));
+    await p.click('#log-toast-undo');
+    const l1 = await getL(p, LK);
+    ok('Undo brings the trip back with its photos', l1.find(e => e.id === 'user-1').photos.join() === [a, b].join());
+    await p.click('#log-list article[data-id="user-1"] [data-delete]');
+    await p.evaluate(() => { document.getElementById('log-trash').open = true; });
+    await p.click('#log-trash-actions button:has-text("Empty the trash")');
+    const ask = await p.textContent('#log-ask-trash');
+    ok('Empty the trash says the photos go too', /Their 2 photos go too/.test(ask), ask);
+    await p.click('#log-ask-trash button:has-text("Empty the trash")');
+    await waitFor(p, a => NightBiteLogPhotos.allIds().then(k => !k.includes(a)), a);
+    await p.waitForTimeout(300);
+    const left = await allIds(p);
+    ok('Empty the trash deletes the trip\'s photos', !left.includes(a) && !left.includes(b), left);
+    ok('a photo another trip names stays', left.includes(c), left);
+    ok('an old photo no trip names is tidied away; one saved in the last minutes is not', !left.includes(z) && left.includes(y), { left, z, y });
+    ok('a photo named only in a kept unreadable copy stays', left.includes(q), left);
+    await p.evaluate(() => { document.getElementById('log-backup').open = true; });
+    await p.click('#clear-user-entries');
+    await p.click('#log-ask-clear button:has-text("Move them to the trash")');
+    await p.click('#log-trash-actions button:has-text("Restore all")');
+    const l2 = await getL(p, LK);
+    ok('Clear and Restore all keep each trip\'s photos', l2.length === 1 && l2[0].photos.join() === c && (await allIds(p)).includes(c), l2);
+    await ctx.close();
+  });
+
+  const dl = async (p, tag) => {
+    await p.evaluate(() => { document.getElementById('log-backup').open = true; });
+    const [d] = await Promise.all([p.waitForEvent('download', { timeout: 8000 }), p.click('#log-export')]);
+    const f = path.join(OUT, tag + '-' + d.suggestedFilename()); await d.saveAs(f); return f;
+  };
+  const io = p => p.evaluate(() => { const e = document.getElementById('log-io-status'); return e.hidden ? '' : e.textContent; });
+  const testFile = async (p, f) => { await p.setInputFiles('#log-test-input', f); await waitFor(p, () => !document.getElementById('log-test-status').hidden && document.getElementById('log-test-status').textContent.length > 0); await p.waitForTimeout(300); return p.textContent('#log-test-status'); };
+  const openFile = async (p, f) => { await p.evaluate(() => { document.getElementById('log-backup').open = true; document.getElementById('log-io-status').hidden = true; }); await p.setInputFiles('#log-import', f); await waitFor(p, () => !document.getElementById('log-io-status').hidden); return io(p); };
+
+  await runCase('backup', async () => {
+    const { ctx, p } = await open({});
+    const [a, b, c] = await seed(p, { n: 3 });
+    await setLists(p, [T('user-1', { photos: [a, b] }), T('user-2', { species: 'Walleye' })], [Object.assign(T('user-3', { species: 'Saugeye', photos: [c] }), { trashedAt: '2026-11-02T12:00:00.000Z' })]);
+    await reload(p);
+    ok('the backup fold offers to put the photos in, ticked', await p.evaluate(() => !document.getElementById('log-export-photos-row').hidden && document.getElementById('log-export-photos').checked));
+    const full = await dl(p, 'with');
+    const F = JSON.parse(fs.readFileSync(full, 'utf8'));
+    const sums = await p.evaluate(async ids => { const m = await NightBiteLogPhotos.info(ids); return ids.map(id => m.get(id).sum); }, [a, b, c]);
+    ok('Save a backup puts every photo the log and the trash name in the file, with its sum', F.photos && [a, b, c].every((id, i) => F.photos[id] && F.photos[id].sum === sums[i] && F.photos[id].data.length > 1000) && F.version === 1, Object.keys(F.photos || {}));
+    ok('the trips in the file still name their photos', F.entries.find(e => e.id === 'user-1').photos.join() === [a, b].join() && F.trash[0].photos.join() === c);
+    ok('it says how many photos are in the file', /It has 3 photos/.test(await io(p)), await io(p));
+    await p.uncheck('#log-export-photos');
+    const bare = await dl(p, 'without');
+    const G = JSON.parse(fs.readFileSync(bare, 'utf8'));
+    ok('with Put the photos in the backup unticked, the file has the trips but no photos, and says so', !G.photos && G.entries.length === 2 && /The 3 photos were left out/.test(await io(p)), await io(p));
+    let t = await testFile(p, full);
+    ok('Test my backup on the file with photos: checked, and all 3 photos are in it', /This backup is checked/.test(t) && /All 3 photos are in it too/.test(t), t);
+    await waitFor(p, () => !!document.querySelector('[data-photo-status]'));
+    ok('the backup status says the photos are in a checked backup', /All 3 photos are in a checked backup/.test(await p.textContent('#log-backup-status')), await p.textContent('#log-backup-status'));
+    t = await testFile(p, bare);
+    ok('Test my backup on the file without photos: not checked, and it says the 3 photos are missing', /not checked/.test(t) && /3 photos on this phone are not in that file/.test(t) && /All 3 trips/.test(t), t);
+    const bent = JSON.parse(JSON.stringify(F)); bent.photos[a].data = bent.photos[a].data.slice(0, -12) + 'AAAAAAAAAAA='; const bentF = path.join(OUT, 'bent.json'); fs.writeFileSync(bentF, JSON.stringify(bent));
+    t = await testFile(p, bentF);
+    ok('Test my backup counts a damaged photo in the file as missing', /1 photo on this phone is not in that file/.test(t) && /not checked/.test(t), t);
+    await ctx.close();
+
+    const n = await open({});
+    let pv = await openFile(n.p, full);
+    ok('on a fresh phone, Open a backup says the photos come with the trips, and saves nothing yet', /3 photos come with them/.test(pv) && (await allIds(n.p)).length === 0 && (await n.p.evaluate(() => window.__w.length)) === 0, pv);
+    await n.p.click('#log-io-actions button:has-text("Add")');
+    await waitFor(n.p, () => (JSON.parse(localStorage.getItem('nightbite-log-v1') || '[]')).length === 2);
+    const got = await n.p.evaluate(async ids => { const m = await NightBiteLogPhotos.info(ids); return ids.map(id => m.get(id) && m.get(id).sum); }, [a, b, c]);
+    ok('Add saves the photos with the same bytes, and the trips name them', got.join() === sums.join() && (await getL(n.p, LK)).find(e => e.id === 'user-1').photos.join() === [a, b].join() && (await getL(n.p, TK))[0].photos.join() === c, got);
+    await waitFor(n.p, () => [...document.querySelectorAll('#log-list .trip-photo img')].filter(i => i.naturalWidth > 0).length === 2);
+    ok('the restored trip shows its thumbnails', (await n.p.evaluate(() => [...document.querySelectorAll('#log-list .trip-photo img')].filter(i => i.naturalWidth > 0).length)) === 2);
+    pv = await openFile(n.p, full);
+    ok('opening the same file again adds nothing', /No new trips/.test(pv) && (await allIds(n.p)).length === 3, pv);
+    await n.ctx.close();
+
+    const m = await open({});
+    pv = await openFile(m.p, bare);
+    ok('a backup saved without photos still opens; it says the photos named aren\'t in the file', /3 photos the trips name aren't in the file/.test(pv), pv);
+    await m.p.click('#log-io-actions button:has-text("Add")');
+    await waitFor(m.p, () => !!document.querySelector('#log-list .trip-photo.is-missing'));
+    ok('those trips show Not on this phone, and no photo database was made', /Not on this phone/.test(await m.p.textContent('#log-list')) && !(await m.p.evaluate(() => window.__dbs())).includes(PDB));
+    await m.ctx.close();
+
+    const k = await open({});
+    const other = await k.p.evaluate(async a => { const r = await NightBiteLogPhotos.prepare(await window.__makeJpeg(333, 222)); r.id = a; await NightBiteLogPhotos.put([r]); return r.sum; }, a);
+    pv = await openFile(k.p, full);
+    await k.p.click('#log-io-actions button:has-text("Add")');
+    await waitFor(k.p, () => (JSON.parse(localStorage.getItem('nightbite-log-v1') || '[]')).length === 2);
+    const tk = (await getL(k.p, LK)).find(e => e.id === 'user-1');
+    const kept = await k.p.evaluate(async ids => { const m = await NightBiteLogPhotos.info(ids); return ids.map(id => m.get(id) && m.get(id).sum); }, [a, tk.photos[0]]);
+    ok('a different photo already here under the same id stays; the file\'s photo gets a new id and the trip names it', tk.photos[0] !== a && kept[0] === other && kept[1] === sums[0] && tk.photos[1] === b, { tk, kept });
+    await k.ctx.close();
+
+    const d = await open({});
+    pv = await openFile(d.p, bentF);
+    ok('a damaged photo in a file is not added, and it says so', /1 photo in the file is damaged/.test(pv), pv);
+    await d.ctx.close();
+
+    const q = await open({ list: [T('user-9')] });
+    pv = await openFile(q.p, full);
+    await q.p.evaluate(() => { const put = IDBObjectStore.prototype.put; IDBObjectStore.prototype.put = function () { if (this.name === 'photos') throw new DOMException('full', 'QuotaExceededError'); return put.apply(this, arguments); }; });
+    const before = await q.p.evaluate(() => localStorage.getItem('nightbite-log-v1'));
+    await q.p.click('#log-io-actions button:has-text("Add")');
+    await waitFor(q.p, () => /room/.test(document.getElementById('log-io-status').textContent));
+    ok('storage full while opening a backup: nothing is added, no photo is left, and it says there isn\'t room', (await q.p.evaluate(() => localStorage.getItem('nightbite-log-v1'))) === before && (await allIds(q.p)).length === 0 && /isn't room/.test(await io(q.p)), await io(q.p));
+    await q.ctx.close();
   });
 
   ok('no page errors', !errs.length, errs);
