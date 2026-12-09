@@ -551,22 +551,21 @@
     if (empty) empty.hidden = true;
 
     list.innerHTML = entries.map(function (e) {
-      var badge = '<span class="meta">Your trip</span>';
       var delBtn = staleMarkup() ? "" : '<div class="trip-actions"><button type="button" class="btn btn-danger" data-delete="' +
           escapeAttr(e.id) + '" aria-label="Remove ' + escapeAttr((e.species || "trip") + ", " + dateLabel(e.date)) + '">Remove</button></div>';
       return (
-        '<article class="paper-card" data-id="' + escapeAttr(e.id) + '">' +
-        badge +
-        ' <span class="lake-tag">' + escapeHtml(lakeShort(e.lake)) + "</span>" +
+        // the card: when and where on top, then the fish and its size, then the details and notes, then the photos
+        '<article class="paper-card trip-card" data-id="' + escapeAttr(e.id) + '">' +
+        '<div class="trip-top"><span class="trip-when">' + dateTag(e.date) + '</span> <span class="lake-tag">' + escapeHtml(lakeShort(e.lake)) + "</span></div>" +
         "<h3>" + escapeHtml(e.species || "Unknown") + "</h3>" +
+        sizeLine(e) +
         '<dl class="trip-dl">' +
-        "<dt>Date</dt><dd>" + dateTag(e.date) + "</dd>" +
         "<dt>Spot</dt><dd>" + (spotName(e) ? escapeHtml(spotName(e)) : "Not<!-- --> listed") + "</dd>" +
         "<dt>Bait</dt><dd>" + (e.bait ? escapeHtml(e.bait) : "Not<!-- --> listed") + "</dd>" +
         "<dt>Keep?</dt><dd>" + (e.disposition ? escapeHtml(e.disposition) : "Not<!-- --> listed") + "</dd>" +
         "</dl>" +
+        (e.notes ? '<p class="trip-notes">' + escapeHtml(e.notes) + "</p>" : "") +
         photoStrip(e) +
-        (e.notes ? "<p>" + escapeHtml(e.notes) + "</p>" : "") +
         delBtn +
         "</article>"
       );
@@ -581,6 +580,15 @@
       btn.addEventListener("click", function () { openViewer(btn.getAttribute("data-trip"), btn.getAttribute("data-photo")); });
     });
     fillThumbs(list);
+  }
+
+  // the biggest fish, as the user typed it: length in inches, weight in pounds. Nothing is shown when neither was given.
+  function sizeOf(e, k) { var v = e && e[k]; var n = typeof v === "number" ? v : typeof v === "string" && /^\d{1,3}(\.\d{1,2})?$/.test(v.trim()) ? parseFloat(v) : NaN; return isFinite(n) && n > 0 ? n : 0; }
+  function sizeLine(e) {
+    var len = sizeOf(e, "length"), wt = sizeOf(e, "weight"), parts = [];
+    if (len) parts.push('<span class="trip-len">' + len + " in</span>");
+    if (wt) parts.push('<span class="trip-wt">' + wt + " lb</span>");
+    return parts.length ? '<p class="trip-size">' + parts.join(" · ") + "</p>" : "";
   }
 
   /* ---------- photos on a card, the larger view, and the form's picker ---------- */
@@ -856,6 +864,8 @@
       notes: data.notes
     });
     if (data.photos && data.photos.length) entries[entries.length - 1].photos = data.photos.slice();
+    if (data.length) entries[entries.length - 1].length = data.length;
+    if (data.weight) entries[entries.length - 1].weight = data.weight;
     var res = saveEntries(entries, st.raw);
     if (res.ok) { renderList(); askPersistOnce(); }   // after a saved trip, inside that tap
     return res;
@@ -887,7 +897,9 @@
         bait: fd.get("bait") || "",
         species: fd.get("species") || "",
         disposition: fd.get("disposition") || "",
-        notes: fd.get("notes") || ""
+        notes: fd.get("notes") || "",
+        length: sizeOf({ v: String(fd.get("length") || "") }, "v"),
+        weight: sizeOf({ v: String(fd.get("weight") || "") }, "v")
       };
       if (!pending.length && !busy) { done(addEntry(data)); return; }   // no photos: saved right away, as before
       var sub = form.querySelector('button[type="submit"]');

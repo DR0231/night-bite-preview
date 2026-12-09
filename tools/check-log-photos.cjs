@@ -23,6 +23,8 @@
  *     byte for byte; again adds nothing; a file without photos still opens and its trips show "Not on this phone"; a
  *     different photo here under the same id is kept and the file's photo gets a new id; a damaged photo is not added;
  *     storage full adds nothing and leaves no photo behind.
+ *  card: the trip card shows the date and the water on top, the species and the size (only what was typed), then spot,
+ *     bait, kept or released and notes, then the photos; nothing is wider than the phone. The form saves length and weight.
  * Prints PASS/FAIL lines; exit 1 on any FAIL. Analytics blocked (tools/no-analytics.cjs). Its own browser profile.
  */
 const fs = require('fs'), path = require('path'), os = require('os');
@@ -404,6 +406,31 @@ const MAKE = () => {
     await waitFor(q.p, () => /room/.test(document.getElementById('log-io-status').textContent));
     ok('storage full while opening a backup: nothing is added, no photo is left, and it says there isn\'t room', (await q.p.evaluate(() => localStorage.getItem('nightbite-log-v1'))) === before && (await allIds(q.p)).length === 0 && /isn't room/.test(await io(q.p)), await io(q.p));
     await q.ctx.close();
+  });
+
+  await runCase('card', async () => {
+    const { ctx, p } = await open({ list: [T('user-1', { length: 18.5, weight: 3.2, date: '2026-12-05', notes: 'Fog lifted around 11.' }), T('user-2', { species: 'Walleye', bait: '', location: '', disposition: '', notes: '', date: '2026-11-01' }), T('user-3', { length: '21', weight: 'heavy' })] });
+    const c1 = await p.evaluate(() => {
+      const a = document.querySelector('#log-list article[data-id="user-1"]'), kids = [...a.children].map(k => k.tagName.toLowerCase() + (k.className ? '.' + k.className.split(' ')[0] : ''));
+      return { kids, top: a.querySelector('.trip-top').textContent.replace(/\s+/g, ' ').trim(), time: a.querySelector('.trip-top time') && a.querySelector('.trip-top time').getAttribute('datetime'), h3: a.querySelector('h3').textContent, size: (a.querySelector('.trip-size') || {}).textContent };
+    });
+    ok('the card has the date and the water on top, then the species and its size, then the details and the notes', c1.kids.slice(0, 5).join() === 'div.trip-top,h3,p.trip-size,dl.trip-dl,p.trip-notes' && c1.time === '2026-12-05' && /Dec 5, 2026/.test(c1.top) && /Hoover/.test(c1.top) && c1.h3 === 'Channel catfish', c1);
+    ok('the size line reads 18.5 in · 3.2 lb', c1.size === '18.5 in · 3.2 lb', c1.size);
+    const c2 = await p.evaluate(() => { const a = document.querySelector('#log-list article[data-id="user-2"]'); return { size: !!a.querySelector('.trip-size'), notes: !!a.querySelector('.trip-notes'), dl: a.querySelector('.trip-dl').textContent }; });
+    ok('a trip with no size and no notes shows neither (nothing is made up); empty details say Not listed', !c2.size && !c2.notes && (c2.dl.match(/Not listed/g) || []).length === 3, c2);
+    const c3 = await p.evaluate(() => (document.querySelector('#log-list article[data-id="user-3"] .trip-size') || {}).textContent);
+    ok('a size that isn\'t a number is not shown; a number saved as text is', c3 === '21 in', c3);
+    ok('no card is wider than the phone (390 px)', await p.evaluate(() => [...document.querySelectorAll('#log-list .paper-card')].every(a => a.scrollWidth <= a.clientWidth + 1) && document.documentElement.scrollWidth <= 390));
+    await fillForm(p);
+    await p.fill('#length', '22.25'); await p.fill('#weight', '4.1');
+    await p.click('#trip-form button[type=submit]');
+    const l = await getL(p, LK), t = l[l.length - 1];
+    ok('Add a trip saves the length and weight as numbers', t.length === 22.25 && t.weight === 4.1, t);
+    await fillForm(p);
+    await p.click('#trip-form button[type=submit]');
+    const l2 = await getL(p, LK), t2 = l2[l2.length - 1];
+    ok('left empty, no size is saved', !('length' in t2) && !('weight' in t2), t2);
+    await ctx.close();
   });
 
   ok('no page errors', !errs.length, errs);

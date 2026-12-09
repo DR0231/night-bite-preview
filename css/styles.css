@@ -1144,6 +1144,16 @@ html[data-contrast="high"] .log-guard { border-color: currentColor; }
 .log-viewer .btn[hidden] { display: none; }
 .log-check { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; margin: 0.5rem 0 0; color: var(--cream); cursor: pointer; }
 .log-check[hidden] { display: none; }
+/* Log trip card (js/log.js): date and water on top, the fish and its size, details, notes, photos */
+.trip-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 0.75rem; font-size: var(--text-sm); color: var(--navy-light); }
+.trip-card h3 { margin: 0.35rem 0 0; }
+.trip-size { margin: 0.2rem 0 0; font-family: var(--font-display); font-variant-ligatures: none; font-size: 0.9375rem; letter-spacing: 0.04em; color: var(--ink); }
+.trip-card .trip-dl { margin: 0.6rem 0 0.5rem; }
+.trip-notes { margin: 0.5rem 0; overflow-wrap: anywhere; }
+.form-pair { display: flex; flex-wrap: wrap; gap: 0 0.75rem; }
+.form-pair > .form-label { flex: 0 0 100%; }
+.form-pair-in { flex: 1 1 8rem; min-width: 0; }
+.form-pair-in label { font-size: var(--text-label); color: var(--muted); }
 .log-check input { width: 1.25rem; height: 1.25rem; accent-color: var(--amber); }
 /* Share a trip (js/community-log.js): queue status line, other ways to send, and the honeypot kept off screen */
 .trip-send-status { margin: 0.75rem 0 0; padding: 0.5rem 0.75rem; border-inline-start: 3px solid var(--amber); color: var(--cream); }
