@@ -108,23 +108,34 @@
 
   function byId(id) { return document.getElementById(id); }
   var MOVED_NOTE = "Your trips are kept in a new place now. Reload this page before you change them.";
+  // the sentences of a failed save: what didn't happen, then why (one span each, see putText)
   function failText(reason, what) {
     var head = what === "remove" ? "That trip wasn't removed." : what === "clear" ? "Nothing was cleared."
       : what === "restore" ? "Nothing was brought back." : what === "empty" ? "The trash wasn't emptied." : "That trip wasn't saved.";
-    var tail = reason === "unreadable" ? " The saved trips can't be read, so nothing can change until that's sorted out. See the note above."
-      : reason === "trash" ? " The trash can't be read, so nothing was changed. See the note under Trash."
-      : reason === "changed" ? " The saved trips changed after you started, in another tab or another window, so nothing was changed here. Look at it again, then try again."
-      : reason === "moved" ? " " + MOVED_NOTE
-      : reason === "both" ? (what === "clear" ? " There may be copies of the trips in the trash, and they may still be in the log." : " A copy of the trip is in the trash, and it may still be in the log.")
-      : reason === "blocked" ? " This browser won't let the Log save anything."
-      : " This browser said no, maybe because its storage is full.";
-    return head + tail + (what === "add" ? " Your answers are still in the form." : "");
+    var tail = reason === "unreadable" ? ["The saved trips can't be read, so nothing can change until that's sorted out. See the note above."]
+      : reason === "trash" ? ["The trash can't be read, so nothing was changed. See the note under Trash."]
+      : reason === "changed" ? ["The saved trips changed after you started, in another tab or another window, so nothing was changed here. Look at it again, then try again."]
+      : reason === "moved" ? [MOVED_NOTE]
+      : reason === "both" ? [what === "clear" ? "There may be copies of the trips in the trash, and they may still be in the log." : "A copy of the trip is in the trash, and it may still be in the log."]
+      : reason === "blocked" ? ["This browser won't let the Log save anything."]
+      : ["This browser said no, maybe because its storage is full."];
+    return [head].concat(tail, what === "add" ? ["Your answers are still in the form."] : []);
+  }
+  // A status line made of several sentences goes in as one <span> per sentence, with a space between, so each sentence is
+  // its own text node and js/i18n.js can match it whole. The line reads exactly as the joined English did.
+  function putText(el, text) {
+    if (typeof text === "string" || !text) { el.textContent = text || ""; return; }
+    el.textContent = "";
+    text.forEach(function (t, i) {
+      if (i) el.appendChild(document.createTextNode(" "));
+      var sp = document.createElement("span"); sp.textContent = t; el.appendChild(sp);
+    });
   }
   function showSaveStatus(text) {
     var el = byId("log-save-status");
     if (!el) return;
     if (!text) { el.hidden = true; el.textContent = ""; return; }
-    el.textContent = text; el.hidden = false;
+    putText(el, text); el.hidden = false;
     if (el.scrollIntoView) el.scrollIntoView({ block: "nearest" });
   }
 
@@ -182,7 +193,7 @@
     }
     var w = writeList(o.key, [], st.raw);   // compare and swap: only if the text is still the one that was copied
     if (w === "changed") { showSaveStatus("The saved text changed while it was being copied, so it wasn't reset. The copy is kept."); renderList(); return; }
-    if (w) { showSaveStatus("The log wasn't reset. " + (w === "moved" ? MOVED_NOTE : "This browser said no.") + " The copy of the old text is kept."); return; }
+    if (w) { showSaveStatus(["The log wasn't reset."].concat(w === "moved" ? [MOVED_NOTE] : ["This browser said no."], ["The copy of the old text is kept."])); return; }
     showSaveStatus(o.done);
     renderList();
   }
@@ -393,7 +404,12 @@
     tr.entries.slice().sort(function (a, b) { return String(b.trashedAt || "").localeCompare(String(a.trashedAt || "")); }).forEach(function (t) {
       var card = document.createElement("article"); card.className = "paper-card";
       var h = document.createElement("h3"); h.textContent = t.species || "Unknown"; card.appendChild(h);
-      card.appendChild(mkP([dateLabel(t.date), lakeShort(t.lake), spotName(t) || "Not listed"].join(" · "), "meta"));
+      var meta = mkP("", "meta");
+      meta.appendChild(document.createTextNode(dateLabel(t.date) + " · " + lakeShort(t.lake) + " · "));
+      var spot = spotName(t);
+      if (spot) meta.appendChild(document.createTextNode(spot));
+      else { var nl = document.createElement("span"); nl.textContent = "Not listed"; meta.appendChild(nl); }
+      card.appendChild(meta);
       var row = document.createElement("div"); row.className = "trip-actions";
       var b = mkBtn("Restore", true, function () { var r0 = [trashKeyOf(t)]; undoMove(r0); });
       b.setAttribute("aria-label", "Restore " + (t.species || "trip") + ", " + dateLabel(t.date));
@@ -489,9 +505,9 @@
         "<h3>" + escapeHtml(e.species || "Unknown") + "</h3>" +
         '<dl class="trip-dl">' +
         "<dt>Date</dt><dd>" + dateTag(e.date) + "</dd>" +
-        "<dt>Spot</dt><dd>" + escapeHtml(spotName(e) || "Not listed") + "</dd>" +
-        "<dt>Bait</dt><dd>" + escapeHtml(e.bait || "Not listed") + "</dd>" +
-        "<dt>Keep?</dt><dd>" + escapeHtml(e.disposition || "Not listed") + "</dd>" +
+        "<dt>Spot</dt><dd>" + (spotName(e) ? escapeHtml(spotName(e)) : "Not<!-- --> listed") + "</dd>" +
+        "<dt>Bait</dt><dd>" + (e.bait ? escapeHtml(e.bait) : "Not<!-- --> listed") + "</dd>" +
+        "<dt>Keep?</dt><dd>" + (e.disposition ? escapeHtml(e.disposition) : "Not<!-- --> listed") + "</dd>" +
         "</dl>" +
         (e.notes ? "<p>" + escapeHtml(e.notes) + "</p>" : "") +
         delBtn +
@@ -784,7 +800,7 @@
   }
   var IMPORT_FAIL = "This browser wouldn't save the trips (storage is full or blocked).";
   function importError(reason) {
-    if (reason === "moved") return MOVED_NOTE + " Nothing was added.";
+    if (reason === "moved") return [MOVED_NOTE, "Nothing was added."];
     if (reason === "changed") return "Another tab changed the saved trips, so nothing was added. Try again.";
     if (reason === "unreadable") return "The saved trips can't be read, so nothing was added. See the note at the top of Your trips.";
     if (reason === "trash") return "The trash can't be read, so nothing was added. See the note under Trash.";
@@ -839,7 +855,7 @@
     if (!mine.length) return { removed: 0 };
     var res = moveToTrash(mine);
     if (!res.ok) return { error: res.both ? "The saved trips changed in another tab. A copy of the imported trips may be in the trash, and they may still be in the log." : res.reason === "trash" ? "The trash can't be read, so the import is still here."
-      : res.reason === "moved" ? MOVED_NOTE + " The import is still here."
+      : res.reason === "moved" ? [MOVED_NOTE, "The import is still here."]
       : res.reason === "changed" ? "The saved trips changed in another tab, so the import is still here. Try again."
       : "This browser wouldn't save that change, so the import is still here." };
     renderList();
@@ -864,13 +880,13 @@
     if (r.error) return r.error;
     var parts = [r.added ? "Added " + plural(r.added, "trip") + "." : r.trashAdded ? "No new trips for the log." : "No new trips in that file."];
     if (r.dupes) parts.push(dupeLine(r));
-    return parts.concat(notes(r)).join(" ");
+    return parts.concat(notes(r));   // one sentence per span (putText), so each can be translated whole
   }
   // the dry run: what opening the file would do, before anything is written
   function previewText(r) {
     var parts = ["This file has " + plural(r.added, "new trip") + (r.trashAdded ? " and " + plural(r.trashAdded, "trashed trip") : "") + "."];
     if (r.dupes) parts.push(r.dupes + " already here.");
-    return parts.concat(notes(r), ["Nothing is saved until you tap Add."]).join(" ");
+    return parts.concat(notes(r), ["Nothing is saved until you tap Add."]);   // one sentence per span (putText)
   }
   // Save a backup file: the trips and the trash. Works when only the trash has trips.
   function doExport(say) {
@@ -886,15 +902,16 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
     var noteSaved = noteCreated(name);
     renderBackupStatus();
-    say("Backup file created: " + name + " (" + (n && nt ? plural(n, "trip") + " and " + nt + " in the trash" : n ? plural(n, "trip") : plural(nt, "trip") + " from the trash") + "). This page can't tell if it reached your files. Use Test my backup to check it." +
-      (tr.status === "unreadable" ? " The trash can't be read, so it isn't in the file." : "") +
-      (noteSaved ? "" : " The record of your backups couldn't be updated."));
+    say(["Backup file created: " + name + " (" + (n && nt ? plural(n, "trip") + " and " + nt + " in the trash" : n ? plural(n, "trip") : plural(nt, "trip") + " from the trash") + ").",
+      "This page can't tell if it reached your files. Use Test my backup to check it."]
+      .concat(tr.status === "unreadable" ? ["The trash can't be read, so it isn't in the file."] : [])
+      .concat(noteSaved ? [] : ["The record of your backups couldn't be updated."]));
   }
   function initBackup() {
     var out = document.getElementById("log-export"), btn = document.getElementById("log-import-btn"),
       input = document.getElementById("log-import"), status = document.getElementById("log-io-status"),
       acts = document.getElementById("log-io-actions");
-    function say(t) { if (status) { status.textContent = t; status.hidden = false; } }
+    function say(t) { if (status) { putText(status, t); status.hidden = false; } }
     function buttons(list) {
       if (!acts) return;
       acts.replaceChildren();
@@ -904,8 +921,8 @@
     function offerUndo(r) {
       buttons([["Undo this import", true, function () {
         var u = undoImport(r.ids);
-        say(u.error || ((u.removed ? "Undid that import. " + plural(u.removed, "trip") + (u.removed === 1 ? " is" : " are") + " in the trash." : "Nothing to undo. Those trips are already gone from the log.") +
-          (r.trashAdded ? " The " + plural(r.trashAdded, "trip") + " from the file's trash " + (r.trashAdded === 1 ? "is" : "are") + " still in your trash." : "")));
+        say(u.error || (u.removed ? ["Undid that import.", plural(u.removed, "trip") + (u.removed === 1 ? " is" : " are") + " in the trash."] : ["Nothing to undo. Those trips are already gone from the log."])
+          .concat(r.trashAdded ? ["The " + plural(r.trashAdded, "trip") + " from the file's trash " + (r.trashAdded === 1 ? "is" : "are") + " still in your trash."] : []));
         buttons([]);
       }]]);
     }
@@ -1206,7 +1223,7 @@
     var toast = byId("log-toast");
     if (toast && !toast.hidden) { hideToast(); closed = true; }
     renderList();
-    showSaveStatus("The log changed in another tab. This page shows the latest." + (closed ? " A question, preview or Undo that was open here is closed, so nothing is done on old information." : ""));
+    showSaveStatus(["The log changed in another tab. This page shows the latest."].concat(closed ? ["A question, preview or Undo that was open here is closed, so nothing is done on old information."] : []));
   }
   window.addEventListener("storage", onOtherTabChange);
   // this tab changed the saved trips itself (add, remove, clear, restore, import, undo): an open import dry run was worked
