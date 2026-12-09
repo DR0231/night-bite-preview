@@ -12,10 +12,14 @@
  * Trash: Remove, Clear and "Undo this import" copy the trips to nightbite-log-trash-v1 first, read that back, and only
  * then take them out of the list. If the trash can't be written nothing is removed. The trash stays until the user empties
  * it. Restore writes the list first and clears the trash second. nightbite-log-v1 stays a plain list of trips.
+ * Several tabs: every write checks, right before it writes, that the saved text is still the text it was worked out from
+ * (compare and swap), and that the store-moved marker nightbite-log-store-moved is not set. A storage event from another
+ * tab redraws the page and closes any open question, dry run or undo. What is left of the race is written in tools/README.md.
  */
 (function () {
   var STORAGE_KEY = "nightbite-log-v1";
   var TRASH_KEY = "nightbite-log-trash-v1";
+  var MOVED_KEY = "nightbite-log-store-moved";   // set by the later move to IndexedDB: old code must stop writing the old store
   var COPY_PREFIX = "nightbite-log-unreadable-";
   var TRASH_COPY_PREFIX = "nightbite-log-trash-unreadable-";
   // lakes (js/lakes.js): every entry carries a lake; entries saved before lakes existed are Hoover trips
@@ -58,24 +62,44 @@
   function readTrash() { return readList(TRASH_KEY); }
   function loadEntries() { return readState().entries; }
 
-  // Write a list, read it back, and put the old text back if anything went wrong. true when it stuck.
+  // Is the store-moved marker set? If it can't be read, say so ("blocked") and don't write.
+  function movedState() {
+    try { var v = localStorage.getItem(MOVED_KEY); return v !== null && v !== "" ? "moved" : ""; }
+    catch (e) { return "blocked"; }
+  }
+  function rawOf(key) { try { return { ok: true, raw: localStorage.getItem(key) }; } catch (e) { return { ok: false }; } }
+
+  // Write a list, read it back, and put the old text back if anything went wrong. Returns "" when it stuck, or a reason:
+  // "moved" (the store moved), "blocked", "changed" (the saved text isn't prevRaw any more: another tab wrote), "failed".
+  // prevRaw is the text the new list was worked out from. The check and the write are two steps, so there is still a tiny
+  // window in which another tab can write between them (see tools/README.md).
   function writeList(key, list, prevRaw) {
+    var mv = movedState();
+    if (mv) return mv;
+    var text;
+    try { text = JSON.stringify(list); } catch (e) { return "failed"; }
+    var now = rawOf(key);
+    if (!now.ok) return "blocked";
+    if (now.raw !== prevRaw) return "changed";
     try {
-      var text = JSON.stringify(list);
       localStorage.setItem(key, text);
       if (localStorage.getItem(key) !== text) throw new Error("readback");
     } catch (e) {
-      if (prevRaw !== null) { try { localStorage.setItem(key, prevRaw); } catch (e2) { /* nothing more to do */ } }
-      return false;
+      // put the old text back, but only if what is there is still what we wrote (never write over another tab's newer text)
+      if (prevRaw !== null && rawOf(key).raw === text) { try { localStorage.setItem(key, prevRaw); } catch (e2) { /* nothing more to do */ } }
+      return "failed";
     }
-    return true;
+    return "";
   }
-  // The only place that writes the trips. Returns { ok: true } or { ok: false, reason: "unreadable" | "blocked" | "failed" }.
-  // It re-reads first, so it never writes over text it couldn't read, and reads back after to be sure it stuck.
-  function saveEntries(entries) {
+  // The only place that writes the trips. Returns { ok: true } or { ok: false, reason: "unreadable" | "blocked" | "failed" |
+  // "moved" | "changed" }. expectRaw is the text the entries were worked out from; if the saved text is not that any more,
+  // nothing is written. It re-reads first, so it never writes over text it couldn't read, and reads back after to be sure it stuck.
+  function saveEntries(entries, expectRaw) {
     var st = readState();
     if (st.status === "unreadable" || st.status === "blocked") return { ok: false, reason: st.status };
-    return writeList(STORAGE_KEY, entries, st.raw) ? { ok: true } : { ok: false, reason: "failed" };
+    if (expectRaw !== undefined && st.raw !== expectRaw) return { ok: false, reason: "changed" };
+    var w = writeList(STORAGE_KEY, entries, st.raw);
+    return w ? { ok: false, reason: w } : { ok: true };
   }
 
   function entriesToShow(entries) {
@@ -83,12 +107,15 @@
   }
 
   function byId(id) { return document.getElementById(id); }
+  var MOVED_NOTE = "Your trips are kept in a new place now. Reload this page before you change them.";
   function failText(reason, what) {
     var head = what === "remove" ? "That trip wasn't removed." : what === "clear" ? "Nothing was cleared."
       : what === "restore" ? "Nothing was brought back." : what === "empty" ? "The trash wasn't emptied." : "That trip wasn't saved.";
     var tail = reason === "unreadable" ? " The saved trips can't be read, so nothing can change until that's sorted out. See the note above."
       : reason === "trash" ? " The trash can't be read, so nothing was changed. See the note under Trash."
-      : reason === "changed" ? " The trash changed after you were asked. Look at it again, then try again."
+      : reason === "changed" ? " The saved trips changed after you started, in another tab or another window, so nothing was changed here. Look at it again, then try again."
+      : reason === "moved" ? " " + MOVED_NOTE
+      : reason === "both" ? (what === "clear" ? " There may be copies of the trips in the trash, and they may still be in the log." : " A copy of the trip is in the trash, and it may still be in the log.")
       : reason === "blocked" ? " This browser won't let the Log save anything."
       : " This browser said no, maybe because its storage is full.";
     return head + tail + (what === "add" ? " Your answers are still in the form." : "");
@@ -126,11 +153,24 @@
   }
   function mkP(text, cls) { var p = document.createElement("p"); if (cls) p.className = cls; p.textContent = text; return p; }
   // Start a new list: copy the old text to its own key, read it back, and only then reset the list. Never without the copy.
-  function startFresh(o) {
+  // The question is an in-page panel, not window.confirm: while a native dialog is open, another tab's change may not be
+  // visible to this tab's reads. The panel remembers the text it was asked about, and the answer runs in a later task.
+  function askFresh(o) {
     var st = o.read();
     if (st.status !== "unreadable") return;
-    if (!window.confirm(o.confirm)) return;
-    if (o.read().raw !== st.raw) { showSaveStatus("The saved text changed while you were deciding, so nothing was done. Look at it again."); renderList(); return; }
+    askFreshRaw[o.ask] = st.raw;
+    askIn(o.ask, o.confirm, [
+      [o.label, false, function () { closeAsk(o.ask); startFresh(o, askFreshRaw[o.ask]); askFreshRaw[o.ask] = null; }],
+      ["Cancel", true, function () { closeAsk(o.ask); askFreshRaw[o.ask] = null; }]
+    ]);
+  }
+  var askFreshRaw = {};
+  function startFresh(o, askedRaw) {
+    var st = o.read();
+    if (st.status !== "unreadable") return;
+    var mv = movedState();
+    if (mv) { showSaveStatus(mv === "moved" ? MOVED_NOTE : "This browser won't let the Log save anything, so nothing was changed."); return; }
+    if (askedRaw !== undefined && askedRaw !== st.raw) { showSaveStatus("The saved text changed while you were deciding, so nothing was done. Look at it again."); renderList(); return; }
     var key = o.prefix + new Date().toISOString().replace(/[:.]/g, "-");
     try {
       localStorage.setItem(key, st.raw);
@@ -140,16 +180,18 @@
       showSaveStatus("The old text couldn't be copied, so nothing was changed. Save it to a file first.");
       return;
     }
-    try { localStorage.setItem(o.key, "[]"); } catch (e) { showSaveStatus("Nothing was changed. This browser said no."); return; }
+    var w = writeList(o.key, [], st.raw);   // compare and swap: only if the text is still the one that was copied
+    if (w === "changed") { showSaveStatus("The saved text changed while it was being copied, so it wasn't reset. The copy is kept."); renderList(); return; }
+    if (w) { showSaveStatus("The log wasn't reset. " + (w === "moved" ? MOVED_NOTE : "This browser said no.") + " The copy of the old text is kept."); return; }
     showSaveStatus(o.done);
     renderList();
   }
   function startNewLog() {
-    startFresh({ read: readState, key: STORAGE_KEY, prefix: COPY_PREFIX, done: "Started a new log. The old text is kept on this phone.",
+    askFresh({ read: readState, key: STORAGE_KEY, prefix: COPY_PREFIX, ask: "log-ask-new-log", label: "Start a new log", done: "Started a new log. The old text is kept on this phone.",
       confirm: "Start a new log? The old text stays on this phone and you can still save it to a file." });
   }
   function startNewTrash() {
-    startFresh({ read: readTrash, key: TRASH_KEY, prefix: TRASH_COPY_PREFIX, done: "Started a new trash. The old text is kept on this phone.",
+    askFresh({ read: readTrash, key: TRASH_KEY, prefix: TRASH_COPY_PREFIX, ask: "log-ask-new-trash", label: "Start a new trash", done: "Started a new trash. The old text is kept on this phone.",
       confirm: "Start a new trash? The old text stays on this phone and you can still save it to a file." });
   }
   // the note at the top of Your trips: only shown when something is wrong, or an unreadable copy is being kept
@@ -158,7 +200,12 @@
     if (!box) return;
     var copies = copyKeys(COPY_PREFIX);
     box.textContent = "";
-    if (st.status !== "unreadable" && st.status !== "blocked" && !copies.length) { box.hidden = true; return; }
+    var moved = movedState() === "moved";
+    if (st.status !== "unreadable" && st.status !== "blocked" && !copies.length && !moved) { box.hidden = true; return; }
+    if (moved) {
+      var hm = document.createElement("h3"); hm.textContent = "Your trips are kept in a new place now"; box.appendChild(hm);
+      box.appendChild(mkP("Reload this page to see them and to change them. Nothing here can be changed until you do."));
+    }
     if (st.status === "unreadable") {
       var h = document.createElement("h3"); h.textContent = "Your saved trips can't be read"; box.appendChild(h);
       box.appendChild(mkP("Something changed the saved text on this phone. Nothing was erased, and nothing will be saved over it. Save the text to a file first, then you can start a new log."));
@@ -198,12 +245,19 @@
   function idSet(list) { var set = new Set(); list.forEach(function (e) { set.add(e.id); }); return set; }
   function trashKeyOf(t) { return JSON.stringify([t.id, t.trashedAt]); }
   function stripTrash(t) { var e = {}; Object.keys(t).forEach(function (k) { if (k !== "trashedAt") e[k] = t[k]; }); return e; }
-  function putBack(key, st) {
-    try { if (st.raw !== null) localStorage.setItem(key, st.raw); else localStorage.removeItem(key); } catch (e) { /* nothing more to do */ }
+  // Undo our own write to a key, only while the key still holds exactly what we wrote. If another tab wrote since, its text
+  // stays. writtenText is the text we wrote; "[]" is what we write when the list was missing before.
+  function putBack(key, st, writtenText) {
+    var now = rawOf(key);
+    if (!now.ok || now.raw !== writtenText) return false;
+    try { if (st.raw !== null) localStorage.setItem(key, st.raw); else localStorage.removeItem(key); return true; } catch (e) { return false; }
   }
+  function textOf(list) { return JSON.stringify(list); }
 
   // Move trips (by id) to the trash. The trash copy is written and read back first; only then do the trips leave the
   // list. If either write fails the trash goes back as it was and the trips stay. { ok, moved } or { ok: false, reason }.
+  // If another tab changes the list between the two writes, the trips are not taken out of the list here and the trash copy
+  // stays, so they are in both places (never in neither), and the reason is "changed".
   function moveToTrash(ids) {
     var st = readState();
     if (st.status === "unreadable" || st.status === "blocked") return { ok: false, reason: st.status };
@@ -215,8 +269,15 @@
       if (want.has(String(e.id))) { var t = {}; Object.keys(e).forEach(function (k) { t[k] = e[k]; }); t.trashedAt = at; moved.push(t); } else keep.push(e);
     });
     if (!moved.length) return { ok: true, moved: [] };
-    if (!writeList(TRASH_KEY, tr.entries.concat(moved), tr.raw)) return { ok: false, reason: "failed" };
-    if (!saveEntries(keep).ok) { putBack(TRASH_KEY, tr); return { ok: false, reason: "failed" }; }
+    var newTrash = tr.entries.concat(moved);
+    var w = writeList(TRASH_KEY, newTrash, tr.raw);
+    if (w) return { ok: false, reason: w };
+    var sv = saveEntries(keep, st.raw);
+    if (!sv.ok) {
+      var undone = putBack(TRASH_KEY, tr, textOf(newTrash));
+      if (!undone) return { ok: false, reason: sv.reason, both: true };
+      return { ok: false, reason: sv.reason };
+    }
     return { ok: true, moved: moved };
   }
   // Bring trips back (keys from trashKeyOf, or null for all). The list is written first, the trash second, so a failure
@@ -230,16 +291,22 @@
     var pick = [], rest = [], want = keys ? new Set(keys) : null;
     tr.entries.forEach(function (t) { (!want || want.has(trashKeyOf(t)) ? pick : rest).push(t); });
     if (!pick.length) return { ok: true, restored: 0, gone: true };
-    var have = st.entries, keyOf = have.map(contentKey), used = [], taken = idSet(have), back = [], already = 0;
+    var have = st.entries, keyOf = have.map(contentKey), used = [], taken = idSet(have), back = [], already = 0, picked = new Set();
     pick.forEach(function (t) {
-      var e = stripTrash(t), k = contentKey(e), hit = false;
+      var e = stripTrash(t), k = contentKey(e), hit = false, pk = String(e.id) + "\u0000" + k;
+      if (picked.has(pk)) { already++; return; }   // two trash copies of one trip: bring it back once
+      picked.add(pk);
       for (var i = 0; i < have.length && !hit; i++) if (!used[i] && have[i].id === e.id && keyOf[i] === k) { used[i] = true; hit = true; }
       if (hit) { already++; return; }   // it is already in the list, so the trash copy is just a leftover
       if (taken.has(e.id)) { var alt = altId(e.id, k), q = 2, id = alt; while (taken.has(id)) id = alt + "-" + q++; e.id = id; }
       taken.add(e.id); back.push(e);
     });
-    if (back.length && !saveEntries(have.concat(back)).ok) return { ok: false, reason: "failed" };
-    if (!writeList(TRASH_KEY, rest, tr.raw)) return { ok: true, restored: back.length, stuck: pick.length };
+    if (back.length) {
+      var sv = saveEntries(have.concat(back), st.raw);
+      if (!sv.ok) return { ok: false, reason: sv.reason };
+    }
+    var w = writeList(TRASH_KEY, rest, tr.raw);
+    if (w) return { ok: true, restored: back.length, stuck: pick.length, why: w };
     return { ok: true, restored: back.length, already: already };
   }
   function emptyTrash(expectRaw) {
@@ -248,7 +315,8 @@
     if (tr.status === "blocked") return { ok: false, reason: "blocked" };
     if (!tr.entries.length) return { ok: true, removed: 0 };
     if (expectRaw !== undefined && tr.raw !== expectRaw) return { ok: false, reason: "changed" };   // not what the user was shown
-    if (!writeList(TRASH_KEY, [], tr.raw)) return { ok: false, reason: "failed" };
+    var w = writeList(TRASH_KEY, [], tr.raw);
+    if (w) return { ok: false, reason: w };
     return { ok: true, removed: tr.entries.length };
   }
 
@@ -279,7 +347,8 @@
     renderList();
     if (!r.ok) { showSaveStatus(failText(r.reason, "restore")); return; }
     showSaveStatus("");
-    showToast(r.stuck ? "Brought them back, but couldn't clear the trash. They're safe in both places."
+    showToast(r.stuck ? (r.why === "changed" ? "Brought them back, but the trash changed in another tab, so it wasn't cleared. They're safe in both places."
+      : "Brought them back, but couldn't clear the trash. They're safe in both places.")
       : r.gone ? "Those trips aren't in the trash any more."
       : r.restored ? "Brought back " + plural(r.restored, "trip") + "." : "Those trips were already back.");
   }
@@ -373,6 +442,7 @@
   function renderList() {
     var list = document.getElementById("log-list");
     if (!list) return;
+    dropDryRun();
     var st = readState();
     renderGuard(st);
     renderTrash();
@@ -448,7 +518,7 @@
 
   function deleteUserEntry(id) {
     var res = moveToTrash([id]);
-    if (!res.ok) { showSaveStatus(failText(res.reason, "remove")); renderList(); return; }
+    if (!res.ok) { showSaveStatus(failText(res.both ? "both" : res.reason, "remove")); renderList(); return; }
     showSaveStatus("");
     renderList();
     settle(document.querySelectorAll("#log-list [data-delete]"));   // the next card slides under the finger
@@ -459,26 +529,32 @@
   function clearUserEntries() {
     var st = readState();
     var res = (st.status === "unreadable" || st.status === "blocked") ? { ok: false, reason: st.status } : moveToTrash(st.entries.map(function (e) { return String(e.id); }));
-    if (!res.ok) { showSaveStatus(failText(res.reason, "clear")); renderList(); return; }
+    if (!res.ok) { showSaveStatus(failText(res.both ? "both" : res.reason, "clear")); renderList(); return; }
     showSaveStatus("");
     renderList();
     if (res.moved.length) removedToast(res, plural(res.moved.length, "trip") + " moved to the trash.");
   }
+  var askClearRaw = null;   // the saved list the "Clear every trip?" question was asked about
   function askClear() {
     var st = readState();
     if (st.status === "unreadable" || st.status === "blocked") { showSaveStatus(failText(st.status, "clear")); return; }
     var n = st.entries.length;
+    askClearRaw = st.raw;
     if (!n) { showSaveStatus("There are no trips to clear."); return; }
     showSaveStatus("");
     askIn("log-ask-clear", "Clear every trip? This covers every water, not just the one shown. All " + plural(n, "trip") + " go to the trash, and you can bring them back from there.", [
       ["Save a backup first", true, function () { doExport(showSaveStatus); }],
-      ["Move them to the trash", false, function () { closeAsk("log-ask-clear"); clearUserEntries(); }],
+      ["Move them to the trash", false, function () {
+        closeAsk("log-ask-clear");
+        if (readState().raw !== askClearRaw) { showSaveStatus("Your saved trips changed after you were asked, so nothing was cleared. Look at it again, then try again."); renderList(); return; }
+        clearUserEntries();
+      }],
       ["Cancel", true, function () { closeAsk("log-ask-clear"); }]
     ]);
   }
 
   function addEntry(data) {
-    var entries = loadEntries(), taken = idSet(entries), tr = readTrash();
+    var st = readState(), entries = st.entries, taken = idSet(entries), tr = readTrash();
     if (tr.status === "ok") tr.entries.forEach(function (t) { taken.add(t.id); });
     entries.push({
       id: newId(taken),
@@ -491,7 +567,7 @@
       disposition: data.disposition,
       notes: data.notes
     });
-    var res = saveEntries(entries);
+    var res = saveEntries(entries, st.raw);
     if (res.ok) renderList();
     return res;
   }
@@ -695,32 +771,59 @@
       r.trashEntries.push(e); r.trashAdded++;
     });
     r.have = have;
+    r.listRaw = st.raw; r.trashRaw = tr.raw;   // the saved texts this plan was worked out from
     r.changes = r.added + r.trashAdded;
     return r;
   }
   function previewImport(text) {
     var r = plan(text);
     if (r.error) return r;
-    delete r.have;
+    return stripPlan(r);
+  }
+  var IMPORT_FAIL = "This browser wouldn't save the trips (storage is full or blocked).";
+  function importError(reason) {
+    if (reason === "moved") return MOVED_NOTE + " Nothing was added.";
+    if (reason === "changed") return "Another tab changed the saved trips, so nothing was added. Try again.";
+    if (reason === "unreadable") return "The saved trips can't be read, so nothing was added. See the note at the top of Your trips.";
+    if (reason === "trash") return "The trash can't be read, so nothing was added. See the note under Trash.";
+    return IMPORT_FAIL;
+  }
+  // Write what a plan worked out. Before any write it checks that the list and the trash are still the texts the plan was
+  // worked out from; if not (another tab wrote), nothing is written. Order: the file's trash is added to the trash first
+  // (additions only), then the list is written, then trips that came back out of the trash are cleared from it. A failure
+  // in between leaves a trip in two places, never in none.
+  function applyPlan(r) {
+    var have = r.have, restore = new Set(r.restoreKeys);
+    if (!r.changes) return r;
+    var st = readState(), tr = readTrash();
+    if (st.status === "unreadable" || st.status === "blocked") return { error: importError(st.status) };
+    if (tr.status === "unreadable") return { error: importError("trash") };
+    if (tr.status === "blocked") return { error: importError("blocked") };
+    var mv = movedState();
+    if (mv) return { error: importError(mv) };
+    if (st.raw !== r.listRaw || tr.raw !== r.trashRaw) return { error: importError("changed") };
+    var newTrash = tr.entries.concat(r.trashEntries), w;
+    if (r.trashEntries.length) { w = writeList(TRASH_KEY, newTrash, tr.raw); if (w) return { error: importError(w) }; }
+    if (r.entries.length) {
+      var sv = saveEntries(have.concat(r.entries), st.raw);
+      if (!sv.ok) { if (r.trashEntries.length) putBack(TRASH_KEY, tr, textOf(newTrash)); return { error: importError(sv.reason) }; }
+    }
+    if (restore.size) {
+      var cur = readTrash();
+      if (cur.status !== "ok" || writeList(TRASH_KEY, cur.entries.filter(function (t) { return !restore.has(trashKeyOf(t)); }), cur.raw)) r.trashStuck = restore.size;
+    }
     return r;
   }
   // text of a backup file -> { added, dupes, ... } or { error }; merges, never replaces. Saves only when something is new.
   // Order: the file's trash is added to the trash first (additions only), then the list is written, then trips that came
   // back out of the trash are cleared from it. A failure in between leaves a trip in two places, never in none.
+  function stripPlan(r) { delete r.have; delete r.listRaw; delete r.trashRaw; return r; }
   function importText(text) {
     var r = plan(text);
     if (r.error) return r;
-    var have = r.have;
-    delete r.have;
-    if (!r.changes) return r;
-    var tr = readTrash(), restore = new Set(r.restoreKeys);
-    var fail = { error: "This browser wouldn't save the trips (storage is full or blocked)." };
-    if (r.trashEntries.length && !writeList(TRASH_KEY, tr.entries.concat(r.trashEntries), tr.raw)) return fail;
-    if (r.entries.length && !saveEntries(have.concat(r.entries)).ok) { if (r.trashEntries.length) putBack(TRASH_KEY, tr); return fail; }
-    if (restore.size) {
-      var cur = readTrash();
-      if (cur.status !== "ok" || !writeList(TRASH_KEY, cur.entries.filter(function (t) { return !restore.has(trashKeyOf(t)); }), cur.raw)) r.trashStuck = restore.size;
-    }
+    r = applyPlan(r);
+    if (r.error) return r;
+    stripPlan(r);
     renderList();
     return r;
   }
@@ -733,7 +836,10 @@
     st.entries.forEach(function (e) { if (want.has(e.id) && want.get(e.id) === contentKey(e)) mine.push(e.id); });
     if (!mine.length) return { removed: 0 };
     var res = moveToTrash(mine);
-    if (!res.ok) return { error: res.reason === "trash" ? "The trash can't be read, so the import is still here." : "This browser wouldn't save that change, so the import is still here." };
+    if (!res.ok) return { error: res.both ? "The saved trips changed in another tab. A copy of the imported trips may be in the trash, and they may still be in the log." : res.reason === "trash" ? "The trash can't be read, so the import is still here."
+      : res.reason === "moved" ? MOVED_NOTE + " The import is still here."
+      : res.reason === "changed" ? "The saved trips changed in another tab, so the import is still here. Try again."
+      : "This browser wouldn't save that change, so the import is still here." };
     renderList();
     return { removed: res.moved.length };
   }
@@ -808,13 +914,14 @@
         if (f.size > MAX_CHARS * 4) { say(TOO_BIG); return; }   // bytes; the character limit is checked on the text itself
         var r = new FileReader();
         r.onload = function () {
-          var text = String(r.result), p = previewImport(text);
+          var text = String(r.result), p = plan(text);
           input.value = "";
           if (p.error || !p.changes) { say(summary(p)); return; }
           say(previewText(p));
           buttons([
             [p.added ? "Add " + plural(p.added, "trip") : "Add " + plural(p.trashAdded, "trashed trip"), false, function () {
-              var res = importText(text);
+              var res = applyPlan(p);   // the plan the dry run showed; refused if the saved trips changed since, in any tab
+              if (!res.error) { stripPlan(res); renderList(); }
               say(summary(res));
               if (res.error || !res.added) buttons([]); else offerUndo(res);
             }],
@@ -884,4 +991,36 @@
     initBackup();
   }
   document.addEventListener("nb-lang", function () { renderList(); });
+
+  /* ---------- other tabs ---------- */
+  // Another tab (or window) changed the log, the trash or the store-moved marker: redraw from the saved text, and close any
+  // open question, dry run or undo, because each was tied to the text as it was. Nothing is written here.
+  function onOtherTabChange(ev) {
+    if (ev.key !== null && ev.key !== STORAGE_KEY && ev.key !== TRASH_KEY && ev.key !== MOVED_KEY) return;
+    if (ev.key !== null && ev.oldValue === ev.newValue) return;
+    var closed = false;
+    ["log-ask-clear", "log-ask-trash", "log-ask-new-log", "log-ask-new-trash"].forEach(function (id) { var b = byId(id); if (b && !b.hidden) { closeAsk(id); closed = true; } });
+    askClearRaw = null; askTrashRaw = null; askFreshRaw = {};
+    var acts = byId("log-io-actions");
+    if (acts && !acts.hidden && acts.children.length) {
+      acts.replaceChildren(); acts.hidden = true; closed = true;
+      var io = byId("log-io-status"); if (io) { io.hidden = true; io.textContent = ""; }
+    }
+    var toast = byId("log-toast");
+    if (toast && !toast.hidden) { hideToast(); closed = true; }
+    renderList();
+    showSaveStatus("The log changed in another tab. This page shows the latest." + (closed ? " A question, preview or Undo that was open here is closed, so nothing is done on old information." : ""));
+  }
+  window.addEventListener("storage", onOtherTabChange);
+  // this tab changed the saved trips itself (add, remove, clear, restore, import, undo): an open import dry run was worked
+  // out before that, so close it
+  function dropDryRun() {
+    var acts = byId("log-io-actions");
+    if (!acts || acts.hidden || !acts.children.length || !/^Add /.test(acts.children[0].textContent)) return;
+    acts.replaceChildren(); acts.hidden = true;
+    var io = byId("log-io-status");
+    if (io) { io.textContent = "The saved trips changed after this file was checked, so the preview was closed. Open the file again."; io.hidden = false; }
+  }
+  // a page brought back from the back/forward cache may have missed storage events: treat it like a change in another tab
+  window.addEventListener("pageshow", function (ev) { if (ev.persisted) onOtherTabChange({ key: null, oldValue: undefined, newValue: 1 }); });
 })();

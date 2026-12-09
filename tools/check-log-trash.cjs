@@ -298,8 +298,8 @@ const INIT = ({ list, trash, rawList, rawTrash, freeze }) => {
 
     const g = await open({ list: [T1()], rawTrash: '{broken' });
     await openAll(g.p);
-    g.p.once('dialog', x => x.accept());
     await g.p.click('#log-trash-actions button:has-text("Start a new trash")');
+    await g.p.click('#log-ask-new-trash button:has-text("Start a new trash")');
     const got = await dl(g.p, '#log-trash-actions button:has-text("Save the unreadable trash copy")', 'copy');
     ok('after Start a new trash, the kept copy can still be saved (trash is empty)', got === '{broken' && await g.p.evaluate(() => !document.getElementById('log-trash').hidden), got);
     await g.ctx.close();
@@ -354,8 +354,8 @@ const INIT = ({ list, trash, rawList, rawTrash, freeze }) => {
     ok('Remove is refused: the list and the trash text are untouched, it says why', await raw(p, LK) === before && await raw(p, TK) === GARBAGE && /trash can't be read/.test(await status(p)), await status(p));
     const got = await dl(p, '#log-trash-actions button:has-text("Save the unreadable text")', 'trash');
     ok('Save the unreadable text downloads exactly the trash text', got === GARBAGE, got);
-    p.once('dialog', x => x.accept());
     await p.click('#log-trash-actions button:has-text("Start a new trash")');
+    await p.click('#log-ask-new-trash button:has-text("Start a new trash")');
     const copyKey = await p.evaluate(() => { const o = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^nightbite-log-trash-unreadable-/.test(k)) o.push(k); } return o; });
     ok('Start a new trash copies the old text first, then resets the trash', copyKey.length === 1 && await raw(p, copyKey[0]) === GARBAGE && await raw(p, TK) === '[]', copyKey);
     await p.click('#log-list article[data-id="user-1"] [data-delete]');

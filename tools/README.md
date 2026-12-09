@@ -44,7 +44,7 @@ python3 tools/check-all.py --target local --all-lakes --group 3   # one group on
 * Start each run in the background and wait on it no more than about 5 minutes at a time. One lake group takes about 4 to 5 minutes.
 * `node tools/registry.cjs --changed [REF]` prints the changed lakes and files on their own.
 
-* Checks: check-meta, check-radius, check-docks (report only), check-hours, check-ramp-names, check-copy, check-lake-isolation, check-glance-bake, check-glance-bake-args, check-build-idempotent, check-precache-refs, check-glance, check-glance-fallback, check-live-readings, check-sw-deploys, check-bait, check-waters (the lake scope above), check-picker-flow, check-a11y-settings, check-log-io, check-log-store, check-log-import, check-log-trash, check-trip-queue, check-night-rules, check-i18n, check-manifest, check-i18n-browser and sweep.
+* Checks: check-meta, check-radius, check-docks (report only), check-hours, check-ramp-names, check-copy, check-lake-isolation, check-glance-bake, check-glance-bake-args, check-build-idempotent, check-precache-refs, check-glance, check-glance-fallback, check-live-readings, check-sw-deploys, check-bait, check-waters (the lake scope above), check-picker-flow, check-a11y-settings, check-log-io, check-log-store, check-log-import, check-log-trash, check-log-tabs, check-trip-queue, check-night-rules, check-i18n, check-manifest, check-i18n-browser and sweep.
 * `--skip` leaves checks out.
 * A scoped run takes a few minutes. A full `--all-lakes` run takes over 30 minutes across 62 waters, which is why it is split into groups.
 * Known failures go in `tools/known-failures.json` as `{check, match, target?, why}`. Add an entry only for a failure you have looked at and accepted. Then remove it once the failure is fixed.
@@ -258,6 +258,16 @@ or across an update, and the kill switch leaves no `nb-` cache behind (SERVICE-W
 - With unreadable text: the note shows, the list and "No trips saved" line are hidden, Add a trip is refused and keeps the form, Clear my trips and Open a backup are refused, nothing is written, and "Save the unreadable text" downloads the exact bytes. "Start a new log" copies the bytes to a `nightbite-log-unreadable-` key first (and changes nothing if that copy fails), then a new trip saves and the copy downloads unchanged.
 - Storage full on add and on remove is reported and nothing changes. Blocked storage shows its own note. A good empty phone still saves a trip.
 - It was written first and fails against the old `js/log.js`; it passes on the guarded layer.
+
+## Log with several tabs (`check-log-tabs.cjs`)
+
+- `node tools/check-log-tabs.cjs <base> [outDir]` (in check-all, about 60 s, phone width). Two pages of one browser context are two tabs that share `localStorage`. A hook on `localStorage.getItem` can play "the other tab" just before this page's compare-and-swap read.
+- Another tab's change to the log or the trash redraws this tab and shows a short note. An open Clear question, Empty the trash question, import dry run or undo toast is closed.
+- Every write checks, right before writing, that the saved text is still the text the change was worked out from. If another tab wrote in between, this tab refuses and says so, and the other tab's trip stays. For Remove and Clear the trash copy is written first; if the list then changed, the trash copy is taken back only if it still holds what we wrote, otherwise the trip is in both places (never in neither).
+- Store-moved marker `nightbite-log-store-moved` (for the later IndexedDB move): when it is set, every write is refused and a note says to reload. Nothing sets it yet.
+- Review fixes (Claude, read-only, model claude-opus-5-5): "Start a new log" and "Start a new trash" now ask in an in-page panel instead of `window.confirm` (a native dialog can hide another tab's change from this tab's reads), and the reset goes through the compare-and-swap write. Two trash copies of one trip are restored once. The Add button of an import dry run writes the plan the dry run showed, so a change since the preview (this tab or another) refuses it; a change in this tab also closes the dry run. A page restored from the back/forward cache is treated like a change in another tab.
+- What localStorage can't close: the compare-and-swap check and the write are two steps. Another tab can write between them, and that write is then overwritten. The window is a few microseconds of synchronous code with no other tab able to run in between in the same process, but two tabs are two processes, so it is not impossible. Closing it fully needs Web Locks (`navigator.locks`), which is async. Also an old cached page without these checks can still write the old way.
+- It was written first and fails on the step 3 code; it passes now.
 
 ## Log trash and undo (`check-log-trash.cjs`)
 

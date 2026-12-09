@@ -135,12 +135,12 @@ const mineWrites = w => w.filter(x => x[0] === 'clear' || /^nightbite-log/.test(
   {
     const raw = CASES.brokensample, { ctx, p } = await open(raw);
     await p.evaluate(() => sessionStorage.setItem('nb-fail', '1'));
-    p.once('dialog', d => d.accept());
     await p.click('#log-guard button:has-text("Start a new log")');
+    await p.click('#log-ask-new-log button:has-text("Start a new log")');
     ok('new log with no room for the copy: nothing changes, says so', (await stored(p)) === raw && /couldn't be copied/.test(await say(p, 'log-save-status') || ''), { now: await stored(p), say: await say(p, 'log-save-status') });
     await p.evaluate(() => sessionStorage.removeItem('nb-fail'));
-    p.once('dialog', d => d.accept());
     await p.click('#log-guard button:has-text("Start a new log")');
+    await p.click('#log-ask-new-log button:has-text("Start a new log")');
     const keys = await p.evaluate(() => Object.keys(localStorage).filter(k => k.indexOf('nightbite-log-unreadable-') === 0));
     const copy = keys.length ? await p.evaluate(k => localStorage.getItem(k), keys[0]) : null;
     ok('new log: the old text is kept under its own key, same bytes', keys.length === 1 && copy === raw, { keys, copy });
