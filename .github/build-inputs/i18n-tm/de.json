@@ -8411,6 +8411,19 @@
   "ddb35a30": ") bleiben nur auf diesem Gerät, in deinem Browser. Das Log speichert daneben auch ein paar kleine Notizen:",
   "e25d64c7": "(Markierung für einen späteren Umzug des Speichers).",
   "e3041ca4": "aufbewahrte Kopien von gespeichertem Text, den das Log nicht lesen konnte, damit er nie verloren geht (",
-  "f00bb112": ", nur auf diesem Gerät. Entfernte Touren warten in einem Papierkorb auf diesem Gerät, bis du ihn leerst. Wenn gespeicherter Text nicht gelesen werden kann, behält das Log eine Kopie davon, statt ihn zu überschreiben. Das Log merkt sich auch, wann eine Sicherungsdatei erstellt und wann eine Sicherung geprüft wurde. Sicherungen enthalten den Papierkorb. „Browser bitten, meine Touren zu behalten“ ist eine Bitte an den Browser, keine Garantie, also behalte eine Sicherungsdatei. Gib keine Geheimnisse, Kartennummern, Sozialversicherungsnummern oder Wohnadressen in Notizen ein."
+  "f00bb112": ", nur auf diesem Gerät. Entfernte Touren warten in einem Papierkorb auf diesem Gerät, bis du ihn leerst. Wenn gespeicherter Text nicht gelesen werden kann, behält das Log eine Kopie davon, statt ihn zu überschreiben. Das Log merkt sich auch, wann eine Sicherungsdatei erstellt und wann eine Sicherung geprüft wurde. Sicherungen enthalten den Papierkorb. „Browser bitten, meine Touren zu behalten“ ist eine Bitte an den Browser, keine Garantie, also behalte eine Sicherungsdatei. Gib keine Geheimnisse, Kartennummern, Sozialversicherungsnummern oder Wohnadressen in Notizen ein.",
+  "9e8d1ea2": "). Noch setzt nichts sie;",
+  "1a3be144": "(Markierung für einen späteren Umzug des Speichers),",
+  "31cde5f9": "nightbite-log-view-v1",
+  "45ecdc74": "nightbite-log-photos",
+  "153d9175": "wie du deine Touren zuletzt sortiert und gefiltert hast (",
+  "253199c4": "), gespeichert nur, wenn du es änderst. Was du ins Suchfeld tippst, wird nicht gespeichert.",
+  "be169b7b": "Tourfotos:",
+  "ea25e09f": "Fotos, die du zu einer Tour hinzufügst, werden im IndexedDB-Speicher deines Browsers aufbewahrt (",
+  "ef844cc7": "), nur auf diesem Gerät, und werden nie hochgeladen. Bevor ein Foto gespeichert wird, wird es verkleinert (höchstens 1600 Pixel an der langen Seite, dazu ein kleines Vorschaubild) und als neues Bild neu gespeichert, sodass die Angaben der Kamera, auch der Aufnahmeort, wegfallen. Der Speicher wird erst angelegt, wenn du dein erstes Foto speicherst. Entfernst du eine Tour, kommen ihre Fotos mit in den Papierkorb; leerst du den Papierkorb, werden sie gelöscht. „Sicherung speichern“ nimmt die Fotos in die Datei auf, außer du lässt sie weg.",
+  "0421f03d": "Fotos, die du zu einer Tour hinzufügst, bleiben auch auf diesem Gerät, im IndexedDB-Speicher des Browsers. Sie werden verkleinert und ohne die Angaben der Kamera neu gespeichert, sodass der Aufnahmeort nicht erhalten bleibt, und sie werden nie hochgeladen. Sicherungen enthalten die Fotos, außer du lässt sie weg. Das Log merkt sich auch, wie du deine Touren zuletzt sortiert und gefiltert hast.",
+  "84f4b98d": "Geteilte Touren sind nur Text: keine Fotos, Likes, Instagram oder Logins. Fotos an deinen eigenen Touren bleiben auf deinem Gerät.",
+  "749acadc": "(wie du deine Touren sortierst und filterst). Tourfotos: IndexedDB",
+  "7bd874b1": ", angelegt erst, wenn das erste Foto gespeichert wird."
  }
 }

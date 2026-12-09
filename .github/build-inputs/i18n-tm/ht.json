@@ -8411,6 +8411,19 @@
   "ddb35a30": ") rete sèlman sou aparèy sa a, nan navigatè ou. Jounal la kenbe kèk ti nòt tou bò kote yo:",
   "e25d64c7": "(makè pou yon deplasman depo pita).",
   "e3041ca4": "kopi yo kenbe nan tèks anrejistre jounal la pa t ka li, pou li pa janm pèdi (",
-  "f00bb112": ", sèlman sou aparèy sa a. Vwayaj ou retire yo rete nan yon poubèl sou aparèy sa a jiskaske ou vide l. Si tèks ki anrejistre a pa ka li, jounal la kenbe yon kopi olye li ekri sou li. Jounal la note tou kilè yon fichye bakap te kreye ak kilè yon bakap te verifye. Bakap yo gen poubèl la ladan yo. “Mande navigatè a pou kenbe vwayaj mwen yo” se yon demann bay navigatè a, se pa yon garanti, kidonk kenbe yon fichye bakap. Pa tape sekrè, nimewo kat, SSN oswa adrès lakay nan nòt yo."
+  "f00bb112": ", sèlman sou aparèy sa a. Vwayaj ou retire yo rete nan yon poubèl sou aparèy sa a jiskaske ou vide l. Si tèks ki anrejistre a pa ka li, jounal la kenbe yon kopi olye li ekri sou li. Jounal la note tou kilè yon fichye bakap te kreye ak kilè yon bakap te verifye. Bakap yo gen poubèl la ladan yo. “Mande navigatè a pou kenbe vwayaj mwen yo” se yon demann bay navigatè a, se pa yon garanti, kidonk kenbe yon fichye bakap. Pa tape sekrè, nimewo kat, SSN oswa adrès lakay nan nòt yo.",
+  "9e8d1ea2": "). Anyen poko mete l;",
+  "1a3be144": "(makè pou yon deplasman depo pita),",
+  "31cde5f9": "nightbite-log-view-v1",
+  "45ecdc74": "nightbite-log-photos",
+  "153d9175": "kijan ou te klase ak filtre vwayaj ou yo dènye fwa (",
+  "253199c4": "), ki sove sèlman lè ou chanje l. Sa ou tape nan bwat rechèch la pa sove.",
+  "be169b7b": "Foto vwayaj yo:",
+  "ea25e09f": "foto ou ajoute nan yon vwayaj rete nan depo IndexedDB navigatè ou a (",
+  "ef844cc7": "), sèlman sou aparèy sa a, e yo pa janm monte sou entènèt. Anvan yon foto sove, li vin pi piti (1600 piksèl maksimòm sou bò ki long lan, plis yon ti foto minyati) epi li sove ankò kòm yon nouvo imaj, kidonk detay kamera a, ki gen ladan kote li te pran, rete deyò. Depo a kreye sèlman lè ou sove premye foto ou. Retire yon vwayaj mete foto li yo nan poubèl la avè l; vide poubèl la efase yo. “Anrejistre yon bakap” mete foto yo nan fichye a si ou pa kite yo deyò.",
+  "0421f03d": "Foto ou ajoute nan yon vwayaj rete sou aparèy sa a tou, nan depo IndexedDB navigatè a. Yo vin pi piti epi yo sove ankò san detay kamera a, kidonk kote foto a te pran pa kenbe, e yo pa janm monte sou entènèt. Bakap yo gen foto yo ladan yo si ou pa kite yo deyò. Jounal la sonje tou kijan ou te klase ak filtre vwayaj ou yo dènye fwa.",
+  "84f4b98d": "Vwayaj pataje yo an tèks sèlman: pa gen foto, likes, Instagram oswa koneksyon. Foto ki sou pwòp vwayaj ou yo rete sou aparèy ou.",
+  "749acadc": "(kijan ou klase ak filtre vwayaj ou yo). Foto vwayaj yo: IndexedDB",
+  "7bd874b1": ", ki kreye sèlman lè premye foto a sove."
  }
 }

@@ -8475,6 +8475,19 @@
   "ddb35a30": ") se quedan solo en este dispositivo, en tu navegador. El Log también guarda unas pequeñas notas junto a ellas:",
   "e25d64c7": "(marca para un traslado posterior del almacenamiento).",
   "e3041ca4": "copias guardadas del texto guardado que el Log no pudo leer, para que nunca se pierda (",
-  "f00bb112": ", solo en este dispositivo. Las salidas quitadas esperan en una papelera en este dispositivo hasta que la vacíes. Si el texto guardado no se puede leer, el Log guarda una copia en vez de escribir encima. El Log también anota cuándo se creó un archivo de respaldo y cuándo se comprobó uno. Los respaldos incluyen la papelera. “Pedir al navegador que guarde mis salidas” es una petición al navegador, no una garantía, así que guarda un archivo de respaldo. No escribas secretos, números de tarjeta, números de seguro social ni direcciones de casa en las notas."
+  "f00bb112": ", solo en este dispositivo. Las salidas quitadas esperan en una papelera en este dispositivo hasta que la vacíes. Si el texto guardado no se puede leer, el Log guarda una copia en vez de escribir encima. El Log también anota cuándo se creó un archivo de respaldo y cuándo se comprobó uno. Los respaldos incluyen la papelera. “Pedir al navegador que guarde mis salidas” es una petición al navegador, no una garantía, así que guarda un archivo de respaldo. No escribas secretos, números de tarjeta, números de seguro social ni direcciones de casa en las notas.",
+  "9e8d1ea2": "). Todavía nada la activa;",
+  "1a3be144": "(marca para un traslado posterior del almacenamiento),",
+  "31cde5f9": "nightbite-log-view-v1",
+  "45ecdc74": "nightbite-log-photos",
+  "153d9175": "cómo ordenaste y filtraste tus salidas la última vez (",
+  "253199c4": "), que se guarda solo cuando lo cambias. Lo que escribes en el cuadro de búsqueda no se guarda.",
+  "be169b7b": "Fotos de las salidas:",
+  "ea25e09f": "las fotos que añades a una salida se guardan en el almacenamiento IndexedDB de tu navegador (",
+  "ef844cc7": "), solo en este dispositivo, y nunca se suben. Antes de guardar una foto se reduce (como máximo 1600 píxeles en el lado largo, más una miniatura pequeña) y se guarda de nuevo como una imagen nueva, así que se quitan los datos de la cámara, incluido el lugar donde se tomó. El almacenamiento solo se crea cuando guardas tu primera foto. Quitar una salida pone sus fotos en la papelera con ella; vaciar la papelera las borra. “Guardar un respaldo” pone las fotos en el archivo a menos que las dejes fuera.",
+  "0421f03d": "Las fotos que añades a una salida también se quedan en este dispositivo, en el almacenamiento IndexedDB del navegador. Se reducen y se guardan de nuevo sin los datos de la cámara, así que no se guarda el lugar donde se tomó la foto, y nunca se suben. Los respaldos incluyen las fotos a menos que las dejes fuera. El Log también recuerda cómo ordenaste y filtraste tus salidas la última vez.",
+  "84f4b98d": "Las salidas compartidas son solo texto: sin fotos, likes, Instagram ni inicios de sesión. Las fotos de tus propias salidas se quedan en tu dispositivo.",
+  "749acadc": "(cómo ordenas y filtras tus salidas). Fotos de las salidas: IndexedDB",
+  "7bd874b1": ", que se crea solo cuando se guarda la primera foto."
  }
 }

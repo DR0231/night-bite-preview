@@ -8411,6 +8411,19 @@
   "ddb35a30": ") restano solo su questo dispositivo, nel tuo browser. Il diario tiene anche alcune piccole note accanto a esse:",
   "e25d64c7": "(indicatore per un futuro spostamento dell’archiviazione).",
   "e3041ca4": "copie conservate del testo salvato che il diario non è riuscito a leggere, così non va mai perso (",
-  "f00bb112": ", solo su questo dispositivo. Le uscite rimosse aspettano in un cestino su questo dispositivo finché non lo svuoti. Se il testo salvato non si può leggere, il diario ne tiene una copia invece di sovrascriverlo. Il diario annota anche quando è stato creato un file di backup e quando un backup è stato verificato. I backup includono il cestino. “Chiedi al browser di conservare le mie uscite” è una richiesta al browser, non una garanzia, quindi conserva un file di backup. Non scrivere password, numeri di carta, SSN o indirizzi di casa nelle note."
+  "f00bb112": ", solo su questo dispositivo. Le uscite rimosse aspettano in un cestino su questo dispositivo finché non lo svuoti. Se il testo salvato non si può leggere, il diario ne tiene una copia invece di sovrascriverlo. Il diario annota anche quando è stato creato un file di backup e quando un backup è stato verificato. I backup includono il cestino. “Chiedi al browser di conservare le mie uscite” è una richiesta al browser, non una garanzia, quindi conserva un file di backup. Non scrivere password, numeri di carta, SSN o indirizzi di casa nelle note.",
+  "9e8d1ea2": "). Per ora nulla lo imposta;",
+  "1a3be144": "(indicatore per un futuro spostamento dell’archiviazione),",
+  "31cde5f9": "nightbite-log-view-v1",
+  "45ecdc74": "nightbite-log-photos",
+  "153d9175": "come hai ordinato e filtrato le tue uscite l’ultima volta (",
+  "253199c4": "), salvato solo quando lo cambi. Quello che scrivi nella casella di ricerca non viene salvato.",
+  "be169b7b": "Foto delle uscite:",
+  "ea25e09f": "le foto che aggiungi a un’uscita sono tenute nell’archivio IndexedDB del tuo browser (",
+  "ef844cc7": "), solo su questo dispositivo, e non vengono mai caricate. Prima di essere salvata, una foto viene rimpicciolita (al massimo 1600 pixel sul lato lungo, più una piccola miniatura) e salvata di nuovo come nuova immagine, così i dati della fotocamera, compreso il luogo in cui è stata scattata, vengono tolti. L’archivio viene creato solo quando salvi la tua prima foto. Togliere un’uscita mette le sue foto nel cestino con essa; svuotare il cestino le cancella. “Salva un backup” mette le foto nel file a meno che tu non le lasci fuori.",
+  "0421f03d": "Le foto che aggiungi a un’uscita restano anche su questo dispositivo, nell’archivio IndexedDB del browser. Vengono rimpicciolite e salvate di nuovo senza i dati della fotocamera, così il luogo in cui la foto è stata scattata non viene tenuto, e non vengono mai caricate. I backup includono le foto a meno che tu non le lasci fuori. Il diario ricorda anche come hai ordinato e filtrato le tue uscite l’ultima volta.",
+  "84f4b98d": "Le uscite condivise sono solo testo: niente foto, like, Instagram o accessi. Le foto delle tue uscite restano sul tuo dispositivo.",
+  "749acadc": "(come ordini e filtri le tue uscite). Foto delle uscite: IndexedDB",
+  "7bd874b1": ", creato solo quando viene salvata la prima foto."
  }
 }

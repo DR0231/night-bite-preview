@@ -8408,6 +8408,19 @@
   "ddb35a30": ") zostają tylko na tym urządzeniu, w Twojej przeglądarce. Dziennik przechowuje też obok nich kilka małych notatek:",
   "e25d64c7": "(znacznik późniejszego przeniesienia pamięci).",
   "e3041ca4": "zachowane kopie zapisanego tekstu, którego dziennik nie mógł odczytać, aby nigdy nie przepadł (",
-  "f00bb112": ", tylko na tym urządzeniu. Usunięte wyprawy czekają w koszu na tym urządzeniu, dopóki go nie opróżnisz. Jeśli zapisanego tekstu nie da się odczytać, dziennik zachowuje jego kopię zamiast go nadpisywać. Dziennik zapisuje też, kiedy utworzono plik kopii i kiedy sprawdzono kopię. Kopie zapasowe obejmują kosz. „Poproś przeglądarkę o zachowanie moich wypraw” to prośba do przeglądarki, a nie gwarancja, więc zachowaj plik kopii zapasowej. Nie wpisuj w notatkach haseł, numerów kart, numerów SSN ani adresów domowych."
+  "f00bb112": ", tylko na tym urządzeniu. Usunięte wyprawy czekają w koszu na tym urządzeniu, dopóki go nie opróżnisz. Jeśli zapisanego tekstu nie da się odczytać, dziennik zachowuje jego kopię zamiast go nadpisywać. Dziennik zapisuje też, kiedy utworzono plik kopii i kiedy sprawdzono kopię. Kopie zapasowe obejmują kosz. „Poproś przeglądarkę o zachowanie moich wypraw” to prośba do przeglądarki, a nie gwarancja, więc zachowaj plik kopii zapasowej. Nie wpisuj w notatkach haseł, numerów kart, numerów SSN ani adresów domowych.",
+  "9e8d1ea2": "). Na razie nic go nie ustawia;",
+  "1a3be144": "(znacznik późniejszego przeniesienia pamięci),",
+  "31cde5f9": "nightbite-log-view-v1",
+  "45ecdc74": "nightbite-log-photos",
+  "153d9175": "jak ostatnio sortowałeś i filtrowałeś swoje wyprawy (",
+  "253199c4": "), zapisywane tylko wtedy, gdy je zmieniasz. To, co wpisujesz w polu wyszukiwania, nie jest zapisywane.",
+  "be169b7b": "Zdjęcia z wypraw:",
+  "ea25e09f": "zdjęcia, które dodajesz do wyprawy, są przechowywane w pamięci IndexedDB twojej przeglądarki (",
+  "ef844cc7": "), tylko na tym urządzeniu, i nigdy nie są wysyłane. Zanim zdjęcie zostanie zapisane, jest pomniejszane (najwyżej 1600 pikseli na dłuższym boku, plus mała miniaturka) i zapisywane od nowa jako nowy obraz, więc dane aparatu, w tym miejsce wykonania zdjęcia, zostają usunięte. Ta pamięć powstaje dopiero wtedy, gdy zapiszesz pierwsze zdjęcie. Usunięcie wyprawy przenosi jej zdjęcia razem z nią do kosza; opróżnienie kosza je kasuje. „Zapisz kopię” umieszcza zdjęcia w pliku, chyba że je pominiesz.",
+  "0421f03d": "Zdjęcia, które dodajesz do wyprawy, też zostają na tym urządzeniu, w pamięci IndexedDB przeglądarki. Są pomniejszane i zapisywane od nowa bez danych aparatu, więc miejsce wykonania zdjęcia nie jest zachowywane, i nigdy nie są wysyłane. Kopie zapasowe zawierają zdjęcia, chyba że je pominiesz. Dziennik pamięta też, jak ostatnio sortowałeś i filtrowałeś swoje wyprawy.",
+  "84f4b98d": "Udostępnione wyprawy są tylko tekstowe: bez zdjęć, polubień, Instagrama i logowania. Zdjęcia z twoich własnych wypraw zostają na twoim urządzeniu.",
+  "749acadc": "(jak sortujesz i filtrujesz swoje wyprawy). Zdjęcia z wypraw: IndexedDB",
+  "7bd874b1": ", tworzona dopiero przy zapisie pierwszego zdjęcia."
  }
 }

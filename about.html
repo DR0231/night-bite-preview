@@ -246,6 +246,9 @@
       &ldquo;Ask the browser to keep my trips&rdquo; is a request to the browser, not a guarantee, so keep a backup file.
       Do not type secrets, card numbers, SSNs, or home addresses into notes.
     </p>
+    <p>
+      Photos you add to a trip stay on this device too, in the browser&rsquo;s IndexedDB storage. They are made smaller and saved again without the camera&rsquo;s details, so the place a photo was taken is not kept, and they are never uploaded. Backups include the photos unless you leave them out. The Log also remembers how you last sorted and filtered your trips.
+    </p>
 
     <h2>Whisperwood Vale</h2>
     <p>
@@ -264,8 +267,8 @@
       <div class="how-to-read-body">
         <ul>
           <li>Community list reads <code>data/community-log.json</code>; submit by mailto or GitHub issue. No account needed to read.</li>
-          <li>Text trip notes only for now: no photos, likes, Instagram, or logins.</li>
-          <li>Private log keys, all in this browser only: <code>nightbite-log-v1</code> (trips), <code>nightbite-log-trash-v1</code> (trash), <code>nightbite-log-unreadable-</code>, <code>nightbite-log-trash-unreadable-</code> (kept copies of unreadable text), <code>nightbite-log-backup-v1</code> (backup status), <code>nightbite-log-store-moved</code> (marker for a later storage move).</li>
+          <li>Shared trips are text only: no photos, likes, Instagram, or logins. Photos on your own trips stay on your device.</li>
+          <li>Private log keys, all in this browser only: <code>nightbite-log-v1</code> (trips), <code>nightbite-log-trash-v1</code> (trash), <code>nightbite-log-unreadable-</code>, <code>nightbite-log-trash-unreadable-</code> (kept copies of unreadable text), <code>nightbite-log-backup-v1</code> (backup status), <code>nightbite-log-store-moved</code> (marker for a later storage move), <code>nightbite-log-view-v1</code> (how you sort and filter your trips). Trip photos: IndexedDB <code>nightbite-log-photos</code>, made only when the first photo is saved.</li>
         </ul>
       </div>
     </details>

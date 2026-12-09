@@ -8411,6 +8411,19 @@
   "ddb35a30": ") restent uniquement sur cet appareil, dans votre navigateur. Le journal garde aussi quelques petites notes à côté :",
   "e25d64c7": "(marqueur pour un futur déplacement du stockage).",
   "e3041ca4": "copies conservées du texte enregistré que le journal n’a pas pu lire, pour qu’il ne soit jamais perdu (",
-  "f00bb112": ", uniquement sur cet appareil. Les sorties supprimées attendent dans une corbeille sur cet appareil jusqu’à ce que vous la vidiez. Si le texte enregistré ne peut pas être lu, le journal en garde une copie au lieu de l’écraser. Le journal note aussi quand un fichier de sauvegarde a été créé et quand une sauvegarde a été vérifiée. Les sauvegardes comprennent la corbeille. « Demander au navigateur de garder mes sorties » est une demande au navigateur, pas une garantie, alors gardez un fichier de sauvegarde. Ne saisissez pas de secrets, de numéros de carte, de SSN ou d’adresses personnelles dans les notes."
+  "f00bb112": ", uniquement sur cet appareil. Les sorties supprimées attendent dans une corbeille sur cet appareil jusqu’à ce que vous la vidiez. Si le texte enregistré ne peut pas être lu, le journal en garde une copie au lieu de l’écraser. Le journal note aussi quand un fichier de sauvegarde a été créé et quand une sauvegarde a été vérifiée. Les sauvegardes comprennent la corbeille. « Demander au navigateur de garder mes sorties » est une demande au navigateur, pas une garantie, alors gardez un fichier de sauvegarde. Ne saisissez pas de secrets, de numéros de carte, de SSN ou d’adresses personnelles dans les notes.",
+  "9e8d1ea2": "). Rien ne le définit encore ;",
+  "1a3be144": "(marqueur pour un futur déplacement du stockage),",
+  "31cde5f9": "nightbite-log-view-v1",
+  "45ecdc74": "nightbite-log-photos",
+  "153d9175": "comment vous avez trié et filtré vos sorties la dernière fois (",
+  "253199c4": "), enregistré seulement quand vous le changez. Ce que vous tapez dans la case de recherche n’est pas enregistré.",
+  "be169b7b": "Photos des sorties :",
+  "ea25e09f": "les photos que vous ajoutez à une sortie sont gardées dans le stockage IndexedDB de votre navigateur (",
+  "ef844cc7": "), uniquement sur cet appareil, et ne sont jamais envoyées. Avant d’être enregistrée, une photo est réduite (1600 pixels au plus sur le côté long, plus une petite vignette) et enregistrée de nouveau comme une nouvelle image, de sorte que les données de l’appareil, dont le lieu de prise de vue, sont retirées. Le stockage n’est créé que lorsque vous enregistrez votre première photo. Retirer une sortie met ses photos à la corbeille avec elle ; vider la corbeille les supprime. « Enregistrer une sauvegarde » met les photos dans le fichier sauf si vous les laissez de côté.",
+  "0421f03d": "Les photos que vous ajoutez à une sortie restent aussi sur cet appareil, dans le stockage IndexedDB du navigateur. Elles sont réduites et enregistrées de nouveau sans les données de l’appareil, de sorte que le lieu de prise de vue n’est pas conservé, et elles ne sont jamais envoyées. Les sauvegardes comprennent les photos sauf si vous les laissez de côté. Le journal retient aussi comment vous avez trié et filtré vos sorties la dernière fois.",
+  "84f4b98d": "Les sorties partagées sont en texte uniquement : pas de photos, de likes, d’Instagram ni de connexions. Les photos de vos propres sorties restent sur votre appareil.",
+  "749acadc": "(comment vous triez et filtrez vos sorties). Photos des sorties : IndexedDB",
+  "7bd874b1": ", créé seulement quand la première photo est enregistrée."
  }
 }

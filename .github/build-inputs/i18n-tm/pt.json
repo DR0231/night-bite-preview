@@ -8411,6 +8411,19 @@
   "ddb35a30": ") ficam só neste dispositivo, no seu navegador. O registro também guarda algumas pequenas anotações ao lado delas:",
   "e25d64c7": "(marcador para uma futura mudança de armazenamento).",
   "e3041ca4": "cópias guardadas do texto salvo que o registro não conseguiu ler, para que ele nunca seja perdido (",
-  "f00bb112": ", só neste dispositivo. As pescarias removidas ficam numa lixeira neste dispositivo até você esvaziá-la. Se o texto salvo não puder ser lido, o registro guarda uma cópia dele em vez de sobrescrevê-lo. O registro também anota quando um arquivo de backup foi criado e quando um backup foi verificado. Os backups incluem a lixeira. “Pedir ao navegador para manter minhas pescarias” é um pedido ao navegador, não uma garantia, então mantenha um arquivo de backup. Não digite segredos, números de cartão, SSNs ou endereços residenciais nas notas."
+  "f00bb112": ", só neste dispositivo. As pescarias removidas ficam numa lixeira neste dispositivo até você esvaziá-la. Se o texto salvo não puder ser lido, o registro guarda uma cópia dele em vez de sobrescrevê-lo. O registro também anota quando um arquivo de backup foi criado e quando um backup foi verificado. Os backups incluem a lixeira. “Pedir ao navegador para manter minhas pescarias” é um pedido ao navegador, não uma garantia, então mantenha um arquivo de backup. Não digite segredos, números de cartão, SSNs ou endereços residenciais nas notas.",
+  "9e8d1ea2": "). Nada o define ainda;",
+  "1a3be144": "(marcador para uma futura mudança de armazenamento),",
+  "31cde5f9": "nightbite-log-view-v1",
+  "45ecdc74": "nightbite-log-photos",
+  "153d9175": "como você ordenou e filtrou suas pescarias da última vez (",
+  "253199c4": "), salvo só quando você muda. O que você digita na caixa de busca não é salvo.",
+  "be169b7b": "Fotos das pescarias:",
+  "ea25e09f": "as fotos que você adiciona a uma pescaria ficam no armazenamento IndexedDB do seu navegador (",
+  "ef844cc7": "), só neste dispositivo, e nunca são enviadas. Antes de uma foto ser salva, ela é reduzida (no máximo 1600 pixels no lado maior, mais uma miniatura pequena) e salva de novo como uma nova imagem, então os dados da câmera, inclusive o lugar onde foi tirada, ficam de fora. O armazenamento só é criado quando você salva sua primeira foto. Remover uma pescaria coloca as fotos dela na lixeira junto; esvaziar a lixeira as apaga. “Salvar um backup” coloca as fotos no arquivo, a menos que você as deixe de fora.",
+  "0421f03d": "As fotos que você adiciona a uma pescaria também ficam neste dispositivo, no armazenamento IndexedDB do navegador. Elas são reduzidas e salvas de novo sem os dados da câmera, então o lugar onde a foto foi tirada não é guardado, e nunca são enviadas. Os backups incluem as fotos, a menos que você as deixe de fora. O registro também lembra como você ordenou e filtrou suas pescarias da última vez.",
+  "84f4b98d": "As pescarias compartilhadas são só texto: sem fotos, curtidas, Instagram ou logins. As fotos das suas próprias pescarias ficam no seu dispositivo.",
+  "749acadc": "(como você ordena e filtra suas pescarias). Fotos das pescarias: IndexedDB",
+  "7bd874b1": ", criado só quando a primeira foto é salva."
  }
 }

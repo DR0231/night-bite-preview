@@ -8408,6 +8408,19 @@
   "ddb35a30": ") chỉ ở lại trên thiết bị này, trong trình duyệt của bạn. Nhật ký cũng giữ một vài ghi chú nhỏ bên cạnh chúng:",
   "e25d64c7": "(dấu hiệu cho việc chuyển nơi lưu trữ sau này).",
   "e3041ca4": "các bản sao được giữ của văn bản đã lưu mà nhật ký không đọc được, để nó không bao giờ bị mất (",
-  "f00bb112": ", chỉ trên thiết bị này. Các chuyến đi đã xóa nằm trong thùng rác trên thiết bị này cho đến khi bạn dọn sạch nó. Nếu không đọc được văn bản đã lưu, nhật ký giữ một bản sao thay vì ghi đè lên nó. Nhật ký cũng ghi lại khi nào tệp sao lưu được tạo và khi nào bản sao lưu được kiểm tra. Bản sao lưu bao gồm cả thùng rác. “Yêu cầu trình duyệt giữ các chuyến đi của tôi” là một yêu cầu gửi tới trình duyệt, không phải sự bảo đảm, vì vậy hãy giữ một tệp sao lưu. Đừng nhập bí mật, số thẻ, SSN hay địa chỉ nhà vào ghi chú."
+  "f00bb112": ", chỉ trên thiết bị này. Các chuyến đi đã xóa nằm trong thùng rác trên thiết bị này cho đến khi bạn dọn sạch nó. Nếu không đọc được văn bản đã lưu, nhật ký giữ một bản sao thay vì ghi đè lên nó. Nhật ký cũng ghi lại khi nào tệp sao lưu được tạo và khi nào bản sao lưu được kiểm tra. Bản sao lưu bao gồm cả thùng rác. “Yêu cầu trình duyệt giữ các chuyến đi của tôi” là một yêu cầu gửi tới trình duyệt, không phải sự bảo đảm, vì vậy hãy giữ một tệp sao lưu. Đừng nhập bí mật, số thẻ, SSN hay địa chỉ nhà vào ghi chú.",
+  "9e8d1ea2": "). Hiện chưa có gì đặt nó;",
+  "1a3be144": "(dấu hiệu cho việc chuyển nơi lưu trữ sau này),",
+  "31cde5f9": "nightbite-log-view-v1",
+  "45ecdc74": "nightbite-log-photos",
+  "153d9175": "cách bạn đã sắp xếp và lọc các chuyến đi lần gần nhất (",
+  "253199c4": "), chỉ được lưu khi bạn thay đổi. Những gì bạn gõ vào ô tìm kiếm không được lưu.",
+  "be169b7b": "Ảnh chuyến đi:",
+  "ea25e09f": "ảnh bạn thêm vào một chuyến đi được giữ trong bộ lưu trữ IndexedDB của trình duyệt (",
+  "ef844cc7": "), chỉ trên thiết bị này, và không bao giờ được tải lên. Trước khi lưu, ảnh được thu nhỏ (tối đa 1600 pixel ở cạnh dài, kèm một ảnh thu nhỏ nhỏ) và được lưu lại thành một ảnh mới, nên thông tin của máy ảnh, kể cả nơi chụp, bị bỏ đi. Bộ lưu trữ này chỉ được tạo khi bạn lưu ảnh đầu tiên. Xóa một chuyến đi sẽ đưa ảnh của nó vào thùng rác cùng với nó; dọn sạch thùng rác sẽ xóa các ảnh đó. “Lưu bản sao lưu” đưa ảnh vào tệp trừ khi bạn bỏ chúng ra.",
+  "0421f03d": "Ảnh bạn thêm vào một chuyến đi cũng ở lại trên thiết bị này, trong bộ lưu trữ IndexedDB của trình duyệt. Ảnh được thu nhỏ và lưu lại mà không có thông tin của máy ảnh, nên nơi chụp ảnh không được giữ lại, và ảnh không bao giờ được tải lên. Bản sao lưu bao gồm ảnh trừ khi bạn bỏ chúng ra. Nhật ký cũng nhớ cách bạn đã sắp xếp và lọc các chuyến đi lần gần nhất.",
+  "84f4b98d": "Các chuyến đi được chia sẻ chỉ là văn bản: không ảnh, lượt thích, Instagram hay đăng nhập. Ảnh trên các chuyến đi của riêng bạn ở lại trên thiết bị của bạn.",
+  "749acadc": "(cách bạn sắp xếp và lọc các chuyến đi). Ảnh chuyến đi: IndexedDB",
+  "7bd874b1": ", chỉ được tạo khi ảnh đầu tiên được lưu."
  }
 }

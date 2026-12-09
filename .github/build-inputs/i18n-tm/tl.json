@@ -8408,6 +8408,19 @@
   "ddb35a30": ") ay nananatili sa device na ito lang, sa browser mo. Nag-iingat din ang log ng ilang maliliit na tala sa tabi ng mga ito:",
   "e25d64c7": "(palatandaan para sa paglipat ng storage sa hinaharap).",
   "e3041ca4": "mga itinabing kopya ng naka-save na text na hindi mabasa ng log, para hindi ito kailanman mawala (",
-  "f00bb112": ", sa device na ito lang. Ang mga tinanggal na trip ay naghihintay sa isang basurahan sa device na ito hanggang i-empty mo ito. Kung hindi mabasa ang naka-save na text, nag-iingat ang log ng kopya nito sa halip na patungan ito. Itinatala rin ng log kung kailan ginawa ang backup file at kung kailan nasuri ang backup. Kasama sa mga backup ang basurahan. Ang “Hilingin sa browser na panatilihin ang mga trip ko” ay isang kahilingan sa browser, hindi garantiya, kaya magtabi ng backup file. Huwag mag-type ng sikreto, numero ng card, SSN o address ng bahay sa mga tala."
+  "f00bb112": ", sa device na ito lang. Ang mga tinanggal na trip ay naghihintay sa isang basurahan sa device na ito hanggang i-empty mo ito. Kung hindi mabasa ang naka-save na text, nag-iingat ang log ng kopya nito sa halip na patungan ito. Itinatala rin ng log kung kailan ginawa ang backup file at kung kailan nasuri ang backup. Kasama sa mga backup ang basurahan. Ang “Hilingin sa browser na panatilihin ang mga trip ko” ay isang kahilingan sa browser, hindi garantiya, kaya magtabi ng backup file. Huwag mag-type ng sikreto, numero ng card, SSN o address ng bahay sa mga tala.",
+  "9e8d1ea2": "). Wala pang nagtatakda nito;",
+  "1a3be144": "(palatandaan para sa paglipat ng storage sa hinaharap),",
+  "31cde5f9": "nightbite-log-view-v1",
+  "45ecdc74": "nightbite-log-photos",
+  "153d9175": "kung paano mo huling inayos at sinala ang mga trip mo (",
+  "253199c4": "), na sine-save lang kapag binago mo ito. Hindi sine-save ang tina-type mo sa search box.",
+  "be169b7b": "Mga larawan ng trip:",
+  "ea25e09f": "ang mga larawang idinadagdag mo sa isang trip ay itinatago sa IndexedDB storage ng browser mo (",
+  "ef844cc7": "), sa device na ito lang, at hindi kailanman ina-upload. Bago i-save ang isang larawan, pinapaliit ito (hanggang 1600 pixel sa mahabang gilid, kasama ang isang maliit na thumbnail) at sine-save ulit bilang bagong larawan, kaya nawawala ang mga detalye ng camera, kasama kung saan ito kinunan. Ginagawa lang ang storage na ito kapag na-save mo ang unang larawan mo. Kapag inalis ang isang trip, kasama nitong napupunta sa basurahan ang mga larawan nito; kapag na-empty ang basurahan, nabubura ang mga ito. Isinasama ng “Mag-save ng backup” ang mga larawan sa file maliban kung iiwan mo ang mga ito.",
+  "0421f03d": "Ang mga larawang idinadagdag mo sa isang trip ay nananatili rin sa device na ito, sa IndexedDB storage ng browser. Pinapaliit ang mga ito at sine-save ulit nang wala ang mga detalye ng camera, kaya hindi itinatago kung saan kinunan ang larawan, at hindi kailanman ina-upload ang mga ito. Kasama sa mga backup ang mga larawan maliban kung iiwan mo ang mga ito. Naaalala rin ng log kung paano mo huling inayos at sinala ang mga trip mo.",
+  "84f4b98d": "Teksto lang ang mga ibinabahaging trip: walang larawan, like, Instagram o login. Ang mga larawan sa sarili mong mga trip ay nananatili sa device mo.",
+  "749acadc": "(kung paano mo inaayos at sinasala ang mga trip mo). Mga larawan ng trip: IndexedDB",
+  "7bd874b1": ", na ginagawa lang kapag na-save ang unang larawan."
  }
 }
