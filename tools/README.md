@@ -44,7 +44,7 @@ python3 tools/check-all.py --target local --all-lakes --group 3   # one group on
 * Start each run in the background and wait on it no more than about 5 minutes at a time. One lake group takes about 4 to 5 minutes.
 * `node tools/registry.cjs --changed [REF]` prints the changed lakes and files on their own.
 
-* Checks: check-meta, check-radius, check-docks (report only), check-hours, check-ramp-names, check-copy, check-lake-isolation, check-glance-bake, check-glance-bake-args, check-build-idempotent, check-precache-refs, check-glance, check-glance-fallback, check-live-readings, check-sw-deploys, check-bait, check-waters (the lake scope above), check-picker-flow, check-a11y-settings, check-log-io, check-log-store, check-trip-queue, check-night-rules, check-i18n, check-manifest, check-i18n-browser and sweep.
+* Checks: check-meta, check-radius, check-docks (report only), check-hours, check-ramp-names, check-copy, check-lake-isolation, check-glance-bake, check-glance-bake-args, check-build-idempotent, check-precache-refs, check-glance, check-glance-fallback, check-live-readings, check-sw-deploys, check-bait, check-waters (the lake scope above), check-picker-flow, check-a11y-settings, check-log-io, check-log-store, check-log-import, check-trip-queue, check-night-rules, check-i18n, check-manifest, check-i18n-browser and sweep.
 * `--skip` leaves checks out.
 * A scoped run takes a few minutes. A full `--all-lakes` run takes over 30 minutes across 62 waters, which is why it is split into groups.
 * Known failures go in `tools/known-failures.json` as `{check, match, target?, why}`. Add an entry only for a failure you have looked at and accepted. Then remove it once the failure is fixed.
@@ -259,9 +259,18 @@ or across an update, and the kill switch leaves no `nb-` cache behind (SERVICE-W
 - Storage full on add and on remove is reported and nothing changes. Blocked storage shows its own note. A good empty phone still saves a trip.
 - It was written first and fails against the old `js/log.js`; it passes on the guarded layer.
 
+## Log backup files (`check-log-import.cjs`)
+
+- `node tools/check-log-import.cjs <base> [outDir]` (in check-all, about 70 s, phone width, one fresh browser context per case).
+- Opening a backup skips a trip only when a trip here has the same id and the same content (each trip here matches one file trip, so copies in a file are kept). A look-alike with another id is kept and noted. Two different trips with one id are both kept; the incoming one gets its old id plus a mark made from its content, so opening the same file again adds nothing. A trip with no id gets an id made from its content, the same in every browser.
+- Waters the page doesn't list are kept and shown under their own name (never Hoover); a trip with no lake is a Hoover trip (old format). Extra fields are kept and exported. A leading BOM is ignored, fields with `|` aren't mixed up, long text is shortened and counted.
+- One limit both ways (`NightBiteLogIO.limits`): a 6000-trip log over 2 MB exports and opens again; too many trips or too many characters are refused. A backup with `version` above 1 is refused with its own message; a bad version is refused.
+- In the page: opening a file shows a dry run and saves nothing until Add; Cancel saves nothing; Add saves and offers "Undo this import", which removes only those trips and survives a redraw. Backup names are `night-bite-log-YYYY-MM-DD-HHMMSS.json`.
+- It was written first and fails on the step 1 code; it passes now.
+
 ## Log backup (`check-log-io.cjs`)
 
-- `node tools/check-log-io.cjs <base> [outDir]` (in check-all, about 10 s, phone width): with nothing saved the trip list is hidden, one line shows, Add a trip is open and Community is hidden (the JSON only has an Example trip); no Example card or dev notes (JSON file names, localStorage, mailto) in the page text. Then it saves two trips through the form plus one old-format trip (no `lake`, ramp "Redbank"), clicks Save a backup (file `night-bite-log-YYYY-MM-DD.json`), clears, opens the file and checks the same trips come back; the old trip shows as "Red Bank ramp" with its saved text kept. Opening it again adds nothing; non-JSON, foreign and bad entries are refused; a bare array merges. The status line is readable in red light and high contrast. It uses its own browser profile and clears it after, so it is safe against live.
+- `node tools/check-log-io.cjs <base> [outDir]` (in check-all, about 10 s, phone width): with nothing saved the trip list is hidden, one line shows, Add a trip is open and Community is hidden (the JSON only has an Example trip); no Example card or dev notes (JSON file names, localStorage, mailto) in the page text. Then it saves two trips through the form plus one old-format trip (no `lake`, ramp "Redbank"), clicks Save a backup (file `night-bite-log-YYYY-MM-DD-HHMMSS.json`), clears, opens the file (dry run, then Add) and checks the same trips come back; the old trip shows as "Red Bank ramp" with its saved text kept. Opening it again adds nothing; non-JSON, foreign and bad entries are refused; a bare array merges. The status line is readable in red light and high contrast. It uses its own browser profile and clears it after, so it is safe against live.
 - Format and rules: the backup code in `js/log.js` and the cases this check runs.
 
 ## ODNR contour maps (`build-odnr-contours.py`)

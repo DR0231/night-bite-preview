@@ -1119,6 +1119,8 @@ html[data-contrast="high"] .log-io-status { border-inline-start-color: currentCo
 .log-guard h3 { margin: 0 0 0.25rem; }
 .log-guard p { margin: 0.25rem 0 0.5rem; }
 .log-guard .form-actions { margin-top: 0.5rem; }
+#log-io-actions[hidden] { display: none; }
+#log-io-actions { margin-top: 0.5rem; }
 html[data-contrast="high"] .log-guard { border-color: currentColor; }
 /* Share a trip (js/community-log.js): queue status line, other ways to send, and the honeypot kept off screen */
 .trip-send-status { margin: 0.75rem 0 0; padding: 0.5rem 0.75rem; border-inline-start: 3px solid var(--amber); color: var(--cream); }

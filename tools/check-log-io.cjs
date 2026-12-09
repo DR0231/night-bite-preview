@@ -3,8 +3,8 @@
  *   node tools/check-log-io.cjs <base> [outDir]
  * Empty phone: no trip list, one "no trips" line, Add a trip open, Community hidden (only an Example trip in the JSON),
  * no dev notes (JSON file names, localStorage) in the visible text. Then it saves two trips with the form plus an
- * old-format trip (no lake field, old ramp name "Redbank"), clicks Save a backup (checks the file name and contents),
- * clears, opens the file with Open a backup and checks the same trips came back (old one shows "Red Bank ramp", its
+ * old-format trip (no lake field, old ramp name "Redbank"), clicks Save a backup (checks the time-stamped file name and contents),
+ * clears, opens the file with Open a backup (a dry run shows first; Add saves) and checks the same trips came back (old one shows "Red Bank ramp", its
  * saved text kept). Opening it again adds nothing ("already here"); a junk file and a non-JSON file are refused without
  * touching what is saved; a bare array (raw nightbite-log-v1 copy) merges. Red light and high contrast: the status line
  * stays readable. Prints PASS/FAIL lines; exit 1 on any FAIL. Analytics blocked (tools/no-analytics.cjs).
@@ -61,7 +61,7 @@ const OLD = { id: 'user-1690000000000', sample: false, date: '2024-06-01', locat
   await p.click('#log-backup summary');
   const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 5000 }), p.click('#log-export')]);
   const file = path.join(OUT, dl.suggestedFilename()); await dl.saveAs(file);
-  ok('backup file name night-bite-log-YYYY-MM-DD.json', /^night-bite-log-\d{4}-\d{2}-\d{2}\.json$/.test(dl.suggestedFilename()), dl.suggestedFilename());
+  ok('backup file name night-bite-log-YYYY-MM-DD-HHMMSS.json', /^night-bite-log-\d{4}-\d{2}-\d{2}-\d{6}\.json$/.test(dl.suggestedFilename()), dl.suggestedFilename());
   const data = JSON.parse(fs.readFileSync(file, 'utf8'));
   ok('backup file has app, version and all three trips', data.app === 'the-night-bite' && data.version === 1 && Array.isArray(data.entries) && data.entries.length === 3, data);
 
@@ -70,6 +70,7 @@ const OLD = { id: 'user-1690000000000', sample: false, date: '2024-06-01', locat
   ok('Clear empties the saved trips', await p.evaluate(k => JSON.parse(localStorage.getItem(k) || '[]').length === 0, KEY));
 
   await p.setInputFiles('#log-import', file);
+  await p.click('#log-io-actions button:has-text("Add 3 trips")', { timeout: 5000 });   // the dry run comes first
   await p.waitForFunction(() => !document.getElementById('log-io-status').hidden && /Added|No new/.test(document.getElementById('log-io-status').textContent), null, { timeout: 5000 });
   const after = await p.evaluate(k => JSON.parse(localStorage.getItem(k)), KEY);
   const norm = a => a.map(e => [e.id, e.lake || 'hoover', e.date, e.location, e.bait, e.species, e.disposition, e.notes].join('|')).sort();
@@ -86,7 +87,7 @@ const OLD = { id: 'user-1690000000000', sample: false, date: '2024-06-01', locat
   const r = await p.evaluate(([o]) => {
     const io = window.NightBiteLogIO, n = () => JSON.parse(localStorage.getItem('nightbite-log-v1')).length;
     const a = io.importText('not json'), b = io.importText(JSON.stringify({ app: 'other', entries: [] })),
-      c = io.importText(JSON.stringify({ entries: [{ date: 'yesterday', species: 'x' }, { date: '2026-01-01', lake: 'atlantis', species: 'x' }, { date: '2026-01-01', species: 5 }, { sample: true, date: '2026-01-01', species: 'x' }] })),
+      c = io.importText(JSON.stringify({ entries: [{ date: 'yesterday', species: 'x' }, { date: '2026-01-01', lake: 'not a lake name!', species: 'x' }, { date: '2026-01-01', species: 5 }, { sample: true, date: '2026-01-01', species: 'x' }] })),
       count1 = n();
     const d = io.importText(JSON.stringify([Object.assign({}, o, { id: 'user-2', notes: 'Bare array trip', location: 'Walnut Road' })]));
     return { a, b, c, count1, d, count2: n() };
