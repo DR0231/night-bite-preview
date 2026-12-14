@@ -8424,6 +8424,8 @@
   "0421f03d": "Fotos, die du zu einer Tour hinzufügst, bleiben auch auf diesem Gerät, im IndexedDB-Speicher des Browsers. Sie werden verkleinert und ohne die Angaben der Kamera neu gespeichert, sodass der Aufnahmeort nicht erhalten bleibt, und sie werden nie hochgeladen. Sicherungen enthalten die Fotos, außer du lässt sie weg. Das Log merkt sich auch, wie du deine Touren zuletzt sortiert und gefiltert hast.",
   "84f4b98d": "Geteilte Touren sind nur Text: keine Fotos, Likes, Instagram oder Logins. Fotos an deinen eigenen Touren bleiben auf deinem Gerät.",
   "749acadc": "(wie du deine Touren sortierst und filterst). Tourfotos: IndexedDB",
-  "7bd874b1": ", angelegt erst, wenn das erste Foto gespeichert wird."
+  "7bd874b1": ", angelegt erst, wenn das erste Foto gespeichert wird.",
+  "18fd0034": "7001 Pymatuning Lake Rd, mit Hafen. Die Straße vom Südende des Cabin Beach nach Birches ist dauerhaft gesperrt: Der Park hat sie am",
+  "253d6077": "gesperrt, um sie in den Birches Trail umzuwandeln, einen asphaltierten Mehrzweckweg für Radfahrer, Fußgänger und Skater, daher sind die beiden Rampen jetzt getrennte Fahrten (Mitteilung von Pymatuning State Park,"
  }
 }

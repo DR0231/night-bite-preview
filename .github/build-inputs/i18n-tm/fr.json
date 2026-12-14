@@ -8424,6 +8424,8 @@
   "0421f03d": "Les photos que vous ajoutez à une sortie restent aussi sur cet appareil, dans le stockage IndexedDB du navigateur. Elles sont réduites et enregistrées de nouveau sans les données de l’appareil, de sorte que le lieu de prise de vue n’est pas conservé, et elles ne sont jamais envoyées. Les sauvegardes comprennent les photos sauf si vous les laissez de côté. Le journal retient aussi comment vous avez trié et filtré vos sorties la dernière fois.",
   "84f4b98d": "Les sorties partagées sont en texte uniquement : pas de photos, de likes, d’Instagram ni de connexions. Les photos de vos propres sorties restent sur votre appareil.",
   "749acadc": "(comment vous triez et filtrez vos sorties). Photos des sorties : IndexedDB",
-  "7bd874b1": ", créé seulement quand la première photo est enregistrée."
+  "7bd874b1": ", créé seulement quand la première photo est enregistrée.",
+  "18fd0034": "7001 Pymatuning Lake Rd, avec une marina. La route de l’extrémité sud de Cabin Beach à Birches est fermée définitivement: le parc l’a fermée le",
+  "253d6077": "pour la transformer en Birches Trail, une voie pavée à usages multiples pour les vélos, les marcheurs et les patineurs, donc les deux rampes demandent maintenant des trajets séparés (avis de Pymatuning State Park,"
  }
 }

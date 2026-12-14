@@ -8421,6 +8421,8 @@
   "0421f03d": "Zdjęcia, które dodajesz do wyprawy, też zostają na tym urządzeniu, w pamięci IndexedDB przeglądarki. Są pomniejszane i zapisywane od nowa bez danych aparatu, więc miejsce wykonania zdjęcia nie jest zachowywane, i nigdy nie są wysyłane. Kopie zapasowe zawierają zdjęcia, chyba że je pominiesz. Dziennik pamięta też, jak ostatnio sortowałeś i filtrowałeś swoje wyprawy.",
   "84f4b98d": "Udostępnione wyprawy są tylko tekstowe: bez zdjęć, polubień, Instagrama i logowania. Zdjęcia z twoich własnych wypraw zostają na twoim urządzeniu.",
   "749acadc": "(jak sortujesz i filtrujesz swoje wyprawy). Zdjęcia z wypraw: IndexedDB",
-  "7bd874b1": ", tworzona dopiero przy zapisie pierwszego zdjęcia."
+  "7bd874b1": ", tworzona dopiero przy zapisie pierwszego zdjęcia.",
+  "18fd0034": "7001 Pymatuning Lake Rd, z przystanią. Droga od południowego krańca Cabin Beach do Birches jest zamknięta na stałe: park zamknął ją",
+  "253d6077": "aby przekształcić ją w Birches Trail, utwardzoną ścieżkę wielofunkcyjną dla rowerzystów, pieszych i rolkarzy, więc do dwóch ramp trzeba teraz jechać osobno (komunikat Pymatuning State Park,"
  }
 }

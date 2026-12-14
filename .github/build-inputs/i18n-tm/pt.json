@@ -8424,6 +8424,8 @@
   "0421f03d": "As fotos que você adiciona a uma pescaria também ficam neste dispositivo, no armazenamento IndexedDB do navegador. Elas são reduzidas e salvas de novo sem os dados da câmera, então o lugar onde a foto foi tirada não é guardado, e nunca são enviadas. Os backups incluem as fotos, a menos que você as deixe de fora. O registro também lembra como você ordenou e filtrou suas pescarias da última vez.",
   "84f4b98d": "As pescarias compartilhadas são só texto: sem fotos, curtidas, Instagram ou logins. As fotos das suas próprias pescarias ficam no seu dispositivo.",
   "749acadc": "(como você ordena e filtra suas pescarias). Fotos das pescarias: IndexedDB",
-  "7bd874b1": ", criado só quando a primeira foto é salva."
+  "7bd874b1": ", criado só quando a primeira foto é salva.",
+  "18fd0034": "7001 Pymatuning Lake Rd, com marina. A estrada do extremo sul de Cabin Beach até Birches está fechada de vez: o parque a fechou em",
+  "253d6077": "para transformá-la no Birches Trail, uma via pavimentada de uso múltiplo para bicicletas, caminhantes e patinadores, então as duas rampas agora são viagens separadas (aviso de Pymatuning State Park,"
  }
 }
