@@ -242,7 +242,7 @@
   "pg.normal_pool": "通常水位",
   "pg.night_rules": "夜のルール",
   "pg.sources": "出典：",
-  "pg.pool_temp": "今日の水位と水温",
+  "pg.pool_temp": "水位と水温",
   "pg.pool": "水位",
   "pg.below_full_pool": "満水位より下",
   "pg.above_full_pool": "満水位より上",

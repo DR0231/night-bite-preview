@@ -140,7 +140,7 @@
     "pg.normal_pool": "Normal pool",
     "pg.night_rules": "Night rules",
     "pg.sources": "Sources:",
-    "pg.pool_temp": "Today’s pool & temp",
+    "pg.pool_temp": "Pool & temp",
     "pg.pool": "Pool",
     "pg.below_full_pool": "Below full pool",
     "pg.above_full_pool": "Above full pool",

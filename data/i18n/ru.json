@@ -242,7 +242,7 @@
   "pg.normal_pool": "Обычный уровень",
   "pg.night_rules": "Ночные правила",
   "pg.sources": "Источники:",
-  "pg.pool_temp": "Уровень и температура сегодня",
+  "pg.pool_temp": "Уровень и температура",
   "pg.pool": "Уровень",
   "pg.below_full_pool": "Ниже полного",
   "pg.above_full_pool": "Выше полного",

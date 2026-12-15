@@ -242,7 +242,7 @@
   "pg.normal_pool": "Normal na lebel",
   "pg.night_rules": "Patakaran sa gabi",
   "pg.sources": "Mga pinagmulan:",
-  "pg.pool_temp": "Lebel at temp ngayon",
+  "pg.pool_temp": "Lebel at temp",
   "pg.pool": "Lebel",
   "pg.below_full_pool": "Mas mababa sa puno",
   "pg.above_full_pool": "Mas mataas sa puno",

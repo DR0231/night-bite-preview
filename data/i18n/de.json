@@ -242,7 +242,7 @@
   "pg.normal_pool": "Normaler Stand",
   "pg.night_rules": "Nachtregeln",
   "pg.sources": "Quellen:",
-  "pg.pool_temp": "Pegel und Temperatur heute",
+  "pg.pool_temp": "Pegel und Temperatur",
   "pg.pool": "Pegel",
   "pg.below_full_pool": "Unter Vollstau",
   "pg.above_full_pool": "Über Vollstau",

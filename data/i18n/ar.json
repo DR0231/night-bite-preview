@@ -243,7 +243,7 @@
   "pg.normal_pool": "المستوى الطبيعي",
   "pg.night_rules": "قواعد الليل",
   "pg.sources": "المصادر:",
-  "pg.pool_temp": "مستوى وحرارة اليوم",
+  "pg.pool_temp": "المستوى والحرارة",
   "pg.pool": "المستوى",
   "pg.below_full_pool": "تحت الامتلاء",
   "pg.above_full_pool": "فوق الامتلاء",

@@ -242,7 +242,7 @@
   "pg.normal_pool": "सामान्य स्तर",
   "pg.night_rules": "रात के नियम",
   "pg.sources": "स्रोत:",
-  "pg.pool_temp": "आज का स्तर और तापमान",
+  "pg.pool_temp": "स्तर और तापमान",
   "pg.pool": "स्तर",
   "pg.below_full_pool": "पूरे स्तर से नीचे",
   "pg.above_full_pool": "पूरे स्तर से ऊपर",

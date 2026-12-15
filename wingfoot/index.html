@@ -193,8 +193,11 @@
       <div class="bento-stack bento-stack-upper">
         <div class="bento-col bento-col-main">
 <section class="bento-card bento-pool" id="pool-snapshot" aria-labelledby="snapshot-title">
-        <h2 id="snapshot-title">Today’s pool &amp; temp</h2>
+        <h2 id="snapshot-title">Pool &amp; temp</h2>
         <p class="pool-lead" id="correction-line">No public lake level gauge</p>
+        <p class="meta" id="correction-checked">
+          ODNR fishing map pool: 1162 ft. No USGS or Corps gauge posts this lake's level or water temp, so there is no live reading to show.
+        </p>
         <script src="js/pool-readout.js?v=v176-2026-12-03" defer></script>
         <figure class="pool-chart">
           <button type="button" class="pool-chart-open" id="map-open" aria-haspopup="dialog" aria-controls="hoover-map">
@@ -206,9 +209,6 @@
         <details class="how-to-read pool-more" id="pool-more" open>
           <summary>Pool details</summary>
           <div class="how-to-read-body">
-        <p class="meta" id="correction-checked">
-          ODNR fishing map pool: 1162 ft. No USGS or Corps gauge posts this lake's level or water temp, so there is no live reading to show.
-        </p>
         <div class="water-stat" style="display:none">
           <span class="label" data-for="wingfoot">Water temp</span>
           <span class="value" id="water-temp">No public water temp gauge</span>

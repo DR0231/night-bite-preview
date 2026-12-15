@@ -242,7 +242,7 @@
   "pg.normal_pool": "Nivel normal",
   "pg.night_rules": "Reglas de noche",
   "pg.sources": "Fuentes:",
-  "pg.pool_temp": "Nivel y temperatura de hoy",
+  "pg.pool_temp": "Nivel y temperatura",
   "pg.pool": "Nivel",
   "pg.below_full_pool": "Bajo el nivel lleno",
   "pg.above_full_pool": "Por encima del nivel lleno",

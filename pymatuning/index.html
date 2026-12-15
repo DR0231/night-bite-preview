@@ -198,8 +198,11 @@
       <div class="bento-stack bento-stack-upper">
         <div class="bento-col bento-col-main">
 <section class="bento-card bento-pool" id="pool-snapshot" aria-labelledby="snapshot-title">
-        <h2 id="snapshot-title">Today’s pool &amp; temp</h2>
+        <h2 id="snapshot-title">Pool &amp; temp</h2>
         <p class="pool-lead" id="correction-line">USGS gauge not reporting</p>
+        <p class="meta" id="correction-checked">
+          ODNR fishing map pool: 1008 ft. USGS gauge 03100500 last reported 1008.12 ft on <time datetime="2026-06-04">June 4, 2026</time> and has posted nothing since, so there is no current reading to show. <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03100500/" target="_blank" rel="noopener">USGS gauge page</a>.
+        </p>
         <script src="js/pool-readout.js?v=v176-2026-12-03" defer></script>
         <figure class="pool-chart">
           <button type="button" class="pool-chart-open" id="map-open" aria-haspopup="dialog" aria-controls="hoover-map">
@@ -211,9 +214,6 @@
         <details class="how-to-read pool-more" id="pool-more" open>
           <summary>Pool details</summary>
           <div class="how-to-read-body">
-        <p class="meta" id="correction-checked">
-          ODNR fishing map pool: 1008 ft. USGS gauge 03100500 last reported 1008.12 ft on <time datetime="2026-06-04">June 4, 2026</time> and has posted nothing since, so there is no current reading to show. <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03100500/" target="_blank" rel="noopener">USGS gauge page</a>.
-        </p>
         <div class="water-stat" style="display:none">
           <span class="label" data-for="pymatuning">Water temp</span>
           <span class="value" id="water-temp">No public water temp gauge</span>

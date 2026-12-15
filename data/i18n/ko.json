@@ -242,7 +242,7 @@
   "pg.normal_pool": "정상 수위",
   "pg.night_rules": "야간 규칙",
   "pg.sources": "출처:",
-  "pg.pool_temp": "오늘의 수위와 수온",
+  "pg.pool_temp": "수위와 수온",
   "pg.pool": "수위",
   "pg.below_full_pool": "만수위보다 낮음",
   "pg.above_full_pool": "만수위보다 높음",

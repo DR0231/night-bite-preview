@@ -242,7 +242,7 @@
   "pg.normal_pool": "Mực nước bình thường",
   "pg.night_rules": "Quy định ban đêm",
   "pg.sources": "Nguồn:",
-  "pg.pool_temp": "Mực nước và nhiệt độ hôm nay",
+  "pg.pool_temp": "Mực nước và nhiệt độ",
   "pg.pool": "Mực nước",
   "pg.below_full_pool": "Dưới mức đầy",
   "pg.above_full_pool": "Trên mức đầy",

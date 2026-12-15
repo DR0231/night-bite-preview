@@ -242,7 +242,7 @@
   "pg.normal_pool": "正常水位",
   "pg.night_rules": "夜间规定",
   "pg.sources": "来源：",
-  "pg.pool_temp": "今日水位与水温",
+  "pg.pool_temp": "水位与水温",
   "pg.pool": "水位",
   "pg.below_full_pool": "低于满水位",
   "pg.above_full_pool": "高于满水位",
