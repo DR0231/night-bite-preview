@@ -1800,7 +1800,7 @@
       sel.textContent = "";
       var o = document.createElement("option"); o.value = ""; o.textContent = "Choose…"; sel.appendChild(o);
       LK.cfg.species.map(function (k) { return LAKES.speciesNames[k]; }).concat(["Other"]).forEach(function (name) {
-        var op = document.createElement("option"); op.textContent = name; sel.appendChild(op);
+        var op = document.createElement("option"); op.value = name; op.textContent = name; sel.appendChild(op);
       });
     });
   }
@@ -1823,7 +1823,7 @@
     var keep = sel.value;
     sel.textContent = "";
     var o = document.createElement("option"); o.value = ""; o.textContent = "Choose…"; sel.appendChild(o);
-    lake.concat(rest, ["Other"]).forEach(function (name) { var op = document.createElement("option"); op.textContent = name; sel.appendChild(op); });
+    lake.concat(rest, ["Other"]).forEach(function (name) { var op = document.createElement("option"); op.value = name; op.textContent = name; sel.appendChild(op); });
     sel.value = keep;
 
     var btn = byId("species-pick-btn"), val = byId("species-pick-val"), panel = byId("species-pick-panel");
@@ -1831,6 +1831,8 @@
     var search = byId("species-search"), none = byId("species-none"), lakeH = byId("species-lake-h");
     var label = document.querySelector('label[for="species"]');
     if (label && !label.id) label.id = "species-label";
+    // the label points at the visible picker button, not the unseen select (which sits at the top of the page)
+    if (label) label.htmlFor = "species-pick-btn";
     btn.setAttribute("aria-labelledby", (label ? "species-label " : "") + "species-pick-val");
 
     function option(name) {
