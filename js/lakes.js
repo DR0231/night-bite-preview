@@ -614,7 +614,7 @@
       push: null,
       map: { data: "NightBiteMapDataWestbranch", chart: "assets/westbranch-chart.png?v=882121f583eb" },
       spots: ["East ramp", "West ramp", "Knapp Road ramp", "Marina fishing pier", "Bank (other)", "Kayak launch"],
-      species: ["muskellunge", "walleye", "blue-catfish", "channel-catfish", "largemouth-bass", "smallmouth-bass", "white-bass", "black-crappie", "white-crappie", "yellow-perch", "bluegill", "bullhead"]
+      species: ["muskellunge", "walleye", "blue-catfish", "channel-catfish", "largemouth-bass", "smallmouth-bass", "white-bass", "black-crappie", "white-crappie", "yellow-perch", "bluegill", "bullhead", "northern-pike"]
     },
     pymatuning: {
       id: "pymatuning",
