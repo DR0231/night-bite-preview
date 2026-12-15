@@ -5,7 +5,7 @@
  *   data-open / data-close  "HH:MM" (24 h, ET) or "sunrise" / "sunset"; empty when the source gives no clock time
  *   data-after="fishing"    the source says fishing is allowed after hours
  *   data-reopen             "6 a.m." (shown after hours when the source gives an opening time)
- * Sunset comes from js/astro.js for this lake's lat/lng. No network.
+ * Sunset and sunrise come from js/astro.js for this lake's lat/lng. No network.
  */
 (function () {
   var chip = document.getElementById("night-rules");
@@ -30,6 +30,16 @@
     return h ? h + "h " + m + "m" : m + "m";
   }
 
+  function openMin(now) {
+    if (open === "sunrise") {
+      var A = window.NightBiteAstro;
+      if (!A || !A.sunrise || LC.lat == null) return null;
+      var r = A.sunrise(now, LC.lat, LC.lng);
+      return r && !isNaN(r.valueOf()) ? etMin(r) : null;
+    }
+    return /^\d\d:\d\d$/.test(open) ? hm(open) : null;
+  }
+
   function closeMin(now) {
     if (close === "sunset") {
       var A = window.NightBiteAstro;
@@ -43,10 +53,10 @@
   function tick() {
     var now = new Date(), n = etMin(now), c = closeMin(now), state = "";
     if (c == null) { left.hidden = true; return; }
-    var o = /^\d\d:\d\d$/.test(open) ? hm(open) : null;
+    var o = openMin(now);
     var isOpen;
     if (o != null) isOpen = o < c ? (n >= o && n < c) : (n >= o || n < c);
-    else isOpen = n >= 12 * 60 && n < c ? true : (n >= c ? false : null);   // sunrise not computed: no state before noon
+    else isOpen = n >= 12 * 60 && n < c ? true : (n >= c ? false : null);   // no opening time: no state before noon
     if (isOpen === true) state = span(c - n) + " left";
     else if (isOpen === false) state = !fishing && reopen ? "Closed until " + reopen : "After hours now";
     left.textContent = state;

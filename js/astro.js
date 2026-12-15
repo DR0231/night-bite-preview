@@ -2,7 +2,7 @@
  * The Night Bite: sunset and moonrise for Hoover Reservoir, computed in the browser.
  * Compact port of the SunCalc formulas (c) Vladimir Agafonkin, BSD 2-Clause
  * (https://github.com/mourner/suncalc). No network, no CDN.
- * Exposes window.NightBiteAstro = { sunset(date, lat, lng), lastLight(date, lat, lng), moonrise(date, lat, lng),
+ * Exposes window.NightBiteAstro = { sunset(date, lat, lng), sunrise(date, lat, lng), lastLight(date, lat, lng), moonrise(date, lat, lng),
  *   moonset(date, lat, lng), moonTimes(date, lat, lng), etMidnight(date), moonIllumination(date), moonTonight(now) }.
  * lastLight is the end of civil twilight (Sun 6 degrees below the horizon), the same "end civil twilight" USNO lists.
  * Moon illumination uses extra lunar longitude terms (Meeus, Astronomical Algorithms ch. 47) and refers the Sun to the
@@ -39,6 +39,16 @@
     return fromJulian(solarTransitJ(approxTransit(w, lw, n), M, L));
   }
   function sunset(date, lat, lng) { return sunDown(date, lat, lng, -0.833); }      // upper limb on the horizon, with refraction
+  /* morning instant at altitude h (degrees): as far before solar noon as sunDown is after it (SunCalc) */
+  function sunUp(date, lat, lng, h) {
+    var lw = rad * -lng, phi = rad * lat, d = toDays(date), n = julianCycle(d, lw);
+    var ds = approxTransit(0, lw, n), M = solarMeanAnomaly(ds), L = eclipticLongitude(M), dec = declination(L, 0);
+    var w = hourAngle(h * rad, phi, dec);
+    if (isNaN(w)) return null;
+    var noon = solarTransitJ(ds, M, L);
+    return fromJulian(noon - (solarTransitJ(approxTransit(w, lw, n), M, L) - noon));
+  }
+  function sunrise(date, lat, lng) { return sunUp(date, lat, lng, -0.833); }
   function lastLight(date, lat, lng) { return sunDown(date, lat, lng, -6); }       // end of civil twilight
 
   /* Moon's geocentric altitude minus the standard rise/set altitude h0 = 0.7275 * parallax - 0.5667 degrees
@@ -206,6 +216,6 @@
     return new Date(Date.UTC(+p.year, +p.month - 1, +p.day) - offset);
   }
 
-  window.NightBiteAstro = { sunset: sunset, lastLight: lastLight, moonrise: moonrise, moonset: moonset, moonTimes: moonTimes, etMidnight: etMidnight,
+  window.NightBiteAstro = { sunset: sunset, sunrise: sunrise, lastLight: lastLight, moonrise: moonrise, moonset: moonset, moonTimes: moonTimes, etMidnight: etMidnight,
     moonIllumination: moonIllumination, moonTonight: moonTonight };
 })();
