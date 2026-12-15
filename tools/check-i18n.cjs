@@ -16,6 +16,7 @@
  * status line or intro without a key fails, English-kept terms aside), English restores the page UI, and Readable text:
  * locked on with a translated note for zh, ja, ko, hi, ar, ur, fa, ru; working like English for Latin languages; the
  * user's saved setting comes back in English. Analytics blocked (tools/no-analytics.cjs).
+ * Gauge frozen: every context gets one fixed USGS and NWS answer; real USGS, Corps and weather.gov calls are blocked.
  */
 const fs = require('fs'), path = require('path'), os = require('os');
 const PW = require(require('path').join(__dirname, 'playwright-path.cjs'));   // PLAYWRIGHT_CORE, then node_modules, then the box copy
@@ -37,6 +38,55 @@ const state = () => {
     poolVal: t('[data-glance="pool"]'), h1: t('main h1'), chip: t('.night-chip-text'), foot: t('.site-footer a[href="privacy"]'),
     gear: t('.site-nav a[href="gear"]'), ov: document.documentElement.scrollWidth - 390 };
 };
+// Frozen gauge (efficiency step 4): every browser context gets the same fake USGS and NWS answers, built once at
+// start, and the real USGS, Corps and weather.gov calls are blocked, so a level that moves while the run is going
+// can't fail the "level number unchanged" checks. Same route pattern as tools/check-live-readings.cjs. Levels are
+// read only after the pool cell has settled on FROZEN_FT; equality stays exact, and the chip and marker parts of
+// those checks are unchanged (a chip left in English is still a real failure).
+const H = 3600e3, FROZEN_AT = Date.now() - 10 * 60e3, FROZEN_FT = '890.37', FROZEN_C = '7.4';
+const HOOVER = /monitoring_location_id=USGS-03228400(?:&|$)/;   // js/usgs.js SITE for Hoover
+const USGS_LATEST = /api\.waterdata\.usgs\.gov\/ogcapi\/v1\/collections\/latest-continuous\//;
+const USGS_SERIES = /api\.waterdata\.usgs\.gov\/ogcapi\/v1\/collections\/continuous\//;
+const OTHER = /waterservices\.usgs\.gov|cwms-data\.usace\.army\.mil/;
+const NWS = /api\.weather\.gov/;
+const iso = ms => new Date(ms).toISOString();
+const json = body => ({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(body) });
+const FROZEN = (() => {
+  const t = iso(FROZEN_AT), level = [], periods = [];
+  for (let x = FROZEN_AT - 7 * 24 * H; x <= FROZEN_AT; x += H / 4) level.push({ properties: { time: iso(x), value: FROZEN_FT } });
+  for (let i = -1; i < 28; i++) periods.push({ startTime: iso(FROZEN_AT + i * H), endTime: iso(FROZEN_AT + (i + 1) * H), temperature: 40, temperatureUnit: 'F',
+    windSpeed: '6 mph', windDirection: 'S', shortForecast: 'Clear', probabilityOfPrecipitation: { value: 0 } });
+  return {
+    latest: json({ type: 'FeatureCollection', features: [{ properties: { parameter_code: '62614', time: t, value: FROZEN_FT } }, { properties: { parameter_code: '00010', time: t, value: FROZEN_C } }] }),
+    series: json({ type: 'FeatureCollection', features: level }),
+    hourly: json({ properties: { periods } }),
+    obs: json({ features: [{ properties: { timestamp: t, seaLevelPressure: { value: 30.02 * 3386.389 } } }, { properties: { timestamp: iso(FROZEN_AT - 3 * H), seaLevelPressure: { value: 30.05 * 3386.389 } } }] }),
+    empty: json({ type: 'FeatureCollection', features: [] }), grid: json({ properties: {} })
+  };
+})();
+async function freeze(c) {
+  await c.route(OTHER, r => r.abort('failed'));
+  await c.route(NWS, r => {
+    const u = r.request().url();
+    if (/\/forecast\/hourly/.test(u)) return r.fulfill(FROZEN.hourly);
+    if (/\/stations\/[^/]+\/observations/.test(u)) return r.fulfill(FROZEN.obs);
+    if (/\/alerts/.test(u)) return r.fulfill(FROZEN.empty);
+    if (/\/gridpoints\/[A-Z]{3}\/\d+,\d+(?:\?|$)/.test(u)) return r.fulfill(FROZEN.grid);
+    return r.abort('failed');
+  });
+  await c.route(USGS_SERIES, r => HOOVER.test(r.request().url()) ? r.fulfill(FROZEN.series) : r.abort('failed'));
+  await c.route(USGS_LATEST, r => HOOVER.test(r.request().url()) ? r.fulfill(FROZEN.latest) : r.abort('failed'));
+}
+// wait until the glance level has shown the frozen answer on 3 polls in a row (up to 10 s), then the caller reads it
+async function settle(page) {
+  let run = 0;
+  for (let i = 0; i < 100 && run < 3; i++) {
+    const v = await page.evaluate(() => ((document.querySelector('[data-glance="pool"]') || {}).textContent || '').replace(/\s+/g, ' ').trim());
+    run = v.startsWith(FROZEN_FT + ' ') || v === FROZEN_FT ? run + 1 : 0;
+    if (run < 3) await page.waitForTimeout(100);
+  }
+  return run >= 3;
+}
 // Live lake homes keep NWS and USGS connections open (Tonight and Pool details are open by default), so
 // Playwright's networkidle can hang until the 30s timeout. Navigations below use waitUntil: "load",
 // then the existing short pauses.
@@ -61,11 +111,13 @@ async function pickLang(page, lang) {
 (async () => {
   const br = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: na.args() });
   const ctx = await br.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
-  await na.block(ctx);
+  await na.block(ctx); await freeze(ctx);
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.goto(B + 'hoover/', { waitUntil: 'load' }); await p.evaluate(() => localStorage.clear());
   await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(400);
+  const enSettled = await settle(p);
   const en = await p.evaluate(state);
+  ok('en: glance level settled on the frozen gauge answer (' + FROZEN_FT + ' ft)', enSettled && en.poolVal.startsWith(FROZEN_FT), en.poolVal);
   ok('fresh: English, lang="en", no draft marker', en.lang === 'en' && !en.marker && en.nav === 'Species' && !en.store, en);
   const btn = p.locator('.site-footer [data-lang-open]');
   ok('footer has a Language button', await btn.count() === 1 && await btn.isVisible());
@@ -74,6 +126,7 @@ async function pickLang(page, lang) {
   ok('Language opens the Display panel on the language select', foc === 'a11y-lang', foc);
   await pickLang(p, 'es');
   await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+  await settle(p);
   const es = await p.evaluate(state);
   ok('es: html lang="es", nb-lang saved', es.lang === 'es' && es.store === 'es', es);
   ok('es: Draft translation marker shown', /Draft translation/.test(es.marker) && /Traducci/.test(es.marker), es.marker);
@@ -125,7 +178,7 @@ async function pickLang(page, lang) {
   ok('no page errors', !errs.length, errs);
   // missing key falls back to English (string file served without nav.gear)
   const c2 = await br.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
-  await na.block(c2);
+  await na.block(c2); await freeze(c2);
   await c2.route(/data\/i18n\/es\.json/, async r => { const res = await r.fetch(); const j = await res.json(); delete j.strings['nav.gear']; await r.fulfill({ response: res, json: j }); });
   await c2.addInitScript(() => { try { localStorage.setItem('nb-lang', 'es'); } catch (e) {} });
   const p2 = await c2.newPage(); await p2.goto(B + 'hoover/', { waitUntil: 'load' }); await p2.waitForTimeout(700);
@@ -146,7 +199,7 @@ async function pickLang(page, lang) {
   for (const l of langs) {
     const j = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'i18n', l + '.json'), 'utf8'));
     const c3 = await br.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
-    await na.block(c3);
+    await na.block(c3); await freeze(c3);
     await c3.addInitScript(v => { try { localStorage.setItem('nb-lang', v); } catch (e) {} }, l);
     const p3 = await c3.newPage(); const e3 = []; p3.on('pageerror', e => e3.push(e.message));
     await p3.goto(B + 'hoover/', { waitUntil: 'load' }); await p3.waitForTimeout(700);
@@ -159,7 +212,7 @@ async function pickLang(page, lang) {
   const marks = () => ({ chip: (document.querySelector('.night-chip-text') || {}).dir, pool: (document.querySelector('[data-glance="pool"]') || {}).dir,
     h1: (document.querySelector('main h1') || {}).dir, left: [...document.querySelectorAll('[data-nb-ltr]')].length });
   const c4 = await br.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
-  await na.block(c4);
+  await na.block(c4); await freeze(c4);
   const p4 = await c4.newPage(); const e4 = []; p4.on('pageerror', e => e4.push(e.message));
   await p4.goto(B + 'hoover/', { waitUntil: 'load' }); await p4.waitForTimeout(400);
   const enFit = await p4.evaluate(fit);
@@ -172,6 +225,7 @@ async function pickLang(page, lang) {
   await p4.reload({ waitUntil: 'load' });
   const earlyDir = await p4.evaluate(() => document.documentElement.dir);
   await p4.waitForTimeout(700);
+  await settle(p4);
   const ar = await p4.evaluate(state), arFit = await p4.evaluate(fit), arMk = await p4.evaluate(marks);
   ok('ar: dir="rtl" kept on reload, set before page scripts', earlyDir === 'rtl' && ar.dir === 'rtl' && ar.lang === 'ar' && ar.store === 'ar', { earlyDir, ar });
   ok('ar: no sideways scroll at 390 (hoover/)', arFit.ov <= 1, arFit);
@@ -230,7 +284,7 @@ async function pickLang(page, lang) {
   };
   for (const l of ['ja', 'ar', 'de']) {
     const c5 = await br.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
-    await na.block(c5);
+    await na.block(c5); await freeze(c5);
     await c5.addInitScript(v => { try { localStorage.setItem('nb-lang', v); } catch (e) {} }, l);
     const trVals = Object.values(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'i18n', l + '.json'), 'utf8')).strings).map(v => v.replace(/\s+/g, ' ').trim());
     const p5 = await c5.newPage(); const e5 = []; p5.on('pageerror', e => e5.push(e.message));
@@ -246,7 +300,7 @@ async function pickLang(page, lang) {
   // back to English restores the page UI too
   {
     const c6 = await br.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
-    await na.block(c6);
+    await na.block(c6); await freeze(c6);
     const p6 = await c6.newPage(); await p6.goto(B + 'hoover/', { waitUntil: 'load' }); await p6.waitForTimeout(500);
     const grab = () => [...document.querySelectorAll('main h2, main summary, main dt, .glance-sub, .cond-label')].map(e => e.textContent.replace(/\s+/g, ' ').trim()).join('|');
     const before = await p6.evaluate(grab);
@@ -262,7 +316,7 @@ async function pickLang(page, lang) {
   // toggle working like English; the saved setting is never overwritten, so English gets the user's own choice back.
   {
     const c7 = await br.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
-    await na.block(c7);
+    await na.block(c7); await freeze(c7);
     const p7 = await c7.newPage(); const e7 = []; p7.on('pageerror', e => e7.push(e.message));
     await p7.goto(B + 'hoover/', { waitUntil: 'load' }); await p7.evaluate(() => localStorage.clear()); await p7.reload({ waitUntil: 'load' });
     const rd = () => { const f = document.querySelector('#a11y-font'), n = document.querySelector('#a11y-font-note'), h = document.documentElement;
