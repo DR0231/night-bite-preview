@@ -271,6 +271,7 @@ def transform(f, data, dst):
             raise AssertionError("css/styles.css: 'Preview copy only' block not found")
         s = s[:i] + s[j:]
         s = s.replace("   Preview features: conditions card", "   Live data features: conditions card")
+        s = s.replace(", .preview-chip-row,", ",")   # the print rule hides the chip row on preview; live has no chip
         assert "preview-chip" not in s, f
         return s.encode("utf-8")
     if f == "sw.js":
