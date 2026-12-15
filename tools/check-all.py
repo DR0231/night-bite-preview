@@ -54,7 +54,8 @@ checkout (--live-dir, default /workspace/the-night-bite) through NB_ROOT, and no
 Known failures live in tools/known-failures.json. A FAIL or ERROR line that matches one is listed as known; anything
 else is NEW. Exit code 1 only when there is a new failure (or a check crashed), 0 otherwise.
 
-Stop early: the static checks (everything not in BROWSER) run first. If any of them (check-night-rules aside, it drives a browser) has a NEW failure (not one matched by
+Stop early: the static checks run first. check-night-rules drives a browser, so it runs with the browser suite.
+If any static check has a NEW failure (not one matched by
 known-failures.json, or a crash), the browser suite is not started: the log says which checks were skipped, the last line
 starts with FAILED and the exit code is 1. A KNOWN static failure never stops the browser suite. A stopped run is a failed
 run, not a pass: the full suite (static and browser, no skips) must still pass before any preview push or push request.
@@ -70,7 +71,7 @@ ROOT = TOOLS.parent
 BASES = {"preview": "https://dr0231.github.io/night-bite-preview/", "live": "https://nightbiteoh.com/"}
 BUILDS = ["build-lakes-boot.py", "build-lake-pages.py", "build-docks.py", "build-summaries.py", "build-meta.py", "clean-url-script.py", "stamp-version.py", "build-updates.py", "footer-social.py", "footer-contact.py", "wrap-dates.py", "stamp-water-count.py", "stamp-assets.py", "i18n-extract.py", "sw-precache.py"]
 CHECKS = ["check-meta", "check-clean-urls", "check-radius", "check-hours", "check-ramp-names", "check-copy", "check-docks", "check-lake-isolation", "check-glance-bake", "check-glance-bake-args", "check-build-idempotent", "check-precache-refs", "check-glance", "check-glance-fallback", "check-live-readings", "check-corps-live", "check-lakes-js-fallback", "check-sw-deploys", "check-bait", "check-waters", "check-picker-flow", "check-a11y-settings", "check-tap-targets", "check-min-font", "check-log-io", "check-log-store", "check-log-import", "check-log-trash", "check-log-tabs", "check-log-backup", "check-log-oldformats", "check-log-photos", "check-log-find", "check-trip-queue", "check-night-rules", "check-i18n", "check-manifest", "check-biting-split", "check-sw-precache", "check-promote", "check-asset-revs", "check-i18n-browser", "sweep"]
-BROWSER = {"check-glance", "check-glance-fallback", "check-live-readings", "check-corps-live", "check-lakes-js-fallback", "check-sw-deploys", "check-bait", "check-waters", "check-picker-flow", "check-a11y-settings", "check-tap-targets", "check-min-font", "check-log-io", "check-log-store", "check-log-import", "check-log-trash", "check-log-tabs", "check-log-backup", "check-log-oldformats", "check-log-photos", "check-log-find", "check-trip-queue", "check-i18n-browser", "sweep"}
+BROWSER = {"check-night-rules", "check-glance", "check-glance-fallback", "check-live-readings", "check-corps-live", "check-lakes-js-fallback", "check-sw-deploys", "check-bait", "check-waters", "check-picker-flow", "check-a11y-settings", "check-tap-targets", "check-min-font", "check-log-io", "check-log-store", "check-log-import", "check-log-trash", "check-log-tabs", "check-log-backup", "check-log-oldformats", "check-log-photos", "check-log-find", "check-trip-queue", "check-i18n-browser", "sweep"}
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--target", choices=["preview", "live", "local"], default="preview")
@@ -98,8 +99,6 @@ if a.lakes and a.all_lakes:
 if (a.group or a.fresh) and not a.all_lakes:
     sys.exit("check-all: --group and --fresh only go with --all-lakes")
 ALL_IDS = registry.load()["order"]
-# check-night-rules drives a browser but runs in the first (quick) phase; it does not count as a static failure for the stop-early rule
-BROWSER_IN_QUICK = {"check-night-rules"}
 LAKE_CHECKS = {"check-night-rules", "check-lake-isolation", "check-glance", "check-glance-fallback", "check-bait", "check-waters"}
 
 
@@ -350,7 +349,7 @@ try:
         for f in quick:
             n, code, out, secs = f.result(); results[n] = (code, out, secs)
         # a NEW static failure (not a known one) ends the run before the browser suite starts
-        static_new = [f"{n}: {l}" for n in order if n in results and n not in BROWSER_IN_QUICK for l in classify(n, results[n][0], results[n][1])[1]]
+        static_new = [f"{n}: {l}" for n in order if n in results and n not in BROWSER for l in classify(n, results[n][0], results[n][1])[1]]
         if static_new:
             skipped = [c for c in order if c in BROWSER]
             print(f"new static failure, browser suite not started ({len(skipped)} checks skipped): {static_new[0][:200]}")
