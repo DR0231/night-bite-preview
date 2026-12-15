@@ -5,8 +5,8 @@
  * Exposes window.NightBiteAstro = { sunset(date, lat, lng), lastLight(date, lat, lng), moonrise(date, lat, lng),
  *   moonset(date, lat, lng), moonTimes(date, lat, lng), etMidnight(date), moonIllumination(date), moonTonight(now) }.
  * lastLight is the end of civil twilight (Sun 6 degrees below the horizon), the same "end civil twilight" USNO lists.
- * Moon phase uses extra lunar longitude terms (Meeus, Astronomical Algorithms ch. 47) and refers the Sun to the
- * equinox of date, which puts phase instants within about 15 minutes of USNO for 2026 and 2027.
+ * Moon illumination uses extra lunar longitude terms (Meeus, Astronomical Algorithms ch. 47) and refers the Sun to the
+ * equinox of date. Principal phase instants, used to name tonight's moon, use Meeus chapter 49.
  */
 (function () {
   var PI = Math.PI, sin = Math.sin, cos = Math.cos, tan = Math.tan, asin = Math.asin, atan = Math.atan2, acos = Math.acos;
@@ -105,13 +105,71 @@
     var inc = atan(sd * sin(psi), m.dist - sd * cos(psi));
     return { fraction: (1 + cos(inc)) / 2, phase: el / (2 * PI) };
   }
-  // instant near `t` (ms) where the phase reaches `target` (bisection over +/- 4 days), or null
+  /* Instant of the principal phase "target" (0 new, 0.25 first quarter, 0.5 full, 0.75 last quarter)
+     nearest "t" (ms), from Meeus, Astronomical Algorithms, chapter 49. The result is UTC.
+     Chapter 49 gives Terrestrial Time; TT minus UT is about 69.2 seconds in 2026 and 2027 (USNO). */
+  function meeusPhaseUtc(k, q) {
+    var T = k / 1236.85;
+    var jde = 2451550.09766 + 29.530588861 * k + 0.00015437 * T * T - 0.000000150 * T * T * T + 0.00000000073 * T * T * T * T;
+    var E = 1 - 0.002516 * T - 0.0000074 * T * T;
+    var M = rad * (2.5534 + 29.10535670 * k - 0.0000014 * T * T - 0.00000011 * T * T * T);
+    var Mp = rad * (201.5643 + 385.81693528 * k + 0.0107582 * T * T + 0.00001238 * T * T * T - 0.000000058 * T * T * T * T);
+    var F = rad * (160.7108 + 390.67050284 * k - 0.0016118 * T * T - 0.00000227 * T * T * T + 0.000000011 * T * T * T * T);
+    var Om = rad * (124.7746 - 1.56375588 * k + 0.0020672 * T * T + 0.00000215 * T * T * T);
+    var corr;
+    if (q === 0 || q === 0.5) {
+      var c = q === 0
+        ? [-0.40720, 0.17241, 0.01608, 0.01039, 0.00739, -0.00514, 0.00208, -0.00111, -0.00057, 0.00056, -0.00042, 0.00042, 0.00038, -0.00024, -0.00017, -0.00007, 0.00004, 0.00004, 0.00003, 0.00003, -0.00003, 0.00003, -0.00002, -0.00002, 0.00002]
+        : [-0.40614, 0.17302, 0.01614, 0.01043, 0.00734, -0.00515, 0.00209, -0.00111, -0.00057, 0.00056, -0.00042, 0.00042, 0.00038, -0.00024, -0.00017, -0.00007, 0.00004, 0.00004, 0.00003, 0.00003, -0.00003, 0.00003, -0.00002, -0.00002, 0.00002];
+      corr = c[0] * sin(Mp) + c[1] * E * sin(M) + c[2] * sin(2 * Mp) + c[3] * sin(2 * F) +
+        c[4] * E * sin(Mp - M) + c[5] * E * sin(Mp + M) + c[6] * E * E * sin(2 * M) +
+        c[7] * sin(Mp - 2 * F) + c[8] * sin(Mp + 2 * F) + c[9] * E * sin(2 * Mp + M) +
+        c[10] * sin(3 * Mp) + c[11] * E * sin(M + 2 * F) + c[12] * E * sin(M - 2 * F) +
+        c[13] * E * sin(2 * Mp - M) + c[14] * sin(Om) + c[15] * sin(Mp + 2 * M) +
+        c[16] * sin(2 * Mp - 2 * F) + c[17] * sin(3 * M) + c[18] * sin(Mp + M - 2 * F) +
+        c[19] * sin(2 * Mp + 2 * F) + c[20] * sin(Mp + M + 2 * F) + c[21] * sin(Mp - M + 2 * F) +
+        c[22] * sin(Mp - M - 2 * F) + c[23] * sin(3 * Mp + M) + c[24] * sin(4 * Mp);
+    } else {
+      corr = -0.62801 * sin(Mp) + 0.17172 * E * sin(M) - 0.01183 * E * sin(Mp + M) +
+        0.00862 * sin(2 * Mp) + 0.00804 * sin(2 * F) + 0.00454 * E * sin(Mp - M) +
+        0.00204 * E * E * sin(2 * M) - 0.00180 * sin(Mp - 2 * F) - 0.00070 * sin(Mp + 2 * F) -
+        0.00040 * sin(3 * Mp) - 0.00034 * E * sin(2 * Mp - M) + 0.00032 * E * sin(M + 2 * F) +
+        0.00032 * E * sin(M - 2 * F) - 0.00028 * E * E * sin(Mp + 2 * M) + 0.00027 * E * sin(2 * Mp + M) -
+        0.00017 * sin(Om) - 0.00005 * sin(Mp - M - 2 * F) + 0.00004 * sin(2 * Mp + 2 * F) -
+        0.00004 * sin(Mp + M + 2 * F) + 0.00004 * sin(Mp - 2 * M) + 0.00003 * sin(Mp + M - 2 * F) +
+        0.00003 * sin(3 * M) + 0.00002 * sin(2 * Mp - 2 * F) + 0.00002 * sin(Mp - M + 2 * F) -
+        0.00002 * sin(3 * Mp + M);
+      var W = 0.00306 - 0.00038 * E * cos(M) + 0.00026 * cos(Mp) - 0.00002 * (cos(Mp - M) - cos(Mp + M) - cos(2 * F));
+      corr += q === 0.25 ? W : -W;
+    }
+    corr += 0.000325 * sin(rad * (299.77 + 0.107408 * k - 0.009173 * T * T)) +
+      0.000165 * sin(rad * (251.88 + 0.016321 * k)) +
+      0.000164 * sin(rad * (251.83 + 26.651886 * k)) +
+      0.000126 * sin(rad * (349.42 + 36.412478 * k)) +
+      0.000110 * sin(rad * (84.66 + 18.206239 * k)) +
+      0.000062 * sin(rad * (141.74 + 53.303771 * k)) +
+      0.000060 * sin(rad * (207.14 + 2.453732 * k)) +
+      0.000056 * sin(rad * (154.84 + 7.306860 * k)) +
+      0.000047 * sin(rad * (34.52 + 27.261239 * k)) +
+      0.000042 * sin(rad * (207.19 + 0.121824 * k)) +
+      0.000040 * sin(rad * (291.34 + 1.844379 * k)) +
+      0.000037 * sin(rad * (161.72 + 24.198154 * k)) +
+      0.000035 * sin(rad * (239.56 + 25.513099 * k)) +
+      0.000023 * sin(rad * (331.55 + 3.592518 * k));
+    var ut = jde + corr - 69.2 / 86400;
+    return (ut - 2440587.5) * dayMs;
+  }
   function phaseInstant(t, target) {
-    function f(x) { var v = moonIllumination(new Date(x)).phase - target; return v > 0.5 ? v - 1 : v < -0.5 ? v + 1 : v; }
-    var a = t - 4 * dayMs, b = t + 4 * dayMs;
-    if (f(a) > 0 || f(b) < 0) return null;
-    for (var i = 0; i < 40; i++) { var mid = (a + b) / 2; if (f(mid) <= 0) a = mid; else b = mid; }
-    return (a + b) / 2;
+    var y = new Date(t).getUTCFullYear();
+    var start = Date.UTC(y, 0, 1), end = Date.UTC(y + 1, 0, 1);
+    var year = y + (t - start) / (end - start);
+    var k0 = Math.floor((year - 2000) * 12.3685 - target + 0.5) + target;
+    var best = null;
+    for (var dk = -1; dk <= 1; dk++) {
+      var at = meeusPhaseUtc(k0 + dk, target);
+      if (best === null || Math.abs(at - t) < Math.abs(best - t)) best = at;
+    }
+    return best;
   }
   var PRINCIPAL = [[0, "New"], [0.25, "First quarter"], [0.5, "Full"], [0.75, "Last quarter"]];
   /* Tonight's moon for the ET calendar day of `now`.

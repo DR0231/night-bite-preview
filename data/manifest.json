@@ -1,10 +1,10 @@
 {
   "count": 92,
   "format": 1,
-  "generated": "2026-12-15T09:34:00Z",
+  "generated": "2026-12-15T10:36:14Z",
   "sw_version": "v176-2026-12-03",
-  "total_bytes": 2215128,
-  "version": 2026121503,
+  "total_bytes": 2219195,
+  "version": 2026121504,
   "files": {
     "data/advisor-rules.json": {"bytes": 17903, "sha256": "ce7e0e2fc4afbc2ff41ed77e24344daac3bf7ba3421773feb54208ff45a4f9ac"},
     "data/bait-shops.json": {"bytes": 22780, "sha256": "2a13412f388323ba46481f6810c7fa4f2547d047c0b1463114ed39b1fd92111e"},
@@ -33,7 +33,7 @@
     "data/quick-facts.json": {"bytes": 116662, "sha256": "558e09d6a44cd8ec18dac32bb9ee2ed0baf36f2a9330c614b4a5fca394a987a2"},
     "data/tournaments.json": {"bytes": 328, "sha256": "d843f370ad4668a9a1b1f28b3b0fa3bf8787376f01a46dadf9f9a338717f2f72"},
     "data/updates.json": {"bytes": 24741, "sha256": "038f5c44f723aa9076f9ae7ceedd25cbbba0ed1c66c801a629e014f7857c255e"},
-    "js/astro.js": {"bytes": 9685, "sha256": "a3ec0945f0304b83a3e421d90fdaba9ea94defb00a40c2caed37f17b56a7b81b"},
+    "js/astro.js": {"bytes": 13752, "sha256": "6016d47b52dd03a27493307f7ac777a18aee432ed880aa1b059b53dd4d4b21c1"},
     "js/biting/acton.js": {"bytes": 5518, "sha256": "f4872d3d54957a9128f70c7fdf109306270d634862839b82a47b536af2a87513"},
     "js/biting/alum.js": {"bytes": 5105, "sha256": "6ade0ece8c7f4a0b1d1ba12465e0decd91bfa5437387a2490e6996aa2f15aecb"},
     "js/biting/atwood.js": {"bytes": 5686, "sha256": "48af2327fb6a620732b363319b757865fc6c0540261b11348829c89339981072"},

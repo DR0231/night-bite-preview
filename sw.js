@@ -600,7 +600,7 @@ var REVISIONS = {
   "apple-touch-icon.png": "ae1b52f0a95b",
   "css/styles.css": "1f18ebed4bad",
   "js/alerts.js": "713acdc6077f",
-  "js/astro.js": "a3ec0945f030",
+  "js/astro.js": "6016d47b52dd",
   "js/night-rules.js": "c14111456232",
   "js/i18n.js": "fce8859403a1",
   "js/bait-nearby.js": "b75e87af32d4",
