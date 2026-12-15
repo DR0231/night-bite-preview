@@ -847,7 +847,7 @@
     "log.remove_the_photo": "写真を削除",
     "log.put_photos_in_backup": "写真をバックアップに入れる",
     "log.backup_meta_photos": "釣行と写真はこの端末だけに保存されます。バックアップファイルにはゴミ箱の釣行も入り、外さない限り写真も入ります。ブラウザーに釣行の保持を頼むのはお願いであり、保証ではありません。",
-    "log.size_label": "いちばん大きな魚（測った場合）",
+    "log.size_label": "魚の大きさ（測った場合）",
     "log.length_in": "長さ（インチ）",
     "log.weight_lb": "重さ（ポンド）",
     "log.search_label": "メモ・場所・エサを検索",
@@ -943,6 +943,11 @@
     "pg.log_imp_here_added_n": "すでにここにある釣行に写真 {num} 枚を追加しました。",
     "log.species_here": "この水域で挙げられている魚",
     "log.species_search_all": "オハイオ州のすべての魚種を検索",
-    "log.species_no_match": "その検索に合う魚種はありません。"
+    "log.species_no_match": "その検索に合う魚種はありません。",
+    "log.girth_in": "胴回り（インチ）",
+    "log.how_measure": "測り方",
+    "log.measure_length": "長さ：ODNRは全長を測ります。口を閉じた状態の吻の先端から尾びれの端までを直線で測り、尾びれは上下の葉が触れるか重なるように閉じます。",
+    "log.measure_girth": "胴回り：ODNRは胴回りの測り方を示していません。必要であれば、どう測ったかをメモに書いておいてください。",
+    "log.measure_src": "ODNR、魚の測り方"
   }
 }

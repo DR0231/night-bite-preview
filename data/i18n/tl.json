@@ -847,7 +847,7 @@
     "log.remove_the_photo": "Alisin ang larawan",
     "log.put_photos_in_backup": "Isama ang mga larawan sa backup",
     "log.backup_meta_photos": "Ang mga trip at larawan mo ay nasa device na ito lang. Kasama sa backup file ang mga trip sa basurahan, at ang mga larawan maliban kung iiwan mo ang mga ito. Ang paghiling sa browser na itago ang mga trip mo ay isang kahilingan, hindi garantiya.",
-    "log.size_label": "Pinakamalaking isda, kung nasukat mo",
+    "log.size_label": "Laki ng isda, kung nasukat mo",
     "log.length_in": "Haba, pulgada",
     "log.weight_lb": "Bigat, libra",
     "log.search_label": "Maghanap sa notes, puwesto at pain",
@@ -943,6 +943,11 @@
     "pg.log_imp_here_added_n": "Nagdagdag ng {num} larawan para sa mga trip na narito na.",
     "log.species_here": "Mga isdang nakalista para sa tubig na ito",
     "log.species_search_all": "Maghanap sa lahat ng uri ng isda sa Ohio",
-    "log.species_no_match": "Walang uri ng isda na tumutugma sa paghahanap na iyon."
+    "log.species_no_match": "Walang uri ng isda na tumutugma sa paghahanap na iyon.",
+    "log.girth_in": "Palibot ng katawan, pulgada",
+    "log.how_measure": "Paano sukatin",
+    "log.measure_length": "Haba: Sinusukat ng ODNR ang kabuuang haba, sa tuwid na linya mula sa dulo ng nguso nang nakasara ang bibig hanggang sa dulo ng palikpik sa buntot, habang nakatiklop ang palikpik sa buntot upang magdikit o magsanib ang itaas at ibabang bahagi nito.",
+    "log.measure_girth": "Palibot ng katawan: Walang ibinibigay na paraan ang ODNR sa pagsukat ng palibot ng katawan, kaya isulat sa iyong mga tala kung paano mo ito sinukat kung mahalaga ito sa iyo.",
+    "log.measure_src": "ODNR, Paano sukatin ang isda"
   }
 }

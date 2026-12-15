@@ -747,7 +747,7 @@
     "log.remove_the_photo": "Remove the photo",
     "log.put_photos_in_backup": "Put the photos in the backup",
     "log.backup_meta_photos": "Your trips and photos stay only on this device. A backup file includes the trips in the trash, and the photos unless you leave them out. Asking the browser to keep your trips is a request, not a guarantee.",
-    "log.size_label": "Biggest fish, if you measured it",
+    "log.size_label": "Fish size, if you measured it",
     "log.length_in": "Length, inches",
     "log.weight_lb": "Weight, pounds",
     "log.search_label": "Search notes, spots and bait",
@@ -843,6 +843,11 @@
     "pg.log_imp_here_added_n": "{num} photos were added for trips already here.",
     "log.species_here": "Fish listed for this water",
     "log.species_search_all": "Search all Ohio species",
-    "log.species_no_match": "No species match that search."
+    "log.species_no_match": "No species match that search.",
+    "log.girth_in": "Girth, inches",
+    "log.how_measure": "How to measure",
+    "log.measure_length": "Length: ODNR measures total length, in a straight line from the tip of the snout with the mouth closed to the end of the tail fin, with the tail fin pressed together so the upper and lower lobes touch or overlap.",
+    "log.measure_girth": "Girth: ODNR does not give a way to measure girth, so write down how you took it in your notes if it matters to you.",
+    "log.measure_src": "ODNR, How To Measure a Fish"
   }
 }

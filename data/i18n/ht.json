@@ -847,7 +847,7 @@
     "log.remove_the_photo": "Retire foto a",
     "log.put_photos_in_backup": "Mete foto yo nan bakap la",
     "log.backup_meta_photos": "Vwayaj ou yo ak foto ou yo rete sèlman sou aparèy sa a. Yon fichye bakap gen vwayaj ki nan poubèl la, ak foto yo si ou pa kite yo deyò. Mande navigatè a kenbe vwayaj ou yo se yon demann, se pa yon garanti.",
-    "log.size_label": "Pi gwo pwason an, si ou te mezire l",
+    "log.size_label": "Gwosè pwason an, si ou te mezire l",
     "log.length_in": "Longè, pous",
     "log.weight_lb": "Pwa, liv",
     "log.search_label": "Chèche nan nòt, kote ak apa",
@@ -943,6 +943,11 @@
     "pg.log_imp_here_added_n": "{num} foto te ajoute pou vwayaj ki deja la.",
     "log.species_here": "Pwason ki nan lis pou dlo sa a",
     "log.species_search_all": "Chèche nan tout espès pwason Ohio",
-    "log.species_no_match": "Pa gen espès ki koresponn ak rechèch sa a."
+    "log.species_no_match": "Pa gen espès ki koresponn ak rechèch sa a.",
+    "log.girth_in": "Wonn kò a, pous",
+    "log.how_measure": "Kijan pou mezire",
+    "log.measure_length": "Longè: ODNR mezire longè total la, sou yon liy dwat depi pwent djòl la ak bouch la fèmen rive nan pwent najwa ke a, ak najwa ke a sere pou pati anwo ak pati anba yo touche oswa kouvri youn lòt.",
+    "log.measure_girth": "Wonn kò a: ODNR pa bay yon fason pou mezire wonn kò a, kidonk ekri nan nòt ou yo kijan ou te mezire l si sa enpòtan pou ou.",
+    "log.measure_src": "ODNR, Kijan pou mezire yon pwason"
   }
 }

@@ -847,7 +847,7 @@
     "log.remove_the_photo": "Togli la foto",
     "log.put_photos_in_backup": "Metti le foto nel backup",
     "log.backup_meta_photos": "Le tue uscite e le foto restano solo su questo dispositivo. Un file di backup include le uscite nel cestino, e le foto a meno che tu non le lasci fuori. Chiedere al browser di tenere le tue uscite è una richiesta, non una garanzia.",
-    "log.size_label": "Il pesce più grande, se l’hai misurato",
+    "log.size_label": "Dimensioni del pesce, se l’hai misurato",
     "log.length_in": "Lunghezza, pollici",
     "log.weight_lb": "Peso, libbre",
     "log.search_label": "Cerca in note, punti ed esche",
@@ -943,6 +943,11 @@
     "pg.log_imp_here_added_n": "Sono state aggiunte {num} foto per uscite già qui.",
     "log.species_here": "Pesci elencati per questo specchio d’acqua",
     "log.species_search_all": "Cerca tra tutte le specie dell’Ohio",
-    "log.species_no_match": "Nessuna specie corrisponde a questa ricerca."
+    "log.species_no_match": "Nessuna specie corrisponde a questa ricerca.",
+    "log.girth_in": "Circonferenza, pollici",
+    "log.how_measure": "Come misurare",
+    "log.measure_length": "Lunghezza: ODNR misura la lunghezza totale, in linea retta dalla punta del muso con la bocca chiusa fino all’estremità della pinna caudale, con la pinna caudale compressa in modo che i lobi superiore e inferiore si tocchino o si sovrappongano.",
+    "log.measure_girth": "Circonferenza: ODNR non indica come misurare la circonferenza, quindi annota nelle tue note come l’hai presa se per te è importante.",
+    "log.measure_src": "ODNR, Come misurare un pesce"
   }
 }

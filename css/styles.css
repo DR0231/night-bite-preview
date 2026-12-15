@@ -1155,6 +1155,14 @@ html[data-contrast="high"] .log-guard { border-color: currentColor; }
 .form-pair > .form-label { flex: 0 0 100%; }
 .form-pair-in { flex: 1 1 8rem; min-width: 0; }
 .form-pair-in label { font-size: var(--text-label); color: var(--muted); }
+/* Log: How to measure, a small toggle under the size boxes (native details, no script) */
+.log-measure { flex: 0 0 100%; margin-top: 0.25rem; }
+.log-measure summary { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; cursor: pointer; list-style: none; font-family: var(--font-display); font-variant-ligatures: none; font-size: 0.875rem; letter-spacing: 0.04em; color: var(--amber); }
+.log-measure summary::-webkit-details-marker { display: none; }
+.log-measure summary::before { content: ""; width: 6px; height: 8px; background: currentColor; clip-path: polygon(0 0, 50% 0, 50% 25%, 100% 25%, 100% 75%, 50% 75%, 50% 100%, 0 100%); }
+.log-measure[open] summary::before { transform: rotate(90deg); }
+.log-measure p { margin: 0 0 0.5rem; font-size: var(--text-sm); color: var(--cream-dark); }
+.log-measure a { color: var(--amber); }
 /* Log: sort, filter and search your trips (js/log.js) */
 .log-find { margin: 0 0 var(--space-md); }
 .log-find[hidden], .log-find .form-row[hidden], .log-find .btn[hidden], .log-more[hidden] { display: none; }

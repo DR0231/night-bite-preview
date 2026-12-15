@@ -847,7 +847,7 @@
     "log.remove_the_photo": "Retirer la photo",
     "log.put_photos_in_backup": "Mettre les photos dans la sauvegarde",
     "log.backup_meta_photos": "Vos sorties et vos photos restent seulement sur cet appareil. Un fichier de sauvegarde inclut les sorties de la corbeille, et les photos sauf si vous les laissez de côté. Demander au navigateur de garder vos sorties est une demande, pas une garantie.",
-    "log.size_label": "Le plus gros poisson, si vous l’avez mesuré",
+    "log.size_label": "Taille du poisson, si vous l’avez mesuré",
     "log.length_in": "Longueur, pouces",
     "log.weight_lb": "Poids, livres",
     "log.search_label": "Chercher dans les notes, les coins et les appâts",
@@ -943,6 +943,11 @@
     "pg.log_imp_here_added_n": "{num} photos ont été ajoutées pour des sorties déjà là.",
     "log.species_here": "Poissons répertoriés pour ce plan d’eau",
     "log.species_search_all": "Rechercher parmi toutes les espèces de l’Ohio",
-    "log.species_no_match": "Aucune espèce ne correspond à cette recherche."
+    "log.species_no_match": "Aucune espèce ne correspond à cette recherche.",
+    "log.girth_in": "Circonférence, pouces",
+    "log.how_measure": "Comment mesurer",
+    "log.measure_length": "Longueur : ODNR mesure la longueur totale, en ligne droite de la pointe du museau, bouche fermée, jusqu’à l’extrémité de la nageoire caudale, la nageoire caudale étant comprimée de sorte que les lobes supérieur et inférieur se touchent ou se chevauchent.",
+    "log.measure_girth": "Circonférence : ODNR n’indique pas comment mesurer la circonférence. Notez donc dans vos notes comment vous l’avez prise si cela compte pour vous.",
+    "log.measure_src": "ODNR, Comment mesurer un poisson"
   }
 }

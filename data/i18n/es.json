@@ -847,7 +847,7 @@
     "log.remove_the_photo": "Quitar la foto",
     "log.put_photos_in_backup": "Incluir las fotos en el respaldo",
     "log.backup_meta_photos": "Tus salidas y fotos se quedan solo en este dispositivo. Un archivo de respaldo incluye las salidas de la papelera, y las fotos a menos que las dejes fuera. Pedir al navegador que guarde tus salidas es una petición, no una garantía.",
-    "log.size_label": "El pez más grande, si lo mediste",
+    "log.size_label": "Tamaño del pez, si lo mediste",
     "log.length_in": "Largo, pulgadas",
     "log.weight_lb": "Peso, libras",
     "log.search_label": "Buscar en notas, lugares y carnada",
@@ -943,6 +943,11 @@
     "pg.log_imp_here_added_n": "Se añadieron {num} fotos para salidas que ya están aquí.",
     "log.species_here": "Peces que figuran para esta agua",
     "log.species_search_all": "Buscar en todas las especies de Ohio",
-    "log.species_no_match": "Ninguna especie coincide con esa búsqueda."
+    "log.species_no_match": "Ninguna especie coincide con esa búsqueda.",
+    "log.girth_in": "Contorno, pulgadas",
+    "log.how_measure": "Cómo medir",
+    "log.measure_length": "Largo: ODNR mide el largo total, en línea recta desde la punta del hocico con la boca cerrada hasta el extremo de la aleta caudal, con la aleta caudal comprimida de modo que los lóbulos superior e inferior se toquen o se superpongan.",
+    "log.measure_girth": "Contorno: ODNR no indica cómo medir el contorno, así que anota en tus notas cómo lo tomaste si te importa.",
+    "log.measure_src": "ODNR, Cómo medir un pez"
   }
 }

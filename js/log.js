@@ -693,12 +693,13 @@
     if (fold && (view.water || view.species || view.photos || view.from || view.to)) fold.open = true;
   }
 
-  // the biggest fish, as the user typed it: length in inches, weight in pounds. Nothing is shown when neither was given.
+  // the fish, as the user typed it: length and girth in inches, weight in pounds. All optional. Nothing is shown when none was given.
   function sizeOf(e, k) { var v = e && e[k]; var n = typeof v === "number" ? v : typeof v === "string" && /^\d{1,3}(\.\d{1,2})?$/.test(v.trim()) ? parseFloat(v) : NaN; return isFinite(n) && n > 0 ? n : 0; }
   function sizeLine(e) {
-    var len = sizeOf(e, "length"), wt = sizeOf(e, "weight"), parts = [];
+    var len = sizeOf(e, "length"), wt = sizeOf(e, "weight"), gi = sizeOf(e, "girth"), parts = [];
     if (len) parts.push('<span class="trip-len">' + len + " in</span>");
     if (wt) parts.push('<span class="trip-wt">' + wt + " lb</span>");
+    if (gi) parts.push('<span class="trip-girth">' + gi + " in girth</span>");
     return parts.length ? '<p class="trip-size">' + parts.join(" · ") + "</p>" : "";
   }
 
@@ -986,6 +987,7 @@
     if (data.photos && data.photos.length) entries[entries.length - 1].photos = data.photos.slice();
     if (data.length) entries[entries.length - 1].length = data.length;
     if (data.weight) entries[entries.length - 1].weight = data.weight;
+    if (data.girth) entries[entries.length - 1].girth = data.girth;
     var res = saveEntries(entries, st.raw);
     if (res.ok) { renderList(); askPersistOnce(); }   // after a saved trip, inside that tap
     return res;
@@ -1019,7 +1021,8 @@
         disposition: fd.get("disposition") || "",
         notes: fd.get("notes") || "",
         length: sizeOf({ v: String(fd.get("length") || "") }, "v"),
-        weight: sizeOf({ v: String(fd.get("weight") || "") }, "v")
+        weight: sizeOf({ v: String(fd.get("weight") || "") }, "v"),
+        girth: sizeOf({ v: String(fd.get("girth") || "") }, "v")
       };
       if (!pending.length && !busy) { done(addEntry(data)); return; }   // no photos: saved right away, as before
       var sub = form.querySelector('button[type="submit"]');

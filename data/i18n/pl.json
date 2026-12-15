@@ -847,7 +847,7 @@
     "log.remove_the_photo": "Usuń zdjęcie",
     "log.put_photos_in_backup": "Dołącz zdjęcia do kopii",
     "log.backup_meta_photos": "Twoje wyprawy i zdjęcia zostają tylko na tym urządzeniu. Plik kopii zawiera wyprawy z kosza, a także zdjęcia, chyba że je pominiesz. Prośba do przeglądarki o zachowanie wypraw to prośba, nie gwarancja.",
-    "log.size_label": "Największa ryba, jeśli ją zmierzono",
+    "log.size_label": "Wielkość ryby, jeśli ją zmierzono",
     "log.length_in": "Długość, cale",
     "log.weight_lb": "Waga, funty",
     "log.search_label": "Szukaj w notatkach, miejscach i przynętach",
@@ -943,6 +943,11 @@
     "pg.log_imp_here_added_n": "Dodano zdjęcia do wypraw, które już tu są: {num}.",
     "log.species_here": "Ryby wymienione dla tego akwenu",
     "log.species_search_all": "Szukaj wśród wszystkich gatunków z Ohio",
-    "log.species_no_match": "Żaden gatunek nie pasuje do tego wyszukiwania."
+    "log.species_no_match": "Żaden gatunek nie pasuje do tego wyszukiwania.",
+    "log.girth_in": "Obwód, cale",
+    "log.how_measure": "Jak mierzyć",
+    "log.measure_length": "Długość: ODNR mierzy długość całkowitą, w linii prostej od czubka pyska przy zamkniętym pysku do końca płetwy ogonowej, przy czym płetwa ogonowa jest ściśnięta tak, aby górny i dolny płat stykały się lub nachodziły na siebie.",
+    "log.measure_girth": "Obwód: ODNR nie podaje sposobu mierzenia obwodu, więc jeśli to dla ciebie ważne, zapisz w notatkach, jak go zmierzono.",
+    "log.measure_src": "ODNR, Jak zmierzyć rybę"
   }
 }

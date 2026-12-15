@@ -847,7 +847,7 @@
     "log.remove_the_photo": "Remover a foto",
     "log.put_photos_in_backup": "Colocar as fotos no backup",
     "log.backup_meta_photos": "Suas pescarias e fotos ficam só neste aparelho. Um arquivo de backup inclui as pescarias da lixeira, e as fotos, a menos que você as deixe de fora. Pedir ao navegador para manter suas pescarias é um pedido, não uma garantia.",
-    "log.size_label": "O maior peixe, se você mediu",
+    "log.size_label": "Tamanho do peixe, se você mediu",
     "log.length_in": "Comprimento, polegadas",
     "log.weight_lb": "Peso, libras",
     "log.search_label": "Buscar em notas, pontos e iscas",
@@ -943,6 +943,11 @@
     "pg.log_imp_here_added_n": "{num} fotos foram adicionadas para pescarias que já estão aqui.",
     "log.species_here": "Peixes listados para esta água",
     "log.species_search_all": "Pesquisar todas as espécies de Ohio",
-    "log.species_no_match": "Nenhuma espécie corresponde a essa pesquisa."
+    "log.species_no_match": "Nenhuma espécie corresponde a essa pesquisa.",
+    "log.girth_in": "Circunferência, polegadas",
+    "log.how_measure": "Como medir",
+    "log.measure_length": "Comprimento: a ODNR mede o comprimento total, em linha reta da ponta do focinho com a boca fechada até a extremidade da nadadeira caudal, com a nadadeira caudal comprimida de modo que os lobos superior e inferior se toquem ou se sobreponham.",
+    "log.measure_girth": "Circunferência: a ODNR não indica como medir a circunferência, então anote nas suas notas como você a mediu, se isso for importante para você.",
+    "log.measure_src": "ODNR, Como medir um peixe"
   }
 }

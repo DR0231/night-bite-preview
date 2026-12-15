@@ -847,7 +847,7 @@
     "log.remove_the_photo": "Bỏ ảnh",
     "log.put_photos_in_backup": "Đưa ảnh vào bản sao lưu",
     "log.backup_meta_photos": "Các chuyến đi và ảnh của bạn chỉ ở trên thiết bị này. Tệp sao lưu gồm cả các chuyến trong thùng rác, và ảnh nếu bạn không bỏ chúng ra. Nhờ trình duyệt giữ các chuyến đi là một lời đề nghị, không phải cam kết.",
-    "log.size_label": "Con cá lớn nhất, nếu bạn đã đo",
+    "log.size_label": "Kích thước cá, nếu bạn đã đo",
     "log.length_in": "Chiều dài, inch",
     "log.weight_lb": "Cân nặng, pound",
     "log.search_label": "Tìm trong ghi chú, chỗ câu và mồi",
@@ -943,6 +943,11 @@
     "pg.log_imp_here_added_n": "Đã thêm {num} ảnh cho các chuyến đi đã có ở đây.",
     "log.species_here": "Các loài cá được liệt kê cho vùng nước này",
     "log.species_search_all": "Tìm trong tất cả các loài cá ở Ohio",
-    "log.species_no_match": "Không có loài nào khớp với tìm kiếm đó."
+    "log.species_no_match": "Không có loài nào khớp với tìm kiếm đó.",
+    "log.girth_in": "Vòng thân, inch",
+    "log.how_measure": "Cách đo",
+    "log.measure_length": "Chiều dài: ODNR đo chiều dài toàn bộ, theo đường thẳng từ đầu mõm khi miệng khép đến đầu vây đuôi, với vây đuôi ép lại sao cho thùy trên và thùy dưới chạm nhau hoặc chồng lên nhau.",
+    "log.measure_girth": "Vòng thân: ODNR không nêu cách đo vòng thân, nên nếu điều đó quan trọng với bạn, hãy ghi vào phần ghi chú cách bạn đã đo.",
+    "log.measure_src": "ODNR, Cách đo một con cá"
   }
 }

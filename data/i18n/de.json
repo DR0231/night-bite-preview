@@ -847,7 +847,7 @@
     "log.remove_the_photo": "Foto entfernen",
     "log.put_photos_in_backup": "Fotos in die Sicherung aufnehmen",
     "log.backup_meta_photos": "Deine Touren und Fotos bleiben nur auf diesem Gerät. Eine Sicherungsdatei enthält die Touren im Papierkorb und die Fotos, außer du lässt sie weg. Den Browser zu bitten, deine Touren zu behalten, ist eine Bitte, keine Garantie.",
-    "log.size_label": "Größter Fisch, falls gemessen",
+    "log.size_label": "Fischgröße, falls gemessen",
     "log.length_in": "Länge, Zoll",
     "log.weight_lb": "Gewicht, Pfund",
     "log.search_label": "Notizen, Stellen und Köder durchsuchen",
@@ -943,6 +943,11 @@
     "pg.log_imp_here_added_n": "{num} Fotos für Touren, die schon hier sind, wurden hinzugefügt.",
     "log.species_here": "Für dieses Gewässer aufgeführte Fische",
     "log.species_search_all": "Alle Arten in Ohio durchsuchen",
-    "log.species_no_match": "Keine Art passt zu dieser Suche."
+    "log.species_no_match": "Keine Art passt zu dieser Suche.",
+    "log.girth_in": "Umfang, Zoll",
+    "log.how_measure": "So wird gemessen",
+    "log.measure_length": "Länge: ODNR misst die Gesamtlänge, in gerader Linie von der Spitze der Schnauze bei geschlossenem Maul bis zum Ende der Schwanzflosse, wobei die Schwanzflosse so zusammengedrückt wird, dass sich der obere und der untere Lappen berühren oder überlappen.",
+    "log.measure_girth": "Umfang: ODNR gibt keine Methode zum Messen des Umfangs an. Notiere dir also in deinen Notizen, wie du ihn gemessen hast, falls dir das wichtig ist.",
+    "log.measure_src": "ODNR, So misst man einen Fisch"
   }
 }
