@@ -4387,12 +4387,13 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 html[data-contrast="more"] {
   --muted: #d9ccab;
   --cream-dark: #f5edd8;
-  --navy-light: #4a6690;
+  --navy-light: #2c466e;     /* selected and hover fill: amber 4.7:1, muted 6.0:1, cream 8.1:1 on it */
   --hairline: rgb(var(--cream-rgb) / 0.35);
   --amber-dim: #f0a830;
   --focus: #ffe08a;
 }
 html[data-contrast="more"] body::before { opacity: 0 !important; }
+html[data-contrast="more"] .form-row :is(input, select, textarea) { border-color: var(--muted); }
 html[data-contrast="more"] main a:not(.btn):not([class*="chip"]):not([class*="pill"]) { text-decoration: underline; text-underline-offset: 0.18em; }
 html[data-contrast="more"] :focus-visible { outline-width: 3px !important; outline-offset: 3px; }
 
@@ -4403,29 +4404,33 @@ html[data-light="red"] {
   color-scheme: dark;
   --navy: #000000;
   --navy-mid: #0d0302;
-  --navy-light: #3a0d08;
+  --navy-light: #200703;
   --amber: #ff4422;
   --amber-dim: #c8220e;
   --cream: #f0321e;
-  --cream-dark: #e42e1a;
+  --cream-dark: #ea301c;
   --paper: #120403;
   --ink: #f0321e;
-  --muted: #dc2c18;
+  --muted: #ec321e;
   --focus: #ff6a48;
   --hairline: rgb(240 50 30 / 0.32);
   --cream-rgb: 240 50 30;
-  --cream-dark-rgb: 228 46 26;
+  --cream-dark-rgb: 234 48 28;
   --amber-rgb: 255 68 34;
   --navy-rgb: 0 0 0;
   --navy-mid-rgb: 13 3 2;
-  --navy-light-rgb: 58 13 8;
-  --muted-rgb: 220 44 24;
+  --navy-light-rgb: 32 7 3;
+  --muted-rgb: 236 50 30;
   --red-filter: grayscale(1) sepia(1) saturate(9) hue-rotate(-38deg) brightness(0.62);
   background: #000;
 }
 html[data-light="red"] body { background: #000; }
 html[data-light="red"] body::before { opacity: 0 !important; }
 html[data-light="red"] .paper-card .meta { color: var(--muted); }
+/* on red paper, --ink and --cream are the same red: the danger mark and its hover use black on red, the tags use red */
+html[data-light="red"] .paper-card .btn-danger::before, html[data-light="red"] .paper-card .btn-danger:hover { color: var(--navy); }
+html[data-light="red"] .paper-card .btn-danger:hover::before { background: var(--navy); color: var(--ink); }
+html[data-light="red"] .paper-card :is(.lake-tag, .sample-badge) { color: var(--ink); border-color: var(--ink); }
 html[data-light="red"] :where(img, svg, canvas, video, picture, iframe):not(.logo img, .hero-horizon img, .lantern-glow, .wp-empty-lantern, [src*="lantern"], .tt-share-img, .a11y-panel svg) { filter: var(--red-filter); }
 html[data-light="red"] :is(.hero-horizon, .page-horizon, .wind-sprite, .moon-sprite, .install-tip-share, .get-app-dots) { filter: var(--red-filter); }
 html[data-light="red"] :is(.contour-key-shallow, .contour-key-deep) { filter: var(--red-filter); }
