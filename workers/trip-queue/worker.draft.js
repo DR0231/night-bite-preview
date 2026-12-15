@@ -22,7 +22,8 @@ export const MAX_PENDING = 300;
 export const MAX_NEW_PER_DAY = 80;
 const SPECIES = ["Channel catfish", "Blue catfish", "Flathead catfish", "Largemouth bass", "Smallmouth bass",
   "Black crappie", "White crappie", "Bluegill / sunfish", "White bass", "Hybrid striped bass", "Saugeye",
-  "Walleye", "Common carp", "Longnose gar", "Other"];
+  "Walleye", "Common carp", "Longnose gar", "Muskellunge", "Yellow perch", "Bullhead", "Northern pike", "Rock bass",
+  "Other"];
 const TIMES = ["Day", "Night", "Dawn / dusk", "Mixed"];
 const KEEP = ["Released", "Kept (1)", "Kept (2)", "Kept (other)", "No fish"];
 const LIMITS = { ramp: 80, bait: 120, notes: 500 };
