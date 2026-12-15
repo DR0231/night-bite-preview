@@ -82,7 +82,7 @@
     <div class="page-horizon" aria-hidden="true"></div>
     <h1>Privacy</h1>
     <p class="lead">
-      The Night Bite and Whisperwood Vale have no accounts, no cookies, and no ads. Visits are only counted, without cookies or anything personal.
+      The Night Bite, its Android app and Whisperwood Vale have no accounts, no cookies, and no ads. Visits are only counted, without cookies or anything personal.
       Most of what you do here stays in your own browser.
     </p>
     <p class="meta">Last updated <time datetime="2026-12-08">December 8, 2026</time>.</p>
@@ -139,7 +139,75 @@
     <h2>New and returning visits</h2>
     <p>Once a day, the site notes whether this phone has visited before (it keeps only the date in <code>nb-visit-day</code>) and sends just &ldquo;new&rdquo; or &ldquo;returning&rdquo; to our own counter. Nothing personal is stored or sent: no ID, no IP address, no browser details. It&rsquo;s skipped when Do Not Track or Global Privacy Control is on, and Whisperwood Vale never sends it.</p>
 
-    <h2>Hosting</h2>
+    <h2 id="app">The Night Bite Android app</h2>
+    <p>
+      The Night Bite app for Android has no accounts, no sign-in, no ads, no analytics and no tracking.
+      The only outside code in it is Google Play Billing, used for Night Pass, and OkHttp, which the app uses to download data.
+      What you save in the app stays on your phone and is never sent to The Night Bite.
+    </p>
+
+    <h3>What stays on your phone</h3>
+    <ul>
+      <li><strong>Your trips:</strong> trip entries, catch details and notes, saved in the app&rsquo;s private storage.</li>
+      <li><strong>Trip photos:</strong> you pick them with Android&rsquo;s photo picker, which hands the app only the pictures you choose. The app never asks to see your whole gallery. It keeps its own copy of each picked photo in its private storage.</li>
+      <li><strong>Dock checks, starred waters, display and language choices, and alert settings</strong>, so the app opens the way you left it.</li>
+      <li><strong>Offline readings:</strong> the last gauge readings and forecast the app fetched, so it can show them, marked with their age, when you have no signal.</li>
+      <li><strong>Night Pass:</strong> whether you own it, so it works offline. The app keeps a scrambled fingerprint of the purchase, never your payment details.</li>
+    </ul>
+    <p>
+      The app turns off Android cloud backup and phone to phone transfer for all of this, so none of it goes to a Google backup either.
+      That also means uninstalling the app or moving to a new phone leaves your trips and photos behind.
+      Log can save them as a file wherever you choose before you switch. Clearing the app&rsquo;s storage in Android settings, or uninstalling it, deletes everything it saved.
+    </p>
+
+    <h3>Location</h3>
+    <p>
+      The app asks for approximate location only, and only when you use a feature that needs it. It never asks for precise or background location.
+      It reads your phone&rsquo;s last known approximate position to pick the nearest ramp for a dock check, and, if you tap it,
+      to add a rough spot (rounded to about 110 meters) to a trip entry. This happens on your phone. Your location is never sent anywhere.
+      A rough spot you saved is included in trip files you export yourself. If you say no, or turn location off later in Android settings, everything else keeps working.
+    </p>
+
+    <h3>Notifications</h3>
+    <p>
+      The app asks to send notifications only when you turn on weather alerts or a trip reminder. They are made on your phone; no push service is used.
+    </p>
+
+    <h3>What the app downloads</h3>
+    <p>
+      To show live readings, the app asks these public services for data straight from your phone:
+      USGS (<code>api.waterdata.usgs.gov</code>) for gauge readings, the US Army Corps of Engineers CWMS data service
+      (<code>cwms-data.usace.army.mil</code>), and the National Weather Service (<code>api.weather.gov</code>) for forecasts, observations and alerts.
+      Weather requests use the lake&rsquo;s own map point, never your location.
+      The app also downloads its lake and guide data files (bait shops, docks, tournaments, updates, language files) from nightbiteoh.com.
+    </p>
+    <p>
+      If you turn on weather alerts, the app checks the National Weather Service in the background for your starred waters, about every 15 minutes,
+      only while you&rsquo;re connected and the battery isn&rsquo;t low. The home screen widget refreshes from the same services.
+      Each service sees these requests like any website visit, including your IP address. The app sends nothing personal with them.
+      Requests to nightbiteoh.com pass through GitHub Pages and Cloudflare, as described under <a href="#hosting">Hosting</a>.
+    </p>
+
+    <h3>Night Pass purchases</h3>
+    <p>
+      Night Pass is a one-time purchase handled entirely by Google Play, under the
+      <a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener">Google Play Terms of Service</a> and the
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.
+      The Night Bite never sees your name, card or payment details. Google Play only tells the app whether this Google account owns Night Pass.
+      Refunds go through Google Play.
+    </p>
+
+    <h3>Sharing and links</h3>
+    <ul>
+      <li><strong>Share and export:</strong> share cards, trip text, trip files and dock check files go only where you send them with Android&rsquo;s share menu or save them yourself.</li>
+      <li><strong>Trip reports and tournaments:</strong> these buttons open a form on GitHub in your browser. A trip report may start with the lake name and date in its title, and nothing else is filled in. Nothing is posted unless you submit it there, and anything you post on GitHub is public and handled under GitHub&rsquo;s privacy statement.</li>
+      <li><strong>Maps and other sites:</strong> map buttons open Google Maps, and links to ODNR, USGS, the US Army Corps of Engineers and the National Weather Service open those sites, under their own privacy policies.</li>
+    </ul>
+
+    <h3>Children</h3>
+    <p>The app is made for anglers and isn&rsquo;t aimed at children. It collects nothing from anyone, of any age.</p>
+
+    <h2 id="hosting">Hosting</h2>
     <p>
       This site is hosted on GitHub Pages. GitHub logs the IP address of every visit for security purposes
       (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection" target="_blank" rel="noopener">GitHub Pages data collection</a>,
