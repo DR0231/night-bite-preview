@@ -1131,6 +1131,12 @@ html[data-contrast="high"] .log-guard { border-color: currentColor; }
 /* Log photos (js/log-photos.js, js/log.js): the form's picker, the strip on a card and the larger view */
 .form-row .form-label { display: block; font-family: var(--font-display); font-variant-ligatures: none; font-size: 0.8125rem; letter-spacing: 0.04em; color: var(--cream-dark); margin-bottom: 0.4rem; }
 .log-photo-row .meta { margin: 0 0 0.5rem; }
+/* Add photos is a label tied to the file input (Safari on iPhone won't open the picker from a script click). */
+.form-row label.log-photo-pick { display: inline-flex; margin-bottom: 0; color: var(--amber); -webkit-tap-highlight-color: transparent; }
+.form-row label.log-photo-pick:hover { color: var(--cream); }
+.form-row label.log-photo-pick[aria-disabled="true"] { opacity: 0.55; cursor: default; pointer-events: none; }
+/* more specific than .form-row input, which sets width 100% and min-height 44px */
+.form-row input.log-photo-file { position: absolute; width: 1px; height: 1px; min-height: 0; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; pointer-events: none; }
 .log-photo-pending { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.75rem; }
 .log-photo-pending[hidden] { display: none; }
 .log-photo-pending figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }

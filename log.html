@@ -269,8 +269,8 @@
                 <span class="form-label" id="log-photo-label">Photos</span>
                 <p class="meta" id="log-photo-help">Up to 6. They stay on this phone, made smaller, without the camera&rsquo;s location.</p>
                 <div class="log-photo-pending" id="log-photo-pending" hidden></div>
-                <button type="button" class="btn btn-ghost" id="log-photo-btn">Add photos</button>
-                <input type="file" id="log-photo-input" accept="image/*" multiple hidden>
+                <label class="btn btn-ghost log-photo-pick" id="log-photo-btn" for="log-photo-input" role="button" tabindex="0">Add photos</label>
+                <input type="file" id="log-photo-input" class="log-photo-file" accept="image/*" multiple tabindex="-1">
                 <p class="meta log-io-status" id="log-photo-status" role="status" aria-live="polite" hidden></p>
               </div>
               <div class="form-actions">

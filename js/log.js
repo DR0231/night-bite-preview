@@ -896,7 +896,17 @@
     var btn = byId("log-photo-btn"), input = byId("log-photo-input"), row = btn && btn.closest(".log-photo-row");
     if (!btn || !input) return;
     if (!PH || !PH.supported()) { if (row) row.hidden = true; return; }
-    btn.addEventListener("click", function () { input.value = ""; input.click(); });
+    // The control is a <label for="log-photo-input">, so a tap or click opens the picker by itself. Safari on iPhone (WebKit)
+    // does not open the picker for input.click() called from script, even inside the tap, which is why this is a label.
+    // Clear the old pick first, so picking the same photo again still fires change.
+    function off() { return btn.getAttribute("aria-disabled") === "true"; }
+    btn.addEventListener("click", function (e) { if (off()) { e.preventDefault(); return; } input.value = ""; });
+    btn.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      if (off()) return;
+      input.value = ""; input.click();   // a key press is a user action too, so this one opens the picker
+    });
     input.addEventListener("change", function () {
       var files = Array.prototype.slice.call(input.files || []);
       input.value = "";
@@ -1924,7 +1934,7 @@
       note.textContent = "This page is out of date. Reload it before you change your trips.";
       list.parentNode.insertBefore(note, list);
     }
-    ["clear-user-entries", "log-import-btn", "log-export", "log-test-btn", "log-persist-btn", "log-photo-btn"].forEach(function (id) { var b = byId(id); if (b) b.disabled = true; });
+    ["clear-user-entries", "log-import-btn", "log-export", "log-test-btn", "log-persist-btn", "log-photo-btn"].forEach(function (id) { var b = byId(id); if (!b) return; if (b.tagName === "LABEL") { b.setAttribute("aria-disabled", "true"); b.removeAttribute("for"); b.tabIndex = -1; } else b.disabled = true; });
     var form = byId("trip-form");
     if (form) {
       form.addEventListener("submit", function (e) { e.preventDefault(); });
