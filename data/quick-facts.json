@@ -1062,7 +1062,7 @@
     },
     "rockyfork": {
       "checked": "2026-11-09",
-      "title": "Rocky Fork Lake Fishing: Level, Ramps, Rules",
+      "title": "Rocky Fork Lake Fishing: Map, Ramps, Rules",
       "description": "Rocky Fork Lake fishing: unlimited hp, six state park ramps, crappie 30 a day and 9 in, lake map, tonight's bite. No public level gauge. Unofficial.",
       "motors": "No horsepower limit (ODNR).",
       "ramps": "Six state park launch ramps, all lighted, plus seasonal docks (ODNR).",
@@ -1101,7 +1101,7 @@
     },
     "ladue": {
       "checked": "2026-11-11",
-      "title": "LaDue Reservoir Fishing: Level, Ramps, Rules",
+      "title": "LaDue Reservoir Fishing: Map, Ramps, Rules",
       "description": "LaDue Reservoir fishing: electric motors only, walleye 6 a day and 15 in, two ramps, the lake map, tonight's bite. No public level gauge. Unofficial.",
       "motors": "Electric motors only; no gas motors or external fuel tanks (ODNR).",
       "ramps": "Two boat ramps: off Washington St north of US 422, and on SR 44 south of Taylor-May Rd (ODNR).",
@@ -1172,7 +1172,7 @@
     },
     "portagelakes": {
       "checked": "2026-11-09",
-      "title": "Portage Lakes Fishing: Level, Ramps, Rules | The Night Bite",
+      "title": "Portage Lakes Fishing: Map, Ramps, Rules | The Night Bite",
       "description": "Portage Lakes fishing: Turkeyfoot, East, West and North Reservoir, 400 hp, no wake rules, crappie 30 a day and 9 in, ramps, tonight's bite. Unofficial.",
       "motors": "400 hp limit; no wake everywhere except parts of Turkeyfoot Lake and East Reservoir on a posted schedule (ODNR).",
       "ramps": "The state park lists eight ramps; New Ramp on Manchester Rd has an accessible fishing pier (ODNR).",
@@ -1210,7 +1210,7 @@
     },
     "mogadore": {
       "checked": "2026-11-11",
-      "title": "Mogadore Reservoir Fishing: Level, Ramps, Rules",
+      "title": "Mogadore Reservoir Fishing: Map, Ramps, Rules",
       "description": "Mogadore Reservoir fishing: electric motors only, bank closures by the dam and roads, ramps, lake map, tonight's bite. No public gauge. Unofficial.",
       "motors": "Electric motors only; no gas motors or external fuel tanks (ODNR).",
       "ramps": "City of Akron boat house on SR 43, Ticknor Rd ramp and a boat stake area on Lansinger Rd (ODNR boating facilities list).",
@@ -1277,7 +1277,7 @@
     },
     "nimisila": {
       "checked": "2026-12-14",
-      "title": "Nimisila Reservoir Fishing: Level, Ramps, Rules",
+      "title": "Nimisila Reservoir Fishing: Map, Ramps, Rules",
       "description": "Nimisila Reservoir fishing: electric motors only, drawn down through Spring 2027, four ramps, the map, tonight's bite. No level gauge. Unofficial.",
       "motors": "Electric motors only (ODNR).",
       "ramps": "Four ramps off Christman Rd and South Main St (ODNR boating facilities list). ODNR says boat ramps are being rendered unusable during the drawdown, November 2026 through Spring 2027.",
@@ -1312,7 +1312,7 @@
     },
     "cowan": {
       "checked": "2026-11-09",
-      "title": "Cowan Lake Fishing: Level, Ramps, Rules | The Night Bite",
+      "title": "Cowan Lake Fishing: Map, Ramps, Rules | The Night Bite",
       "description": "Cowan Lake fishing: 13.5 ft drawdown for dam work from Nov. 1, 2026, 10 hp limit, bass 5 a day and 15 in, ramps, tonight's bite. Unofficial.",
       "motors": "10 hp limit (ODNR).",
       "ramps": "Three boat ramps, an accessible kayak launch and South Shore Marina; ramps close if the drawdown leaves too little water (ODNR).",
@@ -1351,7 +1351,7 @@
     },
     "acton": {
       "checked": "2026-11-11",
-      "title": "Acton Lake Fishing: Level, Ramps, Rules | The Night Bite",
+      "title": "Acton Lake Fishing: Map, Ramps, Rules | The Night Bite",
       "description": "Acton Lake fishing: boats over 10 hp at no wake, one five lane ramp, bass 4 a day split rule, lake map, tonight's bite. No public gauge. Unofficial.",
       "motors": "Any motor size, but boats over 10 hp must run at no wake speed (ODNR).",
       "ramps": "One five lane launch ramp; the marina has a kayak launch, rentals and fuel (ODNR).",
@@ -1747,7 +1747,7 @@
     },
     "wingfoot": {
       "checked": "2026-11-10",
-      "title": "Wingfoot Lake Fishing: Level, Ramps, Rules | The Night Bite",
+      "title": "Wingfoot Lake Fishing: Map, Ramps, Rules | The Night Bite",
       "description": "Wingfoot Lake fishing: any motor at idle, no wake, bass 3 a day under a 14-20 in slot until March 2027, ramp and pier, tonight's bite. Unofficial.",
       "motors": "Any motor, idle speed only, no wake (ODNR).",
       "ramps": "ODNR says two launch ramps are in Wingfoot Lake Wildlife Area next to the park; accessible fishing pier near the canteen.",
@@ -1786,7 +1786,7 @@
     },
     "eastbranch": {
       "checked": "2026-11-11",
-      "title": "East Branch Reservoir Fishing: Level, Ramps, Rules",
+      "title": "East Branch Reservoir Fishing: Map, Ramps, Rules",
       "description": "East Branch Reservoir fishing: electric only, bank closures north of US 322 and the east shore, Headwaters Park launch, tonight's bite. Unofficial.",
       "motors": "Electric motors only; no gas motors or external fuel tanks (OAC 1501:47-5-03). Geauga Park District allows electric motors of 1.5 hp or less.",
       "ramps": "One small craft launch at Headwaters Park, Geauga Park District.",
@@ -1824,7 +1824,7 @@
     },
     "guilford": {
       "checked": "2026-11-10",
-      "title": "Guilford Lake Fishing: Level, Ramps, Rules | The Night Bite",
+      "title": "Guilford Lake Fishing: Map, Ramps, Rules | The Night Bite",
       "description": "Guilford Lake fishing: drawn down about 20 ft for dam work, spring 2027 refill, 10 hp limit, bass 3 a day under a slot, tonight's bite. Unofficial.",
       "motors": "10 hp limit (ODNR).",
       "ramps": "Three state park launch ramps and seasonal dock rentals; accessible fishing pier on Hanna Dr (ODNR). The lake is drawn down for dam work.",
@@ -1867,7 +1867,7 @@
     },
     "highlandtown": {
       "checked": "2026-11-11",
-      "title": "Highlandtown Lake Fishing: Level, Ramps, Rules",
+      "title": "Highlandtown Lake Fishing: Map, Ramps, Rules",
       "description": "Highlandtown Lake fishing: 10 hp limit, bass 4 a day split at 15 in until March 2027, two wildlife area ramps, tonight's bite. Unofficial.",
       "motors": "10 hp or less (ODNR; OAC 1501:47-5-03).",
       "ramps": "Two wildlife area ramps off SR 39 in ODNR's boating facilities list.",
@@ -1899,7 +1899,7 @@
     },
     "punderson": {
       "checked": "2026-11-10",
-      "title": "Punderson Lake Fishing: Level, Ramps, Rules | The Night Bite",
+      "title": "Punderson Lake Fishing: Map, Ramps, Rules | The Night Bite",
       "description": "Punderson Lake fishing: kettle lake 57 ft deep, electric motors only, one ramp, bait at the camp store, stocked trout, tonight's bite. Unofficial.",
       "motors": "Electric motors only (ODNR).",
       "ramps": "One launch ramp; kayaks, canoes and paddleboards for rent at the camp store, (440) 564-1195 (ODNR).",
@@ -1934,7 +1934,7 @@
     },
     "wellington": {
       "checked": "2026-11-10",
-      "title": "Wellington Upground Reservoir: Level, Ramps, Rules",
+      "title": "Wellington Upground Reservoir: Map, Ramps, Rules",
       "description": "Wellington Upground Reservoir fishing: paddle craft and electric motors only, yellow perch stocked yearly, sunrise to sunset, Jones Rd launch. Unofficial.",
       "motors": "Paddle craft and electric motors only, boats up to 23 ft (ODNR).",
       "ramps": "One public launch and parking lot on the south side off Jones Rd, west of SR 58 (ODNR).",
