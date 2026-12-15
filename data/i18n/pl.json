@@ -722,6 +722,7 @@
   "pg.log_brought_stuck": "Przywrócono je, ale nie udało się opróżnić kosza. Są bezpieczne w obu miejscach.",
   "pg.log_brought_tab": "Przywrócono je, ale kosz zmienił się w innej karcie, więc nie został opróżniony. Są bezpieczne w obu miejscach.",
   "pg.log_no_clear": "Nie ma wypraw do wyczyszczenia.",
+  "pg.log_trip_saved": "Wyprawa zapisana na tym telefonie.",
   "pg.log_clear_outdated": "Twoje zapisane wyprawy zmieniły się po zadaniu pytania, więc nic nie zostało wyczyszczone. Spójrz jeszcze raz, potem spróbuj ponownie.",
   "pg.log_tab_changed": "Dziennik zmienił się w innej karcie. Ta strona pokazuje najnowszą wersję.",
   "pg.log_tab_closed": "Dziennik zmienił się w innej karcie. Ta strona pokazuje najnowszą wersję. Pytanie, podgląd lub Cofnij otwarte tutaj zostały zamknięte, więc nic nie zostanie zrobione na podstawie starych informacji.",

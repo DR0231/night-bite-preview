@@ -1008,8 +1008,16 @@
     if (!form) return;
 
     var saving = false;
+    // "Trip saved on this phone." under Save trip after a save, since the new trip can be off screen; gone on the next edit
+    function savedNote(on) {
+      var el = byId("log-saved-status");
+      if (!el) return;
+      el.textContent = on ? "Trip saved on this phone." : "";   // pg.log_trip_saved
+      el.hidden = !on;
+    }
+    form.addEventListener("input", function (e) { if (e.isTrusted) savedNote(false); });
     function done(res) {
-      if (!res.ok) { showSaveStatus(res.photoReason ? photoFailText(res.photoReason, "add") : failText(res.reason, "add")); return; }   // the form keeps what was typed
+      if (!res.ok) { savedNote(false); showSaveStatus(res.photoReason ? photoFailText(res.photoReason, "add") : failText(res.reason, "add")); return; }   // the form keeps what was typed
       showSaveStatus("");
       form.reset();
       pending = []; renderPending(); photoStatus([]);
@@ -1018,6 +1026,7 @@
       if (dateInput) {
         dateInput.value = today();
       }
+      savedNote(true);
     }
     form.addEventListener("submit", function (e) {
       e.preventDefault();

@@ -722,6 +722,7 @@
   "pg.log_brought_stuck": "Elles ont été ramenées, mais la corbeille n’a pas pu être vidée. Elles sont en sécurité aux deux endroits.",
   "pg.log_brought_tab": "Elles ont été ramenées, mais la corbeille a changé dans un autre onglet, donc elle n’a pas été vidée. Elles sont en sécurité aux deux endroits.",
   "pg.log_no_clear": "Il n’y a aucune sortie à effacer.",
+  "pg.log_trip_saved": "Sortie enregistrée sur ce téléphone.",
   "pg.log_clear_outdated": "Vos sorties enregistrées ont changé après la question, donc rien n’a été effacé. Regardez à nouveau, puis réessayez.",
   "pg.log_tab_changed": "Le journal a changé dans un autre onglet. Cette page affiche la dernière version.",
   "pg.log_tab_closed": "Le journal a changé dans un autre onglet. Cette page affiche la dernière version. Une question, un aperçu ou un Annuler ouvert ici a été fermé, pour que rien ne se fasse sur la base d’anciennes informations.",

@@ -620,6 +620,7 @@
     "pg.log_brought_stuck": "Brought them back, but couldn't clear the trash. They're safe in both places.",
     "pg.log_brought_tab": "Brought them back, but the trash changed in another tab, so it wasn't cleared. They're safe in both places.",
     "pg.log_no_clear": "There are no trips to clear.",
+    "pg.log_trip_saved": "Trip saved on this phone.",
     "pg.log_clear_outdated": "Your saved trips changed after you were asked, so nothing was cleared. Look at it again, then try again.",
     "pg.log_tab_changed": "The log changed in another tab. This page shows the latest.",
     "pg.log_tab_closed": "The log changed in another tab. This page shows the latest. A question, preview or Undo that was open here is closed, so nothing is done on old information.",

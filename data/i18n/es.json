@@ -722,6 +722,7 @@
   "pg.log_brought_stuck": "Se recuperaron, pero no se pudo vaciar la papelera. Están a salvo en los dos lugares.",
   "pg.log_brought_tab": "Se recuperaron, pero la papelera cambió en otra pestaña, así que no se vació. Están a salvo en los dos lugares.",
   "pg.log_no_clear": "No hay salidas que borrar.",
+  "pg.log_trip_saved": "Salida guardada en este teléfono.",
   "pg.log_clear_outdated": "Tus salidas guardadas cambiaron después de que se te preguntó, así que no se borró nada. Míralas de nuevo y vuelve a intentarlo.",
   "pg.log_tab_changed": "El registro cambió en otra pestaña. Esta página muestra lo más reciente.",
   "pg.log_tab_closed": "El registro cambió en otra pestaña. Esta página muestra lo más reciente. Se cerró una pregunta, vista previa o Deshacer que estaba abierta aquí, para que no se haga nada con información antigua.",

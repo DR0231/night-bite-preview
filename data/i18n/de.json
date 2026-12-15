@@ -722,6 +722,7 @@
   "pg.log_brought_stuck": "Zurückgeholt, aber der Papierkorb konnte nicht geleert werden. Sie sind an beiden Orten sicher.",
   "pg.log_brought_tab": "Zurückgeholt, aber der Papierkorb hat sich in einem anderen Tab geändert, deshalb wurde er nicht geleert. Sie sind an beiden Orten sicher.",
   "pg.log_no_clear": "Es gibt keine Touren zum Löschen.",
+  "pg.log_trip_saved": "Tour auf diesem Handy gespeichert.",
   "pg.log_clear_outdated": "Deine gespeicherten Touren haben sich geändert, nachdem du gefragt wurdest, deshalb wurde nichts gelöscht. Sieh sie dir noch einmal an und versuche es dann erneut.",
   "pg.log_tab_changed": "Das Log hat sich in einem anderen Tab geändert. Diese Seite zeigt den neuesten Stand.",
   "pg.log_tab_closed": "Das Log hat sich in einem anderen Tab geändert. Diese Seite zeigt den neuesten Stand. Eine Frage, Vorschau oder ein Rückgängig, die hier offen war, ist geschlossen, damit nichts auf Basis alter Informationen passiert.",

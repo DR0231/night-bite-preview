@@ -620,7 +620,7 @@ var REVISIONS = {
   "js/lakes.js": "69f89bcd74bd",
   "js/lakes-boot.js": "c840160a4328",
   "js/log-photos.js": "cc432051f2b0",
-  "js/log.js": "d250135da2a9",
+  "js/log.js": "f17f1c4bc1c0",
   "js/mode-toggle.js": "842ee5852866",
   "js/nav.js": "85c14199105b",
   "js/clean-url.js": "7617fbcc7fd0",

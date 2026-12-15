@@ -722,6 +722,7 @@
   "pg.log_brought_stuck": "Elas foram trazidas de volta, mas não foi possível esvaziar a lixeira. Estão seguras nos dois lugares.",
   "pg.log_brought_tab": "Elas foram trazidas de volta, mas a lixeira mudou em outra aba, então não foi esvaziada. Estão seguras nos dois lugares.",
   "pg.log_no_clear": "Não há pescarias para apagar.",
+  "pg.log_trip_saved": "Pescaria salva neste celular.",
   "pg.log_clear_outdated": "Suas pescarias salvas mudaram depois que você foi perguntado, então nada foi apagado. Veja de novo e tente outra vez.",
   "pg.log_tab_changed": "O registro mudou em outra aba. Esta página mostra o mais recente.",
   "pg.log_tab_closed": "O registro mudou em outra aba. Esta página mostra o mais recente. Uma pergunta, prévia ou Desfazer que estava aberta aqui foi fechada, para que nada seja feito com informações antigas.",

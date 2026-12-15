@@ -722,6 +722,7 @@
   "pg.log_brought_stuck": "Yo tounen, men poubèl la pa t ka vide. Yo an sekirite nan tou de kote yo.",
   "pg.log_brought_tab": "Yo tounen, men poubèl la chanje nan yon lòt onglet, kidonk li pa t vide. Yo an sekirite nan tou de kote yo.",
   "pg.log_no_clear": "Pa gen vwayaj pou efase.",
+  "pg.log_trip_saved": "Vwayaj la anrejistre sou telefòn sa a.",
   "pg.log_clear_outdated": "Vwayaj ou anrejistre yo chanje apre yo te mande w, kidonk anyen pa efase. Gade ankò, apre sa eseye ankò.",
   "pg.log_tab_changed": "Jounal la chanje nan yon lòt onglet. Paj sa a montre dènye a.",
   "pg.log_tab_closed": "Jounal la chanje nan yon lòt onglet. Paj sa a montre dènye a. Yon kesyon, yon apèsi oswa yon Defè ki te louvri isit la fèmen, pou anyen pa fèt sou ansyen enfòmasyon.",

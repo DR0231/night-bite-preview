@@ -722,6 +722,7 @@
   "pg.log_brought_stuck": "Riportate indietro, ma non è stato possibile svuotare il cestino. Sono al sicuro in entrambi i posti.",
   "pg.log_brought_tab": "Riportate indietro, ma il cestino è cambiato in un’altra scheda, quindi non è stato svuotato. Sono al sicuro in entrambi i posti.",
   "pg.log_no_clear": "Non ci sono uscite da cancellare.",
+  "pg.log_trip_saved": "Uscita salvata su questo telefono.",
   "pg.log_clear_outdated": "Le tue uscite salvate sono cambiate dopo la domanda, quindi non è stato cancellato nulla. Guarda di nuovo, poi riprova.",
   "pg.log_tab_changed": "Il diario è cambiato in un’altra scheda. Questa pagina mostra l’ultima versione.",
   "pg.log_tab_closed": "Il diario è cambiato in un’altra scheda. Questa pagina mostra l’ultima versione. Una domanda, un’anteprima o un Annulla aperto qui è stato chiuso, così non si fa nulla sulla base di vecchie informazioni.",

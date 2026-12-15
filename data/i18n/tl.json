@@ -722,6 +722,7 @@
   "pg.log_brought_stuck": "Naibalik ang mga ito, pero hindi maalis sa basurahan. Ligtas ang mga ito sa parehong lugar.",
   "pg.log_brought_tab": "Naibalik ang mga ito, pero nagbago ang basurahan sa ibang tab, kaya hindi ito naalisan ng laman. Ligtas ang mga ito sa parehong lugar.",
   "pg.log_no_clear": "Walang trip na buburahin.",
+  "pg.log_trip_saved": "Na-save ang trip sa phone na ito.",
   "pg.log_clear_outdated": "Nagbago ang mga naka-save mong trip pagkatapos kang tanungin, kaya walang nabura. Tingnang muli, pagkatapos ay subukan ulit.",
   "pg.log_tab_changed": "Nagbago ang log sa ibang tab. Ipinapakita ng page na ito ang pinakabago.",
   "pg.log_tab_closed": "Nagbago ang log sa ibang tab. Ipinapakita ng page na ito ang pinakabago. Isinara ang tanong, preview o Undo na nakabukas dito, para walang gagawin batay sa lumang impormasyon.",

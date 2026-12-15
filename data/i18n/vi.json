@@ -722,6 +722,7 @@
   "pg.log_brought_stuck": "Đã đưa chúng trở lại, nhưng không thể dọn thùng rác. Chúng an toàn ở cả hai nơi.",
   "pg.log_brought_tab": "Đã đưa chúng trở lại, nhưng thùng rác đã thay đổi trong một tab khác, nên nó không được dọn. Chúng an toàn ở cả hai nơi.",
   "pg.log_no_clear": "Không có chuyến đi nào để xóa.",
+  "pg.log_trip_saved": "Đã lưu chuyến đi trên điện thoại này.",
   "pg.log_clear_outdated": "Các chuyến đi đã lưu của bạn thay đổi sau khi bạn được hỏi, nên không có gì bị xóa. Hãy xem lại, rồi thử lại.",
   "pg.log_tab_changed": "Nhật ký đã thay đổi trong một tab khác. Trang này hiển thị bản mới nhất.",
   "pg.log_tab_closed": "Nhật ký đã thay đổi trong một tab khác. Trang này hiển thị bản mới nhất. Câu hỏi, bản xem trước hoặc Hoàn tác đang mở ở đây đã được đóng, để không có gì được thực hiện dựa trên thông tin cũ.",
