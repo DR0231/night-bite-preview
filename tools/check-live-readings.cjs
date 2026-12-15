@@ -443,6 +443,53 @@ async function scenario(browser, name, opts, fn) {
     });
   }
 
+  // stale-station: when KCMH has no pressure reading from the last 6 hours, the card uses the next nearest fresh station
+  // from the NWS list for the point and names that station. If every candidate is stale, the old "reading too old" stays.
+  const stObs = (latestMs, pa) => ({ features: [0, 1, 3].map(h => ({ properties: { timestamp: iso(latestMs - h * H), barometricPressure: { value: pa + h * 30 } } })) });
+  const staleNws = (byStation, calls) => r => {
+    const u = r.request().url();
+    if (/\/forecast\/hourly/.test(u) || /forecastHourly/.test(u)) return r.fulfill(json(hours));
+    if (/\/points\/40\.11,-82\.88/.test(u)) { calls.points++; return r.fulfill(json({ properties: { observationStations: 'https://api.weather.gov/gridpoints/ILN/89,88/stations' } })); }
+    if (/\/gridpoints\/ILN\/89,88\/stations/.test(u)) { calls.list++; return r.fulfill(json({ features: [
+      ['KCMH', 'John Glenn Columbus International Airport'], ['KOSU', 'Columbus, Ohio State University Airport'], ['KDLZ', 'Delaware Municipal Airport'], ['KTZR', 'Columbus, Bolton Field Airport']
+    ].map(([id, name]) => ({ properties: { stationIdentifier: id, name } })) })); }
+    const m = /\/stations\/(\w+)\/observations/.exec(u);
+    if (m) { calls[m[1]] = (calls[m[1]] || 0) + 1; return r.fulfill(json(byStation[m[1]] || { features: [] })); }
+    if (/\/gridpoints\/ILN\/89,88(?:\?|$)/.test(u)) return r.fulfill(json({ properties: {} }));
+    return r.abort('failed');
+  };
+  const readStation = page => page.evaluate(() => {
+    const t = s => { const e = document.querySelector(s); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; };
+    return { p: t('#conditions [data-cond="pressure"]'), st: t('#conditions .cond-status'), src: t('[data-bite-src="station"]'),
+      list: localStorage.getItem('nb-nws-stations-40.11,-82.88') };
+  });
+  {
+    let calls = { points: 0, list: 0 };
+    await scenario(browser, 'stale-station', { wait: 5000, nws: staleNws({ KCMH: stObs(now - 0.5 * H, 100000) }, calls) }, async page => {
+      const r = await readStation(page);
+      check('stale-station: fresh KCMH stays named Columbus airport (KCMH)', /barometer from Columbus airport \(KCMH\)/.test(r.st) && calls.points === 0 && calls.list === 0, JSON.stringify([r.st, calls]));
+    });
+    calls = { points: 0, list: 0 };
+    await scenario(browser, 'stale-station', { wait: 6000, nws: staleNws({ KCMH: stObs(now - 8 * H, 100000), KOSU: stObs(now - 0.4 * H, 100200) }, calls) }, async page => {
+      const r = await readStation(page);
+      check('stale-station: KCMH 8 h old, KOSU fresh: barometer shown from Ohio State airport (KOSU)', /inHg/.test(r.p) && !/No reading/.test(r.p) && /barometer from Ohio State airport \(KOSU\)/.test(r.st) && r.src === 'Ohio State airport (KOSU)', JSON.stringify(r));
+      check('stale-station: station list saved on the phone', /KOSU/.test(r.list || ''), String(r.list).slice(0, 120));
+      await page.reload({ waitUntil: 'load' }); await sleep(6000);
+      const r2 = await readStation(page);
+      check('stale-station: reload uses the saved station list, no second list fetch', calls.list === 1 && /Ohio State airport \(KOSU\)/.test(r2.st), JSON.stringify([calls, r2.st]));
+    });
+    calls = { points: 0, list: 0 };
+    await scenario(browser, 'stale-station', { wait: 7000, nws: staleNws({ KCMH: { features: [] }, KOSU: stObs(now - 9 * H, 100100), KDLZ: stObs(now - 0.5 * H, 100300) }, calls) }, async page => {
+      const r = await readStation(page);
+      check('stale-station: KCMH sends nothing, KOSU stale, next fresh KDLZ used and named', /barometer from Delaware airport \(KDLZ\)/.test(r.st) && !/No reading/.test(r.p), JSON.stringify([r.p, r.st, calls]));
+    });
+    calls = { points: 0, list: 0 };
+    await scenario(browser, 'stale-station', { wait: 8000, nws: staleNws({ KCMH: stObs(now - 8 * H, 100000), KOSU: stObs(now - 9 * H, 100100), KDLZ: { features: [] }, KTZR: stObs(now - 7 * H, 100100) }, calls) }, async page => {
+      const r = await readStation(page);
+      check('stale-station: every candidate stale keeps KCMH reading too old', /No reading/.test(r.p) && /KCMH reading too old/.test(r.p) && !/KOSU|KDLZ|KTZR/.test(r.st), JSON.stringify([r.p, r.st]));
+    });
+  }
+
   await scenario(browser, 'wind-failed', { wait: 9000, nws: r => nwsUp ? r.continue() : r.abort('failed') }, async page => {
     const ok = await page.evaluate(() => { const c = document.getElementById('conditions'); return c && c.getAttribute('data-state') === 'ok' && !c.hasAttribute('data-saved'); });
     if (!ok) { lines.push('INFO wind-failed: weather.gov not reachable from here, skipped'); return; }

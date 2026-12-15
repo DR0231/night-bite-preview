@@ -48,6 +48,8 @@
   var GRID = NW.grid || "https://api.weather.gov/gridpoints/ILN/89,88";
   var STATION = NW.station || "KCMH";
   var STATION_NAME = NW.stationName || "Columbus airport (KCMH)";
+  var usedName = STATION_NAME;   // the station the barometer on screen came from (a fallback station when the lake's own is stale)
+  var usedId = STATION;
   var WX_PAGE = NW.page || "https://forecast.weather.gov/MapClick.php?lat=40.11&lon=-82.88";
   var LAKE_SHORT = (LC && LC.short) || "Hoover";
   var CACHE_KEY = LK ? LK.key("nb-cond-v3") : "nb-cond-v3", CACHE_MS = 10 * 60 * 1000;   // shorter than the 15 minute refresh, and refreshes skip it
@@ -326,6 +328,64 @@
     var A = window.NightBiteAstro;
     return !A || A.etMidnight(new Date(t)).valueOf() === A.etMidnight(new Date()).valueOf();
   }
+  /* Stale station fallback (D'Angelo, Dec 15, 2026: every lake). When the lake's station has no pressure reading
+     from the last 6 hours, try the next nearest stations from the NWS list for the lake's point
+     (points -> observationStations), skipping ones that are also stale. The station list is kept on the phone for 7 days. */
+  var STALE_MS = 6 * 36e5, FALLBACK_MAX = 4, LIST_MAX = 7 * 864e5;
+  function newestPressure(json) {
+    var feats = (json && json.features) || [];
+    var sl = pressureSeries(feats, "seaLevelPressure"), bp = pressureSeries(feats, "barometricPressure");
+    var t = Math.max(sl.length ? sl[0].t : 0, bp.length ? bp[0].t : 0);
+    return t || null;
+  }
+  function isFresh(json) { var t = newestPressure(json); return t !== null && Date.now() - t <= STALE_MS; }
+  function stationLabel(id, nwsName) {
+    var all = (window.NightBiteLakes && window.NightBiteLakes.all) || {}, found = null;
+    Object.keys(all).forEach(function (k) {
+      var n = all[k] && all[k].nws;
+      if (!found && n && n.station === id && n.stationName) found = n.stationName;
+    });
+    if (found) return found;
+    // "Dayton, Dayton-Wright Brothers Airport" -> "Dayton airport (KMGY)"; "Chillicothe Ross County Airport" -> "Chillicothe airport (KRZT)"
+    var nm = String(nwsName || ""), city = nm.indexOf(",") >= 0 ? nm.split(",")[0] : nm.replace(/\s+\S+\s+County\b.*$/i, "").replace(/\s+(County\s+)?Airport.*$/i, "");
+    city = city.trim();
+    if (/county/i.test(city)) city = "";   // no county names on the site
+    return city ? city + " airport (" + id + ")" : id;
+  }
+  function stationList() {
+    var key = "nb-nws-stations-" + POINT.replace(/^.*points\//, "");
+    try {
+      var c = JSON.parse(localStorage.getItem(key) || "null");
+      if (c && c.list && c.list.length && Date.now() - c.at < LIST_MAX) return Promise.resolve(c.list);
+    } catch (e) {}
+    return getJson(POINT).then(function (pt) { return getJson(pt.properties.observationStations); }).then(function (d) {
+      var list = (d.features || []).map(function (f) { return { id: f.properties.stationIdentifier, name: f.properties.name }; });
+      if (!list.length) list = (d.observationStations || []).map(function (u) { return { id: String(u).split("/").pop(), name: "" }; });
+      if (list.length) { try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), list: list })); } catch (e) {} }
+      return list;
+    });
+  }
+  function obsUrl(id, startIso) { return "https://api.weather.gov/stations/" + id + "/observations?start=" + encodeURIComponent(startIso); }
+  // resolves { o: observations, id: station, name: label } from the first fresh fallback, or null
+  function findFallback(startIso) {
+    return stationList().then(function (list) {
+      var at = -1;
+      list.forEach(function (x, i) { if (at < 0 && x.id === STATION) at = i; });
+      var next = list.slice(at + 1).filter(function (x) { return x.id && x.id !== STATION; }).slice(0, FALLBACK_MAX);
+      var chain = Promise.resolve(null);
+      next.forEach(function (x) {
+        chain = chain.then(function (hit) {
+          if (hit) return hit;
+          return getJson(obsUrl(x.id, startIso)).then(function (o) {
+            return isFresh(o) ? { o: o, id: x.id, name: stationLabel(x.id, x.name) } : null;
+          }).catch(function () { return null; });
+        });
+      });
+      return chain;
+    }).catch(function () { return null; });
+  }
+  function useStation(id, name) { usedId = id || STATION; usedName = name || STATION_NAME; }
+
   /* returns true when a reading is on screen; `saved` skips the age check for the offline copy */
   function applyPressure(json, saved) {
     if (!json) return noReading(STATION + " unavailable");
@@ -602,7 +662,7 @@
     var how = document.getElementById("bite-how");
     if (!how) return;
     var src = how.querySelector('[data-bite-src="station"]');
-    if (src) src.textContent = STATION_NAME;
+    if (src) src.textContent = usedName;
     var parts = (b && b.parts) || biteParts(), missing = [];
     var NAMES = { pressure: "barometer trend", wind: "wind", moon: "moon", water: "water temp" };
     ["pressure", "wind", "moon", "water"].forEach(function (k) {
@@ -800,7 +860,7 @@
     var t = timeEt(when || new Date());
     if (statusEl) {
       var b = pressureAt && timeEt(pressureAt);
-      statusEl.innerHTML = "NWS hourly forecast for " + LAKE_SHORT + ", barometer from " + STATION_NAME + (b ? " at " + b.value + " " + b.unit : "") +
+      statusEl.innerHTML = "NWS hourly forecast for " + LAKE_SHORT + ", barometer from " + usedName + (b ? " at " + b.value + " " + b.unit : "") +
         ". Checked " + t.value + " " + t.unit +
         ' ET. <a href="' + WX_PAGE + '" target="_blank" rel="noopener">Full forecast</a>.';
     }
@@ -814,7 +874,7 @@
     return null;
   }
   function writeCache(h, o, g) {
-    try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), hourly: h, obs: o, thunder: g, gusts: st.gusts })); } catch (e) {}
+    try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), hourly: h, obs: o, thunder: g, gusts: st.gusts, stn: usedId, stnName: usedName })); } catch (e) {}
   }
 
   var hasData = false, lastOk = null;
@@ -826,7 +886,8 @@
     var saved = OFF && OFF.load(SAVE_KEY, SAVE_MAX);
     if (!saved) return false;
     try { applyHourly(saved.hourly, "Saved"); } catch (e) { return false; }
-    try { applyPressure(saved.obs, true); } catch (e) { noReading(STATION + " unavailable"); }
+    useStation(saved.stn, saved.stnName);
+    try { applyPressure(saved.obs, true); } catch (e) { noReading(usedId + " unavailable"); }
     st.thunder = saved.thunder || null;
     st.gusts = saved.gusts || null;
     try { applyWind(saved.obs || {}); } catch (e) {}
@@ -879,8 +940,11 @@
       if (!e || !e.status) throw e;
       return getJson(POINT).then(function (pt) { return getJson(pt.properties.forecastHourly); });
     });
-    var obsP = cached ? Promise.resolve(cached.obs) : getJson("https://api.weather.gov/stations/" + STATION + "/observations?start=" + encodeURIComponent(startIso))
-      .catch(function () { return null; });
+    var obsP = cached ? Promise.resolve({ o: cached.obs, id: cached.stn, name: cached.stnName }) : getJson(obsUrl(STATION, startIso))
+      .catch(function () { return null; }).then(function (o) {
+        if (isFresh(o) || (OFF && OFF.isOffline())) return { o: o, id: STATION, name: STATION_NAME };
+        return findFallback(startIso).then(function (fb) { return fb || { o: o, id: STATION, name: STATION_NAME }; });
+      });
     // raw gridpoint, for thunder (weather and probabilityOfThunder) and windGust; optional, so a failure just leaves it out
     var gridP = cached ? Promise.resolve(cached.gusts ? { thunder: cached.thunder || [], gusts: cached.gusts } : (cached.thunder || null))
       : getJson(GRID, 12000).then(gridKeep).catch(function () { return null; });
@@ -907,7 +971,8 @@
         failRefresh();
       }
       return Promise.all([obsP, gridP]).then(function (r) {
-        var o = r[0], obs = null;
+        var pick = r[0] || {}, o = pick.o, obs = null;
+        useStation(pick.id, pick.name);
         takeGrid(r[1]);
         try {
           // a session-cache hit still has to pass the 6 hour age check; only the offline copy may skip it
@@ -917,10 +982,10 @@
           if (o && pressureOk) obs = slimObs(o);
           if (!cached && obs) writeCache(slimHourly(h), obs, st.thunder);
         } catch (e) {
-          noReading(STATION + " unavailable");
+          noReading(usedId + " unavailable");
         }
         render();
-        if (!cached && !offline && OFF) OFF.save(SAVE_KEY, { hourly: slimHourly(h), obs: obs, thunder: st.thunder, gusts: st.gusts });
+        if (!cached && !offline && OFF) OFF.save(SAVE_KEY, { hourly: slimHourly(h), obs: obs, thunder: st.thunder, gusts: st.gusts, stn: usedId, stnName: usedName });
       });
     }).catch(function () {
       if (hasData) failRefresh();
