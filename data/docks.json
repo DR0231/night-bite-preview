@@ -1420,21 +1420,21 @@
   },
   "nimisila": {
    "name": "Nimisila Reservoir",
-   "checked": "2026-11-09",
+   "checked": "2026-12-14",
    "items": [
     {
      "name": "Lake level",
      "status": "unannounced",
-     "label": "Being lowered",
-     "note": "ODNR, Nov. 3, 2026: Nimisila Reservoir is being temporarily lowered while engineers study the dams. No target or end date is posted.",
-     "source": "odnr-nimisila"
+     "label": "Drawdown",
+     "note": "ODNR: Nimisila Reservoir is being temporarily drawn down from November 2026 through Spring 2027 to facilitate investigations and inspections of the earthen embankments. ODNR&rsquo;s dam study page: maximum drawdown of approximately 10 to 11 feet below normal pool in winter 2027, anticipated start of the reservoir refill process in spring 2027, expected return to the typical pool level in summer 2027.",
+     "source": "odnr-nimisila-area"
     },
     {
      "name": "Launch ramps",
-     "status": "unannounced",
-     "label": "No closure posted",
-     "note": "ODNR lists four electric only ramps.",
-     "source": "odnr-nimisila"
+     "status": "out",
+     "label": "Unusable",
+     "note": "ODNR: Access for boating, fishing, hunting and other outdoor activities will be affected including boat ramps being rendered unusable. ODNR lists four electric only ramps.",
+     "source": "odnr-nimisila-area"
     }
    ],
    "history": "",
@@ -1454,7 +1454,8 @@
     ]
    ],
    "sources": [
-    "odnr-nimisila"
+    "odnr-nimisila-area",
+    "odnr-nimisila-study"
    ]
   },
   "cowan": {
@@ -3220,6 +3221,39 @@
     "remov",
     "alert",
     "marina"
+   ]
+  },
+  {
+   "id": "odnr-nimisila-area",
+   "label": "ODNR, Nimisila Reservoir Fishing Area",
+   "url": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/nimisila-reservoir-fishing-area",
+   "lakes": [
+    "nimisila"
+   ],
+   "keywords": [
+    "dock",
+    "ramp",
+    "launch",
+    "drawdown",
+    "drawn",
+    "unusable",
+    "closed",
+    "closure"
+   ]
+  },
+  {
+   "id": "odnr-nimisila-study",
+   "label": "ODNR, Portage Lakes: Nimisila Reservoir Dam Study",
+   "url": "https://ohiodnr.gov/business-and-industry/business-opportunities/improvement-projects/portage-lakes-nimisila",
+   "lakes": [
+    "nimisila"
+   ],
+   "keywords": [
+    "drawdown",
+    "lowering",
+    "refill",
+    "ramp",
+    "pool"
    ]
   },
   {
