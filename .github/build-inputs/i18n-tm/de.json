@@ -8485,7 +8485,7 @@
   "07fc0800": "Night-Pass-Käufe",
   "0aa45afc": "api.waterdata.usgs.gov",
   "1a82abcd": "Karten und andere Seiten:",
-  "210ab73a": "Die The Night Bite App für Android hat keine Konten, keine Anmeldung, keine Werbung, keine Analyse und kein Tracking. Der einzige fremde Code darin ist Google Play Billing, für Night Pass, und OkHttp, mit dem die App Daten herunterlädt. Was du in der App speicherst, bleibt auf deinem Handy und wird nie an The Night Bite gesendet.",
+  "210ab73a": "Die The Night Bite App für Android hat keine Konten, keine Anmeldung, keine Werbung, keine Analyse und kein Tracking. Der einzige fremde Code darin ist Google Play Billing, für Night Pass, und OkHttp. Was du in der App speicherst, bleibt auf deinem Handy und wird nie an The Night Bite gesendet.",
   "23372d09": ") für Pegelwerte, den CWMS-Datendienst des US Army Corps of Engineers (",
   "2b4e5864": "ob du ihn besitzt, damit er offline funktioniert. Die App speichert einen verschlüsselten Fingerabdruck des Kaufs, nie deine Zahlungsdaten.",
   "39446a01": "Google Play-Nutzungsbedingungen",
@@ -8518,6 +8518,7 @@
   "d282c5c5": "Was die App herunterlädt",
   "dcf75191": "Kinder",
   "e5d5ec2b": "Wenn du Wetterwarnungen einschaltest, prüft die App im Hintergrund etwa alle 15 Minuten beim National Weather Service deine mit Stern markierten Gewässer, nur solange du verbunden bist und der Akku nicht schwach ist. Das Widget auf dem Startbildschirm aktualisiert sich über dieselben Dienste. Jeder Dienst sieht diese Anfragen wie jeden Webseitenbesuch, einschließlich deiner IP-Adresse. Die App sendet nichts Persönliches mit. Anfragen an nightbiteoh.com laufen über GitHub Pages und Cloudflare, wie unter",
-  "f66e8301": "Teilen und Links"
+  "f66e8301": "Teilen und Links",
+  "f0b3b669": "Die The Night Bite App für Android hat keine Konten, keine Anmeldung, keine Werbung, keine Analyse und kein Tracking. Der einzige fremde Code darin ist Google Play Billing, für Night Pass, und OkHttp. Was du in der App speicherst, bleibt auf deinem Handy und wird nie an The Night Bite gesendet."
  }
 }

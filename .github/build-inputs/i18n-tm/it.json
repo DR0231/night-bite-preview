@@ -8485,7 +8485,7 @@
   "07fc0800": "Acquisti di Night Pass",
   "0aa45afc": "api.waterdata.usgs.gov",
   "1a82abcd": "Mappe e altri siti:",
-  "210ab73a": "L’app The Night Bite per Android non ha account, accesso, pubblicità, statistiche né tracciamento. L’unico codice esterno al suo interno è Google Play Billing, usato per Night Pass, e OkHttp, che l’app usa per scaricare i dati. Ciò che salvi nell’app resta sul tuo telefono e non viene mai inviato a The Night Bite.",
+  "210ab73a": "L’app The Night Bite per Android non ha account, accesso, pubblicità, statistiche né tracciamento. L’unico codice esterno al suo interno è Google Play Billing, usato per Night Pass, e OkHttp. Ciò che salvi nell’app resta sul tuo telefono e non viene mai inviato a The Night Bite.",
   "23372d09": ") per le letture degli idrometri, il servizio dati CWMS dell’US Army Corps of Engineers (",
   "2b4e5864": "se lo possiedi, così funziona offline. L’app conserva un’impronta cifrata dell’acquisto, mai i tuoi dati di pagamento.",
   "39446a01": "Termini di servizio di Google Play",
@@ -8518,6 +8518,7 @@
   "d282c5c5": "Cosa scarica l’app",
   "dcf75191": "Bambini",
   "e5d5ec2b": "Se attivi gli avvisi meteo, l’app controlla il National Weather Service in background per le tue acque preferite, circa ogni 15 minuti, solo quando sei connesso e la batteria non è scarica. Il widget della schermata iniziale si aggiorna dagli stessi servizi. Ogni servizio vede queste richieste come una qualsiasi visita a un sito, incluso il tuo indirizzo IP. L’app non invia nulla di personale con esse. Le richieste a nightbiteoh.com passano da GitHub Pages e Cloudflare, come descritto nella sezione",
-  "f66e8301": "Condivisione e link"
+  "f66e8301": "Condivisione e link",
+  "f0b3b669": "L’app The Night Bite per Android non ha account, accesso, pubblicità, statistiche né tracciamento. L’unico codice esterno al suo interno è Google Play Billing, usato per Night Pass, e OkHttp. Ciò che salvi nell’app resta sul tuo telefono e non viene mai inviato a The Night Bite."
  }
 }

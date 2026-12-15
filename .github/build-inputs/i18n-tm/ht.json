@@ -8485,7 +8485,7 @@
   "07fc0800": "Acha Night Pass",
   "0aa45afc": "api.waterdata.usgs.gov",
   "1a82abcd": "Kat ak lòt sit:",
-  "210ab73a": "App The Night Bite pou Android pa gen kont, pa gen koneksyon, pa gen piblisite, pa gen analiz, ni swivi. Sèl kòd deyò ki ladan l se Google Play Billing, ki sèvi pou Night Pass, ak OkHttp, ke app la itilize pou telechaje done. Sa ou sove nan app la rete sou telefòn ou epi li pa janm voye bay The Night Bite.",
+  "210ab73a": "App The Night Bite pou Android pa gen kont, pa gen koneksyon, pa gen piblisite, pa gen analiz, ni swivi. Sèl kòd deyò ki ladan l se Google Play Billing, ki sèvi pou Night Pass, ak OkHttp. Sa ou sove nan app la rete sou telefòn ou epi li pa janm voye bay The Night Bite.",
   "23372d09": ") pou lekti mezi dlo, sèvis done CWMS US Army Corps of Engineers la (",
   "2b4e5864": "si ou posede li, pou li mache san entènèt. App la kenbe yon anprent mele nan acha a, li pa janm kenbe detay peman ou.",
   "39446a01": "Kondisyon Sèvis Google Play",
@@ -8518,6 +8518,7 @@
   "d282c5c5": "Sa app la telechaje",
   "dcf75191": "Timoun",
   "e5d5ec2b": "Si ou limen alèt meteyo, app la tcheke National Weather Service an aryèplan pou dlo ou make ak zetwal yo, anviwon chak 15 minit, sèlman pandan ou konekte epi batri a pa fèb. Widget ekran lakay la rafrechi ak menm sèvis yo. Chak sèvis wè demann sa yo tankou nenpòt vizit sit, ki gen ladan adrès IP ou. App la pa voye anyen pèsonèl ak yo. Demann pou nightbiteoh.com pase pa GitHub Pages ak Cloudflare, jan sa dekri nan",
-  "f66e8301": "Pataj ak lyen"
+  "f66e8301": "Pataj ak lyen",
+  "f0b3b669": "App The Night Bite pou Android pa gen kont, pa gen koneksyon, pa gen piblisite, pa gen analiz, ni swivi. Sèl kòd deyò ki ladan l se Google Play Billing, ki sèvi pou Night Pass, ak OkHttp. Sa ou sove nan app la rete sou telefòn ou epi li pa janm voye bay The Night Bite."
  }
 }

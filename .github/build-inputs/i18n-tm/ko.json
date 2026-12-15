@@ -8482,7 +8482,7 @@
   "07fc0800": "Night Pass 구매",
   "0aa45afc": "api.waterdata.usgs.gov",
   "1a82abcd": "지도와 다른 사이트:",
-  "210ab73a": "Android용 The Night Bite 앱에는 계정, 로그인, 광고, 분석, 추적이 없어요. 앱에 들어간 외부 코드는 Night Pass에 쓰는 Google Play Billing과 앱이 데이터를 내려받는 데 쓰는 OkHttp뿐이에요. 앱에 저장한 것은 휴대전화에 남고 The Night Bite로 보내지지 않아요.",
+  "210ab73a": "Android용 The Night Bite 앱에는 계정, 로그인, 광고, 분석, 추적이 없어요. 앱에 들어간 외부 코드는 Night Pass에 쓰는 Google Play Billing과 OkHttp뿐이에요. 앱에 저장한 것은 휴대전화에 남고 The Night Bite로 보내지지 않아요.",
   "23372d09": ")에서 수위계 측정값, 미국 육군 공병대의 CWMS 데이터 서비스 (",
   "2b4e5864": "을 가지고 있는지 여부이며, 오프라인에서도 쓸 수 있게 해요. 앱은 구매의 암호화된 지문만 보관하고 결제 정보는 절대 보관하지 않아요.",
   "39446a01": "Google Play 서비스 약관",
@@ -8515,6 +8515,7 @@
   "d282c5c5": "앱이 내려받는 것",
   "dcf75191": "어린이",
   "e5d5ec2b": "날씨 경보를 켜면 앱이 별표한 물에 대해 백그라운드에서 미국 국립기상청을 약 15분마다 확인해요. 연결되어 있고 배터리가 부족하지 않을 때만이에요. 홈 화면 위젯도 같은 서비스에서 새로 고쳐요. 각 서비스는 이 요청을 일반적인 웹사이트 방문처럼 보며, 여기에는 IP 주소가 포함돼요. 앱은 이와 함께 개인적인 것을 보내지 않아요. nightbiteoh.com으로 가는 요청은 다음 항목에서 설명하듯이 GitHub Pages와 Cloudflare를 거쳐요:",
-  "f66e8301": "공유와 링크"
+  "f66e8301": "공유와 링크",
+  "f0b3b669": "Android용 The Night Bite 앱에는 계정, 로그인, 광고, 분석, 추적이 없어요. 앱에 들어간 외부 코드는 Night Pass에 쓰는 Google Play Billing과 OkHttp뿐이에요. 앱에 저장한 것은 휴대전화에 남고 The Night Bite로 보내지지 않아요."
  }
 }

@@ -8485,7 +8485,7 @@
   "07fc0800": "Compras do Night Pass",
   "0aa45afc": "api.waterdata.usgs.gov",
   "1a82abcd": "Mapas e outros sites:",
-  "210ab73a": "O app The Night Bite para Android não tem contas, login, anúncios, análises nem rastreamento. O único código externo nele é o Google Play Billing, usado para o Night Pass, e o OkHttp, que o app usa para baixar dados. O que você salva no app fica no seu telefone e nunca é enviado para The Night Bite.",
+  "210ab73a": "O app The Night Bite para Android não tem contas, login, anúncios, análises nem rastreamento. O único código externo nele é o Google Play Billing, usado para o Night Pass, e o OkHttp. O que você salva no app fica no seu telefone e nunca é enviado para The Night Bite.",
   "23372d09": ") para leituras de medidores, o serviço de dados CWMS do US Army Corps of Engineers (",
   "2b4e5864": "se você o possui, para que funcione offline. O app guarda uma impressão embaralhada da compra, nunca seus dados de pagamento.",
   "39446a01": "Termos de Serviço do Google Play",
@@ -8518,6 +8518,7 @@
   "d282c5c5": "O que o app baixa",
   "dcf75191": "Crianças",
   "e5d5ec2b": "Se você ligar os alertas do tempo, o app consulta o National Weather Service em segundo plano para suas águas favoritas, mais ou menos a cada 15 minutos, só enquanto você estiver conectado e a bateria não estiver fraca. O widget da tela inicial atualiza com os mesmos serviços. Cada serviço vê esses pedidos como qualquer visita a um site, incluindo seu endereço IP. O app não envia nada pessoal com eles. Os pedidos a nightbiteoh.com passam pelo GitHub Pages e pela Cloudflare, como descrito em",
-  "f66e8301": "Compartilhamento e links"
+  "f66e8301": "Compartilhamento e links",
+  "f0b3b669": "O app The Night Bite para Android não tem contas, login, anúncios, análises nem rastreamento. O único código externo nele é o Google Play Billing, usado para o Night Pass, e o OkHttp. O que você salva no app fica no seu telefone e nunca é enviado para The Night Bite."
  }
 }

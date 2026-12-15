@@ -8549,7 +8549,7 @@
   "07fc0800": "Compras de Night Pass",
   "0aa45afc": "api.waterdata.usgs.gov",
   "1a82abcd": "Mapas y otros sitios:",
-  "210ab73a": "La app The Night Bite para Android no tiene cuentas, ni inicio de sesión, ni anuncios, ni analíticas, ni rastreo. El único código externo que contiene es Google Play Billing, usado para Night Pass, y OkHttp, que la app usa para descargar datos. Lo que guardas en la app se queda en tu teléfono y nunca se envía a The Night Bite.",
+  "210ab73a": "La app The Night Bite para Android no tiene cuentas, ni inicio de sesión, ni anuncios, ni analíticas, ni rastreo. El único código externo que contiene es Google Play Billing, usado para Night Pass, y OkHttp. Lo que guardas en la app se queda en tu teléfono y nunca se envía a The Night Bite.",
   "23372d09": ") para lecturas de medidores, el servicio de datos CWMS del Cuerpo de Ingenieros del Ejército de EE. UU. (",
   "2b4e5864": "si lo tienes, para que funcione sin conexión. La app guarda una huella codificada de la compra, nunca tus datos de pago.",
   "39446a01": "Condiciones de Servicio de Google Play",
@@ -8582,6 +8582,7 @@
   "d282c5c5": "Lo que descarga la app",
   "dcf75191": "Niños",
   "e5d5ec2b": "Si activas las alertas del clima, la app consulta al Servicio Meteorológico Nacional en segundo plano para tus aguas marcadas con estrella, más o menos cada 15 minutos, solo mientras tienes conexión y la batería no está baja. El widget de la pantalla de inicio se actualiza con los mismos servicios. Cada servicio ve estas solicitudes como cualquier visita a un sitio web, incluida tu dirección IP. La app no envía nada personal con ellas. Las solicitudes a nightbiteoh.com pasan por GitHub Pages y Cloudflare, como se describe en",
-  "f66e8301": "Compartir y enlaces"
+  "f66e8301": "Compartir y enlaces",
+  "f0b3b669": "La app The Night Bite para Android no tiene cuentas, ni inicio de sesión, ni anuncios, ni analíticas, ni rastreo. El único código externo que contiene es Google Play Billing, usado para Night Pass, y OkHttp. Lo que guardas en la app se queda en tu teléfono y nunca se envía a The Night Bite."
  }
 }

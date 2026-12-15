@@ -8482,7 +8482,7 @@
   "07fc0800": "Mga pagbili ng Night Pass",
   "0aa45afc": "api.waterdata.usgs.gov",
   "1a82abcd": "Mga mapa at ibang site:",
-  "210ab73a": "Walang account, walang sign-in, walang ad, walang analytics at walang tracking ang The Night Bite app para sa Android. Ang tanging code mula sa labas dito ay ang Google Play Billing, na ginagamit para sa Night Pass, at ang OkHttp, na ginagamit ng app para mag-download ng data. Ang sine-save mo sa app ay nananatili sa iyong telepono at hindi kailanman ipinapadala sa The Night Bite.",
+  "210ab73a": "Walang account, walang sign-in, walang ad, walang analytics at walang tracking ang The Night Bite app para sa Android. Ang tanging code mula sa labas dito ay ang Google Play Billing, na ginagamit para sa Night Pass, at ang OkHttp. Ang sine-save mo sa app ay nananatili sa iyong telepono at hindi kailanman ipinapadala sa The Night Bite.",
   "23372d09": ") para sa mga basa ng gauge, ang CWMS data service ng US Army Corps of Engineers (",
   "2b4e5864": "kung pagmamay-ari mo ito, para gumana ito kahit walang internet. Nagtatago ang app ng ginulong fingerprint ng pagbili, hindi kailanman ng detalye ng iyong bayad.",
   "39446a01": "Google Play Terms of Service",
@@ -8515,6 +8515,7 @@
   "d282c5c5": "Ano ang dina-download ng app",
   "dcf75191": "Mga bata",
   "e5d5ec2b": "Kung bubuksan mo ang weather alerts, sinusuri ng app ang National Weather Service sa background para sa iyong mga tubig na may bituin, mga bawat 15 minuto, habang nakakonekta ka lang at hindi mahina ang baterya. Nagre-refresh ang widget sa home screen mula sa parehong mga serbisyo. Nakikita ng bawat serbisyo ang mga kahilingang ito gaya ng anumang pagbisita sa website, kasama ang iyong IP address. Walang ipinapadalang personal ang app kasama ng mga ito. Ang mga kahilingan sa nightbiteoh.com ay dumadaan sa GitHub Pages at Cloudflare, gaya ng inilarawan sa",
-  "f66e8301": "Pagbabahagi at mga link"
+  "f66e8301": "Pagbabahagi at mga link",
+  "f0b3b669": "Walang account, walang sign-in, walang ad, walang analytics at walang tracking ang The Night Bite app para sa Android. Ang tanging code mula sa labas dito ay ang Google Play Billing, na ginagamit para sa Night Pass, at ang OkHttp. Ang sine-save mo sa app ay nananatili sa iyong telepono at hindi kailanman ipinapadala sa The Night Bite."
  }
 }

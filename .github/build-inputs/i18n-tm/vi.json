@@ -8482,7 +8482,7 @@
   "07fc0800": "Mua Night Pass",
   "0aa45afc": "api.waterdata.usgs.gov",
   "1a82abcd": "Bản đồ và các trang khác:",
-  "210ab73a": "Ứng dụng The Night Bite cho Android không có tài khoản, không đăng nhập, không quảng cáo, không phân tích và không theo dõi. Mã bên ngoài duy nhất trong đó là Google Play Billing, dùng cho Night Pass, và OkHttp, mà ứng dụng dùng để tải dữ liệu. Những gì bạn lưu trong ứng dụng ở lại trên điện thoại của bạn và không bao giờ được gửi tới The Night Bite.",
+  "210ab73a": "Ứng dụng The Night Bite cho Android không có tài khoản, không đăng nhập, không quảng cáo, không phân tích và không theo dõi. Mã bên ngoài duy nhất trong đó là Google Play Billing, dùng cho Night Pass, và OkHttp. Những gì bạn lưu trong ứng dụng ở lại trên điện thoại của bạn và không bao giờ được gửi tới The Night Bite.",
   "23372d09": ") để lấy số đo trạm đo, dịch vụ dữ liệu CWMS của US Army Corps of Engineers (",
   "2b4e5864": "bạn có sở hữu nó không, để nó hoạt động khi ngoại tuyến. Ứng dụng lưu một dấu vân tay đã xáo trộn của giao dịch mua, không bao giờ lưu thông tin thanh toán của bạn.",
   "39446a01": "Điều khoản dịch vụ của Google Play",
@@ -8515,6 +8515,7 @@
   "d282c5c5": "Những gì ứng dụng tải về",
   "dcf75191": "Trẻ em",
   "e5d5ec2b": "Nếu bạn bật cảnh báo thời tiết, ứng dụng kiểm tra National Weather Service ở chế độ nền cho các vùng nước đã đánh dấu sao của bạn, khoảng mỗi 15 phút, chỉ khi bạn đang kết nối và pin không yếu. Tiện ích màn hình chính cập nhật từ cùng các dịch vụ. Mỗi dịch vụ thấy các yêu cầu này như bất kỳ lượt truy cập trang web nào, bao gồm địa chỉ IP của bạn. Ứng dụng không gửi gì mang tính cá nhân kèm theo. Các yêu cầu tới nightbiteoh.com đi qua GitHub Pages và Cloudflare, như mô tả trong phần",
-  "f66e8301": "Chia sẻ và liên kết"
+  "f66e8301": "Chia sẻ và liên kết",
+  "f0b3b669": "Ứng dụng The Night Bite cho Android không có tài khoản, không đăng nhập, không quảng cáo, không phân tích và không theo dõi. Mã bên ngoài duy nhất trong đó là Google Play Billing, dùng cho Night Pass, và OkHttp. Những gì bạn lưu trong ứng dụng ở lại trên điện thoại của bạn và không bao giờ được gửi tới The Night Bite."
  }
 }

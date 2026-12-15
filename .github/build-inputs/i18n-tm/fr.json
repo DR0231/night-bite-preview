@@ -8485,7 +8485,7 @@
   "07fc0800": "Achats de Night Pass",
   "0aa45afc": "api.waterdata.usgs.gov",
   "1a82abcd": "Cartes et autres sites :",
-  "210ab73a": "L’app The Night Bite pour Android n’a ni compte, ni connexion, ni publicité, ni statistiques, ni pistage. Le seul code extérieur qu’elle contient est Google Play Billing, utilisé pour Night Pass, et OkHttp, que l’app utilise pour télécharger des données. Ce que vous enregistrez dans l’app reste sur votre téléphone et n’est jamais envoyé à The Night Bite.",
+  "210ab73a": "L’app The Night Bite pour Android n’a ni compte, ni connexion, ni publicité, ni statistiques, ni pistage. Le seul code extérieur qu’elle contient est Google Play Billing, utilisé pour Night Pass, et OkHttp. Ce que vous enregistrez dans l’app reste sur votre téléphone et n’est jamais envoyé à The Night Bite.",
   "23372d09": ") pour les relevés des jauges, le service de données CWMS de l’US Army Corps of Engineers (",
   "2b4e5864": "si vous le possédez, pour qu’il fonctionne hors ligne. L’app garde une empreinte brouillée de l’achat, jamais vos données de paiement.",
   "39446a01": "Conditions d’utilisation de Google Play",
@@ -8518,6 +8518,7 @@
   "d282c5c5": "Ce que l’app télécharge",
   "dcf75191": "Enfants",
   "e5d5ec2b": "Si vous activez les alertes météo, l’app consulte le National Weather Service en arrière-plan pour vos eaux favorites, environ toutes les 15 minutes, seulement quand vous êtes connecté et que la batterie n’est pas faible. Le widget de l’écran d’accueil se met à jour avec les mêmes services. Chaque service voit ces demandes comme n’importe quelle visite de site, y compris votre adresse IP. L’app n’envoie rien de personnel avec elles. Les demandes vers nightbiteoh.com passent par GitHub Pages et Cloudflare, comme décrit dans la section",
-  "f66e8301": "Partage et liens"
+  "f66e8301": "Partage et liens",
+  "f0b3b669": "L’app The Night Bite pour Android n’a ni compte, ni connexion, ni publicité, ni statistiques, ni pistage. Le seul code extérieur qu’elle contient est Google Play Billing, utilisé pour Night Pass, et OkHttp. Ce que vous enregistrez dans l’app reste sur votre téléphone et n’est jamais envoyé à The Night Bite."
  }
 }

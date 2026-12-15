@@ -8533,7 +8533,7 @@
   "07fc0800": "Night Pass 购买",
   "0aa45afc": "api.waterdata.usgs.gov",
   "1a82abcd": "地图和其他网站：",
-  "210ab73a": "Android 版 The Night Bite 应用没有账户、没有登录、没有广告、没有分析和没有追踪。其中唯一的外部代码是用于 Night Pass 的 Google Play Billing，以及应用用来下载数据的 OkHttp。你在应用中保存的内容留在你的手机上，绝不会发送给 The Night Bite。",
+  "210ab73a": "Android 版 The Night Bite 应用没有账户、没有登录、没有广告、没有分析和没有追踪。其中唯一的外部代码是用于 Night Pass 的 Google Play Billing，以及OkHttp。你在应用中保存的内容留在你的手机上，绝不会发送给 The Night Bite。",
   "23372d09": "）获取水位计读数，美国陆军工程兵团的 CWMS 数据服务（",
   "2b4e5864": "你是否拥有它，以便离线时也能使用。应用保存购买的加密指纹，绝不保存你的付款信息。",
   "39446a01": "Google Play 服务条款",
@@ -8566,6 +8566,7 @@
   "d282c5c5": "应用下载的内容",
   "dcf75191": "儿童",
   "e5d5ec2b": "如果你开启天气警报，应用会在后台为你加星标的水域查看美国国家气象局，大约每 15 分钟一次，只在你联网且电量不低时进行。主屏幕小组件从同样的服务刷新。每个服务看待这些请求就像看待任何网站访问一样，包括你的 IP 地址。应用不会随这些请求发送任何个人信息。发往 nightbiteoh.com 的请求会经过 GitHub Pages 和 Cloudflare，如以下几项所述：",
-  "f66e8301": "分享和链接"
+  "f66e8301": "分享和链接",
+  "f0b3b669": "Android 版 The Night Bite 应用没有账户、没有登录、没有广告、没有分析和没有追踪。其中唯一的外部代码是用于 Night Pass 的 Google Play Billing，以及OkHttp。你在应用中保存的内容留在你的手机上，绝不会发送给 The Night Bite。"
  }
 }
