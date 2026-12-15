@@ -1271,7 +1271,7 @@
       push: null,
       map: { data: "NightBiteMapDataPleasanthill", chart: "assets/pleasanthill-chart.png?v=28092b8e4ce5" },
       spots: ["Pleasant Hill Marina ramp", "Beach area", "Fishing piers", "Bank (other)", "Kayak launch"],
-      species: ["saugeye", "largemouth-bass", "smallmouth-bass", "white-bass", "white-crappie", "black-crappie", "bluegill", "channel-catfish", "bullhead", "yellow-perch", "northern-pike"]
+      species: ["saugeye", "largemouth-bass", "smallmouth-bass", "white-bass", "white-crappie", "black-crappie", "bluegill", "channel-catfish", "bullhead", "yellow-perch", "northern-pike", "rock-bass"]
     },
     beachcity: {
       id: "beachcity",
@@ -1873,7 +1873,7 @@
     "largemouth-bass": "Largemouth bass", "smallmouth-bass": "Smallmouth bass", "black-crappie": "Black crappie",
     "white-crappie": "White crappie", "bluegill": "Bluegill / sunfish", "white-bass": "White bass",
     "hybrid-striped-bass": "Hybrid striped bass", "saugeye": "Saugeye", "walleye": "Walleye", "common-carp": "Common carp",
-    "longnose-gar": "Longnose gar", "muskellunge": "Muskellunge", "yellow-perch": "Yellow perch", "bullhead": "Bullhead", "northern-pike": "Northern pike"
+    "longnose-gar": "Longnose gar", "muskellunge": "Muskellunge", "yellow-perch": "Yellow perch", "bullhead": "Bullhead", "northern-pike": "Northern pike", "rock-bass": "Rock bass"
   };
   var KEY = "nb-lake";
 
