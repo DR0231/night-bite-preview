@@ -755,7 +755,7 @@
   },
   "mosquito": {
    "name": "Mosquito Creek Lake",
-   "checked": "2026-11-03",
+   "checked": "2026-12-14",
    "items": [
     {
      "name": "Courtesy docks and marina",
@@ -770,6 +770,13 @@
      "label": "Construction",
      "note": "ODNR notice: road construction at the marina and beach parking lots since Oct. 3, 2026, until further notice.",
      "source": "odnr-mosquito"
+    },
+    {
+     "name": "Winter drawdown",
+     "status": "unannounced",
+     "label": "Seasonal",
+     "note": "ODNR&rsquo;s drawdown list shows 1.5 ft (its pool numbers, 900.9 ft to 899.2 ft, differ by 1.7), Aug. 18 to Sept. 2, 2026, refilled Mar. 1 to Apr. 1, 2027, for flood control. The USGS gauge on this page shows the level.",
+     "source": "odnr-drawdowns"
     },
     {
      "name": "Launch ramps",
@@ -796,7 +803,8 @@
     ]
    ],
    "sources": [
-    "odnr-mosquito"
+    "odnr-mosquito",
+    "odnr-drawdowns"
    ]
   },
   "berlin": {
@@ -842,7 +850,7 @@
   },
   "westbranch": {
    "name": "West Branch Reservoir",
-   "checked": "2026-11-03",
+   "checked": "2026-12-14",
    "items": [
     {
      "name": "Marina and courtesy docks",
@@ -850,6 +858,13 @@
      "label": "Not announced",
      "note": "ODNR lists the West Branch Marina and courtesy docks at the East and West ramps in boating season, but has not posted a 2026 date for pulling them.",
      "source": "odnr-westbranch"
+    },
+    {
+     "name": "Winter drawdown",
+     "status": "unannounced",
+     "label": "Seasonal",
+     "note": "ODNR&rsquo;s drawdown list shows 4.5 ft, from the 985.1 ft standard pool to a 980.6 ft winter pool, Sept. 10 to Oct. 1, 2026, refilled Feb. 28 to Apr. 15, 2027, for flood control. The USGS gauge on this page shows the level.",
+     "source": "odnr-drawdowns"
     },
     {
      "name": "Launch ramps",
@@ -876,12 +891,13 @@
     ]
    ],
    "sources": [
-    "odnr-westbranch"
+    "odnr-westbranch",
+    "odnr-drawdowns"
    ]
   },
   "pymatuning": {
    "name": "Pymatuning Lake",
-   "checked": "2026-11-03",
+   "checked": "2026-12-14",
    "items": [
     {
      "name": "Marina and courtesy docks",
@@ -896,6 +912,13 @@
      "label": "Closed for good",
      "note": "ODNR notice (Aug. 5, 2026): the road from the south end of Cabin Beach to Birches Marina is permanently closed for a bike path. Use other routes.",
      "source": "odnr-pymatuning"
+    },
+    {
+     "name": "Winter drawdown",
+     "status": "unannounced",
+     "label": "Seasonal",
+     "note": "ODNR&rsquo;s drawdown list shows 2 ft, from the 1,008 ft standard pool to a 1,006 ft winter pool, starting Oct. 31, 2026 (its end date reads 01/01/26), refilled Mar. 1 to May 1, 2027, for flood control. USGS gauge 03100500 last reported June 4, 2026, so there is no current level.",
+     "source": "odnr-drawdowns"
     },
     {
      "name": "Launch ramps",
@@ -916,7 +939,8 @@
     ]
    ],
    "sources": [
-    "odnr-pymatuning"
+    "odnr-pymatuning",
+    "odnr-drawdowns"
    ]
   },
   "milton": {
@@ -1017,7 +1041,7 @@
   },
   "grandlakestmarys": {
    "name": "Grand Lake St. Marys",
-   "checked": "2026-11-09",
+   "checked": "2026-12-14",
    "items": [
     {
      "name": "Seasonal docks",
@@ -1025,6 +1049,13 @@
      "label": "Not announced",
      "note": "ODNR rents seasonal docks from April 1 to Oct. 1. No 2026 date for pulling docks is posted.",
      "source": "odnr-grandlakestmarys"
+    },
+    {
+     "name": "Winter drawdown",
+     "status": "unannounced",
+     "label": "Seasonal",
+     "note": "ODNR&rsquo;s drawdown list shows 9 ft, from the 870.6 ft standard pool to an 861.6 ft winter pool, Nov. 15 to Dec. 30, 2026, refilled Mar. 15 to Apr. 21, 2027. ODNR gives the reason as precipitation. The USGS gauge on this page shows the level.",
+     "source": "odnr-drawdowns"
     },
     {
      "name": "Launch ramps",
@@ -1045,12 +1076,13 @@
     ]
    ],
    "sources": [
-    "odnr-grandlakestmarys"
+    "odnr-grandlakestmarys",
+    "odnr-drawdowns"
    ]
   },
   "caesarcreek": {
    "name": "Caesar Creek Lake",
-   "checked": "2026-11-09",
+   "checked": "2026-12-14",
    "items": [
     {
      "name": "Marina",
@@ -1058,6 +1090,13 @@
      "label": "Seasonal",
      "note": "ODNR: the marina leases docks from Apr. 1 to Oct. 15. No 2026 closing notice is posted.",
      "source": "odnr-caesarcreek"
+    },
+    {
+     "name": "Winter drawdown",
+     "status": "unannounced",
+     "label": "Seasonal",
+     "note": "ODNR&rsquo;s drawdown list shows 3 ft, from the 849 ft standard pool to an 846 ft winter pool, Sept. 1 to Dec. 1, 2026, refilled Apr. 1 to May 1, 2027, for flood control. The USGS gauge on this page shows the level.",
+     "source": "odnr-drawdowns"
     },
     {
      "name": "Launch ramps",
@@ -1084,7 +1123,8 @@
     ]
    ],
    "sources": [
-    "odnr-caesarcreek"
+    "odnr-caesarcreek",
+    "odnr-drawdowns"
    ]
   },
   "eastfork": {
@@ -1130,7 +1170,7 @@
   },
   "cjbrown": {
    "name": "C.J. Brown Reservoir",
-   "checked": "2026-11-09",
+   "checked": "2026-12-14",
    "items": [
     {
      "name": "Seasonal slips",
@@ -1145,6 +1185,13 @@
      "label": "Weekends",
      "note": "ODNR: open 11 a.m. to 7 p.m. Fridays and Saturdays and 11 a.m. to 4 p.m. Sundays. No closing date is posted.",
      "source": "odnr-cjbrown"
+    },
+    {
+     "name": "Winter drawdown",
+     "status": "unannounced",
+     "label": "Seasonal",
+     "note": "ODNR&rsquo;s drawdown list shows, under Buck Creek, 3 ft, from the 1,012 ft standard pool to a 1,009 ft winter pool, Sept. 15 to Nov. 30, 2026, refilled Apr. 1 to Apr. 30, 2027, for flood control. The USGS gauge on this page shows the level.",
+     "source": "odnr-drawdowns"
     }
    ],
    "history": "",
@@ -1158,12 +1205,13 @@
     ]
    ],
    "sources": [
-    "odnr-cjbrown"
+    "odnr-cjbrown",
+    "odnr-drawdowns"
    ]
   },
   "rockyfork": {
    "name": "Rocky Fork Lake",
-   "checked": "2026-11-09",
+   "checked": "2026-12-14",
    "items": [
     {
      "name": "Seasonal docks",
@@ -1171,6 +1219,13 @@
      "label": "Seasonal",
      "note": "ODNR lists more than 700 docks; call the park office about seasonal or overnight docks. No 2026 removal date is posted.",
      "source": "odnr-rockyfork"
+    },
+    {
+     "name": "Winter drawdown",
+     "status": "unannounced",
+     "label": "Seasonal",
+     "note": "ODNR&rsquo;s drawdown list shows 2 ft, from the 880 ft standard pool to an 878 ft winter pool, Nov. 1 to Nov. 14, 2026, refilled June 1 to June 15, 2027, for the East Shore Marina boat ramp replacement. No public gauge shows the level.",
+     "source": "odnr-drawdowns"
     },
     {
      "name": "Launch ramps",
@@ -1191,7 +1246,8 @@
     ]
    ],
    "sources": [
-    "odnr-rockyfork"
+    "odnr-rockyfork",
+    "odnr-drawdowns"
    ]
   },
   "ladue": {
@@ -1222,7 +1278,7 @@
   },
   "paintcreek": {
    "name": "Paint Creek Lake",
-   "checked": "2026-11-09",
+   "checked": "2026-12-14",
    "items": [
     {
      "name": "Seasonal docks",
@@ -1230,6 +1286,13 @@
      "label": "Seasonal",
      "note": "ODNR: fuel and dock rentals are seasonal. No 2026 removal date is posted.",
      "source": "odnr-paintcreek"
+    },
+    {
+     "name": "Winter drawdown",
+     "status": "unannounced",
+     "label": "Seasonal, Corps timing",
+     "note": "ODNR&rsquo;s drawdown list shows 10.5 ft, from the 798 ft standard pool to a 787.5 ft winter pool, Oct. 1 to Nov. 1, 2026, refilled Apr. 1 to Apr. 15, 2027, for flood control. The Corps of Engineers sets the timing; check the Corps lake level before a trip.",
+     "source": "odnr-drawdowns"
     },
     {
      "name": "Launch ramps",
@@ -1250,13 +1313,21 @@
     ]
    ],
    "sources": [
-    "odnr-paintcreek"
+    "odnr-paintcreek",
+    "odnr-drawdowns"
    ]
   },
   "portagelakes": {
    "name": "Portage Lakes",
-   "checked": "2026-11-09",
+   "checked": "2026-12-14",
    "items": [
+    {
+     "name": "Winter drawdown",
+     "status": "unannounced",
+     "label": "Seasonal",
+     "note": "ODNR&rsquo;s drawdown list shows 1.5 ft for the East, West and Turkeyfoot basin (989 ft to 987.5 ft) and 2 ft for the North Reservoir basin (975.8 ft to 973.8 ft), both Oct. 13 to Oct. 20, 2026, refilled Nov. 20 to Nov. 28, 2026, for dock, seawall and shoreline maintenance and wet season operation. It lists the Tuscarawas River feeder canal as dry, closed Nov. 7, 2026. No public gauge shows the level.",
+     "source": "odnr-drawdowns"
+    },
     {
      "name": "Launch ramps",
      "status": "unannounced",
@@ -1276,7 +1347,8 @@
     ]
    ],
    "sources": [
-    "odnr-portagelakes"
+    "odnr-portagelakes",
+    "odnr-drawdowns"
    ]
   },
   "mogadore": {
@@ -1307,7 +1379,7 @@
   },
   "loramie": {
    "name": "Lake Loramie",
-   "checked": "2026-11-09",
+   "checked": "2026-12-14",
    "items": [
     {
      "name": "Seasonal docks",
@@ -1315,6 +1387,13 @@
      "label": "Seasonal",
      "note": "ODNR lists 91 docks and 54 tie ups. No 2026 removal date is posted.",
      "source": "odnr-loramie"
+    },
+    {
+     "name": "Winter drawdown",
+     "status": "unannounced",
+     "label": "Seasonal",
+     "note": "ODNR&rsquo;s drawdown list shows 3 to 6 in, from the 955 ft standard pool to a winter pool of 955 to 954.5 ft, with drawdown dates listed as Mar. 1 to Apr. 15, 2026, refilled May 1 to May 31, 2027, to limit farm drainage problems. The USGS gauge on this page shows the level.",
+     "source": "odnr-drawdowns"
     },
     {
      "name": "Launch ramps",
@@ -1335,7 +1414,8 @@
     ]
    ],
    "sources": [
-    "odnr-loramie"
+    "odnr-loramie",
+    "odnr-drawdowns"
    ]
   },
   "nimisila": {
@@ -2042,8 +2122,15 @@
   },
   "lakewhite": {
    "name": "Lake White",
-   "checked": "2026-11-09",
+   "checked": "2026-12-14",
    "items": [
+    {
+     "name": "Winter drawdown",
+     "status": "unannounced",
+     "label": "Seasonal",
+     "note": "ODNR&rsquo;s drawdown list shows 42.72 in, from the 572.74 ft standard pool to a 569.18 ft winter pool, Nov. 1 to Dec. 1, 2026, refilled Mar. 15 to Apr. 1, 2027, for flood control. No public gauge shows the level.",
+     "source": "odnr-drawdowns"
+    },
     {
      "name": "Launch ramp",
      "status": "unannounced",
@@ -2063,7 +2150,8 @@
     ]
    ],
    "sources": [
-    "odnr-lakewhite"
+    "odnr-lakewhite",
+    "odnr-drawdowns"
    ]
   },
   "lakerupert": {
@@ -2172,7 +2260,7 @@
   },
   "lakehope": {
    "name": "Lake Hope",
-   "checked": "2026-11-09",
+   "checked": "2026-12-14",
    "items": [
     {
      "name": "Launch ramp",
@@ -2187,6 +2275,13 @@
      "label": "Seasonal",
      "note": "Rentals in spring, summer and fall; call (740) 596-4949 (ODNR).",
      "source": "odnr-lakehope"
+    },
+    {
+     "name": "Winter drawdown",
+     "status": "unannounced",
+     "label": "Seasonal",
+     "note": "ODNR&rsquo;s drawdown list shows 5 ft, from the 715.5 ft standard pool to a 710.5 ft winter pool, Nov. 1 to Dec. 1, 2026, refilled Feb. 1 to Mar. 31, 2027, to reclaim beach sand and maintain buoy anchors. No public gauge shows the level.",
+     "source": "odnr-drawdowns"
     }
    ],
    "history": "",
@@ -2206,7 +2301,8 @@
     ]
    ],
    "sources": [
-    "odnr-lakehope"
+    "odnr-lakehope",
+    "odnr-drawdowns"
    ]
   },
   "findlayreservoirs": {
