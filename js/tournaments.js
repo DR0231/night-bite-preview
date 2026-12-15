@@ -27,7 +27,7 @@
       return;
     }
     listEl.innerHTML = events
-      .toSorted(function (a, b) {
+      .slice().sort(function (a, b) {
         return (a.date || "").localeCompare(b.date || "");
       })
       .map(function (e) {

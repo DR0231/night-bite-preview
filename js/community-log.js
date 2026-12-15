@@ -55,7 +55,7 @@
     if (sectionEl) sectionEl.hidden = !trips.length;
     if (!trips.length) { listEl.replaceChildren(); return; }
     listEl.innerHTML = trips
-      .toSorted(function (a, b) {
+      .slice().sort(function (a, b) {
         return (b.date || "").localeCompare(a.date || "");
       })
       .map(function (e) {
