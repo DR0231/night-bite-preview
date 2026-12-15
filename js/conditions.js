@@ -3,7 +3,8 @@
  * Data: National Weather Service API (api.weather.gov, free, no key), fetched by the browser.
  *   Hourly forecast: gridpoint ILN 89,88 (from /points/40.11,-82.88; Hoover Reservoir at Central College).
  *   Barometer and its trend: station KCMH (John Glenn Columbus Intl), the first station NWS lists for that gridpoint.
- * Wind gusts: the hourly period's windGust when NWS sends one, otherwise the latest KCMH observation gust.
+ * Wind gusts: the hourly period's windGust when NWS sends one, otherwise the highest raw gridpoint windGust (km/h)
+ * over tonight's hours (sunset, or now if later, to 2 AM), otherwise the latest KCMH observation gust. No gust from NWS, no gust shown.
  * Sunset, last light, moonrise, moonset and tonight's moon phase come from js/astro.js (computed locally, so they work offline).
  * Also on the card: tonight's hourly strip (sunset to 2 AM), a storm heads up (hourly shortForecast plus the raw gridpoint
  * weather and probabilityOfThunder), feels like and dew point (from the hourly period), which bank the wind pushes into,
@@ -220,7 +221,7 @@
     return true;
   }
 
-  /* ---- wind: NWS hourly speed and direction, gusts from the hourly period or the latest KCMH observation ----
+  /* ---- wind: NWS hourly speed and direction, gusts from the hourly period, the raw gridpoint windGust, or the latest KCMH observation ----
      The arrow points where the wind blows TO (a southwest wind points northeast): 8 drawn sprites, plus calm and
      variable frames, so it stays pixel crisp. Sprite sheet order: N NE E SE S SW W NW, calm, variable. */
   var windNow = null, windObs = null;
@@ -247,6 +248,16 @@
     });
     return best && Date.now() - best.t <= 90 * 6e4 ? best.mph : null;
   }
+  function gridGustMph() {   // highest raw gridpoint windGust over tonight's hours, in mph; null when NWS gives none
+    var win = st.gusts && tonight(Date.now()), best = null;
+    if (!win) return null;
+    st.gusts.forEach(function (g) {
+      if (!(g[1] > win.from && g[0] < win.to)) return;
+      var mph = g[3] === "kmh" ? g[2] / 1.609344 : g[3] === "ms" ? g[2] * 2.236936 : g[3] === "mph" ? g[2] : null;
+      if (mph !== null && mph > 0 && (best === null || mph > best)) best = mph;
+    });
+    return best;
+  }
   function applyWind(obs) {
     if (obs !== null) windObs = obs;
     if (!windNow) return;
@@ -255,6 +266,7 @@
     if (!m && !calmWord) return;
     var lo = m ? +m[1] : 0, hi = m ? +(m[2] || m[1]) : 0;
     var dir = String(p.windDirection || "").toUpperCase(), gust = mphFrom(p.windGust);
+    if (gust === null) gust = gridGustMph();
     if (gust === null && windObs) gust = obsGust(windObs);
     gust = gust !== null && Math.round(gust) > hi ? Math.round(gust) : null;   // only gusts above the sustained wind
     var idx, label, sub = windNow.sub;
@@ -473,6 +485,25 @@
       if (sp) out.push(sp);
     });
     return out;
+  }
+  function gridGusts(json) {   // slim list of [startMs, endMs, value, unit] from the raw gridpoint windGust series
+    var pr = json && json.properties, g = pr && pr.windGust, out = [];
+    if (!g) return null;
+    var u = g.uom || "", unit = /km_h/.test(u) ? "kmh" : /m_s/.test(u) ? "ms" : /mi_h/.test(u) ? "mph" : null;
+    if (!unit) return null;   // unknown unit: do not guess
+    (g.values || []).forEach(function (v) {
+      var sp = typeof v.value === "number" && isoSpan(v.validTime);
+      if (sp) out.push([sp[0], sp[1], v.value, unit]);
+    });
+    return out.length ? out : null;
+  }
+  function gridKeep(json) {   // what the page keeps from the raw gridpoint: thunder spans and the gust series
+    var t = gridThunder(json);
+    return t === null ? null : { thunder: t, gusts: gridGusts(json) };
+  }
+  function takeGrid(g) {   // g: gridKeep result, or the old saved thunder span list
+    if (Array.isArray(g)) { st.thunder = g; st.gusts = null; }
+    else { st.thunder = (g && g.thunder) || null; st.gusts = (g && g.gusts) || null; }
   }
   function renderStorm() {
     if (!stormEl) return;
@@ -783,7 +814,7 @@
     return null;
   }
   function writeCache(h, o, g) {
-    try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), hourly: h, obs: o, thunder: g })); } catch (e) {}
+    try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), hourly: h, obs: o, thunder: g, gusts: st.gusts })); } catch (e) {}
   }
 
   var hasData = false, lastOk = null;
@@ -796,8 +827,9 @@
     if (!saved) return false;
     try { applyHourly(saved.hourly, "Saved"); } catch (e) { return false; }
     try { applyPressure(saved.obs, true); } catch (e) { noReading(STATION + " unavailable"); }
-    try { applyWind(saved.obs || {}); } catch (e) {}
     st.thunder = saved.thunder || null;
+    st.gusts = saved.gusts || null;
+    try { applyWind(saved.obs || {}); } catch (e) {}
     render();
     var pc = grid.querySelector('[data-cond="pressure"]');
     if (pc) pc.hidden = false;
@@ -849,8 +881,9 @@
     });
     var obsP = cached ? Promise.resolve(cached.obs) : getJson("https://api.weather.gov/stations/" + STATION + "/observations?start=" + encodeURIComponent(startIso))
       .catch(function () { return null; });
-    // raw gridpoint, only for thunder (weather and probabilityOfThunder); optional, so a failure just leaves it out
-    var gridP = cached ? Promise.resolve(cached.thunder) : getJson(GRID, 12000).then(gridThunder).catch(function () { return null; });
+    // raw gridpoint, for thunder (weather and probabilityOfThunder) and windGust; optional, so a failure just leaves it out
+    var gridP = cached ? Promise.resolve(cached.gusts ? { thunder: cached.thunder || [], gusts: cached.gusts } : (cached.thunder || null))
+      : getJson(GRID, 12000).then(gridKeep).catch(function () { return null; });
 
     return hourlyP.then(function (h) {
       applyHourly(h, window.NightBiteOffline && window.NightBiteOffline.isOffline() ? "Saved" : "Now");
@@ -875,7 +908,7 @@
       }
       return Promise.all([obsP, gridP]).then(function (r) {
         var o = r[0], obs = null;
-        st.thunder = r[1] || null;
+        takeGrid(r[1]);
         try {
           // a session-cache hit still has to pass the 6 hour age check; only the offline copy may skip it
           var pressureOk = applyPressure(o, offline);
@@ -887,7 +920,7 @@
           noReading(STATION + " unavailable");
         }
         render();
-        if (!cached && !offline && OFF) OFF.save(SAVE_KEY, { hourly: slimHourly(h), obs: obs, thunder: st.thunder });
+        if (!cached && !offline && OFF) OFF.save(SAVE_KEY, { hourly: slimHourly(h), obs: obs, thunder: st.thunder, gusts: st.gusts });
       });
     }).catch(function () {
       if (hasData) failRefresh();

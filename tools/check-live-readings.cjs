@@ -401,6 +401,48 @@ async function scenario(browser, name, opts, fn) {
     });
   }
 
+  // grid-gust: the raw gridpoint windGust (km/h) over tonight's hours. Highest value in the window, km/h / 1.609344,
+  // whole mph, only when above the sustained wind. The observed gust is only the fallback, and no NWS gust means no gust.
+  const gustGrid = (vals, uom) => r => {
+    const u = r.request().url();
+    if (/\/forecast\/hourly/.test(u) || /forecastHourly/.test(u)) return r.fulfill(json(hours));
+    if (/\/stations\/KCMH\/observations/.test(u)) return r.fulfill(json(gustObs));
+    if (/\/gridpoints\/ILN\/89,88(?:\?|$)/.test(u)) return r.fulfill(json({ properties: vals ? { windGust: { uom: uom || 'wmoUnit:km_h-1', values: vals } } : {} }));
+    return r.abort('failed');
+  };
+  const span = (a, b, v) => ({ validTime: iso(a) + '/PT' + Math.round((b - a) / H) + 'H', value: v });
+  let gustObs = { features: [{ properties: { timestamp: iso(now - 0.3 * H), windGust: { unitCode: 'wmoUnit:km_h-1', value: 30 } } }] };   // 18.6 mph, rounds to 19
+  const noGustObs = { features: [{ properties: { timestamp: iso(now - 0.3 * H) } }] };
+  const gustCases = [
+    ['grid gust 32.1869 km/h in tonight window reads gusts 20', [[now - 2 * H, now + 30 * H, 32.1869]], null, gustObs, /gusts 20\b/],
+    ['grid gust in tonight window (29.632 km/h, gusts 18) wins over a higher one after tonight (48 km/h from +40 h)', [[now - 2 * H, now + 30 * H, 29.632], [now + 40 * H, now + 44 * H, 48]], null, noGustObs, /gusts 18\b/],
+    ['grid gust only outside tonight (40 km/h from +40 h) is not used, observed gust fallback', [[now + 40 * H, now + 44 * H, 40]], null, gustObs, /gusts 19\b/],
+    ['no grid gust series, observed gust fallback reads gusts 19', null, null, gustObs, /gusts 19\b/],
+    ['no grid gust and no observed gust shows no gust', null, null, noGustObs, null],
+    ['grid gust not above the 6 mph sustained wind is not shown', [[now - 2 * H, now + 30 * H, 8]], null, noGustObs, null],
+    ['grid gust in an unknown unit is not guessed', [[now - 2 * H, now + 30 * H, 32.1869]], 'wmoUnit:furlong', noGustObs, null],
+  ];
+  for (const [label, spans, uom, obs, want] of gustCases) {
+    gustObs = obs;
+    await scenario(browser, 'grid-gust', { wait: 5000, nws: gustGrid(spans && spans.map(x => span(x[0], x[1], x[2])), uom) }, async page => {
+      const r = await read(page);
+      const wind = await page.evaluate(() => { const c = document.querySelector('#conditions [data-cond="wind"]'); return c ? c.textContent.replace(/\s+/g, ' ').trim() : ''; });
+      const ok = want ? want.test(wind) : !/gusts \d/.test(wind);
+      check('grid-gust: ' + label, ok, JSON.stringify([wind, r.windSub]));
+    });
+  }
+  // offline copy keeps the gust series: save it online, then load with NWS blocked
+  {
+    const ctxSaved = {};
+    gustObs = noGustObs;
+    await scenario(browser, 'grid-gust-saved', { wait: 5000, nws: gustGrid([span(now - 2 * H, now + 30 * H, 32.1869)]) }, async page => {
+      ctxSaved.v = await page.evaluate(() => localStorage.getItem('nb-cond-last'));
+      const wind = await page.evaluate(() => document.querySelector('#conditions [data-cond="wind"]').textContent.replace(/\s+/g, ' ').trim());
+      check('grid-gust-saved: online gusts 20 before saving', /gusts 20\b/.test(wind), wind);
+      check('grid-gust-saved: offline copy keeps the gust series', /"gusts":\[\[/.test(ctxSaved.v || ''), String(ctxSaved.v).slice(0, 200));
+    });
+  }
+
   await scenario(browser, 'wind-failed', { wait: 9000, nws: r => nwsUp ? r.continue() : r.abort('failed') }, async page => {
     const ok = await page.evaluate(() => { const c = document.getElementById('conditions'); return c && c.getAttribute('data-state') === 'ok' && !c.hasAttribute('data-saved'); });
     if (!ok) { lines.push('INFO wind-failed: weather.gov not reachable from here, skipped'); return; }
