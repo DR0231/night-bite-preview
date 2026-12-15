@@ -556,7 +556,7 @@
       push: null,
       map: { data: "NightBiteMapDataMosquito", chart: "assets/mosquito-chart.png?v=fbcd2e567bbb" },
       spots: ["SR 305 main ramp", "Causeway ramp (SR 88)", "Marina ramp", "Bank (other)", "Kayak launch"],
-      species: ["walleye", "black-crappie", "white-crappie", "yellow-perch", "largemouth-bass", "channel-catfish", "bluegill"]
+      species: ["walleye", "black-crappie", "white-crappie", "yellow-perch", "largemouth-bass", "channel-catfish", "bluegill", "northern-pike"]
     },
     berlin: {
       id: "berlin",
@@ -1271,7 +1271,7 @@
       push: null,
       map: { data: "NightBiteMapDataPleasanthill", chart: "assets/pleasanthill-chart.png?v=28092b8e4ce5" },
       spots: ["Pleasant Hill Marina ramp", "Beach area", "Fishing piers", "Bank (other)", "Kayak launch"],
-      species: ["saugeye", "largemouth-bass", "smallmouth-bass", "white-bass", "white-crappie", "black-crappie", "bluegill", "channel-catfish", "bullhead", "yellow-perch"]
+      species: ["saugeye", "largemouth-bass", "smallmouth-bass", "white-bass", "white-crappie", "black-crappie", "bluegill", "channel-catfish", "bullhead", "yellow-perch", "northern-pike"]
     },
     beachcity: {
       id: "beachcity",
@@ -1302,7 +1302,7 @@
       push: null,
       map: { data: "NightBiteMapDataBeachcity", chart: "assets/beachcity-chart.png?v=7116c969b477" },
       spots: ["Dam day use area", "Below the dam", "Bank (other)"],
-      species: ["saugeye", "largemouth-bass", "white-crappie", "black-crappie", "bluegill", "bullhead", "common-carp"]
+      species: ["saugeye", "largemouth-bass", "white-crappie", "black-crappie", "bluegill", "bullhead", "common-carp", "northern-pike"]
     },
     wingfoot: {
       id: "wingfoot",
@@ -1873,7 +1873,7 @@
     "largemouth-bass": "Largemouth bass", "smallmouth-bass": "Smallmouth bass", "black-crappie": "Black crappie",
     "white-crappie": "White crappie", "bluegill": "Bluegill / sunfish", "white-bass": "White bass",
     "hybrid-striped-bass": "Hybrid striped bass", "saugeye": "Saugeye", "walleye": "Walleye", "common-carp": "Common carp",
-    "longnose-gar": "Longnose gar", "muskellunge": "Muskellunge", "yellow-perch": "Yellow perch", "bullhead": "Bullhead"
+    "longnose-gar": "Longnose gar", "muskellunge": "Muskellunge", "yellow-perch": "Yellow perch", "bullhead": "Bullhead", "northern-pike": "Northern pike"
   };
   var KEY = "nb-lake";
 
