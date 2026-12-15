@@ -598,7 +598,7 @@ var REVISIONS = {
   "favicon.svg": "a4203bb6ec2d",
   "favicon.ico": "ec8fafebba48",
   "apple-touch-icon.png": "ae1b52f0a95b",
-  "css/styles.css": "46db9204336a",
+  "css/styles.css": "1f18ebed4bad",
   "js/alerts.js": "713acdc6077f",
   "js/astro.js": "a3ec0945f030",
   "js/night-rules.js": "c14111456232",

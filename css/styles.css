@@ -2434,7 +2434,7 @@ html.map-open { overflow: hidden; }
   border: 1px solid rgb(var(--amber-rgb) / 0.55);
   border-radius: var(--radius);
   font-family: var(--font-display); font-variant-ligatures: none;
-  font-size: var(--text-label);
+  font-size: var(--text-sm);
   color: var(--cream);
   cursor: pointer;
 }
