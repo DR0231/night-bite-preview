@@ -2,7 +2,7 @@
    listed in DATA-SOURCES.md. Positions are percentages of each map image, projected from real lat/lng. */
 window.NightBiteMapDataNimisila = {
  "title": "Ramps & access at Nimisila Reservoir",
- "notes": "Electric motors only. ODNR posted on Nov. 3, 2026 that Nimisila Reservoir is being lowered while engineers study its dams; ramps may be short of water. Shoreline traced from OpenStreetMap, not for navigation.",
+ "notes": "Electric motors only. ODNR: Nimisila Reservoir is being temporarily drawn down from November 2026 through Spring 2027 to facilitate investigations and inspections of the earthen embankments; boat ramps are being rendered unusable. Shoreline traced from OpenStreetMap, not for navigation.",
  "maps": {
   "nimisila-map-wide": {
    "src": "assets/map/nimisila-map-wide.png?v=01d63520cf96",
@@ -24,7 +24,7 @@ window.NightBiteMapDataNimisila = {
    "shortLabel": "C1",
    "address": "Christman Rd off Caston Rd",
    "parking": "Yes",
-   "note": "Electric motors only. The lake is being lowered (ODNR, Nov. 3, 2026).",
+   "note": "Electric motors only. ODNR says boat ramps are being rendered unusable during the drawdown, November 2026 through Spring 2027.",
    "phone": "+13306442220",
    "phoneText": "(330) 644-2220",
    "directions": [
@@ -43,7 +43,7 @@ window.NightBiteMapDataNimisila = {
    },
    "sources": [
     "ODNR Watercraft boating facilities layer, gis.ohiodnr.gov FacilityGuide (name, road, coordinates)",
-    "ODNR Nimisila Reservoir Fishing Area page (electric only) and Portage Lakes State Park page (drawdown notice 11/03/26)"
+    "ODNR Nimisila Reservoir Fishing Area page (electric only, and drawdown notice read Dec. 14, 2026)"
    ],
    "sourceLabels": [
     "ODNR"
@@ -76,7 +76,7 @@ window.NightBiteMapDataNimisila = {
    },
    "sources": [
     "ODNR Watercraft boating facilities layer, gis.ohiodnr.gov FacilityGuide (name, road, coordinates)",
-    "ODNR Nimisila Reservoir Fishing Area page (electric only) and Portage Lakes State Park page (drawdown notice 11/03/26)"
+    "ODNR Nimisila Reservoir Fishing Area page (electric only, and drawdown notice read Dec. 14, 2026)"
    ],
    "sourceLabels": [
     "ODNR"
@@ -109,7 +109,7 @@ window.NightBiteMapDataNimisila = {
    },
    "sources": [
     "ODNR Watercraft boating facilities layer, gis.ohiodnr.gov FacilityGuide (name, road, coordinates)",
-    "ODNR Nimisila Reservoir Fishing Area page (electric only) and Portage Lakes State Park page (drawdown notice 11/03/26)"
+    "ODNR Nimisila Reservoir Fishing Area page (electric only, and drawdown notice read Dec. 14, 2026)"
    ],
    "sourceLabels": [
     "ODNR"
@@ -142,7 +142,7 @@ window.NightBiteMapDataNimisila = {
    },
    "sources": [
     "ODNR Watercraft boating facilities layer, gis.ohiodnr.gov FacilityGuide (name, road, coordinates)",
-    "ODNR Nimisila Reservoir Fishing Area page (electric only) and Portage Lakes State Park page (drawdown notice 11/03/26)"
+    "ODNR Nimisila Reservoir Fishing Area page (electric only, and drawdown notice read Dec. 14, 2026)"
    ],
    "sourceLabels": [
     "ODNR"

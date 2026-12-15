@@ -1184,12 +1184,12 @@
       ]
     },
     "nimisila": {
-      "checked": "2026-11-11",
+      "checked": "2026-12-14",
       "title": "Nimisila Reservoir Fishing: Level, Ramps, Rules",
-      "description": "Nimisila Reservoir fishing: electric motors only, being lowered for a dam study, four ramps, the map, tonight's bite. No level gauge. Unofficial.",
+      "description": "Nimisila Reservoir fishing: electric motors only, drawn down through Spring 2027, four ramps, the map, tonight's bite. No level gauge. Unofficial.",
       "motors": "Electric motors only (ODNR).",
-      "ramps": "Four ramps off Christman Rd and South Main St (ODNR boating facilities list).",
-      "pool": "Summer pool is 871 ft, the level the ODNR fishing map is drawn at. ODNR posted on Nov. 3, 2026 that the lake is being lowered for a dam study.",
+      "ramps": "Four ramps off Christman Rd and South Main St (ODNR boating facilities list). ODNR says boat ramps are being rendered unusable during the drawdown, November 2026 through Spring 2027.",
+      "pool": "Summer pool is 871 ft, the level the ODNR fishing map is drawn at. ODNR says Nimisila Reservoir is being temporarily drawn down from November 2026 through Spring 2027 for investigations and inspections of the earthen embankments.",
       "night": "Portage Lakes State Park hours are 6 a.m. to 11 p.m. (Nimisila is one of the park's lakes); ODNR allows legitimate recreation, like fishing, outside those hours.",
       "hours": {
         "authority": "odnr",

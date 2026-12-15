@@ -1017,10 +1017,10 @@
       region: "northeast", owner: "ODNR Division of Wildlife (fishery); Summit Metro Parks manages the park land",
       aliases: ["Nimisila", "Nimisila Lake", "Lake Nimisila", "Nimisila Reservoir Fishing Area", "New Franklin"],
       pool: {
-        // no public lake level or temperature gauge (USGS 03116400 Nimisila Reservoir near Barberton posts no data); ODNR says the lake is being lowered for a dam study (Nov. 3, 2026)
+        // no public lake level or temperature gauge (USGS 03116400 Nimisila Reservoir near Barberton posts no data); ODNR says the lake is being temporarily drawn down from November 2026 through Spring 2027
         src: null, srcName: null,
         temp: null,
-        fullPool: 871,    // ODNR fishing map summer pool (5 ft contours); the lake is being lowered (ODNR, Nov. 3, 2026)
+        fullPool: 871,    // ODNR fishing map summer pool (5 ft contours); the lake is drawn down November 2026 through Spring 2027 (ODNR)
         gaugeUrl: null
       },
       nws: {
