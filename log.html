@@ -217,16 +217,17 @@
                   <option value="Other">Other</option>
                 </select>
                 <div class="species-pick" id="species-pick" hidden>
-                  <button type="button" class="species-pick-btn" id="species-pick-btn" aria-haspopup="true" aria-expanded="false" aria-controls="species-pick-panel"><span class="species-pick-val" id="species-pick-val">Choose…</span></button>
+                  <button type="button" class="species-pick-btn" id="species-pick-btn" aria-expanded="false" aria-controls="species-pick-panel"><span class="species-pick-val" id="species-pick-val">Choose…</span></button>
                   <div class="species-pick-panel" id="species-pick-panel" hidden>
                     <p class="species-pick-h" id="species-lake-h">Fish listed for this water</p>
                     <div class="species-pick-list" id="species-lake-list" role="group" aria-labelledby="species-lake-h"></div>
                     <label class="species-pick-h" for="species-search" id="species-search-label">Search all Ohio species</label>
                     <input type="search" id="species-search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-controls="species-all-list">
                     <div class="species-pick-list species-pick-all" id="species-all-list" role="group" aria-labelledby="species-search-label"></div>
-                    <p class="meta species-pick-none" id="species-none" role="status" hidden>No species match that search.</p>
+                    <p class="meta species-pick-none" id="species-none" role="status" aria-live="polite"></p>
                     <div class="species-pick-list species-pick-other" id="species-other-list"></div>
                   </div>
+                  <p class="species-pick-err" id="species-err" role="alert"></p>
                 </div>
               </div>
               <div class="form-row form-pair" role="group" aria-labelledby="size-label">
@@ -245,7 +246,7 @@
                 </div>
                 <details class="log-measure">
                   <summary>How to measure</summary>
-                  <p>Length: ODNR measures total length, in a straight line from the tip of the snout with the mouth closed to the end of the tail fin, with the tail fin pressed together so the upper and lower lobes touch or overlap.</p>
+                  <p>Length: measure total length the way ODNR does, in a straight line from the tip of the snout with the mouth closed to the end of the tail fin, with the tail fin pressed together so the upper and lower lobes touch or overlap.</p>
                   <p>Girth: ODNR does not give a way to measure girth, so write down how you took it in your notes if it matters to you.</p>
                   <p><a href="https://ohiodnr.gov/discover-and-learn/education-training/wild-ohio-harvest-community/getting-started-fishing" target="_blank" rel="noopener">ODNR, How To Measure a Fish</a></p>
                 </details>

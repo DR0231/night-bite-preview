@@ -844,9 +844,11 @@
     "log.species_here": "Fish listed for this water",
     "log.species_search_all": "Search all Ohio species",
     "log.species_no_match": "No species match that search.",
+    "log.species_choose": "Choose a species",
+    "log.in_girth": "{num} in girth",
     "log.girth_in": "Girth, inches",
     "log.how_measure": "How to measure",
-    "log.measure_length": "Length: ODNR measures total length, in a straight line from the tip of the snout with the mouth closed to the end of the tail fin, with the tail fin pressed together so the upper and lower lobes touch or overlap.",
+    "log.measure_length": "Length: measure total length the way ODNR does, in a straight line from the tip of the snout with the mouth closed to the end of the tail fin, with the tail fin pressed together so the upper and lower lobes touch or overlap.",
     "log.measure_girth": "Girth: ODNR does not give a way to measure girth, so write down how you took it in your notes if it matters to you.",
     "log.measure_src": "ODNR, How To Measure a Fish"
   }

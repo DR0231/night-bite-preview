@@ -944,9 +944,11 @@
     "log.species_here": "Mga isdang nakalista para sa tubig na ito",
     "log.species_search_all": "Maghanap sa lahat ng uri ng isda sa Ohio",
     "log.species_no_match": "Walang uri ng isda na tumutugma sa paghahanap na iyon.",
+    "log.species_choose": "Pumili ng uri ng isda",
+    "log.in_girth": "{num} in na palibot ng katawan",
     "log.girth_in": "Palibot ng katawan, pulgada",
     "log.how_measure": "Paano sukatin",
-    "log.measure_length": "Haba: Sinusukat ng ODNR ang kabuuang haba, sa tuwid na linya mula sa dulo ng nguso nang nakasara ang bibig hanggang sa dulo ng palikpik sa buntot, habang nakatiklop ang palikpik sa buntot upang magdikit o magsanib ang itaas at ibabang bahagi nito.",
+    "log.measure_length": "Haba: sukatin ang kabuuang haba gaya ng ginagawa ng ODNR, sa tuwid na linya mula sa dulo ng nguso nang nakasara ang bibig hanggang sa dulo ng palikpik sa buntot, habang nakatiklop ang palikpik sa buntot upang magdikit o magsanib ang itaas at ibabang bahagi nito.",
     "log.measure_girth": "Palibot ng katawan: Walang ibinibigay na paraan ang ODNR sa pagsukat ng palibot ng katawan, kaya isulat sa iyong mga tala kung paano mo ito sinukat kung mahalaga ito sa iyo.",
     "log.measure_src": "ODNR, Paano sukatin ang isda"
   }

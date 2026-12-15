@@ -944,9 +944,11 @@
     "log.species_here": "Peces que figuran para esta agua",
     "log.species_search_all": "Buscar en todas las especies de Ohio",
     "log.species_no_match": "Ninguna especie coincide con esa búsqueda.",
+    "log.species_choose": "Elige una especie",
+    "log.in_girth": "{num} in de contorno",
     "log.girth_in": "Contorno, pulgadas",
     "log.how_measure": "Cómo medir",
-    "log.measure_length": "Largo: ODNR mide el largo total, en línea recta desde la punta del hocico con la boca cerrada hasta el extremo de la aleta caudal, con la aleta caudal comprimida de modo que los lóbulos superior e inferior se toquen o se superpongan.",
+    "log.measure_length": "Largo: mide el largo total como lo hace ODNR, en línea recta desde la punta del hocico con la boca cerrada hasta el extremo de la aleta caudal, con la aleta caudal comprimida de modo que los lóbulos superior e inferior se toquen o se superpongan.",
     "log.measure_girth": "Contorno: ODNR no indica cómo medir el contorno, así que anota en tus notas cómo lo tomaste si te importa.",
     "log.measure_src": "ODNR, Cómo medir un pez"
   }

@@ -4770,3 +4770,5 @@ html[data-contrast="more"] .night-chip { border-color: var(--amber); background:
 .species-opt:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .species-opt[aria-pressed="true"] { border-color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber); }
 .species-pick-none { margin: 0 0 0.6rem; }
+.species-pick-none:empty, .species-pick-err:empty { margin: 0; }
+.species-pick-err { margin: 0.4rem 0 0; font-family: var(--font-display); font-variant-ligatures: none; font-size: 0.875rem; letter-spacing: 0.04em; color: var(--amber); }

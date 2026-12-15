@@ -944,9 +944,11 @@
     "log.species_here": "Ryby wymienione dla tego akwenu",
     "log.species_search_all": "Szukaj wśród wszystkich gatunków z Ohio",
     "log.species_no_match": "Żaden gatunek nie pasuje do tego wyszukiwania.",
+    "log.species_choose": "Wybierz gatunek",
+    "log.in_girth": "{num} in obwodu",
     "log.girth_in": "Obwód, cale",
     "log.how_measure": "Jak mierzyć",
-    "log.measure_length": "Długość: ODNR mierzy długość całkowitą, w linii prostej od czubka pyska przy zamkniętym pysku do końca płetwy ogonowej, przy czym płetwa ogonowa jest ściśnięta tak, aby górny i dolny płat stykały się lub nachodziły na siebie.",
+    "log.measure_length": "Długość: zmierz długość całkowitą tak, jak robi to ODNR, w linii prostej od czubka pyska przy zamkniętym pysku do końca płetwy ogonowej, przy czym płetwa ogonowa jest ściśnięta tak, aby górny i dolny płat stykały się lub nachodziły na siebie.",
     "log.measure_girth": "Obwód: ODNR nie podaje sposobu mierzenia obwodu, więc jeśli to dla ciebie ważne, zapisz w notatkach, jak go zmierzono.",
     "log.measure_src": "ODNR, Jak zmierzyć rybę"
   }

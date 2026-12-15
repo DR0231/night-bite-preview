@@ -136,6 +136,54 @@ const texts = (p, sel) => p.$$eval(sel, bs => bs.map(b => b.textContent));
     await ctx.close();
   }
 
+
+  // Slice 1b polish: the message when saving with no species, Escape on the picker button, the no match note, Other in other languages
+  {
+    const { ctx, p, errs } = await open('hoover');
+    ok('the picker button does not claim a menu popup', !(await p.evaluate(() => document.getElementById('species-pick-btn').hasAttribute('aria-haspopup'))));
+    ok('the no match note is a polite live region that stays in the page', await p.evaluate(() => { const n = document.getElementById('species-none'); return n.getAttribute('aria-live') === 'polite' && !n.hidden && n.textContent === ''; }));
+    ok('no message before saving', (await p.textContent('#species-err')) === '');
+    await p.fill('#date', '2026-12-10'); await p.selectOption('#location', { index: 1 }); await p.fill('#bait', 'Jig'); await p.selectOption('#disposition', 'Released');
+    await p.click('#trip-form button[type=submit]'); await p.waitForTimeout(300);
+    const e1 = await p.evaluate(() => { const e = document.getElementById('species-err'); return { t: e.textContent, vis: e.offsetHeight > 0, role: e.getAttribute('role'), desc: document.getElementById('species-pick-btn').getAttribute('aria-describedby'), n: JSON.parse(localStorage.getItem('nightbite-log-v1') || '[]').length }; });
+    ok('saving with no species shows "Choose a species" under the picker, as an alert tied to the button', e1.t === 'Choose a species' && e1.vis && e1.role === 'alert' && e1.desc === 'species-err' && e1.n === 0, e1);
+    await p.focus('#species-pick-btn'); await p.keyboard.press('ArrowDown');
+    const opened = await p.evaluate(() => !document.getElementById('species-pick-panel').hidden);
+    await p.focus('#species-pick-btn'); await p.keyboard.press('Escape');
+    ok('Escape on the picker button closes the open panel', opened && await p.evaluate(() => document.getElementById('species-pick-panel').hidden));
+    await p.click('#species-pick-btn'); await p.fill('#species-search', 'zzzz');
+    ok('no match: the note text appears in the live region', (await p.textContent('#species-none')) === 'No species match that search.');
+    await p.fill('#species-search', '');
+    ok('the note clears when there is a match again', (await p.textContent('#species-none')) === '');
+    ok('Other has no English language or direction tag', await p.evaluate(() => { const b = document.querySelector('#species-other-list .species-opt'); return !b.hasAttribute('lang') && !b.hasAttribute('dir'); }));
+    await p.click('#species-other-list .species-opt'); await p.waitForTimeout(200);
+    const e2 = await p.evaluate(() => ({ t: document.getElementById('species-err').textContent, desc: document.getElementById('species-pick-btn').getAttribute('aria-describedby'), v: document.getElementById('species').value }));
+    ok('picking a species clears the message', e2.v === 'Other' && e2.t === '' && e2.desc === null, e2);
+    ok('no page errors', !errs.length, errs);
+    await ctx.close();
+  }
+
+  {
+    const ctx = await br.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+    await na.block(ctx);
+    await ctx.addInitScript(() => { try { localStorage.setItem('nb-lang', 'ar'); localStorage.setItem('nightbite-log-v1', JSON.stringify([{ id: 'user-g1', sample: false, lake: 'hoover', date: '2026-12-01', location: 'Sunbury Road ramp', bait: 'Cut shad', species: 'Saugeye', disposition: 'Released', notes: '', girth: 13.5 }])); } catch (e) {} });
+    const p = await ctx.newPage();
+    const errs = []; p.on('pageerror', e => errs.push(e.message));
+    await p.goto(B + 'log.html?lake=hoover', { waitUntil: 'networkidle' }); await p.waitForTimeout(800);
+    await openForm(p);
+    ok('ar: the card girth is translated', /محيط/.test(await p.textContent('.trip-girth')), await p.textContent('.trip-girth'));
+    await p.click('#species-pick-btn');
+    const o = await p.evaluate(() => { const b = document.querySelector('#species-other-list .species-opt'); return { t: b.textContent, lang: b.getAttribute('lang'), dir: b.getAttribute('dir'), rtl: document.documentElement.dir }; });
+    ok('ar: Other is translated and reads right to left (no lang=en, no dir=ltr)', o.rtl === 'rtl' && o.t !== 'Other' && o.lang !== 'en' && o.dir !== 'ltr', o);
+    await p.keyboard.press('Escape');
+    await p.fill('#date', '2026-12-10'); await p.selectOption('#location', { index: 1 }); await p.fill('#bait', 'Jig'); await p.selectOption('#disposition', { index: 1 });
+    await p.click('#trip-form button[type=submit]'); await p.waitForTimeout(300);
+    const ea = await p.textContent('#species-err');
+    ok('ar: the no species message is translated', ea && ea !== 'Choose a species' && /[\u0600-\u06ff]/.test(ea), ea);
+    ok('no page errors', !errs.length, errs);
+    await ctx.close();
+  }
+
   await br.close();
   console.log('check-log-species: ' + passes + ' pass, ' + fails + ' fail');
   process.exit(fails ? 1 : 0);

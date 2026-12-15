@@ -944,9 +944,11 @@
     "log.species_here": "Für dieses Gewässer aufgeführte Fische",
     "log.species_search_all": "Alle Arten in Ohio durchsuchen",
     "log.species_no_match": "Keine Art passt zu dieser Suche.",
+    "log.species_choose": "Wähle eine Fischart",
+    "log.in_girth": "{num} in Umfang",
     "log.girth_in": "Umfang, Zoll",
     "log.how_measure": "So wird gemessen",
-    "log.measure_length": "Länge: ODNR misst die Gesamtlänge, in gerader Linie von der Spitze der Schnauze bei geschlossenem Maul bis zum Ende der Schwanzflosse, wobei die Schwanzflosse so zusammengedrückt wird, dass sich der obere und der untere Lappen berühren oder überlappen.",
+    "log.measure_length": "Länge: Miss die Gesamtlänge so, wie ODNR es tut, in gerader Linie von der Spitze der Schnauze bei geschlossenem Maul bis zum Ende der Schwanzflosse, wobei die Schwanzflosse so zusammengedrückt wird, dass sich der obere und der untere Lappen berühren oder überlappen.",
     "log.measure_girth": "Umfang: ODNR gibt keine Methode zum Messen des Umfangs an. Notiere dir also in deinen Notizen, wie du ihn gemessen hast, falls dir das wichtig ist.",
     "log.measure_src": "ODNR, So misst man einen Fisch"
   }

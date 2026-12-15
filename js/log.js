@@ -1838,7 +1838,9 @@
     function option(name) {
       var b = document.createElement("button");
       b.type = "button"; b.className = "species-opt"; b.setAttribute("aria-pressed", "false");
-      b.setAttribute("data-species", name); b.setAttribute("dir", "ltr"); b.lang = "en";
+      b.setAttribute("data-species", name);
+      // species names stay English, so they read left to right; "Other" is translated, so it follows the page
+      if (name !== "Other") { b.setAttribute("dir", "ltr"); b.lang = "en"; }
       b.textContent = name;
       b.addEventListener("click", function () { choose(name); });
       return b;
@@ -1868,7 +1870,8 @@
       var lakeShown = [].some.call(lakeList.children, function (b) { return !b.hidden; });
       lakeList.hidden = !lakeShown; lakeH.hidden = !lakeShown;
       allList.hidden = n === 0;
-      none.hidden = !(words.length && n === 0 && !lakeShown);
+      // the note stays in the page and only its text changes, so screen readers read it out
+      none.textContent = words.length && n === 0 && !lakeShown ? "No species match that search." : "";
     }
     function open(focusFirst) {
       panel.hidden = false; btn.setAttribute("aria-expanded", "true");
@@ -1885,6 +1888,7 @@
     }
     btn.addEventListener("click", function () { if (panel.hidden) open(false); else close(false); });
     btn.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !panel.hidden) { e.preventDefault(); close(false); return; }
       if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(false); var s = shown(); var t = s.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0] || (e.key === "ArrowDown" ? s[0] : s[s.length - 1]); if (t) t.focus(); }
     });
     search.addEventListener("input", filter);
@@ -1902,10 +1906,14 @@
     pick.addEventListener("focusout", function (e) { if (!panel.hidden && e.relatedTarget && !pick.contains(e.relatedTarget)) close(false); });
     document.addEventListener("click", function (e) { if (!panel.hidden && !pick.contains(e.target)) close(false); });
     sel.addEventListener("change", mark);
-    sel.addEventListener("invalid", function (e) { e.preventDefault(); btn.setAttribute("aria-invalid", "true"); btn.focus(); });
+    // saving with no species: a short line under the picker, read out as an alert, cleared once a species is picked
+    var err = byId("species-err");
+    function clearErr() { if (err) err.textContent = ""; btn.removeAttribute("aria-describedby"); }
+    function showErr() { if (!err) return; err.textContent = ""; err.textContent = "Choose a species"; btn.setAttribute("aria-describedby", "species-err"); }
+    sel.addEventListener("invalid", function (e) { e.preventDefault(); btn.setAttribute("aria-invalid", "true"); showErr(); btn.focus(); });
     var form = byId("trip-form");
-    if (form) form.addEventListener("reset", function () { setTimeout(function () { search.value = ""; filter(); mark(); btn.removeAttribute("aria-invalid"); close(false); }, 0); });
-    sel.addEventListener("change", function () { if (sel.value) btn.removeAttribute("aria-invalid"); });
+    if (form) form.addEventListener("reset", function () { setTimeout(function () { search.value = ""; filter(); mark(); btn.removeAttribute("aria-invalid"); clearErr(); close(false); }, 0); });
+    sel.addEventListener("change", function () { if (sel.value) { btn.removeAttribute("aria-invalid"); clearErr(); } });
 
     sel.classList.add("species-native"); sel.setAttribute("tabindex", "-1"); sel.setAttribute("aria-hidden", "true");
     pick.hidden = false;

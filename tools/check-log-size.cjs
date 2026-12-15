@@ -82,7 +82,7 @@ const INIT = ({ list }) => {
       ok('length, weight and girth are in the size group, all number boxes, none required', f.inGroup && ['length', 'weight', 'girth'].every(k => f[k] && f[k].type === 'number' && !f[k].req), f);
       ok('girth is in inches, like length', f.girth && f.girth.label === 'Girth, inches' && f.girth.min === f.length.min && f.girth.max === f.length.max && f.girth.step === f.length.step, f.girth);
       ok('How to measure is a closed toggle under the boxes', f.toggle === 'How to measure' && f.open === false, f);
-      ok('the note gives ODNR\'s total length method and says ODNR gives no girth method', /ODNR measures total length/.test(f.text) && /mouth closed/.test(f.text) && /ODNR does not give a way to measure girth/.test(f.text), f.text);
+      ok('the note gives ODNR\'s total length method and says ODNR gives no girth method', /measure total length the way ODNR does/.test(f.text) && /mouth closed/.test(f.text) && /ODNR does not give a way to measure girth/.test(f.text), f.text);
       ok('the note links ODNR\'s How To Measure a Fish page', f.href === 'https://ohiodnr.gov/discover-and-learn/education-training/wild-ohio-harvest-community/getting-started-fishing', f.href);
       ok('the note has no em dash or spaced dash', !/\u2014| - | \u2013 /.test(f.text), f.text);
       ok('Biggest first is still a sort option', f.sortBig && f.sortBigText === 'Biggest first', f);
@@ -117,14 +117,15 @@ const INIT = ({ list }) => {
       ok('old trip with no size shows none', (await size(p, 'user-d')) === '', await size(p, 'user-d'));
       await p.selectOption('#log-find-sort', 'big');
       ok('Biggest first on old trips: by length, then weight; no size last', (await ids(p)) === 'bcad', await ids(p));
-      // a new trip with only a girth sorts after trips with a length or weight, before trips with no size
+      // Biggest first ignores girth: it sorts by length, then weight, then newest date. A girth only trip counts as no size,
+      // so it sorts with the trips with no size, by date (the girth only trip is dated 2026-12-11, d is 2026-09-20)
       await fillForm(p, { date: '2026-12-11', girth: '30' }); await save(p);
       await fillForm(p, { date: '2026-12-12', length: '30', girth: '10' }); await save(p);
       const l = await getL(p);
       const gOnly = l.find(e => e.girth === 30 && !e.length).id.replace('user-', ''), big = l.find(e => e.length === 30).id.replace('user-', '');
       await p.selectOption('#log-find-sort', 'new'); await p.selectOption('#log-find-sort', 'big');
       const order = await ids(p);
-      ok('Biggest first with girth: length first, a girth only trip after trips with a length, before no size', order === big + 'bc' + gOnly + 'ad' || order === big + 'bc' + 'a' + gOnly + 'd', { order, big, gOnly });
+      ok('Biggest first with girth: by length, then weight; a girth only trip sorts with the no size trips, by date', order === big + 'bca' + gOnly + 'd', { order, big, gOnly });
 
       await p.click('#log-backup summary');
       const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 5000 }), p.click('#log-export')]);

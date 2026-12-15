@@ -944,9 +944,11 @@
     "log.species_here": "Peixes listados para esta água",
     "log.species_search_all": "Pesquisar todas as espécies de Ohio",
     "log.species_no_match": "Nenhuma espécie corresponde a essa pesquisa.",
+    "log.species_choose": "Escolha uma espécie",
+    "log.in_girth": "{num} in de circunferência",
     "log.girth_in": "Circunferência, polegadas",
     "log.how_measure": "Como medir",
-    "log.measure_length": "Comprimento: a ODNR mede o comprimento total, em linha reta da ponta do focinho com a boca fechada até a extremidade da nadadeira caudal, com a nadadeira caudal comprimida de modo que os lobos superior e inferior se toquem ou se sobreponham.",
+    "log.measure_length": "Comprimento: meça o comprimento total como a ODNR faz, em linha reta da ponta do focinho com a boca fechada até a extremidade da nadadeira caudal, com a nadadeira caudal comprimida de modo que os lobos superior e inferior se toquem ou se sobreponham.",
     "log.measure_girth": "Circunferência: a ODNR não indica como medir a circunferência, então anote nas suas notas como você a mediu, se isso for importante para você.",
     "log.measure_src": "ODNR, Como medir um peixe"
   }

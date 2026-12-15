@@ -944,9 +944,11 @@
     "log.species_here": "この水域で挙げられている魚",
     "log.species_search_all": "オハイオ州のすべての魚種を検索",
     "log.species_no_match": "その検索に合う魚種はありません。",
+    "log.species_choose": "魚種を選んでください",
+    "log.in_girth": "胴回り {num} in",
     "log.girth_in": "胴回り（インチ）",
     "log.how_measure": "測り方",
-    "log.measure_length": "長さ：ODNRは全長を測ります。口を閉じた状態の吻の先端から尾びれの端までを直線で測り、尾びれは上下の葉が触れるか重なるように閉じます。",
+    "log.measure_length": "長さ：ODNRのやり方で全長を測ります。口を閉じた状態の吻の先端から尾びれの端までを直線で測り、尾びれは上下の葉が触れるか重なるように閉じます。",
     "log.measure_girth": "胴回り：ODNRは胴回りの測り方を示していません。必要であれば、どう測ったかをメモに書いておいてください。",
     "log.measure_src": "ODNR、魚の測り方"
   }

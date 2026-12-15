@@ -944,9 +944,11 @@
     "log.species_here": "Pesci elencati per questo specchio d’acqua",
     "log.species_search_all": "Cerca tra tutte le specie dell’Ohio",
     "log.species_no_match": "Nessuna specie corrisponde a questa ricerca.",
+    "log.species_choose": "Scegli una specie",
+    "log.in_girth": "{num} in di circonferenza",
     "log.girth_in": "Circonferenza, pollici",
     "log.how_measure": "Come misurare",
-    "log.measure_length": "Lunghezza: ODNR misura la lunghezza totale, in linea retta dalla punta del muso con la bocca chiusa fino all’estremità della pinna caudale, con la pinna caudale compressa in modo che i lobi superiore e inferiore si tocchino o si sovrappongano.",
+    "log.measure_length": "Lunghezza: misura la lunghezza totale come fa ODNR, in linea retta dalla punta del muso con la bocca chiusa fino all’estremità della pinna caudale, con la pinna caudale compressa in modo che i lobi superiore e inferiore si tocchino o si sovrappongano.",
     "log.measure_girth": "Circonferenza: ODNR non indica come misurare la circonferenza, quindi annota nelle tue note come l’hai presa se per te è importante.",
     "log.measure_src": "ODNR, Come misurare un pesce"
   }

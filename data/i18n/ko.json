@@ -944,9 +944,11 @@
     "log.species_here": "이 수역에 적힌 물고기",
     "log.species_search_all": "오하이오의 모든 어종 검색",
     "log.species_no_match": "검색과 일치하는 어종이 없어요.",
+    "log.species_choose": "어종을 선택하세요",
+    "log.in_girth": "둘레 {num} in",
     "log.girth_in": "둘레, 인치",
     "log.how_measure": "재는 방법",
-    "log.measure_length": "길이: ODNR는 전체 길이를 잽니다. 입을 다문 상태에서 주둥이 끝부터 꼬리지느러미 끝까지 직선으로 재며, 꼬리지느러미는 위아래 잎이 닿거나 겹치도록 모읍니다.",
+    "log.measure_length": "길이: ODNR가 하는 방식으로 전체 길이를 재세요. 입을 다문 상태에서 주둥이 끝부터 꼬리지느러미 끝까지 직선으로 재며, 꼬리지느러미는 위아래 잎이 닿거나 겹치도록 모읍니다.",
     "log.measure_girth": "둘레: ODNR는 둘레를 재는 방법을 제시하지 않으므로, 필요하다면 어떻게 쟀는지 메모에 적어 두세요.",
     "log.measure_src": "ODNR, 물고기 재는 방법"
   }

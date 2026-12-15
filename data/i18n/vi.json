@@ -944,9 +944,11 @@
     "log.species_here": "Các loài cá được liệt kê cho vùng nước này",
     "log.species_search_all": "Tìm trong tất cả các loài cá ở Ohio",
     "log.species_no_match": "Không có loài nào khớp với tìm kiếm đó.",
+    "log.species_choose": "Chọn một loài cá",
+    "log.in_girth": "{num} in vòng thân",
     "log.girth_in": "Vòng thân, inch",
     "log.how_measure": "Cách đo",
-    "log.measure_length": "Chiều dài: ODNR đo chiều dài toàn bộ, theo đường thẳng từ đầu mõm khi miệng khép đến đầu vây đuôi, với vây đuôi ép lại sao cho thùy trên và thùy dưới chạm nhau hoặc chồng lên nhau.",
+    "log.measure_length": "Chiều dài: đo chiều dài toàn bộ theo cách ODNR làm, theo đường thẳng từ đầu mõm khi miệng khép đến đầu vây đuôi, với vây đuôi ép lại sao cho thùy trên và thùy dưới chạm nhau hoặc chồng lên nhau.",
     "log.measure_girth": "Vòng thân: ODNR không nêu cách đo vòng thân, nên nếu điều đó quan trọng với bạn, hãy ghi vào phần ghi chú cách bạn đã đo.",
     "log.measure_src": "ODNR, Cách đo một con cá"
   }
