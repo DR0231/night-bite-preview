@@ -634,8 +634,8 @@
         hourly: "https://api.weather.gov/gridpoints/CLE/123,73/forecast/hourly",
         point: "https://api.weather.gov/points/41.58,-80.525",
         grid: "https://api.weather.gov/gridpoints/CLE/123,73",
-        station: "KGKJ",
-        stationName: "Port Meadville Airport (KGKJ)",
+        station: "KHZY",
+        stationName: "Ashtabula airport (KHZY)",
         page: "https://forecast.weather.gov/MapClick.php?lat=41.58&lon=-80.525"
       },
       alerts: { zones: "OHC007,OHZ014", counties: "the Pymatuning area" },

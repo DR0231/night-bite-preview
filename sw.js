@@ -615,7 +615,7 @@ var REVISIONS = {
   "js/lake-picker.js": "b89008e0dbeb",
   "js/water-picker.js": "b48ce9fb2f0d",
   "js/lake-snapshot.js": "79e1111b8d18",
-  "js/lakes.js": "021c82b0e6d5",
+  "js/lakes.js": "47815a83786c",
   "js/lakes-boot.js": "c840160a4328",
   "js/log-photos.js": "cc432051f2b0",
   "js/log.js": "d250135da2a9",
