@@ -4777,3 +4777,37 @@ html[data-contrast="more"] .night-chip { border-color: var(--amber); background:
 .species-pick-none { margin: 0 0 0.6rem; }
 .species-pick-none:empty, .species-pick-err:empty { margin: 0; }
 .species-pick-err { margin: 0.4rem 0 0; font-family: var(--font-display); font-variant-ligatures: none; font-size: 0.875rem; letter-spacing: 0.04em; color: var(--amber); }
+
+/* Print: navy ink on white, every mode. The palette tokens flip, so cards, tables and text follow; site chrome,
+   menus, dialogs, banners and the preview chip are left off the page. No new colors. */
+@media print {
+  :root, html[data-light="red"], html[data-contrast="more"] {
+    color-scheme: light;
+    --navy: #ffffff;
+    --navy-mid: #ffffff;
+    --navy-light: #f5edd8;
+    --cream: #0a1628;
+    --cream-dark: #0a1628;
+    --amber: #0a1628;
+    --amber-dim: #0a1628;
+    --muted: #0a1628;
+    --ink: #0a1628;
+    --paper: #ffffff;
+    --focus: #0a1628;
+    --hairline: rgb(10 22 40 / 0.35);
+    --cream-rgb: 10 22 40;
+    --cream-dark-rgb: 10 22 40;
+    --amber-rgb: 10 22 40;
+    --navy-rgb: 255 255 255;
+    --navy-mid-rgb: 255 255 255;
+    --navy-light-rgb: 245 237 216;
+    --muted-rgb: 10 22 40;
+    --red-filter: none;
+    background: #ffffff;
+  }
+  body { background: #ffffff; color: #0a1628; min-height: 0; }
+  body::before { display: none; }
+  .site-header, .site-footer, nav, dialog, .a11y-panel, .nws-alert, .install-tip, .log-toast, .preview-chip-row, a.sr-only { display: none !important; }
+  main a { color: #0a1628; text-decoration: underline; }
+  * { box-shadow: none !important; text-shadow: none !important; }
+}
