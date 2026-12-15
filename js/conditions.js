@@ -335,10 +335,14 @@
     var trend, sub;
     if (old && spanH >= 2 && spanH <= 4) {
       var dIn = (latest.pa - old.pa) / PA_PER_INHG, a = Math.abs(dIn), hrs = Math.round(spanH);
-      trend = a <= RULES.pressure.steady ? "Steady" : dIn > 0 ? "Rising" : "Falling";
+      // Readings arrive in whole Pa, so an exact 0.02 inHg step can come out as 0.0200000000000003 and read as a change.
+      // A tiny tolerance (0.000001 inHg, far below any real step) keeps that step steady without widening the band:
+      // a real 0.0207 inHg change (0.7 hPa) is still a change.
+      var P_TOL = 1e-6;
+      trend = a <= RULES.pressure.steady + P_TOL ? "Steady" : dIn > 0 ? "Rising" : "Falling";
       var dirWord = a < 0.005 ? "Flat" : dIn > 0 ? "Up" : "Down";
       sub = (dirWord === "Flat" ? "No change" : dirWord + " " + a.toFixed(2)) + " in " + hrs + "\u00a0hrs, " + trend.toLowerCase();
-      st.p3 = { d: dIn, hrs: hrs, trend: trend.toLowerCase(), fast: a >= RULES.pressure.fast };
+      st.p3 = { d: dIn, hrs: hrs, trend: trend.toLowerCase(), fast: a >= RULES.pressure.fast - P_TOL };
     } else {
       trend = "unknown";
       sub = "Trend needs more readings";

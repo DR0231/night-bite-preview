@@ -376,6 +376,31 @@ async function scenario(browser, name, opts, fn) {
     check('wx-failed-stale: status names the last good reading', /Weather update failed/.test(r.wxStatus) && /Showing the /.test(r.wxStatus), r.wxStatus);
   });
 
+  // pressure-steps: the 3 hour trend on whole-Pa readings. An exact 0.02 inHg step is steady (float error used to
+  // make it rising or falling), 0.7 hPa (about 0.0207 inHg) is a change, 0.6 hPa (about 0.0177 inHg) is steady,
+  // and an exact 0.06 inHg step counts as fast.
+  const paObs = (latestPa, olderPa) => ({ features: [
+    { properties: { timestamp: iso(now - 0.5 * H), seaLevelPressure: { value: latestPa } } },
+    { properties: { timestamp: iso(now - 3.5 * H), seaLevelPressure: { value: olderPa } } } ] });
+  const inPa = v => v * PA;   // 0.01 inHg steps as Pa, the way NWS posts them (e.g. 99695.28 Pa)
+  const steps = [
+    ['0.01 inHg steps, up exactly 0.02 (28.00 to 28.02)', inPa(28.02), inPa(28.00), 'steady', /rising slowly/],
+    ['0.01 inHg steps, down exactly 0.02 (29.95 to 29.93)', inPa(29.93), inPa(29.95), 'steady', /falling slowly/],
+    ['0.1 hPa steps, up 0.7 hPa (about 0.0207 inHg)', 101700, 101630, 'rising', /pressure rising/i],
+    ['0.1 hPa steps, down 0.7 hPa (about 0.0207 inHg)', 101630, 101700, 'falling', /pressure falling slowly/i],
+    ['0.1 hPa steps, up 0.6 hPa (about 0.0177 inHg)', 101700, 101640, 'steady', /steady pressure/i],
+    ['0.0207 inHg up', inPa(30.00) + 0.0207 * PA, inPa(30.00), 'rising', /pressure rising/i],
+    ['0.01 inHg steps, up exactly 0.06 (28.00 to 28.06)', inPa(28.06), inPa(28.00), 'rising', /pressure rising fast/i],
+  ];
+  for (const [label, lp, op, want, why] of steps) {
+    await scenario(browser, 'pressure-steps', { wait: 4000, latest: () => latest({ t: now - 0.5 * H, v: 890.21 }, { t: now - 0.5 * H, c: 14.8 }), series: () => series(now - 0.5 * H), nws: nwsWeather(hours, paObs(lp, op)) }, async page => {
+      const r = await read(page);
+      const t = await page.evaluate(() => { const c = document.getElementById('conditions'); const s = document.querySelector('[data-cond="pressure"] .cond-sub'); return { trend: c && c.getAttribute('data-pressure-trend'), sub: s ? s.textContent.trim() : '' }; });
+      check('pressure-steps: ' + label + ' reads ' + want, t.trend === want, JSON.stringify(t));
+      if (want !== 'steady') check('pressure-steps: ' + label + ' reaches the bite as ' + why.toString(), why.test(r.biteWhy), JSON.stringify([r.biteWhy, r.condLine]));
+    });
+  }
+
   await scenario(browser, 'wind-failed', { wait: 9000, nws: r => nwsUp ? r.continue() : r.abort('failed') }, async page => {
     const ok = await page.evaluate(() => { const c = document.getElementById('conditions'); return c && c.getAttribute('data-state') === 'ok' && !c.hasAttribute('data-saved'); });
     if (!ok) { lines.push('INFO wind-failed: weather.gov not reachable from here, skipped'); return; }
