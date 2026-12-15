@@ -219,9 +219,10 @@
 
     <h2>Live water and weather readings</h2>
     <p>
-      The Home and Water pages ask for the latest gauge reading for the lake you&rsquo;ve picked, straight from your browser:
-      USGS (<code>waterservices.usgs.gov</code>) for Hoover and Buckeye Lake, and the US Army Corps of Engineers CWMS data service
-      (<code>cwms-data.usace.army.mil</code>) for Alum Creek. Opening the lake picker on any page asks the same services for the latest reading at all three lakes.
+      The lake home pages and the Water page ask for the latest gauge reading for the water you&rsquo;ve picked, straight from your browser:
+      USGS (<code>api.waterdata.usgs.gov</code>) for waters with a USGS gauge, with the older waterservices.usgs.gov as a fallback when the newer service doesn&rsquo;t answer,
+      and the US Army Corps of Engineers CWMS data service (<code>cwms-data.usace.army.mil</code>) for waters with a Corps gauge or Corps outflow temperature.
+      Waters with no public gauge send no gauge request.
       Each service sees those requests like any other website visit. No personal data is sent with them.
       The Home page asks the National Weather Service (<code>api.weather.gov</code>) for the forecast at the selected lake,
       and every page asks it for active alerts there, the same way.
