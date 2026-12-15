@@ -4721,3 +4721,38 @@ html[data-contrast="more"] .night-chip { border-color: var(--amber); background:
 .lake-links .lake-links-more { margin-top: var(--space-sm); }
 .lake-links-also { margin: var(--space-sm) 0 0; }
 .species-waters-region { margin-top: var(--space-sm); }
+
+/* Log: species picker on Add a trip (Slice 1b). This water's fish first, then all Ohio species with a search, Other last. */
+.species-pick { position: relative; }
+/* kept in the layout but unseen, so it still takes part in checks and the form; the picker button is the visible control */
+.species-native { position: absolute; inset: 0; width: 100%; height: 44px; opacity: 0; pointer-events: none; }
+.species-pick-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  width: 100%; min-height: 44px; padding: 0.6rem 0.75rem; text-align: start;
+  font-family: var(--font-body); font-size: 1rem;
+  background: var(--navy); border: 1px solid var(--navy-light); color: var(--cream);
+  border-radius: var(--radius); cursor: pointer;
+}
+.species-pick-btn::after { content: ""; flex: none; width: 7px; height: 7px; margin-top: -4px; border-inline-end: 2px solid var(--cream-dark); border-bottom: 2px solid var(--cream-dark); transform: rotate(45deg); }
+.species-pick-btn[aria-expanded="true"]::after { margin-top: 4px; transform: rotate(-135deg); }
+.species-pick-btn.is-empty .species-pick-val { color: var(--muted); }
+.species-pick-btn:hover { border-color: var(--muted); }
+.species-pick-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.species-pick-btn[aria-invalid="true"] { border-color: var(--amber); }
+.species-pick-panel { margin-top: 0.4rem; padding: 0.6rem; background: var(--navy-mid); border: 1px solid var(--navy-light); border-radius: var(--radius); }
+.species-pick-panel[hidden], .species-pick[hidden], .species-pick-list[hidden], .species-opt[hidden], .species-pick-h[hidden], .species-pick-none[hidden] { display: none; }
+.species-pick-h { display: block; margin: 0 0 0.4rem; font-family: var(--font-display); font-variant-ligatures: none; font-size: 0.8125rem; letter-spacing: 0.04em; color: var(--cream-dark); }
+.species-pick-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
+.species-pick-all { max-height: 14rem; overflow-y: auto; }
+.species-pick-other { margin-bottom: 0; padding-top: 0.6rem; border-top: 1px solid var(--navy-light); }
+.species-pick .species-pick-panel input[type="search"] { margin-bottom: 0.5rem; }
+.species-opt {
+  min-height: 44px; padding: 0.45rem 0.75rem; text-align: start;
+  font-family: var(--font-body); font-size: 1rem;
+  background: var(--navy); border: 1px solid var(--navy-light); color: var(--cream);
+  border-radius: var(--radius); cursor: pointer;
+}
+.species-opt:hover { border-color: var(--muted); }
+.species-opt:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.species-opt[aria-pressed="true"] { border-color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber); }
+.species-pick-none { margin: 0 0 0.6rem; }

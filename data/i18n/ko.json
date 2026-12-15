@@ -940,6 +940,9 @@
     "pg.log_imp_here_1": "이미 여기 있는 출조 기록의 사진 1장이 파일에 있고, 이 휴대폰에는 없어요.",
     "pg.log_imp_here_n": "이미 여기 있는 출조 기록의 사진 {num}장이 파일에 있고, 이 휴대폰에는 없어요.",
     "pg.log_imp_here_added_1": "이미 여기 있는 출조 기록에 사진 1장을 추가했어요.",
-    "pg.log_imp_here_added_n": "이미 여기 있는 출조 기록에 사진 {num}장을 추가했어요."
+    "pg.log_imp_here_added_n": "이미 여기 있는 출조 기록에 사진 {num}장을 추가했어요.",
+    "log.species_here": "이 수역에 적힌 물고기",
+    "log.species_search_all": "오하이오의 모든 어종 검색",
+    "log.species_no_match": "검색과 일치하는 어종이 없어요."
   }
 }

@@ -940,6 +940,9 @@
     "pg.log_imp_here_1": "Fichye a gen 1 foto pou vwayaj ki deja la, e li pa sou telefòn sa a.",
     "pg.log_imp_here_n": "Fichye a gen {num} foto pou vwayaj ki deja la, e yo pa sou telefòn sa a.",
     "pg.log_imp_here_added_1": "1 foto te ajoute pou vwayaj ki deja la.",
-    "pg.log_imp_here_added_n": "{num} foto te ajoute pou vwayaj ki deja la."
+    "pg.log_imp_here_added_n": "{num} foto te ajoute pou vwayaj ki deja la.",
+    "log.species_here": "Pwason ki nan lis pou dlo sa a",
+    "log.species_search_all": "Chèche nan tout espès pwason Ohio",
+    "log.species_no_match": "Pa gen espès ki koresponn ak rechèch sa a."
   }
 }

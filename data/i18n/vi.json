@@ -940,6 +940,9 @@
     "pg.log_imp_here_1": "Tệp có 1 ảnh của các chuyến đi đã có ở đây, và điện thoại này không có ảnh đó.",
     "pg.log_imp_here_n": "Tệp có {num} ảnh của các chuyến đi đã có ở đây, và điện thoại này không có những ảnh đó.",
     "pg.log_imp_here_added_1": "Đã thêm 1 ảnh cho các chuyến đi đã có ở đây.",
-    "pg.log_imp_here_added_n": "Đã thêm {num} ảnh cho các chuyến đi đã có ở đây."
+    "pg.log_imp_here_added_n": "Đã thêm {num} ảnh cho các chuyến đi đã có ở đây.",
+    "log.species_here": "Các loài cá được liệt kê cho vùng nước này",
+    "log.species_search_all": "Tìm trong tất cả các loài cá ở Ohio",
+    "log.species_no_match": "Không có loài nào khớp với tìm kiếm đó."
   }
 }

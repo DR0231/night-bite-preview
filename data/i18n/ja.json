@@ -940,6 +940,9 @@
     "pg.log_imp_here_1": "すでにここにある釣行の写真1枚がファイルに入っていて、このスマホにはありません。",
     "pg.log_imp_here_n": "すでにここにある釣行の写真 {num} 枚がファイルに入っていて、このスマホにはありません。",
     "pg.log_imp_here_added_1": "すでにここにある釣行に写真1枚を追加しました。",
-    "pg.log_imp_here_added_n": "すでにここにある釣行に写真 {num} 枚を追加しました。"
+    "pg.log_imp_here_added_n": "すでにここにある釣行に写真 {num} 枚を追加しました。",
+    "log.species_here": "この水域で挙げられている魚",
+    "log.species_search_all": "オハイオ州のすべての魚種を検索",
+    "log.species_no_match": "その検索に合う魚種はありません。"
   }
 }

@@ -940,6 +940,9 @@
     "pg.log_imp_here_1": "El archivo tiene 1 foto de salidas que ya están aquí, y no está en este teléfono.",
     "pg.log_imp_here_n": "El archivo tiene {num} fotos de salidas que ya están aquí, y no están en este teléfono.",
     "pg.log_imp_here_added_1": "Se añadió 1 foto para salidas que ya están aquí.",
-    "pg.log_imp_here_added_n": "Se añadieron {num} fotos para salidas que ya están aquí."
+    "pg.log_imp_here_added_n": "Se añadieron {num} fotos para salidas que ya están aquí.",
+    "log.species_here": "Peces que figuran para esta agua",
+    "log.species_search_all": "Buscar en todas las especies de Ohio",
+    "log.species_no_match": "Ninguna especie coincide con esa búsqueda."
   }
 }

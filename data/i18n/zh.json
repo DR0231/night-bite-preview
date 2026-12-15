@@ -940,6 +940,9 @@
     "pg.log_imp_here_1": "文件里有 1 张已经在这里的出钓记录的照片，这台手机上没有。",
     "pg.log_imp_here_n": "文件里有 {num} 张已经在这里的出钓记录的照片，这台手机上没有。",
     "pg.log_imp_here_added_1": "为已经在这里的出钓记录添加了 1 张照片。",
-    "pg.log_imp_here_added_n": "为已经在这里的出钓记录添加了 {num} 张照片。"
+    "pg.log_imp_here_added_n": "为已经在这里的出钓记录添加了 {num} 张照片。",
+    "log.species_here": "这片水域列出的鱼种",
+    "log.species_search_all": "搜索所有俄亥俄州鱼种",
+    "log.species_no_match": "没有符合该搜索的鱼种。"
   }
 }

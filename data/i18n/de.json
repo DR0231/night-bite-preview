@@ -940,6 +940,9 @@
     "pg.log_imp_here_1": "Die Datei enthält 1 Foto zu Touren, die schon hier sind, das nicht auf diesem Handy ist.",
     "pg.log_imp_here_n": "Die Datei enthält {num} Fotos zu Touren, die schon hier sind, die nicht auf diesem Handy sind.",
     "pg.log_imp_here_added_1": "1 Foto für Touren, die schon hier sind, wurde hinzugefügt.",
-    "pg.log_imp_here_added_n": "{num} Fotos für Touren, die schon hier sind, wurden hinzugefügt."
+    "pg.log_imp_here_added_n": "{num} Fotos für Touren, die schon hier sind, wurden hinzugefügt.",
+    "log.species_here": "Für dieses Gewässer aufgeführte Fische",
+    "log.species_search_all": "Alle Arten in Ohio durchsuchen",
+    "log.species_no_match": "Keine Art passt zu dieser Suche."
   }
 }

@@ -1781,7 +1781,7 @@
         var op = document.createElement("option"); op.textContent = name; sel.appendChild(op);
       });
     });
-    ["species", "c-species"].forEach(function (id) {
+    ["c-species"].forEach(function (id) {
       var sel = document.getElementById(id);
       if (!sel || !LAKES.speciesNames) return;
       sel.textContent = "";
@@ -1790,6 +1790,111 @@
         var op = document.createElement("option"); op.textContent = name; sel.appendChild(op);
       });
     });
+  }
+
+  // Species picker on the Add a trip form (Slice 1b). The <select id="species"> stays the form's field, so saving,
+  // required checks and old trips work as before; with JavaScript the picker below replaces it on screen.
+  // Order: this water's species (from its list in js/lakes.js), then every Ohio species the site knows, then Other.
+  // "Trout" comes from the site's Trout species page; it isn't in any water's list. Species names stay in English.
+  var OHIO_EXTRA = ["Trout"];
+  function speciesPicker() {
+    var sel = byId("species"), pick = byId("species-pick");
+    if (!sel || !pick || !LK || !LK.cfg || !LAKES || !LAKES.speciesNames) return;
+    var names = LAKES.speciesNames;
+    var lake = (LK.cfg.species || []).map(function (k) { return names[k]; }).filter(Boolean);
+    var all = Object.keys(names).map(function (k) { return names[k]; }).concat(OHIO_EXTRA)
+      .filter(function (n, i, a) { return a.indexOf(n) === i; }).sort(function (a, b) { return a.localeCompare(b, "en"); });
+    var rest = all.filter(function (n) { return lake.indexOf(n) < 0; });
+
+    // the select holds every choice, this water's first, then the others, Other last
+    var keep = sel.value;
+    sel.textContent = "";
+    var o = document.createElement("option"); o.value = ""; o.textContent = "Choose…"; sel.appendChild(o);
+    lake.concat(rest, ["Other"]).forEach(function (name) { var op = document.createElement("option"); op.textContent = name; sel.appendChild(op); });
+    sel.value = keep;
+
+    var btn = byId("species-pick-btn"), val = byId("species-pick-val"), panel = byId("species-pick-panel");
+    var lakeList = byId("species-lake-list"), allList = byId("species-all-list"), otherList = byId("species-other-list");
+    var search = byId("species-search"), none = byId("species-none"), lakeH = byId("species-lake-h");
+    var label = document.querySelector('label[for="species"]');
+    if (label && !label.id) label.id = "species-label";
+    btn.setAttribute("aria-labelledby", (label ? "species-label " : "") + "species-pick-val");
+
+    function option(name) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "species-opt"; b.setAttribute("aria-pressed", "false");
+      b.setAttribute("data-species", name); b.setAttribute("dir", "ltr"); b.lang = "en";
+      b.textContent = name;
+      b.addEventListener("click", function () { choose(name); });
+      return b;
+    }
+    lake.forEach(function (n) { lakeList.appendChild(option(n)); });
+    rest.forEach(function (n) { allList.appendChild(option(n)); });
+    otherList.appendChild(option("Other"));
+
+    function mark() {
+      var v = sel.value;
+      pick.querySelectorAll(".species-opt").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-species") === v ? "true" : "false"); });
+      val.textContent = v || "Choose…";
+      btn.classList.toggle("is-empty", !v);
+    }
+    function shown() {
+      return [].slice.call(pick.querySelectorAll(".species-opt")).filter(function (b) { return !b.hidden && !b.parentNode.hidden; });
+    }
+    function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); }
+    function filter() {
+      var q = norm(search.value), words = q ? q.split(" ") : [], n = 0;
+      [].forEach.call(lakeList.children, function (b) {
+        var t = norm(b.textContent); b.hidden = !words.every(function (w) { return t.indexOf(w) >= 0; });
+      });
+      [].forEach.call(allList.children, function (b) {
+        var t = norm(b.textContent); b.hidden = !words.every(function (w) { return t.indexOf(w) >= 0; }); if (!b.hidden) n++;
+      });
+      var lakeShown = [].some.call(lakeList.children, function (b) { return !b.hidden; });
+      lakeList.hidden = !lakeShown; lakeH.hidden = !lakeShown;
+      allList.hidden = n === 0;
+      none.hidden = !(words.length && n === 0 && !lakeShown);
+    }
+    function open(focusFirst) {
+      panel.hidden = false; btn.setAttribute("aria-expanded", "true");
+      if (focusFirst) search.focus();
+    }
+    function close(refocus) {
+      panel.hidden = true; btn.setAttribute("aria-expanded", "false");
+      if (refocus) btn.focus();
+    }
+    function choose(name) {
+      sel.value = name;
+      try { sel.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) {}
+      mark(); close(true);
+    }
+    btn.addEventListener("click", function () { if (panel.hidden) open(false); else close(false); });
+    btn.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(false); var s = shown(); var t = s.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0] || (e.key === "ArrowDown" ? s[0] : s[s.length - 1]); if (t) t.focus(); }
+    });
+    search.addEventListener("input", filter);
+    search.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); var s = shown().filter(function (b) { return b.getAttribute("data-species") !== "Other"; }); if (s.length === 1) choose(s[0].getAttribute("data-species")); }
+      else if (e.key === "ArrowDown") { e.preventDefault(); var f = shown().filter(function (b) { return !lakeList.contains(b); })[0] || shown()[0]; if (f) f.focus(); }
+    });
+    panel.addEventListener("keydown", function (e) {
+      var s = shown(), i = s.indexOf(document.activeElement);
+      if (e.key === "Escape") { e.preventDefault(); close(true); }
+      else if (i >= 0 && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); var t = s[e.key === "ArrowDown" ? Math.min(i + 1, s.length - 1) : i - 1]; if (t) t.focus(); else search.focus(); }
+      else if (i >= 0 && e.key === "Home") { e.preventDefault(); s[0].focus(); }
+      else if (i >= 0 && e.key === "End") { e.preventDefault(); s[s.length - 1].focus(); }
+    });
+    pick.addEventListener("focusout", function (e) { if (!panel.hidden && e.relatedTarget && !pick.contains(e.relatedTarget)) close(false); });
+    document.addEventListener("click", function (e) { if (!panel.hidden && !pick.contains(e.target)) close(false); });
+    sel.addEventListener("change", mark);
+    sel.addEventListener("invalid", function (e) { e.preventDefault(); btn.setAttribute("aria-invalid", "true"); btn.focus(); });
+    var form = byId("trip-form");
+    if (form) form.addEventListener("reset", function () { setTimeout(function () { search.value = ""; filter(); mark(); btn.removeAttribute("aria-invalid"); close(false); }, 0); });
+    sel.addEventListener("change", function () { if (sel.value) btn.removeAttribute("aria-invalid"); });
+
+    sel.classList.add("species-native"); sel.setAttribute("tabindex", "-1"); sel.setAttribute("aria-hidden", "true");
+    pick.hidden = false;
+    filter(); mark();
   }
 
   // the GitHub trip form opens with this lake already picked (its Lake dropdown uses the full lake names)
@@ -1826,6 +1931,7 @@
   if (document.getElementById("log-list")) {
     window.NightBiteLogFilter = window.NightBiteLogFilter || "lake";
     lakeSpots();
+    speciesPicker();
     issueLake();
     initLakeFilter();
     initFind();

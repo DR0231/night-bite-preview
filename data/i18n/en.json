@@ -840,6 +840,9 @@
     "pg.log_imp_here_1": "1 photo for trips already here is in the file and not on this phone.",
     "pg.log_imp_here_n": "{num} photos for trips already here are in the file and not on this phone.",
     "pg.log_imp_here_added_1": "1 photo was added for trips already here.",
-    "pg.log_imp_here_added_n": "{num} photos were added for trips already here."
+    "pg.log_imp_here_added_n": "{num} photos were added for trips already here.",
+    "log.species_here": "Fish listed for this water",
+    "log.species_search_all": "Search all Ohio species",
+    "log.species_no_match": "No species match that search."
   }
 }

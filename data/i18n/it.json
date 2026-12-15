@@ -940,6 +940,9 @@
     "pg.log_imp_here_1": "Il file contiene 1 foto di uscite già qui, che non è su questo telefono.",
     "pg.log_imp_here_n": "Il file contiene {num} foto di uscite già qui, che non sono su questo telefono.",
     "pg.log_imp_here_added_1": "È stata aggiunta 1 foto per uscite già qui.",
-    "pg.log_imp_here_added_n": "Sono state aggiunte {num} foto per uscite già qui."
+    "pg.log_imp_here_added_n": "Sono state aggiunte {num} foto per uscite già qui.",
+    "log.species_here": "Pesci elencati per questo specchio d’acqua",
+    "log.species_search_all": "Cerca tra tutte le specie dell’Ohio",
+    "log.species_no_match": "Nessuna specie corrisponde a questa ricerca."
   }
 }

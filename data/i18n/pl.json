@@ -940,6 +940,9 @@
     "pg.log_imp_here_1": "W pliku jest 1 zdjęcie do wypraw, które już tu są, a nie ma go w tym telefonie.",
     "pg.log_imp_here_n": "W pliku są zdjęcia do wypraw, które już tu są: {num}, a nie ma ich w tym telefonie.",
     "pg.log_imp_here_added_1": "Dodano 1 zdjęcie do wypraw, które już tu są.",
-    "pg.log_imp_here_added_n": "Dodano zdjęcia do wypraw, które już tu są: {num}."
+    "pg.log_imp_here_added_n": "Dodano zdjęcia do wypraw, które już tu są: {num}.",
+    "log.species_here": "Ryby wymienione dla tego akwenu",
+    "log.species_search_all": "Szukaj wśród wszystkich gatunków z Ohio",
+    "log.species_no_match": "Żaden gatunek nie pasuje do tego wyszukiwania."
   }
 }

@@ -940,6 +940,9 @@
     "pg.log_imp_here_1": "May 1 larawan sa file para sa mga trip na narito na, at wala ito sa teleponong ito.",
     "pg.log_imp_here_n": "May {num} larawan sa file para sa mga trip na narito na, at wala ang mga ito sa teleponong ito.",
     "pg.log_imp_here_added_1": "Nagdagdag ng 1 larawan para sa mga trip na narito na.",
-    "pg.log_imp_here_added_n": "Nagdagdag ng {num} larawan para sa mga trip na narito na."
+    "pg.log_imp_here_added_n": "Nagdagdag ng {num} larawan para sa mga trip na narito na.",
+    "log.species_here": "Mga isdang nakalista para sa tubig na ito",
+    "log.species_search_all": "Maghanap sa lahat ng uri ng isda sa Ohio",
+    "log.species_no_match": "Walang uri ng isda na tumutugma sa paghahanap na iyon."
   }
 }

@@ -940,6 +940,9 @@
     "pg.log_imp_here_1": "Le fichier contient 1 photo de sorties déjà là, qui n’est pas sur ce téléphone.",
     "pg.log_imp_here_n": "Le fichier contient {num} photos de sorties déjà là, qui ne sont pas sur ce téléphone.",
     "pg.log_imp_here_added_1": "1 photo a été ajoutée pour des sorties déjà là.",
-    "pg.log_imp_here_added_n": "{num} photos ont été ajoutées pour des sorties déjà là."
+    "pg.log_imp_here_added_n": "{num} photos ont été ajoutées pour des sorties déjà là.",
+    "log.species_here": "Poissons répertoriés pour ce plan d’eau",
+    "log.species_search_all": "Rechercher parmi toutes les espèces de l’Ohio",
+    "log.species_no_match": "Aucune espèce ne correspond à cette recherche."
   }
 }
