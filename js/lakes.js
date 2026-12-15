@@ -778,7 +778,7 @@
         // USACE outflow water temperature: the William H. Harsha Lake tailwater series, every 15 minutes (CWMS LRL, checked Nov. 9, 2026).
         // Labelled "outflow" everywhere, never lake surface temperature, never fed to the bite rating. The Corps also posts a dated
         // temperature profile (latest Oct. 16, 2026, https://www.lrl-wc.usace.army.mil/reports/wq/EFR.html), named on the pool card.
-        outflow: { office: "LRL", ts: "WHHarshaTW.Temp-Water.Inst.15Minutes.0.USGS-raw", url: "https://cwms-data.usace.army.mil/cwms-data/timeseries?office=LRL&name=WHHarshaTW.Temp-Water.Inst.15Minutes.0.USGS-raw" },
+        outflow: { office: "LRL", ts: "WHHarshaTW.Temp-Water.Inst.15Minutes.0.USGS-raw", url: "https://www.lrl-wc.usace.army.mil/reports/wq/EFR.html" },
         fullPool: 733,     // ODNR fishing map summer pool; ODNR winter pool 729 ft
         gaugeUrl: "https://waterdata.usgs.gov/monitoring-location/USGS-03247040/",
         snapshot: { line: "730.31 ft · 66°F outflow · ~2.7 ft below full pool", at: "2026-11-09T15:30:00-05:00", when: "2026-11-09 15:30 ET" }
