@@ -4783,7 +4783,7 @@ html[data-contrast="more"] .night-chip { border-color: var(--amber); background:
 /* Salt Fork pool card chart: the square 48 px sprite was drawn at 2x (96 px). That left most of the card width
    empty on phones and most of the tall chart well empty on desktop, where the card has no gauge and no trend chart.
    Draw it at 4x (3x on the narrowest phones). In the desktop columns the caption goes under the chart, so the
-   chart can use the well's height. Salt Fork only; other lakes keep their sizes. */
+   chart can use the well's height. Same for Acton Lake and Clear Fork below; other lakes keep their sizes. */
 .pool-chart img[data-for="saltfork"] { width: 192px; height: 192px; }
 @media (max-width: 359px) { .pool-chart img[data-for="saltfork"] { width: 144px; height: 144px; } }
 @media (min-width: 720px) {
@@ -4791,6 +4791,24 @@ html[data-contrast="more"] .night-chip { border-color: var(--amber); background:
   .pool-chart:has(img[data-for="saltfork"]) figcaption { align-items: center; text-align: center; }
   .pool-chart:has(img[data-for="saltfork"]) .pool-chart-key { flex-direction: row; align-items: center; }
   .pool-chart:has(img[data-for="saltfork"]) .pool-chart-open { margin: 0; }
+}
+
+/* Acton Lake and Clear Fork pool card charts: drawn at 2x (Acton 42x48 sprite at 84x96, Clear Fork 60x48 at
+   120x96), which left most of the card width empty on phones and most of the tall chart well empty on desktop.
+   Acton: 4x (168x192). Clear Fork: 4x (240x192), and 3x (180x144) on the narrowest phones, where 4x is too wide.
+   In the desktop columns the caption goes under the chart, as on Salt Fork. */
+.pool-chart img[data-for="acton"] { width: 168px; height: 192px; }
+.pool-chart img[data-for="clearfork"] { width: 240px; height: 192px; }
+@media (max-width: 359px) { .pool-chart img[data-for="clearfork"] { width: 180px; height: 144px; } }
+@media (min-width: 720px) {
+  .bento-pool .pool-chart:has(img[data-for="acton"]),
+  .bento-pool .pool-chart:has(img[data-for="clearfork"]) { flex-direction: column; align-items: center; justify-content: center; gap: var(--space-sm); }
+  .pool-chart:has(img[data-for="acton"]) figcaption,
+  .pool-chart:has(img[data-for="clearfork"]) figcaption { align-items: center; text-align: center; }
+  .pool-chart:has(img[data-for="acton"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="clearfork"]) .pool-chart-key { flex-direction: row; align-items: center; }
+  .pool-chart:has(img[data-for="acton"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="clearfork"]) .pool-chart-open { margin: 0; }
 }
 
 @media print {
