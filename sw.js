@@ -37,7 +37,7 @@
  * Kill switch: see SERVICE-WORKER.md.
  */
 var PREFIX = "nb-preview-";
-var VERSION = "v177-2026-12-21";
+var VERSION = "v178-2026-12-21";
 var SCOPE = new URL("./", self.location).href;
 var NETWORK_TIMEOUT = 4000;
 var PRECACHE_CACHE = PREFIX + "precache";
@@ -660,7 +660,7 @@ var REVISIONS = {
   "favicon.svg": "a4203bb6ec2d",
   "favicon.ico": "ec8fafebba48",
   "apple-touch-icon.png": "ae1b52f0a95b",
-  "css/styles.css": "6a195ebf4b08",
+  "css/styles.css": "1c35da6a0514",
   "js/alerts.js": "713acdc6077f",
   "js/astro.js": "75ece8fb0630",
   "js/night-rules.js": "2da2ee317b64",
@@ -916,7 +916,7 @@ var REVISIONS = {
   "js/biting/logan.js": "400893480d95",
   "assets/map/logan-map-tall.png": "974c448fa6a8",
   "assets/map/logan-map-wide.png": "4dc4302101c2",
-  "saltfork/": "9078d7eb142c",
+  "saltfork/": "94d16cf9b8e7",
   "assets/saltfork-chart.png": "00c70968ea52",
   "assets/saltfork-pool-chart.png": "036849bc1419",
   "js/lake-map-data-saltfork.js": "846534aa0e1f",
@@ -1035,7 +1035,7 @@ var REVISIONS = {
   "js/biting/portagelakes.js": "d2e9c58f7364",
   "assets/map/portagelakes-map-tall.png": "3cb868942cf0",
   "assets/map/portagelakes-map-wide.png": "62d1be84e5dc",
-  "mogadore/": "677cacee6bc0",
+  "mogadore/": "be03043ab410",
   "assets/mogadore-chart.png": "d3af6b763190",
   "assets/mogadore-pool-chart.png": "86afefbafcab",
   "js/lake-map-data-mogadore.js": "802298d33beb",
@@ -1126,7 +1126,7 @@ var REVISIONS = {
   "js/biting/wingfoot.js": "10388d13a23e",
   "assets/map/wingfoot-map-tall.png": "c1ce380c5bba",
   "assets/map/wingfoot-map-wide.png": "10a8a2a71e8f",
-  "eastbranch/": "abd4443184ca",
+  "eastbranch/": "938e4efdae36",
   "assets/eastbranch-chart.png": "e1643a053f6a",
   "assets/eastbranch-pool-chart.png": "429d80d0e85b",
   "js/lake-map-data-eastbranch.js": "03405143a1ca",
