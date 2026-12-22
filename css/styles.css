@@ -5021,10 +5021,10 @@ html[data-contrast="more"] .night-chip { border-color: var(--amber); background:
 
 
 
-/* ---- Pool card pilot: eastbranch, saltfork, mogadore. One chart panel whose dotted grid continues the chart's own
+/* ---- Pool card (pilot Dec 21 2026 on eastbranch, saltfork, mogadore; all waters Dec 22 2026). One chart panel whose dotted grid continues the chart's own
    grid, drawn by the map button's ::before from the image's top left so the dots line up and the chart has no edge.
    On desktop the name and key sit beside the map, and the cue becomes a pill under both. ---- */
-:is([data-lake="eastbranch"], [data-lake="saltfork"], [data-lake="mogadore"]) .bento-pool .pool-chart {
+[data-lake] .bento-pool .pool-chart {
   --pg: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAQklEQVR4nO3YsQ0AIAgEQOIYDuEg7r+P9tQmSrzrnoqCb4hI+pirj7ny/FXt9gKUl2++WtYBAAAATvEXAgAAAPjCBv9/K+NGOyYPAAAAAElFTkSuQmCC");
   position: relative;
   overflow: hidden;
@@ -5040,8 +5040,8 @@ html[data-contrast="more"] .night-chip { border-color: var(--amber); background:
   border: 1px solid var(--navy-light);
   border-radius: var(--radius);
 }
-:is([data-lake="eastbranch"], [data-lake="saltfork"], [data-lake="mogadore"]) .bento-pool .pool-chart .pool-chart-open,
-:is([data-lake="eastbranch"], [data-lake="saltfork"], [data-lake="mogadore"]) .bento-pool .pool-chart .pool-chart-open:hover {
+[data-lake] .bento-pool .pool-chart .pool-chart-open,
+[data-lake] .bento-pool .pool-chart .pool-chart-open:hover {
   position: relative;
   margin: 0;
   padding: 0;
@@ -5049,7 +5049,7 @@ html[data-contrast="more"] .night-chip { border-color: var(--amber); background:
   background: transparent;
   width: auto;
 }
-:is([data-lake="eastbranch"], [data-lake="saltfork"], [data-lake="mogadore"]) .bento-pool .pool-chart .pool-chart-open::before {
+[data-lake] .bento-pool .pool-chart .pool-chart-open::before {
   content: "";
   position: absolute;
   inset: -1008px;
@@ -5060,14 +5060,14 @@ html[data-contrast="more"] .night-chip { border-color: var(--amber); background:
   background-position: 1008px 1008px;
   image-rendering: pixelated;
 }
-:is([data-lake="eastbranch"], [data-lake="saltfork"], [data-lake="mogadore"]) .bento-pool .pool-chart .pool-chart-open img {
+[data-lake] .bento-pool .pool-chart .pool-chart-open img {
   position: relative;
 }
-:is([data-lake="eastbranch"], [data-lake="saltfork"], [data-lake="mogadore"]) .bento-pool .pool-chart .pool-chart-open:focus-visible {
+[data-lake] .bento-pool .pool-chart .pool-chart-open:focus-visible {
   outline: 2px solid var(--amber);
   outline-offset: 4px;
 }
-:is([data-lake="eastbranch"], [data-lake="saltfork"], [data-lake="mogadore"]) .bento-pool .pool-chart figcaption {
+[data-lake] .bento-pool .pool-chart figcaption {
   position: relative;
   flex-direction: column;
   align-items: center;
@@ -5075,15 +5075,15 @@ html[data-contrast="more"] .night-chip { border-color: var(--amber); background:
   gap: 0.5rem;
   margin: 0;
 }
-:is([data-lake="eastbranch"], [data-lake="saltfork"], [data-lake="mogadore"]) .bento-pool .pool-chart .pool-chart-key {
+[data-lake] .bento-pool .pool-chart .pool-chart-key {
   flex-direction: row;
   align-items: center;
   justify-content: center;
 }
-:is([data-lake="eastbranch"], [data-lake="saltfork"], [data-lake="mogadore"]) .bento-pool .pool-chart .pool-chart-key > span:first-child {
+[data-lake] .bento-pool .pool-chart .pool-chart-key > span:first-child {
   margin-right: 0.5rem;
 }
-:is([data-lake="eastbranch"], [data-lake="saltfork"], [data-lake="mogadore"]) .bento-pool .pool-chart .pool-chart-cue {
+[data-lake] .bento-pool .pool-chart .pool-chart-cue {
   display: inline-block;
   flex-basis: auto;
   text-align: center;
@@ -5096,15 +5096,8 @@ html[data-contrast="more"] .night-chip { border-color: var(--amber); background:
   max-width: 100%;
   text-wrap: balance;
 }
-[data-lake="mogadore"] .bento-pool .pool-chart img { width: 300px; height: 192px; }
-@media (max-width: 359px) {
-  [data-lake="mogadore"] .bento-pool .pool-chart {
-    --pg: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAJ0lEQVR4nGNggAIpPa//DEMSwFxOK3oUjIJRQE8wmvNGwSgYBQMIAIM2Fe/KbE9+AAAAAElFTkSuQmCC");
-  }
-  [data-lake="mogadore"] .bento-pool .pool-chart img { width: 150px; height: 96px; }
-}
 @media (min-width: 720px) {
-  :is([data-lake="eastbranch"], [data-lake="saltfork"], [data-lake="mogadore"]) .bento-pool .pool-chart {
+  [data-lake] .bento-pool .pool-chart {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
@@ -5113,14 +5106,14 @@ html[data-contrast="more"] .night-chip { border-color: var(--amber); background:
     row-gap: var(--space-md);
     padding: var(--space-md) 0.75rem;
   }
-  :is([data-lake="eastbranch"], [data-lake="saltfork"], [data-lake="mogadore"]) .bento-pool .pool-chart figcaption {
+  [data-lake] .bento-pool .pool-chart figcaption {
     display: contents;
   }
-  :is([data-lake="eastbranch"], [data-lake="saltfork"], [data-lake="mogadore"]) .bento-pool .pool-chart .pool-chart-open {
+  [data-lake] .bento-pool .pool-chart .pool-chart-open {
     grid-column: 1;
     grid-row: 1 / span 2;
   }
-  :is([data-lake="eastbranch"], [data-lake="saltfork"], [data-lake="mogadore"]) .bento-pool .pool-chart .pool-chart-name {
+  [data-lake] .bento-pool .pool-chart .pool-chart-name {
     grid-column: 2;
     grid-row: 1;
     align-self: end;
@@ -5129,7 +5122,7 @@ html[data-contrast="more"] .night-chip { border-color: var(--amber); background:
     border-left: 1px solid var(--navy-light);
     font-size: 0.9375rem;
   }
-  :is([data-lake="eastbranch"], [data-lake="saltfork"], [data-lake="mogadore"]) .bento-pool .pool-chart .pool-chart-key {
+  [data-lake] .bento-pool .pool-chart .pool-chart-key {
     grid-column: 2;
     grid-row: 2;
     align-self: start;
@@ -5139,44 +5132,70 @@ html[data-contrast="more"] .night-chip { border-color: var(--amber); background:
     padding-left: var(--space-md);
     border-left: 1px solid var(--navy-light);
   }
-  :is([data-lake="eastbranch"], [data-lake="saltfork"], [data-lake="mogadore"]) .bento-pool .pool-chart .pool-chart-cue {
+  [data-lake] .bento-pool .pool-chart .pool-chart-cue {
     grid-column: 1 / -1;
     grid-row: 3;
     justify-self: center;
     white-space: nowrap;
     margin-top: 0;
   }
-  [data-lake="mogadore"] .bento-pool .pool-chart img { width: 150px; height: 96px; }
-  [data-lake="mogadore"] .bento-pool .pool-chart {
-    --pg: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAJ0lEQVR4nGNggAIpPa//DEMSwFxOK3oUjIJRQE8wmvNGwSgYBQMIAIM2Fe/KbE9+AAAAAElFTkSuQmCC");
-  }
 }
 /* Tablet widths (720 to 999 px) keep the stacked panel: the pool card is too narrow there for the map beside its caption. */
 @media (min-width: 720px) and (max-width: 999px) {
-  :is([data-lake="eastbranch"], [data-lake="saltfork"], [data-lake="mogadore"]) .bento-pool .pool-chart {
+  [data-lake] .bento-pool .pool-chart {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: var(--space-sm);
     padding: var(--space-md) 0.4375rem;
   }
-  :is([data-lake="eastbranch"], [data-lake="saltfork"], [data-lake="mogadore"]) .bento-pool .pool-chart figcaption {
+  [data-lake] .bento-pool .pool-chart figcaption {
     display: flex;
   }
-  :is([data-lake="eastbranch"], [data-lake="saltfork"], [data-lake="mogadore"]) .bento-pool .pool-chart .pool-chart-name,
-  :is([data-lake="eastbranch"], [data-lake="saltfork"], [data-lake="mogadore"]) .bento-pool .pool-chart .pool-chart-key {
+  [data-lake] .bento-pool .pool-chart .pool-chart-name,
+  [data-lake] .bento-pool .pool-chart .pool-chart-key {
     padding: 0;
     border-left: 0;
     width: auto;
   }
-  :is([data-lake="eastbranch"], [data-lake="saltfork"], [data-lake="mogadore"]) .bento-pool .pool-chart .pool-chart-key {
+  [data-lake] .bento-pool .pool-chart .pool-chart-key {
     justify-content: center;
   }
-  :is([data-lake="eastbranch"], [data-lake="saltfork"], [data-lake="mogadore"]) .bento-pool .pool-chart .pool-chart-cue {
+  [data-lake] .bento-pool .pool-chart .pool-chart-cue {
     margin-top: 0.25rem;
   }
-  [data-lake="mogadore"] .bento-pool .pool-chart img { width: 300px; height: 192px; }
-  [data-lake="mogadore"] .bento-pool .pool-chart {
-    --pg: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAQklEQVR4nO3YsQ0AIAgEQOIYDuEg7r+P9tQmSrzrnoqCb4hI+pirj7ny/FXt9gKUl2++WtYBAAAATvEXAgAAAPjCBv9/K+NGOyYPAAAAAElFTkSuQmCC");
+}
+
+/* Gauged waters draw the chart at 1x (96 px tall), so their panel grid uses the 24 px tile. */
+[data-lake] .bento-pool .pool-chart.pool-chart-1x { --pg: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAJ0lEQVR4nGNggAIpPa//DEMSwFxOK3oUjIJRQE8wmvNGwSgYBQMIAIM2Fe/KbE9+AAAAAElFTkSuQmCC"); }
+/* Under 360 px a chart too wide for the card drops to 1x (Mogadore, Ferguson and Metzger Reservoirs), and its grid with it. */
+@media (max-width: 359px) {
+  [data-lake] .bento-pool .pool-chart:has(img[data-for="mogadore"]),
+  [data-lake] .bento-pool .pool-chart:has(img[data-for="fergusonmetzger"]) { --pg: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAJ0lEQVR4nGNggAIpPa//DEMSwFxOK3oUjIJRQE8wmvNGwSgYBQMIAIM2Fe/KbE9+AAAAAElFTkSuQmCC"); }
+}
+/* Wide maps on desktop (1000 px and up): where the map beside its name and key would not fit at its drawn size, the
+   build marks the panel pool-chart-stack and the name and key stay under the map, so the map keeps its full size. */
+@media (min-width: 1000px) {
+  [data-lake] .bento-pool .pool-chart.pool-chart-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md) 0.4375rem;
+  }
+  [data-lake] .bento-pool .pool-chart.pool-chart-stack figcaption {
+    display: flex;
+  }
+  [data-lake] .bento-pool .pool-chart.pool-chart-stack .pool-chart-name,
+  [data-lake] .bento-pool .pool-chart.pool-chart-stack .pool-chart-key {
+    padding: 0;
+    border-left: 0;
+    width: auto;
+  }
+  [data-lake] .bento-pool .pool-chart.pool-chart-stack .pool-chart-key {
+    justify-content: center;
+  }
+  [data-lake] .bento-pool .pool-chart.pool-chart-stack .pool-chart-cue {
+    margin-top: 0.25rem;
   }
 }

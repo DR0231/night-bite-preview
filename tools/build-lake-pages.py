@@ -439,6 +439,25 @@ def unstamped(text):
     return re.sub(r"\?v=[0-9a-f]{12}(?![0-9a-zA-Z-])", "", text)
 
 
+
+# Pool card panel classes, decided at build time from the chart image and the lake's gauge:
+#   pool-chart-1x     gauged waters draw the chart at 1x (96 px tall), so the panel's dotted grid uses the 1x tile
+#   pool-chart-stack  on desktop (1000 px and up) the map beside its name and key gets about 194 px; a map drawn wider
+#                     than that would shrink or crowd, so its name and key stay under the map
+POOL_CARD_SIDE_MAX = 192   # widest drawn map that fits beside its caption (Salt Fork and Wellington, 192 px)
+
+
+def pool_card_classes(h, lake):
+    png = root / "assets" / f"{lake}-pool-chart.png"
+    if not png.exists():
+        return h
+    b = png.read_bytes()
+    nw = int.from_bytes(b[16:20], "big")
+    gauged = bool((REG["lakes"].get(lake, {}).get("pool") or {}).get("src"))
+    drawn = nw * (1 if gauged else 2)
+    cls = "pool-chart" + (" pool-chart-1x" if gauged else "") + (" pool-chart-stack" if drawn > POOL_CARD_SIDE_MAX else "")
+    return h.replace('<figure class="pool-chart">', f'<figure class="{cls}">', 1)
+
 for lake, L in LAKES.items():
     url = SITE + lake + "/"
     h = src
@@ -468,9 +487,10 @@ for lake, L in LAKES.items():
         h = re.sub(r'(<span[^>]*data-lk="' + key + r'"[^>]*>)[^<]*(</span>)', r"\g<1>" + L[key] + r"\2", h)
     # only this lake's blocks and chart: the template carries every lake's; switching lakes is a page load
     h = lake_isolate.isolate(h, lake)
-    # Pool card pilot (D'Angelo, Dec 21 2026): Pool details starts collapsed on these three waters, so a rebuild keeps it.
-    if lake in ("eastbranch", "saltfork", "mogadore"):
-        h = h.replace('<details class="how-to-read pool-more" id="pool-more" open>', '<details class="how-to-read pool-more" id="pool-more">', 1)
+    # Pool card (pilot Dec 21 2026, all waters Dec 22 2026): Pool details starts collapsed on every water, so a rebuild
+    # keeps it. The headline reading and its Checked line sit above the chart, outside Pool details.
+    h = h.replace('<details class="how-to-read pool-more" id="pool-more" open>', '<details class="how-to-read pool-more" id="pool-more">', 1)
+    h = pool_card_classes(h, lake)
     # S13: written dates in <time datetime> so js/i18n.js writes them with Intl in the picked language
     h = WRAP_DATES(h)
     h = h.replace("<!DOCTYPE html>\n", "<!DOCTYPE html>\n<!-- Built from tools/lake-home.html by tools/build-lake-pages.py. Do not edit by hand (except the three snapshot lines in hoover/index.html). -->\n", 1)
