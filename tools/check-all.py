@@ -46,7 +46,7 @@ check-tap-targets (interactive elements at 390px are at least 44px tall, except 
 without duplicates, bad files refused; about 10 s), check-i18n (string files: missing keys per language, placeholders,
 protected words, draft flag; static), check-manifest (install name and water count in site.webmanifest; static), check-biting-split (js/biting/<id>.js match
 the combined biting data value for value; static), check-sw-precache (sw.js REVISIONS match the
-precached files, none missing; static), check-promote (promote.py skip list, What's new shape, stale HEAD, named git add; static), check-asset-revs (every static font and image URL carries its content hash; static), check-i18n-browser (language picker: Spanish applies, persists, falls back to English
+precached files, none missing; static), check-pool-charts (every water in the registry has its refined pool card chart, assets/<id>-pool-chart.png, matching tools/build-pool-charts.py, the north mark keeps at least 3 px clear of the shoreline, and the lake page uses it at its native size; static), check-promote (promote.py skip list, What's new shape, stale HEAD, named git add; static), check-asset-revs (every static font and image URL carries its content hash; static), check-i18n-browser (language picker: Spanish applies, persists, falls back to English
 for a missing key; facts stay English; about 20 s), sweep (every sitemap page).
 Every browser check loads tools/no-analytics.cjs. Against live nothing is written: static checks read the live
 checkout (--live-dir, default /workspace/the-night-bite) through NB_ROOT, and no build runs.
@@ -70,7 +70,7 @@ TOOLS = pathlib.Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 BASES = {"preview": "https://dr0231.github.io/night-bite-preview/", "live": "https://nightbiteoh.com/"}
 BUILDS = ["build-lakes-boot.py", "build-lake-pages.py", "build-docks.py", "build-summaries.py", "build-meta.py", "clean-url-script.py", "stamp-version.py", "build-updates.py", "footer-social.py", "footer-contact.py", "wrap-dates.py", "stamp-water-count.py", "stamp-assets.py", "i18n-extract.py", "sw-precache.py"]
-CHECKS = ["check-meta", "check-clean-urls", "check-radius", "check-hours", "check-ramp-names", "check-copy", "check-docks", "check-lake-isolation", "check-glance-bake", "check-glance-bake-args", "check-build-idempotent", "check-precache-refs", "check-glance", "check-glance-fallback", "check-live-readings", "check-corps-live", "check-lakes-js-fallback", "check-sw-deploys", "check-bait", "check-waters", "check-picker-flow", "check-a11y-settings", "check-tap-targets", "check-min-font", "check-log-io", "check-log-store", "check-log-import", "check-log-trash", "check-log-tabs", "check-log-backup", "check-log-oldformats", "check-log-photos", "check-log-find", "check-trip-queue", "check-night-rules", "check-i18n", "check-manifest", "check-biting-split", "check-sw-precache", "check-promote", "check-asset-revs", "check-i18n-browser", "sweep"]
+CHECKS = ["check-meta", "check-clean-urls", "check-radius", "check-hours", "check-ramp-names", "check-copy", "check-docks", "check-lake-isolation", "check-glance-bake", "check-glance-bake-args", "check-build-idempotent", "check-precache-refs", "check-glance", "check-glance-fallback", "check-live-readings", "check-corps-live", "check-lakes-js-fallback", "check-sw-deploys", "check-bait", "check-waters", "check-picker-flow", "check-a11y-settings", "check-tap-targets", "check-min-font", "check-log-io", "check-log-store", "check-log-import", "check-log-trash", "check-log-tabs", "check-log-backup", "check-log-oldformats", "check-log-photos", "check-log-find", "check-trip-queue", "check-night-rules", "check-i18n", "check-manifest", "check-biting-split", "check-sw-precache", "check-promote", "check-asset-revs", "check-pool-charts", "check-i18n-browser", "sweep"]
 BROWSER = {"check-night-rules", "check-glance", "check-glance-fallback", "check-live-readings", "check-corps-live", "check-lakes-js-fallback", "check-sw-deploys", "check-bait", "check-waters", "check-picker-flow", "check-a11y-settings", "check-tap-targets", "check-min-font", "check-log-io", "check-log-store", "check-log-import", "check-log-trash", "check-log-tabs", "check-log-backup", "check-log-oldformats", "check-log-photos", "check-log-find", "check-trip-queue", "check-i18n-browser", "sweep"}
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -282,6 +282,7 @@ def cmd_for(name):
         "check-sw-precache": ([py, str(TOOLS / "sw-precache.py"), "--check"], static_env),
         "check-promote": ([py, str(TOOLS / "check-promote.py")], static_env),
         "check-asset-revs": ([py, str(TOOLS / "stamp-assets.py"), "--check"], static_env),
+        "check-pool-charts": ([py, str(TOOLS / "build-pool-charts.py"), "--check"], static_env),
         "check-glance-bake": ([py, str(TOOLS / "glance_bake.py"), "--check"], static_env),
         "check-glance-bake-args": ([py, str(TOOLS / "check-glance-bake-args.py")], {}),
         "check-build-idempotent": ([py, str(TOOLS / "check-build-idempotent.py")], {}),

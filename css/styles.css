@@ -4780,36 +4780,6 @@ html[data-contrast="more"] .night-chip { border-color: var(--amber); background:
 
 /* Print: navy ink on white, every mode. The palette tokens flip, so cards, tables and text follow; site chrome,
    menus, dialogs, banners and the preview chip are left off the page. No new colors. */
-/* Salt Fork pool card chart: the square 48 px sprite left most of the card width empty on phones and most of the
-   tall chart well empty on desktop, where the card has no gauge and no trend chart. The card now uses a refined
-   96x96 px chart (assets/saltfork-pool-chart.png?v=036849bc1419) drawn at 2x (192 px) at every width, so the pixel steps stay fine.
-   In the desktop columns the caption goes under the chart, so the chart can use the well's height.
-   Same for Acton Lake and Clear Fork below; other lakes keep their sizes. */
-.pool-chart img[data-for="saltfork"] { width: 192px; height: 192px; }
-@media (min-width: 720px) {
-  .bento-pool .pool-chart:has(img[data-for="saltfork"]) { flex-direction: column; align-items: center; justify-content: center; gap: var(--space-sm); }
-  .pool-chart:has(img[data-for="saltfork"]) figcaption { align-items: center; text-align: center; }
-  .pool-chart:has(img[data-for="saltfork"]) .pool-chart-key { flex-direction: row; align-items: center; }
-  .pool-chart:has(img[data-for="saltfork"]) .pool-chart-open { margin: 0; }
-}
-
-/* Acton Lake and Clear Fork pool card charts: the 48 px tall sprites at 2x left most of the card width empty on
-   phones and most of the tall chart well empty on desktop. The cards now use refined charts at twice that native
-   size (Acton 84x96, Clear Fork 120x96), drawn at 2x at every width: Acton 168x192, Clear Fork 240x192.
-   In the desktop columns the caption goes under the chart, as on Salt Fork. */
-.pool-chart img[data-for="acton"] { width: 168px; height: 192px; }
-.pool-chart img[data-for="clearfork"] { width: 240px; height: 192px; }
-@media (min-width: 720px) {
-  .bento-pool .pool-chart:has(img[data-for="acton"]),
-  .bento-pool .pool-chart:has(img[data-for="clearfork"]) { flex-direction: column; align-items: center; justify-content: center; gap: var(--space-sm); }
-  .pool-chart:has(img[data-for="acton"]) figcaption,
-  .pool-chart:has(img[data-for="clearfork"]) figcaption { align-items: center; text-align: center; }
-  .pool-chart:has(img[data-for="acton"]) .pool-chart-key,
-  .pool-chart:has(img[data-for="clearfork"]) .pool-chart-key { flex-direction: row; align-items: center; }
-  .pool-chart:has(img[data-for="acton"]) .pool-chart-open,
-  .pool-chart:has(img[data-for="clearfork"]) .pool-chart-open { margin: 0; }
-}
-
 @media print {
   :root, html[data-light="red"], html[data-contrast="more"] {
     color-scheme: light;
@@ -4840,4 +4810,211 @@ html[data-contrast="more"] .night-chip { border-color: var(--amber); background:
   .site-header, .site-footer, nav, dialog, .a11y-panel, .nws-alert, .install-tip, .log-toast, .preview-chip-row, a.sr-only { display: none !important; }
   main a { color: #0a1628; text-decoration: underline; }
   * { box-shadow: none !important; text-shadow: none !important; }
+}
+
+/* Refined pool card charts for every water (assets/<id>-pool-chart.png, tools/build-pool-charts.py): drawn at twice
+   the old 48 px native size, 96 px tall, north up, with the north mark in the most open corner. The old
+   assets/<id>-chart.png files stay as the source of the root picker tiles.
+   Gauged waters keep their compact card: the chart is drawn at 1x its native size, the same 96 px height the old
+   sprite had at 2x, so the card does not grow.
+   Waters with no gauge reading (no public gauge, or Pymatuning while its gauge is not reporting) draw the chart at
+   2x to fill the tall card, never wider than the card (a wide chart drops to 1x), and from 720 px the caption goes
+   under the chart, centered. */
+.pool-chart img[data-for="hoover"] { width: 44px; height: 96px; }
+.pool-chart img[data-for="alum"] { width: 44px; height: 96px; }
+.pool-chart img[data-for="buckeye"] { width: 50px; height: 96px; }
+.pool-chart img[data-for="oshaughnessy"] { width: 44px; height: 96px; }
+.pool-chart img[data-for="griggs"] { width: 44px; height: 96px; }
+.pool-chart img[data-for="indian"] { width: 99px; height: 96px; }
+.pool-chart img[data-for="delaware"] { width: 44px; height: 96px; }
+.pool-chart img[data-for="deercreek"] { width: 96px; height: 96px; }
+.pool-chart img[data-for="seneca"] { width: 98px; height: 96px; }
+.pool-chart img[data-for="dillon"] { width: 96px; height: 96px; }
+.pool-chart img[data-for="burroak"] { width: 62px; height: 96px; }
+.pool-chart img[data-for="mosquito"] { width: 50px; height: 96px; }
+.pool-chart img[data-for="berlin"] { width: 119px; height: 96px; }
+.pool-chart img[data-for="westbranch"] { width: 45px; height: 96px; }
+.pool-chart img[data-for="milton"] { width: 44px; height: 96px; }
+.pool-chart img[data-for="leesville"] { width: 88px; height: 96px; }
+.pool-chart img[data-for="grandlakestmarys"] { width: 51px; height: 96px; }
+.pool-chart img[data-for="caesarcreek"] { width: 96px; height: 96px; }
+.pool-chart img[data-for="eastfork"] { width: 126px; height: 96px; }
+.pool-chart img[data-for="cjbrown"] { width: 81px; height: 96px; }
+.pool-chart img[data-for="paintcreek"] { width: 98px; height: 96px; }
+.pool-chart img[data-for="loramie"] { width: 135px; height: 96px; }
+.pool-chart img[data-for="tappan"] { width: 130px; height: 96px; }
+.pool-chart img[data-for="piedmont"] { width: 71px; height: 96px; }
+.pool-chart img[data-for="clendening"] { width: 53px; height: 96px; }
+.pool-chart img[data-for="atwood"] { width: 63px; height: 96px; }
+.pool-chart img[data-for="charlesmill"] { width: 70px; height: 96px; }
+.pool-chart img[data-for="pleasanthill"] { width: 59px; height: 96px; }
+.pool-chart img[data-for="beachcity"] { width: 92px; height: 96px; }
+.pool-chart img[data-for="madison"] { width: 88px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="knox"] { width: 218px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="clearfork"] { width: 240px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="logan"] { width: 126px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="saltfork"] { width: 192px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="dow"] { width: 146px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="pymatuning"] { width: 98px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="rockyfork"] { width: 88px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="ladue"] { width: 210px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="portagelakes"] { width: 114px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="mogadore"] { width: 300px; height: 192px; max-width: 100%; }
+@media (max-width: 359px) { .pool-chart img[data-for="mogadore"] { width: 150px; height: 96px; } }
+.pool-chart img[data-for="nimisila"] { width: 96px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="cowan"] { width: 96px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="acton"] { width: 168px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="wingfoot"] { width: 214px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="eastbranch"] { width: 88px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="guilford"] { width: 234px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="highlandtown"] { width: 138px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="punderson"] { width: 100px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="wellington"] { width: 192px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="kiser"] { width: 148px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="hargus"] { width: 116px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="stonelick"] { width: 94px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="grant"] { width: 88px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="lakewhite"] { width: 158px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="lakerupert"] { width: 172px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="jackson"] { width: 102px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="wolfrun"] { width: 218px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="tycoon"] { width: 156px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="lakehope"] { width: 132px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="findlayreservoirs"] { width: 158px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="bresler"] { width: 172px; height: 192px; max-width: 100%; }
+.pool-chart img[data-for="fergusonmetzger"] { width: 250px; height: 192px; max-width: 100%; }
+@media (max-width: 359px) { .pool-chart img[data-for="fergusonmetzger"] { width: 125px; height: 96px; } }
+@media (min-width: 720px) {
+  .bento-pool .pool-chart:has(img[data-for="madison"]),
+  .bento-pool .pool-chart:has(img[data-for="knox"]),
+  .bento-pool .pool-chart:has(img[data-for="clearfork"]),
+  .bento-pool .pool-chart:has(img[data-for="logan"]),
+  .bento-pool .pool-chart:has(img[data-for="saltfork"]),
+  .bento-pool .pool-chart:has(img[data-for="dow"]),
+  .bento-pool .pool-chart:has(img[data-for="pymatuning"]),
+  .bento-pool .pool-chart:has(img[data-for="rockyfork"]),
+  .bento-pool .pool-chart:has(img[data-for="ladue"]),
+  .bento-pool .pool-chart:has(img[data-for="portagelakes"]),
+  .bento-pool .pool-chart:has(img[data-for="mogadore"]),
+  .bento-pool .pool-chart:has(img[data-for="nimisila"]),
+  .bento-pool .pool-chart:has(img[data-for="cowan"]),
+  .bento-pool .pool-chart:has(img[data-for="acton"]),
+  .bento-pool .pool-chart:has(img[data-for="wingfoot"]),
+  .bento-pool .pool-chart:has(img[data-for="eastbranch"]),
+  .bento-pool .pool-chart:has(img[data-for="guilford"]),
+  .bento-pool .pool-chart:has(img[data-for="highlandtown"]),
+  .bento-pool .pool-chart:has(img[data-for="punderson"]),
+  .bento-pool .pool-chart:has(img[data-for="wellington"]),
+  .bento-pool .pool-chart:has(img[data-for="kiser"]),
+  .bento-pool .pool-chart:has(img[data-for="hargus"]),
+  .bento-pool .pool-chart:has(img[data-for="stonelick"]),
+  .bento-pool .pool-chart:has(img[data-for="grant"]),
+  .bento-pool .pool-chart:has(img[data-for="lakewhite"]),
+  .bento-pool .pool-chart:has(img[data-for="lakerupert"]),
+  .bento-pool .pool-chart:has(img[data-for="jackson"]),
+  .bento-pool .pool-chart:has(img[data-for="wolfrun"]),
+  .bento-pool .pool-chart:has(img[data-for="tycoon"]),
+  .bento-pool .pool-chart:has(img[data-for="lakehope"]),
+  .bento-pool .pool-chart:has(img[data-for="findlayreservoirs"]),
+  .bento-pool .pool-chart:has(img[data-for="bresler"]),
+  .bento-pool .pool-chart:has(img[data-for="fergusonmetzger"]) { flex-direction: column; align-items: center; justify-content: center; gap: var(--space-sm); }
+  .pool-chart:has(img[data-for="madison"]) figcaption,
+  .pool-chart:has(img[data-for="knox"]) figcaption,
+  .pool-chart:has(img[data-for="clearfork"]) figcaption,
+  .pool-chart:has(img[data-for="logan"]) figcaption,
+  .pool-chart:has(img[data-for="saltfork"]) figcaption,
+  .pool-chart:has(img[data-for="dow"]) figcaption,
+  .pool-chart:has(img[data-for="pymatuning"]) figcaption,
+  .pool-chart:has(img[data-for="rockyfork"]) figcaption,
+  .pool-chart:has(img[data-for="ladue"]) figcaption,
+  .pool-chart:has(img[data-for="portagelakes"]) figcaption,
+  .pool-chart:has(img[data-for="mogadore"]) figcaption,
+  .pool-chart:has(img[data-for="nimisila"]) figcaption,
+  .pool-chart:has(img[data-for="cowan"]) figcaption,
+  .pool-chart:has(img[data-for="acton"]) figcaption,
+  .pool-chart:has(img[data-for="wingfoot"]) figcaption,
+  .pool-chart:has(img[data-for="eastbranch"]) figcaption,
+  .pool-chart:has(img[data-for="guilford"]) figcaption,
+  .pool-chart:has(img[data-for="highlandtown"]) figcaption,
+  .pool-chart:has(img[data-for="punderson"]) figcaption,
+  .pool-chart:has(img[data-for="wellington"]) figcaption,
+  .pool-chart:has(img[data-for="kiser"]) figcaption,
+  .pool-chart:has(img[data-for="hargus"]) figcaption,
+  .pool-chart:has(img[data-for="stonelick"]) figcaption,
+  .pool-chart:has(img[data-for="grant"]) figcaption,
+  .pool-chart:has(img[data-for="lakewhite"]) figcaption,
+  .pool-chart:has(img[data-for="lakerupert"]) figcaption,
+  .pool-chart:has(img[data-for="jackson"]) figcaption,
+  .pool-chart:has(img[data-for="wolfrun"]) figcaption,
+  .pool-chart:has(img[data-for="tycoon"]) figcaption,
+  .pool-chart:has(img[data-for="lakehope"]) figcaption,
+  .pool-chart:has(img[data-for="findlayreservoirs"]) figcaption,
+  .pool-chart:has(img[data-for="bresler"]) figcaption,
+  .pool-chart:has(img[data-for="fergusonmetzger"]) figcaption { align-items: center; text-align: center; }
+  .pool-chart:has(img[data-for="madison"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="knox"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="clearfork"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="logan"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="saltfork"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="dow"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="pymatuning"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="rockyfork"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="ladue"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="portagelakes"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="mogadore"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="nimisila"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="cowan"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="acton"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="wingfoot"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="eastbranch"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="guilford"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="highlandtown"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="punderson"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="wellington"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="kiser"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="hargus"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="stonelick"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="grant"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="lakewhite"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="lakerupert"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="jackson"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="wolfrun"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="tycoon"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="lakehope"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="findlayreservoirs"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="bresler"]) .pool-chart-key,
+  .pool-chart:has(img[data-for="fergusonmetzger"]) .pool-chart-key { flex-direction: row; align-items: center; }
+  .pool-chart:has(img[data-for="madison"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="knox"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="clearfork"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="logan"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="saltfork"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="dow"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="pymatuning"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="rockyfork"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="ladue"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="portagelakes"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="mogadore"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="nimisila"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="cowan"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="acton"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="wingfoot"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="eastbranch"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="guilford"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="highlandtown"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="punderson"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="wellington"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="kiser"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="hargus"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="stonelick"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="grant"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="lakewhite"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="lakerupert"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="jackson"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="wolfrun"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="tycoon"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="lakehope"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="findlayreservoirs"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="bresler"]) .pool-chart-open,
+  .pool-chart:has(img[data-for="fergusonmetzger"]) .pool-chart-open { margin: 0; }
 }
