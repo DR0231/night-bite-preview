@@ -4780,6 +4780,19 @@ html[data-contrast="more"] .night-chip { border-color: var(--amber); background:
 
 /* Print: navy ink on white, every mode. The palette tokens flip, so cards, tables and text follow; site chrome,
    menus, dialogs, banners and the preview chip are left off the page. No new colors. */
+/* Salt Fork pool card chart: the square 48 px sprite was drawn at 2x (96 px). That left most of the card width
+   empty on phones and most of the tall chart well empty on desktop, where the card has no gauge and no trend chart.
+   Draw it at 4x (3x on the narrowest phones). In the desktop columns the caption goes under the chart, so the
+   chart can use the well's height. Salt Fork only; other lakes keep their sizes. */
+.pool-chart img[data-for="saltfork"] { width: 192px; height: 192px; }
+@media (max-width: 359px) { .pool-chart img[data-for="saltfork"] { width: 144px; height: 144px; } }
+@media (min-width: 720px) {
+  .bento-pool .pool-chart:has(img[data-for="saltfork"]) { flex-direction: column; align-items: center; justify-content: center; gap: var(--space-sm); }
+  .pool-chart:has(img[data-for="saltfork"]) figcaption { align-items: center; text-align: center; }
+  .pool-chart:has(img[data-for="saltfork"]) .pool-chart-key { flex-direction: row; align-items: center; }
+  .pool-chart:has(img[data-for="saltfork"]) .pool-chart-open { margin: 0; }
+}
+
 @media print {
   :root, html[data-light="red"], html[data-contrast="more"] {
     color-scheme: light;
