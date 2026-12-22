@@ -4780,12 +4780,12 @@ html[data-contrast="more"] .night-chip { border-color: var(--amber); background:
 
 /* Print: navy ink on white, every mode. The palette tokens flip, so cards, tables and text follow; site chrome,
    menus, dialogs, banners and the preview chip are left off the page. No new colors. */
-/* Salt Fork pool card chart: the square 48 px sprite was drawn at 2x (96 px). That left most of the card width
-   empty on phones and most of the tall chart well empty on desktop, where the card has no gauge and no trend chart.
-   Draw it at 4x (3x on the narrowest phones). In the desktop columns the caption goes under the chart, so the
-   chart can use the well's height. Same for Acton Lake and Clear Fork below; other lakes keep their sizes. */
+/* Salt Fork pool card chart: the square 48 px sprite left most of the card width empty on phones and most of the
+   tall chart well empty on desktop, where the card has no gauge and no trend chart. The card now uses a refined
+   96x96 px chart (assets/saltfork-pool-chart.png?v=036849bc1419) drawn at 2x (192 px) at every width, so the pixel steps stay fine.
+   In the desktop columns the caption goes under the chart, so the chart can use the well's height.
+   Same for Acton Lake and Clear Fork below; other lakes keep their sizes. */
 .pool-chart img[data-for="saltfork"] { width: 192px; height: 192px; }
-@media (max-width: 359px) { .pool-chart img[data-for="saltfork"] { width: 144px; height: 144px; } }
 @media (min-width: 720px) {
   .bento-pool .pool-chart:has(img[data-for="saltfork"]) { flex-direction: column; align-items: center; justify-content: center; gap: var(--space-sm); }
   .pool-chart:has(img[data-for="saltfork"]) figcaption { align-items: center; text-align: center; }
@@ -4793,13 +4793,12 @@ html[data-contrast="more"] .night-chip { border-color: var(--amber); background:
   .pool-chart:has(img[data-for="saltfork"]) .pool-chart-open { margin: 0; }
 }
 
-/* Acton Lake and Clear Fork pool card charts: drawn at 2x (Acton 42x48 sprite at 84x96, Clear Fork 60x48 at
-   120x96), which left most of the card width empty on phones and most of the tall chart well empty on desktop.
-   Acton: 4x (168x192). Clear Fork: 4x (240x192), and 3x (180x144) on the narrowest phones, where 4x is too wide.
+/* Acton Lake and Clear Fork pool card charts: the 48 px tall sprites at 2x left most of the card width empty on
+   phones and most of the tall chart well empty on desktop. The cards now use refined charts at twice that native
+   size (Acton 84x96, Clear Fork 120x96), drawn at 2x at every width: Acton 168x192, Clear Fork 240x192.
    In the desktop columns the caption goes under the chart, as on Salt Fork. */
 .pool-chart img[data-for="acton"] { width: 168px; height: 192px; }
 .pool-chart img[data-for="clearfork"] { width: 240px; height: 192px; }
-@media (max-width: 359px) { .pool-chart img[data-for="clearfork"] { width: 180px; height: 144px; } }
 @media (min-width: 720px) {
   .bento-pool .pool-chart:has(img[data-for="acton"]),
   .bento-pool .pool-chart:has(img[data-for="clearfork"]) { flex-direction: column; align-items: center; justify-content: center; gap: var(--space-sm); }

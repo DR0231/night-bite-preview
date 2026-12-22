@@ -24,6 +24,7 @@ LAKE_BLOCK = re.compile(r"(  // BEGIN LAKE PRECACHE\n)(.*?)(  // END LAKE PRECAC
 # after the home page, each of these is added when the file exists (Hoover has no lake-map-data-hoover.js)
 LAKE_ASSETS = (
     "assets/{id}-chart.png",
+    "assets/{id}-pool-chart.png",   # refined pool card chart (Salt Fork, Acton, Clear Fork), when the lake has one
     "js/lake-map-data-{id}.js",
     "js/biting/{id}.js",   # what's biting now (tools/biting-split.py), read by the species and ice pages and the share card
     "assets/map/{id}-map-tall.png",

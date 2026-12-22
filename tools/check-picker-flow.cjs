@@ -91,7 +91,7 @@ const isolation = p => p.evaluate(() => {
       await p.waitForLoadState('load');
       iso = await isolation(p);
       ok(W + 'switch to ' + next + ': own address, own content', lakeOf(p.url()) === next && iso.id === next && iso.foreign === 0 &&
-        iso.charts.length === 1 && iso.charts[0].includes(next + '-chart'), { url: p.url(), ...iso });
+        iso.charts.length === 1 && (iso.charts[0].includes(next + '-chart') || iso.charts[0].includes(next + '-pool-chart')), { url: p.url(), ...iso });
       ok(W + next + ' becomes the saved lake', (await saved(p)) === next, await saved(p));
     }
     await ctx.close();

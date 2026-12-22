@@ -20,7 +20,7 @@ lakes = [x for x in a.lakes.split(",") if x] or list(reg["order"])
 bad = 0
 tpl = (ROOT / "tools" / "lake-home.html").read_text()
 for lake in reg["order"]:
-    if f'assets/{lake}-chart.png' not in tpl:
+    if f'assets/{lake}-chart.png' not in tpl and f'assets/{lake}-pool-chart.png' not in tpl:
         print(f"FAIL tools/lake-home.html: no pool chart <img> for {lake}"); bad += 1
 # shared pages (water.html) carry Hoover's baked pool card; js/lake-snapshot.js swaps in each gauged lake's own snapshot
 # (line and water temp). A gauged lake with no snapshot, or a temp lake whose snapshot line can't give the temp, would
@@ -50,7 +50,7 @@ for lake in lakes:
         print(f"FAIL {lake}/index.html missing"); bad += 1; continue
     h = f.read_text()
     probs = lake_isolate.foreign(h, lake)
-    n = len(re.findall(rf'<img src="assets/{lake}-chart\.png(?:\?v=[^"]*)?"', h))
+    n = len(re.findall(rf'<img src="assets/{lake}-(?:pool-)?chart\.png(?:\?v=[^"]*)?"', h))
     if n != 1:
         probs.append(f"{n} copies of its own chart (want 1)")
     for p in probs:

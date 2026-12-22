@@ -73,7 +73,7 @@ def foreign(h, lake):
     for m in OPEN_FOR.finditer(h):
         if m.group(2).split() != [lake]:
             bad.append(f'data-for="{m.group(2)}" ({m.group(0)[:60]})')
-    charts = re.findall(r'assets/([a-z0-9]+)-chart\.png', h)
+    charts = re.findall(r'assets/([a-z0-9]+)-(?:pool-)?chart\.png', h)
     others = sorted({c for c in charts if c != lake})
     if others:
         bad.append("other lakes' charts: " + ", ".join(others))
