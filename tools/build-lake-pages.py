@@ -324,6 +324,10 @@ def lake_links(lake):
     if sp:
         parts += ['      <h3 class="lake-links-label">Species pages for this water</h3>',
                   f'      <ul class="lake-chips">{chips([("species/" + x, SPECIES_NAMES.get(x, x)) for x in sp])}</ul>']
+    if lake == "hoover":
+        # Bowfin note (D'Angelo, Dec 21 2026): not on ODNR's Hoover page, but a 2005 museum specimen is in the USGS NAS database.
+        parts += ['      <p class="meta lake-links-note">Bowfin aren&rsquo;t listed on ODNR&rsquo;s Hoover page, but a 2005 museum specimen from Hoover Reservoir&rsquo;s Galena backwaters is in the USGS Nonindigenous Aquatic Species database (Ohio State University Museum OSUM 103663). '
+                  '<a href="https://nas.er.usgs.gov/Queries/SpecimenViewer.aspx?SpecimenID=1340417" target="_blank" rel="noopener">USGS bowfin record</a></p>']
     if sibs:
         parts += ['      <details class="how-to-read lake-links-more">',
                   f'        <summary>More waters in {t(REGION_NAME.get(region, region))}</summary>',

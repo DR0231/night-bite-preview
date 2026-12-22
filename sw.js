@@ -819,7 +819,7 @@ var REVISIONS = {
   "assets/map/pin-shop.png": "b7beeb5fd6a9",
   "assets/moon/moon-phases.png": "88eb81447164",
   "assets/wind/wind-arrows.png": "320e354157c4",
-  "hoover/": "623786eb43a7",
+  "hoover/": "395d5d199b0f",
   "assets/hoover-chart.png": "fe743cba0221",
   "assets/hoover-pool-chart.png": "3114af2d29e6",
   "js/biting/hoover.js": "7205a1f4077d",
