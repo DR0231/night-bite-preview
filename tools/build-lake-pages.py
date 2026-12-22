@@ -468,6 +468,9 @@ for lake, L in LAKES.items():
         h = re.sub(r'(<span[^>]*data-lk="' + key + r'"[^>]*>)[^<]*(</span>)', r"\g<1>" + L[key] + r"\2", h)
     # only this lake's blocks and chart: the template carries every lake's; switching lakes is a page load
     h = lake_isolate.isolate(h, lake)
+    # Pool card pilot (D'Angelo, Dec 21 2026): Pool details starts collapsed on these three waters, so a rebuild keeps it.
+    if lake in ("eastbranch", "saltfork", "mogadore"):
+        h = h.replace('<details class="how-to-read pool-more" id="pool-more" open>', '<details class="how-to-read pool-more" id="pool-more">', 1)
     # S13: written dates in <time datetime> so js/i18n.js writes them with Intl in the picked language
     h = WRAP_DATES(h)
     h = h.replace("<!DOCTYPE html>\n", "<!DOCTYPE html>\n<!-- Built from tools/lake-home.html by tools/build-lake-pages.py. Do not edit by hand (except the three snapshot lines in hoover/index.html). -->\n", 1)
