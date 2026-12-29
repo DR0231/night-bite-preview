@@ -1096,6 +1096,40 @@
     "lng": -84.0615668,
     "q": "Milans Bait & Archery 2375 Reservoir Rd, Lima, OH"
    }
+  ],
+  "walborn": [
+   {
+    "name": "Tall Tales Bait & Tackle",
+    "address": "12016 Union Ave NE, Alliance, OH 44601",
+    "min": 15,
+    "lat": 40.9445239,
+    "lng": -81.1003632,
+    "q": "Tall Tales Bait & Tackle 12016 Union Ave NE, Alliance, OH 44601"
+   },
+   {
+    "name": "Les's Bait & Marina",
+    "address": "10583 Cobb Rd, Deerfield, OH 44411",
+    "min": 30,
+    "lat": 41.02509,
+    "lng": -81.009434,
+    "q": "Les's Bait & Marina 10583 Cobb Rd, Deerfield, OH 44411"
+   },
+   {
+    "name": "Mogadore Bait, Tackle & Marine Repair",
+    "address": "780 Randolph Rd, Mogadore, OH",
+    "min": 30,
+    "lat": 41.0473092,
+    "lng": -81.3652267,
+    "q": "Mogadore Bait, Tackle & Marine Repair 780 Randolph Rd, Mogadore, OH"
+   },
+   {
+    "name": "Dan's West Branch Bait & Tackle",
+    "address": "5353 OH-14, Ravenna, OH 44266",
+    "min": 30,
+    "lat": 41.1353913,
+    "lng": -81.1968988,
+    "q": "Dan's West Branch Bait & Tackle 5353 OH-14, Ravenna, OH 44266"
+   }
   ]
  }
 }

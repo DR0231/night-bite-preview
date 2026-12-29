@@ -1938,9 +1938,39 @@
       map: { data: "NightBiteMapDataFergusonmetzger", chart: "assets/fergusonmetzger-chart.png?v=816292c0879a" },
       spots: ["Reservoir Rd ramps", "North Mumaugh Rd lot", "Bank (other)"],
       species: ["walleye", "saugeye", "yellow-perch", "white-bass", "black-crappie", "largemouth-bass", "smallmouth-bass", "channel-catfish"]
+    },
+    walborn: {
+      id: "walborn",
+      name: "Dale Walborn Reservoir",
+      short: "Walborn",
+      area: "Northeast Ohio",
+      lat: 40.9808, lng: -81.1841,
+      region: "northeast", owner: "City of Alliance; Stark Parks manages the reservoir; fishery managed by ODNR Division of Wildlife",
+      aliases: ["Walborn Reservoir", "Walborn"],
+      pool: {
+        // no public gauge: the site says so and fetches nothing (tools/new-lake.py)
+        src: null,
+        srcName: null,
+        temp: null,
+        fullPool: 1093.5,
+        gaugeUrl: null
+      },
+      nws: {
+        hourly: "https://api.weather.gov/gridpoints/CLE/103,43/forecast/hourly",
+        point: "https://api.weather.gov/points/40.9808,-81.1841",
+        grid: "https://api.weather.gov/gridpoints/CLE/103,43",
+        station: "KCAK",
+        stationName: "Akron Canton Regional Airport (KCAK)",
+        page: "https://forecast.weather.gov/MapClick.php?lat=40.9808&lon=-81.1841"
+      },
+      alerts: { zones: "OHC151,OHZ032", counties: "the Walborn area" },
+      push: null,
+      map: { data: "NightBiteMapDataWalborn", chart: "assets/walborn-chart.png?v=68a6cdd98471" },
+      spots: ["Walborn Marina ramp"],
+      species: ["hybrid-striped-bass", "channel-catfish", "white-crappie", "black-crappie", "largemouth-bass", "yellow-perch"]
     }
   };
-  var ORDER = ["hoover", "alum", "buckeye", "oshaughnessy", "griggs", "indian", "delaware", "deercreek", "madison", "knox", "clearfork", "seneca", "dillon", "logan", "saltfork", "burroak", "dow", "mosquito", "berlin", "westbranch", "pymatuning", "milton", "leesville", "grandlakestmarys", "caesarcreek", "eastfork", "cjbrown", "rockyfork", "ladue", "paintcreek", "portagelakes", "mogadore", "loramie", "nimisila", "cowan", "acton", "tappan", "piedmont", "clendening", "atwood", "charlesmill", "pleasanthill", "beachcity", "wingfoot", "eastbranch", "guilford", "highlandtown", "punderson", "wellington", "kiser", "hargus", "stonelick", "grant", "lakewhite", "lakerupert", "jackson", "wolfrun", "tycoon", "lakehope", "findlayreservoirs", "bresler", "fergusonmetzger"];
+  var ORDER = ["hoover", "alum", "buckeye", "oshaughnessy", "griggs", "indian", "delaware", "deercreek", "madison", "knox", "clearfork", "seneca", "dillon", "logan", "saltfork", "burroak", "dow", "mosquito", "berlin", "westbranch", "pymatuning", "milton", "leesville", "grandlakestmarys", "caesarcreek", "eastfork", "cjbrown", "rockyfork", "ladue", "paintcreek", "portagelakes", "mogadore", "loramie", "nimisila", "cowan", "acton", "tappan", "piedmont", "clendening", "atwood", "charlesmill", "pleasanthill", "beachcity", "wingfoot", "eastbranch", "guilford", "highlandtown", "punderson", "wellington", "kiser", "hargus", "stonelick", "grant", "lakewhite", "lakerupert", "jackson", "wolfrun", "tycoon", "lakehope", "findlayreservoirs", "bresler", "fergusonmetzger", "walborn"];
   // picker regions, in this order (js/lake-picker.js). A region with no lakes yet is hidden. Every lake above sets
   // region to one of these ids; lat and lng above (the lake's NWS forecast point, on the water) give Near me distances.
   var REGIONS = [

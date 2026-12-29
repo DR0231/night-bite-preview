@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nightbiteoh.com/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://nightbiteoh.com/hoover/</loc>
@@ -253,6 +253,10 @@
     <lastmod>2026-12-29</lastmod>
   </url>
   <url>
+    <loc>https://nightbiteoh.com/walborn/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
     <loc>https://nightbiteoh.com/species/</loc>
     <lastmod>2026-12-29</lastmod>
   </url>
@@ -270,7 +274,7 @@
   </url>
   <url>
     <loc>https://nightbiteoh.com/species/largemouth-bass</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://nightbiteoh.com/species/smallmouth-bass</loc>
@@ -278,11 +282,11 @@
   </url>
   <url>
     <loc>https://nightbiteoh.com/species/black-crappie</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://nightbiteoh.com/species/white-crappie</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://nightbiteoh.com/species/bluegill</loc>
@@ -342,7 +346,7 @@
   </url>
   <url>
     <loc>https://nightbiteoh.com/ice</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://nightbiteoh.com/drawdown</loc>
@@ -350,7 +354,7 @@
   </url>
   <url>
     <loc>https://nightbiteoh.com/night</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://nightbiteoh.com/rules</loc>

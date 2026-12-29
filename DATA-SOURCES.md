@@ -785,3 +785,18 @@ Added to `data/bait-shops.json`, with a short seasonal note on the bait card. No
 - Leesville North Fork Marina & Campground, 2126 Azalea Rd SW, Carrollton, OH 44615. The official camping page says the North Fork marina / camp store is stocked with bait and tackle. The contact page says North Fork is closed for the winter, with no dates. Note: Seasonal. Drive time about 35 minutes, OSRM from the South Fork Marina ramp, the origin that gives Leesville Lake South Fork Marina its listed 5 minutes. https://www.leesvillelake.com/camping and https://www.leesvillelake.com/contact
 
 Left unchanged: Caesar Creek State Park Marina. The official marina page gives docks from Apr 1 to Oct 15 and lists live bait, but it does not say the bait shop itself is seasonal. Long Lake Bait & Tackle stays as it was; its listing says temporarily closed, not seasonal.
+
+## Dale Walborn Reservoir (local preview build, Dec. 29, 2026)
+
+Slug `walborn`. Not pushed.
+
+- Shoreline: ODNR Division of Wildlife Lake Fishing map service, Lake Background layer, DALE WALBORN RESERVOIR. Pixel map and refined pool-card chart are drawn from that polygon, including the three outer parts and the islands. Not OpenStreetMap.
+- Size: nearly 700 acres (ODNR page; 657 on the fishing map). Shoreline 19 miles on the fishing map.
+- Normal summer pool: 1,093.50 ft on the ODNR fishing map, surveyed 2013, revised 2021. No live gauge. USGS site 405823081104000 returned no readings.
+- Ramp: 11324 Price Street NE, from Stark Parks and the ODNR boating facilities list (Walborn Marina, 40.97694, -81.18127). The ODNR fishing area page says the launch is off Price St NW. The page uses NE and names Stark Parks and the ODNR boating list.
+- Motors: 10 hp (ODNR). Boats up to 25 ft (Stark Parks).
+- Night: Open 24 Hours (Stark Parks). No hours chip, because starkparks.com is not on the hours-chip source list.
+- Species: ODNR Where to Fish export, ZIP 44601, read Dec. 29, 2026, lists Dale Walborn Reservoir: black crappie (2021), channel catfish (2017), hybrid striped bass (2025), largemouth bass (2021), white crappie (2021), yellow perch (2025). ODNR stocking records also list channel catfish yearlings in 2019 and hybrid striped bass fingerlings, 11,171 in 2025 and 33,976 in 2026. The ODNR fishing area page and the fishing map text do not name species. The Stark Parks species list is park-wide and is not used. The 2026 fish consumption advisory names channel catfish, white crappie and largemouth bass, already on the ODNR list, so no extra non-ODNR species note was added.
+- Bait: verified shops already on the site near Walborn: Tall Tales Bait & Tackle, Les's Bait & Marina, Mogadore Bait, Tackle & Marine Repair, Dan's West Branch Bait & Tackle. Drive minutes are the site estimate, rounded to 5.
+- Hours: Stark Parks lists Open 24 Hours. No hours chip. The chip needs authority city, odnr or mwcd, and starkparks.com is not on the hours source list. The Night rules row stays.
+- Bass: 5 per day, 15 inch minimum, 2026-27 regulations.

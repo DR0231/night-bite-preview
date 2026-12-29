@@ -2661,6 +2661,34 @@
           "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/fergusonmetzgerreservoirs2.pdf"
         ]
       ]
+    },
+    "walborn": {
+      "checked": "2026-12-29",
+      "title": "Dale Walborn Reservoir Fishing: Map, Ramp, Rules",
+      "description": "Dale Walborn Reservoir fishing near Alliance: 10 hp limit, boat ramp off Price St. NE, hybrid striped bass stocked, no live gauge. Unofficial.",
+      "motors": "10 hp limit (ODNR).",
+      "ramps": "Boat ramp and marina at 11324 Price St. NE (Stark Parks).",
+      "pool": "Normal summer pool is 1,093.50 ft, the level the ODNR fishing map is drawn at.",
+      "night": "Open 24 hours (Stark Parks).",
+      "hours": {
+        "none": true,
+        "note": "Stark Parks lists Open 24 Hours. That page is not on the hours-chip source list, so no hours chip is shown. The Night rules row says open 24 hours (Stark Parks).",
+        "checked": "2026-12-29"
+      },
+      "sources": [
+        [
+          "ODNR, Dale Walborn Reservoir Fishing Area",
+          "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/dale-walborn-reservoir-fishing-area"
+        ],
+        [
+          "ODNR Walborn Reservoir fishing map",
+          "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/walbornreservoir.pdf"
+        ],
+        [
+          "Stark Parks, Walborn Reservoir",
+          "https://starkparks.com/parks/walborn-reservoir"
+        ]
+      ]
     }
   }
 }

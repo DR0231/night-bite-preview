@@ -2417,6 +2417,25 @@
    "sources": [
     "odnr-fergusonmetzger"
    ]
+  },
+  "walborn": {
+   "name": "Dale Walborn Reservoir",
+   "checked": "2026-12-29",
+   "items": [
+    {
+     "name": "Marina ramp",
+     "status": "unannounced",
+     "label": "No closure posted",
+     "note": "The boat ramp and marina are at 11324 Price Street NE (Stark Parks). 10 hp limit (ODNR).",
+     "source": "odnr-walborn"
+    }
+   ],
+   "history": "",
+   "history_url": "",
+   "calls": [],
+   "sources": [
+    "odnr-walborn"
+   ]
   }
  },
  "watch": [
@@ -3847,6 +3866,25 @@
    "url": "https://ohiodnr.gov/business-and-industry/business-opportunities/improvement-projects/cowan-lake-dam-rehabilitation",
    "lakes": [
     "cowan"
+   ],
+   "keywords": [
+    "dock",
+    "ramp",
+    "launch",
+    "drawdown",
+    "closed",
+    "closure",
+    "remov",
+    "alert",
+    "marina"
+   ]
+  },
+  {
+   "id": "odnr-walborn",
+   "label": "ODNR, Dale Walborn Reservoir Fishing Area",
+   "url": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/dale-walborn-reservoir-fishing-area",
+   "lakes": [
+    "walborn"
    ],
    "keywords": [
     "dock",

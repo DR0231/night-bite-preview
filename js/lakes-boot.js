@@ -71,7 +71,8 @@
     "lakehope": "Lake Hope",
     "findlayreservoirs": "Findlay",
     "bresler": "Bresler",
-    "fergusonmetzger": "Ferguson & Metzger"
+    "fergusonmetzger": "Ferguson & Metzger",
+    "walborn": "Walborn"
   };
   /* /nb:lakes-boot-data */
 

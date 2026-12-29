@@ -6,6 +6,7 @@
  },
  "strings": {
   "ice.000b98e8": "Lake Logan State Park दफ़्तर:",
+  "ice.02d27a43": "ODNR, Dale Walborn Reservoir मत्स्य पालन क्षेत्र",
   "ice.0358e478": "Tappan Lake Park कार्यालय:",
   "ice.0958d5e7": "AW Marion State Park कार्यालय (Deer Creek):",
   "ice.0972ca11": "ODNR Clendening Lake के लिए कोई बर्फ रिपोर्ट पोस्ट नहीं की। USGS झील के स्तर को पोस्ट करता है, जो MWCD शीतकालीन गिरावट के दौरान गिर जाता है। बर्फ पर जाने से पहले मरीना को बुला लें।",
@@ -54,6 +55,7 @@
   "ice.3cba13c5": "यह ODNR का नियम है, और यह पेज इसे मानता है। The Night Bite कभी बर्फ़ की हालत या मोटाई नहीं बताता और कभी बर्फ़ को सुरक्षित नहीं कहता। हर यात्रा पर ख़ुद परखें, और शक हो तो दूर रहें।",
   "ice.3eb276b8": "Wingfoot Lake State Park कार्यालय:",
   "ice.3f69475c": "City of Mansfield Clear Fork Reservoir को जल आपूर्ति झील के रूप में चलाता है और कोई बर्फ़ रिपोर्ट नहीं देता। कोई सार्वजनिक गेज स्तर नहीं देता। बर्फ़ पर जाने से पहले पार्क पुलिस को कॉल करें।",
+  "ice.415a0a78": "कोई सार्वजनिक गेज Dale Walborn Reservoir का स्तर नहीं बताता। इस पृष्ठ पर Dale Walborn Reservoir की बर्फ रिपोर्ट नहीं है।",
   "ice.4184c657": "Grand Lake St. Marys स्टेट पार्क कार्यालय:",
   "ice.438756ac": "ODNR, Burr Oak State Park",
   "ice.43eade23": "कोई बर्फ़ सुरक्षित बर्फ़ नहीं।",
