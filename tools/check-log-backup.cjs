@@ -37,7 +37,9 @@ const INIT = ({ list, trash, backup, rawBackup, persist, moved }) => {
   if (!sessionStorage.getItem('nb-seeded')) {
     sessionStorage.setItem('nb-seeded', '1');
     if (list) localStorage.setItem('nightbite-log-v1', JSON.stringify(list));
-    if (moved) localStorage.setItem('nightbite-log-store-moved', '1');
+    if (moved) { localStorage.setItem('nightbite-log-store-moved', '1'); window.__nbNoIdb = true; }
+  // "moved" means the trips were moved to IndexedDB but this page can't open it: only then is the localStorage copy stale
+  if (window.__nbNoIdb || sessionStorage.getItem('nb-no-idb') === '1') { sessionStorage.setItem('nb-no-idb', '1'); try { Object.defineProperty(window, 'indexedDB', { get() { throw new DOMException('no', 'SecurityError'); } }); } catch (e) {} }
     if (trash) localStorage.setItem('nightbite-log-trash-v1', JSON.stringify(trash));
     if (rawBackup != null) localStorage.setItem('nightbite-log-backup-v1', rawBackup); else if (backup) localStorage.setItem('nightbite-log-backup-v1', JSON.stringify(backup));
   }
@@ -61,14 +63,15 @@ const INIT = ({ list, trash, backup, rawBackup, persist, moved }) => {
   async function open(o) {
     const ctx = await br.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block', acceptDownloads: true, timezoneId: 'America/New_York' });
     await na.block(ctx);
+    await ctx.addInitScript(require('./log-idb-store.cjs'));   // Slice 2+: trips and trash live in IndexedDB
     const p = await ctx.newPage();
     p.on('pageerror', e => errs.push(e.message));
     await p.addInitScript(INIT, o || {});
     await p.goto(B + 'log', { waitUntil: 'networkidle' });
     return { ctx, p };
   }
-  const get = (p, k) => p.evaluate(k => { const t = localStorage.getItem(k); return t === null ? null : JSON.parse(t); }, k);
-  const raw = (p, k) => p.evaluate(k => localStorage.getItem(k), k);
+  const get = (p, k) => p.evaluate(k => (k === 'nightbite-log-v1' || k === 'nightbite-log-trash-v1') ? window.__nbLogStore.list(k) : (() => { if (k === 'nightbite-log-v1' || k === 'nightbite-log-trash-v1') return window.__nbLogStore.list(k); const t = localStorage.getItem(k); return t === null ? null : JSON.parse(t); })(), k);
+  const raw = (p, k) => p.evaluate(k => (k === 'nightbite-log-v1' || k === 'nightbite-log-trash-v1') ? window.__nbLogStore.raw(k) : localStorage.getItem(k), k);
   const writes = p => p.evaluate(() => window.__w.map(x => x[0] + ':' + x[1]));
   const clearW = p => p.evaluate(() => { window.__w.length = 0; });
   const txt = (p, id) => p.evaluate(i => { const e = document.getElementById(i); return !e || e.hidden ? '' : e.textContent.replace(/\s+/g, ' ').trim(); }, id);
@@ -81,6 +84,7 @@ const INIT = ({ list, trash, backup, rawBackup, persist, moved }) => {
     await openAll(p);
     await p.selectOption('#location', 'Twin Bridges ramp'); await p.fill('#bait', 'Jig'); await p.selectOption('#species', sp); await p.selectOption('#disposition', 'Released');
     await p.click('#trip-form button[type=submit]');
+    await p.waitForTimeout(450);   // IndexedDB writes finish asynchronously
   }
   async function runCase(name, fn) { try { await fn(); } catch (e) { ok(name + ': ran without crashing', false, e.message.split('\n')[0]); } }
   const STATUS = 'log-backup-status';
@@ -90,7 +94,7 @@ const INIT = ({ list, trash, backup, rawBackup, persist, moved }) => {
     await openAll(p);
     const before = await txt(p, STATUS);
     ok('before any backup, the status says no backup is checked yet, and counts trips not in one', /2 trips/.test(before) && /not in a checked backup|no backup/i.test(before), before);
-    const f = await dl(p, '#log-export', 'created');
+    const f = await dl(p, '#log-export-json', 'created');
     const io = await txt(p, 'log-io-status');
     ok('Save a backup says the file was created, not that it was saved', /created/i.test(io) && !/\bSaved\b/.test(io), io);
     const st = await get(p, BK);
@@ -103,7 +107,7 @@ const INIT = ({ list, trash, backup, rawBackup, persist, moved }) => {
   await runCase('test', async () => {
     const { ctx, p } = await open({ list: [T1(), T2()], trash: [tr(T3())] });
     await openAll(p);
-    const good = await dl(p, '#log-export', 'good');
+    const good = await dl(p, '#log-export-json', 'good');
     const l0 = await raw(p, LK), t0 = await raw(p, TK);
     await clearW(p);
     await p.setInputFiles('#log-test-input', good);
@@ -151,10 +155,11 @@ const INIT = ({ list, trash, backup, rawBackup, persist, moved }) => {
   await runCase('removed after test', async () => {
     const { ctx, p } = await open({ list: [T1(), T2()] });
     await openAll(p);
-    const good = await dl(p, '#log-export', 'good2');
+    const good = await dl(p, '#log-export-json', 'good2');
     await p.setInputFiles('#log-test-input', good);
     await p.waitForTimeout(700);
     await p.click('#log-list article[data-id="user-1"] [data-delete]');
+    await p.waitForTimeout(450);   // IndexedDB writes finish asynchronously
     const s = await txt(p, STATUS);
     ok('a trip moved to the trash after the test is still counted as backed up (it is in the file)', /0 trips|every trip|all/i.test(s) && !/[1-9]\d* trips? (is|are) not in a checked backup/.test(s), s);
     await ctx.close();
@@ -163,10 +168,10 @@ const INIT = ({ list, trash, backup, rawBackup, persist, moved }) => {
   await runCase('unreadable status', async () => {
     const { ctx, p } = await open({ list: [T1()], rawBackup: '{broken' });
     await openAll(p);
-    ok('loading writes nothing over an unreadable status key', await raw(p, BK) === '{broken' && (await writes(p)).length === 0, await writes(p));
+    ok('loading writes nothing over an unreadable status key', await raw(p, BK) === '{broken' && (await writes(p)).every(w => w === 'set:nightbite-log-store-moved'), await writes(p));
     const s = await txt(p, STATUS);
     ok('the status says it can\'t read its own record, and does not claim a checked backup', /can't be read/i.test(s) && !/checked backup on/i.test(s), s);
-    await dl(p, '#log-export', 'unread');
+    await dl(p, '#log-export-json', 'unread');
     ok('creating a file leaves the unreadable status text alone', await raw(p, BK) === '{broken');
     const good = path.join(OUT, 'good3.json'); fs.writeFileSync(good, file([T1()]));
     await p.setInputFiles('#log-test-input', good);
@@ -179,7 +184,8 @@ const INIT = ({ list, trash, backup, rawBackup, persist, moved }) => {
   await runCase('review fixes', async () => {
     // unreadable trash: a test can't mark the backup checked
     const u = await open({ list: [T1(), T2()] });
-    await u.p.evaluate(k => localStorage.setItem(k, '{broken'), TK);
+    await u.p.evaluate(k => window.__nbLogStore.write(k, '{broken'), TK);   // the trash lives in IndexedDB now
+    await u.p.reload({ waitUntil: 'networkidle' });
     await openAll(u.p);
     const f = path.join(OUT, 'r1.json'); fs.writeFileSync(f, file([T1(), T2()]));
     await u.p.setInputFiles('#log-test-input', f);
@@ -224,6 +230,7 @@ const INIT = ({ list, trash, backup, rawBackup, persist, moved }) => {
     await openAll(t.p);
     await t.p.setInputFiles('#log-import', imp);
     await t.p.click('#log-io-actions button:has-text("Add 1 trip")', { timeout: 5000 });
+    await t.p.waitForTimeout(450);   // IndexedDB writes finish asynchronously
     await t.p.waitForSelector('#log-io-actions button:has-text("Undo this import")', { timeout: 3000 });
     const page2 = await t.ctx.newPage();
     await page2.goto(B + 'log', { waitUntil: 'networkidle' });
@@ -240,6 +247,7 @@ const INIT = ({ list, trash, backup, rawBackup, persist, moved }) => {
     await c.p.waitForTimeout(700);
     const shownBefore = /checked/.test(await txt(c.p, 'log-test-status'));
     await c.p.click('#log-list article[data-id="user-1"] [data-delete]');
+    await c.p.waitForTimeout(450);   // IndexedDB writes finish asynchronously
     ok('the test result line is hidden after the trips change', shownBefore && (await txt(c.p, 'log-test-status')) === '', { shownBefore, after: await txt(c.p, 'log-test-status') });
     await c.ctx.close();
   });
@@ -261,6 +269,7 @@ const INIT = ({ list, trash, backup, rawBackup, persist, moved }) => {
     const d = await open({ list: [T1()], persist: 'denied' });
     await openAll(d.p);
     await d.p.click('#log-persist-btn');
+    await d.p.waitForTimeout(450);   // IndexedDB writes finish asynchronously
     await d.p.waitForTimeout(500);
     const s2 = await txt(d.p, 'log-persist');
     ok('not granted, after a tap: says the browser did not agree, and to keep a backup file', /did not|didn't|not agree/i.test(s2) && /backup/i.test(s2), s2);
@@ -270,6 +279,7 @@ const INIT = ({ list, trash, backup, rawBackup, persist, moved }) => {
     await n.p.evaluate(() => { Object.defineProperty(navigator, 'storage', { configurable: true, value: undefined }); });
     await openAll(n.p);
     await n.p.click('#log-persist-btn');
+    await n.p.waitForTimeout(450);   // IndexedDB writes finish asynchronously
     await n.p.waitForTimeout(400);
     ok('no Storage API: says it can\'t tell, no crash', /can't tell|cannot tell/i.test(await txt(n.p, 'log-persist')), await txt(n.p, 'log-persist'));
     await n.ctx.close();
@@ -280,7 +290,7 @@ const INIT = ({ list, trash, backup, rawBackup, persist, moved }) => {
     const N = o => { const e = T('x', o); delete e.id; return e; };
     const { ctx, p } = await open({ list: [N({ species: 'Gar' }), N({ species: 'Gar' }), T('user 5!', { species: 'Carp' }), T(101, { species: 'Bowfin', bait: 'Worm' }), T1()] });
     await openAll(p);
-    const f = await dl(p, '#log-export', 'ids');
+    const f = await dl(p, '#log-export-json', 'ids');
     const ids = JSON.parse(fs.readFileSync(f, 'utf8')).entries.map(e => e.id);
     ok('the backup file gives every trip its own id of a shape the file reader keeps', new Set(ids).size === 5 && ids.every(i => typeof i === 'string' && /^[\w-]{1,100}$/.test(i)), ids);
     await clearW(p);
@@ -299,6 +309,7 @@ const INIT = ({ list, trash, backup, rawBackup, persist, moved }) => {
     const after = await get(q.p, LK);
     ok('a numeric id 101 and an imported "101" are told apart', new Set(after.map(e => String(e.id))).size === 2, after.map(e => e.id));
     await q.p.locator('#log-list article:has-text("Bass") [data-delete]').first().click();
+    await q.p.waitForTimeout(600);
     const l2 = await get(q.p, LK), t2 = await get(q.p, TK);
     ok('Remove on the imported trip leaves the other one in the log', l2.length === 1 && l2[0].species === 'Catfish' && t2.length === 1 && t2[0].species === 'Bass', { l2: l2.map(e => e.species), t2: (t2 || []).map(e => e.species) });
     await q.ctx.close();
@@ -313,7 +324,7 @@ const INIT = ({ list, trash, backup, rawBackup, persist, moved }) => {
     ok('moved: the status says the trips are kept in a new place, not "checked"', /new place/.test(st) && !/checked/.test(st), st);
     await clearW(p);
     let got = null;
-    try { got = await dl(p, '#log-export', 'moved'); } catch (e) { got = null; }
+    try { got = await dl(p, '#log-export-json', 'moved'); } catch (e) { got = null; }
     ok('moved: Save a backup makes no file and says why', got === null && /new place/.test(await txt(p, 'log-io-status')), await txt(p, 'log-io-status'));
     const f = path.join(OUT, 'moved-test.json'); fs.writeFileSync(f, file([T1(), T2()]));
     await p.setInputFiles('#log-test-input', f);

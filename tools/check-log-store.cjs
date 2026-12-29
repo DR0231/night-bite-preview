@@ -54,12 +54,17 @@ const SPY = ({ seed }) => {
   };
   P.removeItem = function (k) { if (this === window.localStorage) window.__w.push(['remove', String(k)]); return rem.call(this, k); };
   P.clear = function () { if (this === window.localStorage) window.__w.push(['clear', '']); return clr.call(this); };
+  const put = IDBObjectStore.prototype.put;
+  IDBObjectStore.prototype.put = function () {
+    if (this.name === 'kv' && sessionStorage.getItem('nb-fail') === '1' && arguments[1] !== 'history') throw new DOMException('full', 'QuotaExceededError');
+    return put.apply(this, arguments);
+  };
   P.getItem = function (k) {
     if (this === window.localStorage && mine(k) && sessionStorage.getItem('nb-block') === '1') throw new DOMException('no', 'SecurityError');
     return get.call(this, k);
   };
 };
-const mineWrites = w => w.filter(x => x[0] === 'clear' || /^nightbite-log/.test(x[1]));
+const mineWrites = w => w.filter(x => x[0] === 'clear' || (/^nightbite-log/.test(x[1]) && x[1] !== 'nightbite-log-store-moved'));   // the one-time move marker is expected
 
 (async () => {
   const br = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: na.args() });
@@ -67,14 +72,16 @@ const mineWrites = w => w.filter(x => x[0] === 'clear' || /^nightbite-log/.test(
   async function open(seed, flags) {
     const ctx = await br.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block', acceptDownloads: true });
     await na.block(ctx);
+    await ctx.addInitScript(require('./log-idb-store.cjs'));   // Slice 2+: trips and trash live in IndexedDB
     const p = await ctx.newPage();
     p.on('pageerror', e => errs.push(e.message));
     await p.addInitScript(SPY, { seed });
     if (flags) await p.addInitScript(f => { for (const k in f) if (!sessionStorage.getItem('nb-seeded')) sessionStorage.setItem(k, f[k]); }, flags);
+    if (flags && flags['nb-block'] === '1') await p.addInitScript(() => { try { Object.defineProperty(window, 'indexedDB', { get() { throw new DOMException('no', 'SecurityError'); } }); } catch (e) {} });   // blocked: neither storage opens
     await p.goto(B + 'log', { waitUntil: 'networkidle' });
     return { ctx, p };
   }
-  const stored = p => p.evaluate(k => { try { return localStorage.getItem(k); } catch (e) { return 'THROWS'; } }, KEY);
+  const stored = p => p.evaluate(async k => { try { return await window.__nbLogStore.raw(k); } catch (e) { return 'THROWS'; } }, KEY);
   const writes = p => p.evaluate(() => window.__w.slice());
   const reset = p => p.evaluate(() => { window.__w = []; });
   const say = (p, id) => p.evaluate(i => { const e = document.getElementById(i); return e && !e.hidden ? e.textContent.trim() : null; }, id);
@@ -85,6 +92,7 @@ const mineWrites = w => w.filter(x => x[0] === 'clear' || /^nightbite-log/.test(
     await p.fill('#date', '2026-11-02'); await p.selectOption('#location', 'Twin Bridges ramp'); await p.fill('#bait', bait);
     await p.selectOption('#species', 'Black crappie'); await p.selectOption('#disposition', 'Released'); await p.fill('#notes', 'New one');
     await p.click('#trip-form button[type=submit]');
+    await p.waitForTimeout(500);   // IndexedDB writes finish asynchronously
   };
   // click a button that downloads, return the file's text (null when nothing downloads)
   const download = async (p, sel, tag) => {
@@ -141,6 +149,7 @@ const mineWrites = w => w.filter(x => x[0] === 'clear' || /^nightbite-log/.test(
     await p.evaluate(() => sessionStorage.removeItem('nb-fail'));
     await p.click('#log-guard button:has-text("Start a new log")');
     await p.click('#log-ask-new-log button:has-text("Start a new log")');
+    await p.waitForTimeout(600);
     const keys = await p.evaluate(() => Object.keys(localStorage).filter(k => k.indexOf('nightbite-log-unreadable-') === 0));
     const copy = keys.length ? await p.evaluate(k => localStorage.getItem(k), keys[0]) : null;
     ok('new log: the old text is kept under its own key, same bytes', keys.length === 1 && copy === raw, { keys, copy });
@@ -163,6 +172,7 @@ const mineWrites = w => w.filter(x => x[0] === 'clear' || /^nightbite-log/.test(
     ok('storage full: add says it wasn\'t saved', /wasn't saved/.test(await say(p, 'log-save-status') || ''), await say(p, 'log-save-status'));
     ok('storage full: saved text unchanged, form keeps the answers', (await stored(p)) === raw && (await p.inputValue('#bait')) === 'Jig');
     await p.click('#log-list [data-delete]');
+    await p.waitForTimeout(600);
     ok('storage full: remove says it wasn\'t removed, trip still there', /wasn't removed/.test(await say(p, 'log-save-status') || '') && (await stored(p)) === raw && (await p.$$eval('#log-list .paper-card', a => a.length)) === 1, await say(p, 'log-save-status'));
     await ctx.close();
   }
@@ -186,7 +196,7 @@ const mineWrites = w => w.filter(x => x[0] === 'clear' || /^nightbite-log/.test(
     await ctx.close();
   }
 
-  ok('no page errors', !errs.length, errs);
+  ok('no page errors (the simulated storage-full refusals aside)', !errs.filter(e => e !== 'full').length, errs);
   await br.close();
   console.log(`check-log-store: ${passes} pass, ${fails} fail`);
   process.exit(fails ? 1 : 0);

@@ -28,10 +28,12 @@ const OLD = { id: 'user-1690000000000', sample: false, date: '2024-06-01', locat
   const br = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: na.args() });
   const ctx = await br.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block', acceptDownloads: true });
   await na.block(ctx);
+  await ctx.addInitScript(require('./log-idb-store.cjs'));   // Slice 2+: trips and trash live in IndexedDB
   const p = await ctx.newPage();
   const errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.goto(B + 'log', { waitUntil: 'load' });
-  await p.evaluate(() => { localStorage.clear(); });
+  await p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
+  await p.evaluate(() => new Promise(r => { const q = indexedDB.deleteDatabase('nightbite-log'); q.onsuccess = q.onerror = q.onblocked = () => r(); }));   // Slice 2+: trips live in IndexedDB
   await p.reload({ waitUntil: 'networkidle' });
   const empty = await p.evaluate(() => ({
     listHidden: document.getElementById('log-list').hidden,
@@ -50,29 +52,33 @@ const OLD = { id: 'user-1690000000000', sample: false, date: '2024-06-01', locat
     await p.fill('#date', t[0]); await p.selectOption('#location', t[1]); await p.fill('#bait', t[2]);
     await p.selectOption('#species', t[3]); await p.selectOption('#disposition', t[4]); await p.fill('#notes', t[5]);
     await p.click('#trip-form button[type=submit]');
+    await p.waitForTimeout(450);   // IndexedDB writes finish asynchronously
   }
   // plus one old-format entry written the way older versions stored it
-  await p.evaluate(([k, o]) => { const a = JSON.parse(localStorage.getItem(k) || '[]'); a.push(o); localStorage.setItem(k, JSON.stringify(a)); }, [KEY, OLD]);
+  await p.evaluate(async ([k, o]) => { const a = ((await window.__nbLogStore.list(k)) || []); a.push(o); await window.__nbLogStore.write(k, JSON.stringify(a)); }, [KEY, OLD]);
   await p.reload({ waitUntil: 'networkidle' });
-  const before = await p.evaluate(k => JSON.parse(localStorage.getItem(k)), KEY);
+  const before = await p.evaluate(async k => ((await window.__nbLogStore.list(k)) || []), KEY);
   const cards = await p.$$eval('#log-list .paper-card', a => a.length);
   ok('three trips saved and shown, list visible, empty line hidden', before.length === 3 && cards === 3 && await p.evaluate(() => !document.getElementById('log-list').hidden && document.getElementById('log-empty').hidden), { n: before.length, cards });
 
   await p.click('#log-backup summary');
-  const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 5000 }), p.click('#log-export')]);
+  await p.waitForTimeout(450);   // IndexedDB writes finish asynchronously
+  const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 5000 }), p.click('#log-export-json')]);
   const file = path.join(OUT, dl.suggestedFilename()); await dl.saveAs(file);
   ok('backup file name night-bite-log-YYYY-MM-DD-HHMMSS.json', /^night-bite-log-\d{4}-\d{2}-\d{2}-\d{6}\.json$/.test(dl.suggestedFilename()), dl.suggestedFilename());
   const data = JSON.parse(fs.readFileSync(file, 'utf8'));
   ok('backup file has app, version and all three trips', data.app === 'the-night-bite' && data.version === 1 && Array.isArray(data.entries) && data.entries.length === 3, data);
 
   await p.click('#clear-user-entries');
+  await p.waitForTimeout(450);   // IndexedDB writes finish asynchronously
   await p.click('#log-ask-clear button:has-text("Move them to the trash")');   // Clear asks first
-  ok('Clear empties the saved trips', await p.evaluate(k => JSON.parse(localStorage.getItem(k) || '[]').length === 0, KEY));
+  await p.waitForTimeout(600);
+  ok('Clear empties the saved trips', await p.evaluate(async k => ((await window.__nbLogStore.list(k)) || []).length === 0, KEY));
 
   await p.setInputFiles('#log-import', file);
   await p.click('#log-io-actions button:has-text("Add 3 trips")', { timeout: 5000 });   // the dry run comes first
   await p.waitForFunction(() => !document.getElementById('log-io-status').hidden && /Added|No new/.test(document.getElementById('log-io-status').textContent), null, { timeout: 5000 });
-  const after = await p.evaluate(k => JSON.parse(localStorage.getItem(k)), KEY);
+  const after = await p.evaluate(async k => ((await window.__nbLogStore.list(k)) || []), KEY);
   const norm = a => a.map(e => [e.id, e.lake || 'hoover', e.date, e.location, e.bait, e.species, e.disposition, e.notes].join('|')).sort();
   ok('round trip: the same trips come back', JSON.stringify(norm(after)) === JSON.stringify(norm(before)), { before: norm(before), after: norm(after) });
   ok('status says Added 3 trips', /Added 3 trips/.test(await p.textContent('#log-io-status')), await p.textContent('#log-io-status'));
@@ -82,15 +88,15 @@ const OLD = { id: 'user-1690000000000', sample: false, date: '2024-06-01', locat
 
   await p.setInputFiles('#log-import', []); await p.setInputFiles('#log-import', file);
   await p.waitForFunction(() => /already here/.test(document.getElementById('log-io-status').textContent), null, { timeout: 5000 }).catch(() => {});
-  ok('importing again merges: nothing doubled', (await p.evaluate(k => JSON.parse(localStorage.getItem(k)).length, KEY)) === 3 && /3 trips were already here/.test(await p.textContent('#log-io-status')), await p.textContent('#log-io-status'));
+  ok('importing again merges: nothing doubled', (await p.evaluate(async k => ((await window.__nbLogStore.list(k)) || []).length, KEY)) === 3 && /3 trips were already here/.test(await p.textContent('#log-io-status')), await p.textContent('#log-io-status'));
 
-  const r = await p.evaluate(([o]) => {
-    const io = window.NightBiteLogIO, n = () => JSON.parse(localStorage.getItem('nightbite-log-v1')).length;
-    const a = io.importText('not json'), b = io.importText(JSON.stringify({ app: 'other', entries: [] })),
-      c = io.importText(JSON.stringify({ entries: [{ date: 'yesterday', species: 'x' }, { date: '2026-01-01', lake: 'not a lake name!', species: 'x' }, { date: '2026-01-01', species: 5 }, { sample: true, date: '2026-01-01', species: 'x' }] })),
-      count1 = n();
-    const d = io.importText(JSON.stringify([Object.assign({}, o, { id: 'user-2', notes: 'Bare array trip', location: 'Walnut Road' })]));
-    return { a, b, c, count1, d, count2: n() };
+  const r = await p.evaluate(async ([o]) => {
+    const io = window.NightBiteLogIO, n = async () => ((await window.__nbLogStore.list('nightbite-log-v1')) || []).length;
+    const a = await io.importText('not json'), b = await io.importText(JSON.stringify({ app: 'other', entries: [] })),
+      c = await io.importText(JSON.stringify({ entries: [{ date: 'yesterday', species: 'x' }, { date: '2026-01-01', lake: 'not a lake name!', species: 'x' }, { date: '2026-01-01', species: 5 }, { sample: true, date: '2026-01-01', species: 'x' }] })),
+      count1 = await n();
+    const d = await io.importText(JSON.stringify([Object.assign({}, o, { id: 'user-2', notes: 'Bare array trip', location: 'Walnut Road' })]));
+    return { a, b, c, count1, d, count2: await n() };
   }, [OLD]);
   ok('non-JSON and foreign files refused', r.a.error && r.b.error, r);
   ok('bad entries skipped, samples dropped quietly, nothing saved', r.c.added === 0 && r.c.skipped === 3 && r.count1 === 3, r);

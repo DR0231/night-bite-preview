@@ -42,6 +42,7 @@ const has = (pool, t) => pool.some(e => e && e.date === t.date && (e.notes || ''
   async function open(seedRaw) {
     const ctx = await br.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block', acceptDownloads: true });
     await na.block(ctx);
+    await ctx.addInitScript(require('./log-idb-store.cjs'));   // Slice 2+: trips and trash live in IndexedDB
     const p = await ctx.newPage();
     p.on('pageerror', e => errs.push(e.message));
     if (seedRaw !== undefined) await p.addInitScript(([k, raw]) => {
@@ -50,7 +51,7 @@ const has = (pool, t) => pool.some(e => e && e.date === t.date && (e.notes || ''
     await p.goto(B + 'log', { waitUntil: 'networkidle' });
     return { ctx, p };
   }
-  const rawOf = (p, k) => p.evaluate(k => localStorage.getItem(k), k);
+  const rawOf = (p, k) => p.evaluate(k => (k === 'nightbite-log-v1' || k === 'nightbite-log-trash-v1') ? window.__nbLogStore.raw(k) : localStorage.getItem(k), k);
   const listOf = async (p, k) => { const t = await rawOf(p, k); try { return JSON.parse(t || '[]'); } catch (e) { return null; } };
 
   ok('fixtures found: stored-log shapes and backup files', stored.length >= 4 && backups.length >= 2, { stored, backups });
@@ -69,6 +70,7 @@ const has = (pool, t) => pool.some(e => e && e.date === t.date && (e.notes || ''
       await p.evaluate(() => { for (const id of ['add-private']) { const d = document.getElementById(id); if (d) d.open = true; } });
       await p.selectOption('#location', 'Twin Bridges ramp'); await p.fill('#bait', 'Jig'); await p.fill('#trip-form [name="notes"]', 'New trip after the update'); await p.selectOption('#species', 'Largemouth bass'); await p.selectOption('#disposition', 'Released');
       await p.click('#trip-form button[type=submit]');
+      await p.waitForTimeout(450);   // IndexedDB writes finish asynchronously
       await p.waitForTimeout(500);
       const after = await listOf(p, KEY);
       const lost = want.filter(t => !has(after || [], t));
@@ -103,6 +105,7 @@ const has = (pool, t) => pool.some(e => e && e.date === t.date && (e.notes || ''
     const raw = fs.readFileSync(path.join(FIX, 'stored-32edfa9b-user-with-lake.json'), 'utf8');
     const ctx = await br.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
     await na.block(ctx);
+    await ctx.addInitScript(require('./log-idb-store.cjs'));   // Slice 2+: trips and trash live in IndexedDB
     await ctx.route(/\/log(\.html)?(\?.*)?$/, async route => {
       const res = await route.fetch(); let html = await res.text();
       html = html.replace(/<div class="log-toast"[\s\S]*?<\/div>/, '').replace(/<details[^>]*id="log-trash"[\s\S]*?<\/details>/, '').replace(/ id="log-save-status"/, '');
@@ -120,7 +123,7 @@ const has = (pool, t) => pool.some(e => e && e.date === t.date && (e.notes || ''
     await p.evaluate(() => { const d = document.getElementById('add-private'); if (d) d.open = true; });
     await p.locator('#trip-form').evaluate(f => f.requestSubmit && f.requestSubmit());
     await p.waitForTimeout(500);
-    ok('old markup + new script: nothing is written, the saved text is untouched', (await p.evaluate(() => window.__w.filter(k => /^nightbite-log/.test(k)))).length === 0 && (await rawOf(p, KEY)) === raw, await p.evaluate(() => window.__w));
+    ok('old markup + new script: nothing is written, the saved text is untouched', (await p.evaluate(() => window.__w.filter(k => /^nightbite-log/.test(k) && k !== 'nightbite-log-store-moved'))).length === 0 && (await rawOf(p, KEY)) === raw, await p.evaluate(() => window.__w));
     await ctx.close();
   } catch (e) { ok('old markup + new script: ran without crashing', false, e.message.split('\n')[0]); }
   ok('no page errors', errs.length === 0, errs);

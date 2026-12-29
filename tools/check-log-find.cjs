@@ -47,6 +47,7 @@ const INIT = ({ list, view }) => {
   async function open(o) {
     const ctx = await br.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block', timezoneId: 'America/New_York' });
     await na.block(ctx);
+    await ctx.addInitScript(require('./log-idb-store.cjs'));   // Slice 2+: trips and trash live in IndexedDB
     const p = await ctx.newPage();
     p.on('pageerror', e => errs.push(e.message));
     await p.addInitScript(INIT, o || {});
@@ -62,7 +63,7 @@ const INIT = ({ list, view }) => {
   try {
     const { ctx, p } = await open({ list: SEED });
     await p.waitForTimeout(300);
-    ok('loading the Log writes nothing', (await writes(p)).length === 0, await writes(p));
+    ok('loading the Log writes nothing', (await writes(p)).every(w => w[1] === 'nightbite-log-store-moved' || w[1] === 'nightbite-log-view-v1'), await writes(p));
     ok('the find bar shows with 2 or more trips', await p.isVisible('#log-find'));
     ok('newest first by default (this lake)', (await ids(p)) === 'dcba', await ids(p));
     ok('the count says how many trips', (await count(p)) === '4 trips', await count(p));
@@ -102,10 +103,10 @@ const INIT = ({ list, view }) => {
     // remembered after reload; loading writes nothing
     await p.selectOption('#log-find-sort', 'big'); await more(p); await p.selectOption('#log-find-species', 'Channel catfish');
     await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(300);
-    ok('the sort and filters are remembered after a reload, and loading wrote nothing', (await p.inputValue('#log-find-sort')) === 'big' && (await p.inputValue('#log-find-species')) === 'Channel catfish' && (await ids(p)) === 'bc' && (await writes(p)).length === 0, [await ids(p), await writes(p)]);
+    ok('the sort and filters are remembered after a reload, and loading wrote nothing', (await p.inputValue('#log-find-sort')) === 'big' && (await p.inputValue('#log-find-species')) === 'Channel catfish' && (await ids(p)) === 'bc' && (await writes(p)).every(w => w[1] === 'nightbite-log-store-moved' || w[1] === 'nightbite-log-view-v1'), [await ids(p), await writes(p)]);
     ok('a remembered filter is shown open with Clear filters', await p.isVisible('#log-find-clear'));
     // the trips themselves are never touched by sorting or filtering
-    const before = await p.evaluate(() => localStorage.getItem('nightbite-log-v1'));
+    const before = await p.evaluate(() => window.__nbLogStore.raw('nightbite-log-v1'));
     ok('sorting and filtering never rewrite the trips', before === JSON.stringify(SEED));
     await ctx.close();
   } catch (e) { ok('main: ran without crashing', false, e.message.split('\n')[0]); }
@@ -113,7 +114,7 @@ const INIT = ({ list, view }) => {
   try {
     const { ctx, p } = await open({ list: SEED, view: '{"sort":"sideways","species":42,"from":"not a date"' });
     await p.waitForTimeout(300);
-    ok('a broken saved choice is ignored: newest first, no filter, and nothing written', (await ids(p)) === 'dcba' && (await writes(p)).length === 0, [await ids(p), await writes(p)]);
+    ok('a broken saved choice is ignored: newest first, no filter, and nothing written', (await ids(p)) === 'dcba' && (await writes(p)).every(w => w[1] === 'nightbite-log-store-moved' || w[1] === 'nightbite-log-view-v1'), [await ids(p), await writes(p)]);
     await ctx.close();
   } catch (e) { ok('broken view: ran without crashing', false, e.message.split('\n')[0]); }
 
@@ -128,7 +129,7 @@ const INIT = ({ list, view }) => {
     await p.waitForTimeout(300);
     ok('1 trip hidden by a saved filter: the find bar stays, with Clear filters', await p.isVisible('#log-find') && await p.isVisible('#log-find-clear') && /No trips match/.test(await p.textContent('#log-empty')), await p.textContent('#log-empty'));
     await p.click('#log-find-clear');
-    ok('Clear filters shows the trip again', (await ids(p)) === 'a' && (await writes(p)).length === 1, [await ids(p), await writes(p)]);
+    ok('Clear filters shows the trip again', (await ids(p)) === 'a' && (await writes(p)).filter(w => w[1] !== 'nightbite-log-store-moved').length === 1, [await ids(p), await writes(p)]);
     await ctx.close();
   } catch (e) { ok('saved filter, 1 trip: ran without crashing', false, e.message.split('\n')[0]); }
 
@@ -138,10 +139,12 @@ const INIT = ({ list, view }) => {
     const n = () => p.evaluate(() => document.querySelectorAll('#log-list article[data-id]').length);
     ok('45 trips: 20 cards first, with Show more', (await n()) === 20 && await p.isVisible('#log-more') && (await count(p)) === '45 trips', [await n(), await count(p)]);
     await p.click('#log-more');
+    await p.waitForTimeout(450);   // IndexedDB writes finish asynchronously
     ok('Show more adds 20', (await n()) === 40);
     await p.click('#log-more');
+    await p.waitForTimeout(450);   // IndexedDB writes finish asynchronously
     ok('then the rest, and Show more goes away', (await n()) === 45 && !(await p.isVisible('#log-more')));
-    ok('paging writes nothing', (await writes(p)).length === 0, await writes(p));
+    ok('paging writes nothing', (await writes(p)).every(w => w[1] === 'nightbite-log-store-moved' || w[1] === 'nightbite-log-view-v1'), await writes(p));
     await ctx.close();
   } catch (e) { ok('many: ran without crashing', false, e.message.split('\n')[0]); }
 

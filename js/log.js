@@ -602,6 +602,8 @@
     var out = [];
     try { out.push(JSON.stringify(historyAll())); } catch (e) { return "\u0000"; }
     if (mem.mode === "idb") { var a = lsRaw(STORAGE_KEY), b = lsRaw(TRASH_KEY); out.push(a || "", b || ""); }
+    // photos named by an automatic snapshot stay too; if the snapshots weren't read yet, nothing is deleted
+    if (mem.mode === "idb") { if (!snapCache.loaded) return "\u0000"; out.push(JSON.stringify(snapCache.photos)); }
     return out.join("\n");
   }
   // delete these photos only if no saved text names them (and the store hasn't moved). Used to undo a failed step.
@@ -765,6 +767,7 @@
 
 
   function renderList() {
+    scheduleSnapshotSoon();
     var list = document.getElementById("log-list");
     if (!list) return;
     dropDryRun();
@@ -1333,7 +1336,7 @@
   var LIMITS = { location: 120, bait: 120, species: 80, disposition: 40, notes: 500 };
   // one pair of limits for both directions: a file this page saves can always be opened again
   // a file with photos is mostly the photos (about 400 kB each as text), so the limit is set by them
-  var MAX_CHARS = 250000000, MAX_TRIPS = 50000, FILE_VERSION = 1;
+  var MAX_CHARS = 250000000, MAX_TRIPS = 50000, FILE_VERSION = 1, MAX_ZIP_BYTES = 2000000000;
   var TOO_BIG = "That file is too big to be a Night Bite backup.";
   function z2(n) { return (n < 10 ? "0" : "") + n; }
   function today() {
@@ -1525,11 +1528,11 @@
       if (!ids.length) return;
       e.photos = ids.map(function (pid) {
         if (final.has(pid)) return final.get(pid);
-        var o = own(fp, pid) ? fp[pid] : null, id = pid;
+        var o = own(fp, pid) ? fp[pid] : null, id = pid, fromZip = !!(o && o.full);
         if (!o) r.photosMissing++;
         else if (!have) r.photosNoStore++;
         else {
-          var rec = PH.decodeFromFile(pid, o);
+          var rec = fromZip ? zipRecord(pid, o) : PH.decodeFromFile(pid, o);
           if (!rec) r.photosBad++;
           else if (have.get(pid) !== rec.sum) {
             if (have.has(pid) || taken.has(pid)) rec.id = PH.newId(taken);
@@ -1540,6 +1543,13 @@
         return id;
       });
     });
+  }
+  // a photo from a Night Bite Log File: its bytes were checked against the file's SHA-256 already; check the site's own sum too
+  function zipRecord(id, o) {
+    if (!PH || !o || !o.full || (o.type !== "image/jpeg" && o.type !== "image/png" && o.type !== "image/webp")) return null;
+    if (!o.sum || PH.sumOf(o.full) !== o.sum) return null;
+    var c = {}; Object.keys(o).forEach(function (k) { c[k] = o[k]; }); c.id = id;
+    return c;
   }
   // Photos in the file for trips that are already here (in the log, or brought back out of the trash). Only a photo whose
   // id the trip here already names is added, and only when it isn't on this phone: the trips here are never rewritten, so a
@@ -1554,24 +1564,31 @@
       var mine = photoIdsOf(local);
       photoIdsOf(h[2]).forEach(function (pid) {
         if (mine.indexOf(pid) < 0 || have.has(pid) || planned.has(pid) || !own(fp, pid)) return;
-        var rec = PH.decodeFromFile(pid, fp[pid]);
+        var rec = fp[pid].full ? zipRecord(pid, fp[pid]) : PH.decodeFromFile(pid, fp[pid]);
         if (!rec) { r.photosBad++; return; }
         planned.add(pid); r.photoRecs.push(rec); r.photosHere++;
       });
     });
   }
   // A backup text -> a plan, with the file's photos checked against the store first (that part is asynchronous)
-  function planWithPhotos(text) {
+  function planWithPhotos(text, zip) {
     if (typeof text !== "string" || text.length > MAX_CHARS) return Promise.resolve({ error: TOO_BIG });
     var t = text.charCodeAt(0) === 0xFEFF ? text.slice(1) : text, data;
-    try { data = JSON.parse(t); } catch (e) { return Promise.resolve(plan(text)); }
-    var fp = data && typeof data === "object" && !Array.isArray(data) && data.photos && typeof data.photos === "object" && !Array.isArray(data.photos) ? data.photos : null;
-    if (!fp || !PH) return Promise.resolve(plan(text, { data: data, filePhotos: fp }));
+    if (zip) data = zip.data;
+    else { try { data = JSON.parse(t); } catch (e) { return Promise.resolve(plan(text)); } }
+    var fp = zip ? zip.photos : data && typeof data === "object" && !Array.isArray(data) && data.photos && typeof data.photos === "object" && !Array.isArray(data.photos) ? data.photos : null;
+    if (!fp || !PH) return Promise.resolve(withZipDamage(plan(text, { data: data, filePhotos: fp }), zip));
     var ids = Object.keys(fp).filter(function (id) { return /^[\w-]{1,100}$/.test(id); });
     return PH.info(ids).then(function (m) {
       var have = new Map(); m.forEach(function (x, id) { have.set(id, x.sum); });
-      return plan(text, { data: data, filePhotos: fp, have: have });
-    }, function () { return plan(text, { data: data, filePhotos: fp, have: null }); });
+      return withZipDamage(plan(text, { data: data, filePhotos: fp, have: have }), zip);
+    }, function () { return withZipDamage(plan(text, { data: data, filePhotos: fp, have: null }), zip); });
+  }
+  // photos a Night Bite Log File held but whose checksum didn't match: counted as damaged, never added
+  function withZipDamage(r, zip) {
+    if (zip && !r.error && zip.damaged && zip.damaged.length) { r.photosBad = (r.photosBad || 0) + zip.damaged.length; r.photosMissing = Math.max(0, (r.photosMissing || 0) - zip.damaged.length); }
+    if (zip && !r.error) r.zipHistory = zip.history;
+    return r;
   }
   // Write a plan that brings photos: the photos go into the store first (all or none, read back), then the trips as before.
   // If the trips can't be written, the photos just saved are deleted again.
@@ -1753,6 +1770,300 @@
       .concat(tr.status === "unreadable" ? ["The trash can't be read, so it isn't in the file."] : [])
       .concat(noteSaved ? [] : ["The record of your backups couldn't be updated."]));
   }
+
+  function scheduleSnapshotSoon() { try { scheduleSnapshot(); } catch (e) { /* snapshots are a convenience */ } }
+  /* ---------- Night Bite Log File (.zip), share sheet, snapshots and the Home Screen guide (Slice 3) ---------- */
+  var ZF = window.NightBiteLogFile || null;
+  function downloadBlob(blob, name) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a"); a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+  }
+  // why a Night Bite Log File couldn't be opened, in plain words
+  function zipErrorText(e) {
+    var why = e && e.reason;
+    if (why === "mismatch" || why === "newer" || why === "notbackup") return e.message;
+    if (why === "nosha") return "This browser can't check the Night Bite Log File's checksums, so nothing was added. Try a newer browser, or open a JSON backup.";
+    return "That Night Bite Log File is damaged or incomplete, so nothing was added. Your trips here are unchanged.";
+  }
+  // a picked file -> Promise<{ zip } | { text } | { error }>
+  function readPicked(f) {
+    if (!ZF) return f.text ? f.text().then(function (t) { return { text: t }; }) : Promise.resolve({ error: "Couldn't read that file." });
+    return ZF.looksLikeZip(f).then(function (isZip) {
+      if (!isZip) return f.text().then(function (t) { return { text: t }; });
+      return ZF.read(f).then(function (z) { return { zip: z }; }, function (e) { return { error: zipErrorText(e) }; });
+    });
+  }
+  // Build the Night Bite Log File. Resolves { ready, ph } or null after saying why not.
+  function buildZip(say) {
+    var st = readState(), tr = readTrash(), n = st.entries.length, nt = tr.status === "ok" ? tr.entries.length : 0;
+    if (!ZF) { say("The Night Bite Log File couldn't be made. Use Save a JSON backup instead."); return Promise.resolve(null); }
+    if (st.status === "unreadable") { say("The saved trips can't be read. Use Save the unreadable text in the note at the top of Your trips."); return Promise.resolve(null); }
+    if (st.status === "blocked") { say("This browser won't let the Log read what's saved, so there's nothing to back up from here."); return Promise.resolve(null); }
+    if (movedState() === "moved") { say([MOVED_NOTE]); return Promise.resolve(null); }
+    if (!n && !nt) { say("No trips saved on this phone yet, so there's nothing to back up."); return Promise.resolve(null); }
+    if (n + nt > MAX_TRIPS) { say("This log is too big for one backup file that this page can open again."); return Promise.resolve(null); }
+    var d = exportData(), ids = photoIdsIn([d.entries, d.trash]), box = byId("log-export-photos");
+    var withPhotos = !box || box.checked;
+    var hist = {};
+    try { hist = cloneTrip(historyAll()); } catch (e) { hist = {}; }
+    return ZF.build({ data: d, history: hist, photos: ids.length && PH && withPhotos ? PH : null }).then(function (ready) {
+      var count = ready.counts.photos;
+      return { ready: ready, ph: { count: count, left: ids.length && !withPhotos ? ids.length : 0, missing: ids.length && PH && withPhotos ? ready.missing.length : 0 } };
+    }, function () { say(["The Night Bite Log File couldn't be made.", "Try again, or use Save a JSON backup."]); return null; });
+  }
+  function zipSavedText(b, how) {
+    var ready = b.ready, ph = b.ph, d = ready.manifest, n = d.counts.entries, nt = d.counts.trash, tr = readTrash();
+    var noteSaved = noteCreated(ready.name);
+    renderBackupStatus();
+    var head = how === "shared" ? "Night Bite Log File handed to the share sheet: " : how === "cancelled" ? "Sharing was cancelled. Night Bite Log File made: " : "Night Bite Log File created: ";
+    return [head + ready.name + " (" + (n && nt ? plural(n, "trip") + " and " + nt + " in the trash" : n ? plural(n, "trip") : plural(nt, "trip") + " from the trash") + ")."]
+      .concat(ph.count ? [ph.count === 1 ? "It has 1 photo." : "It has " + ph.count + " photos."] : [])
+      .concat(ph.left ? [ph.left === 1 ? "The 1 photo was left out." : "The " + ph.left + " photos were left out."] : [])
+      .concat(ph.missing ? [ph.missing === 1 ? "1 photo isn't on this phone, so it isn't in the file." : ph.missing + " photos aren't on this phone, so they aren't in the file."] : [])
+      .concat(["This page can't tell if it reached your files. Use Test my backup to check it."])
+      .concat(tr.status === "unreadable" ? ["The trash can't be read, so it isn't in the file."] : [])
+      .concat(noteSaved ? [] : ["The record of your backups couldn't be updated."]);
+  }
+  function doExportZip(say) {
+    return buildZip(say).then(function (b) {
+      if (!b) return;
+      downloadBlob(b.ready.file, b.ready.name);
+      say(zipSavedText(b, "download"));
+    });
+  }
+  function canShareFiles() { try { return typeof navigator.share === "function"; } catch (e) { return false; } }
+  // Share backup file: build, then open the share sheet. Chrome can say it shares a .zip and then refuse it, so any
+  // failure other than the person closing the sheet falls back to a plain download.
+  function doShareZip(say) {
+    return buildZip(say).then(function (b) {
+      if (!b) return;
+      var fallback = function (note) { downloadBlob(b.ready.file, b.ready.name); say([note].concat(zipSavedText(b, "download"))); };
+      if (!canShareFiles()) { fallback("This browser can't share files, so the Night Bite Log File was downloaded instead."); return; }
+      var pr;
+      try { pr = navigator.share({ files: [b.ready.file], title: "Night Bite Log File" }); }
+      catch (e) { fallback("The share sheet couldn't open, so the Night Bite Log File was downloaded instead."); return; }
+      return pr.then(function () { say(zipSavedText(b, "shared")); }, function (e) {
+        if (e && e.name === "AbortError") { say(zipSavedText(b, "cancelled")); return; }
+        fallback("This browser wouldn't share the .zip file, so the Night Bite Log File was downloaded instead.");
+      });
+    });
+  }
+
+  // a gentle nudge only in Safari on iPhone or iPad, and never once Night Bite runs from the Home Screen
+  function showHomeScreenNudge() {
+    var n = byId("log-hs-nudge");
+    if (!n) return;
+    var ua = navigator.userAgent || "";
+    var ios = /iP(hone|ad|od)/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var safari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|FBAN|FBAV|Instagram/.test(ua);
+    var standalone = false;
+    try { standalone = navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches); } catch (e) { standalone = false; }
+    n.hidden = !(ios && safari && !standalone);
+  }
+  /* ---------- rolling automatic snapshots ----------
+   * In the nightbite-log database, keys "snap:<time>": { at, day, week, trips (text), trash (text), history, photos: [ids], n }.
+   * At most one a calendar day. Kept: the last 7 days, plus the newest snapshot of each of the last 4 ISO weeks.
+   * Snapshots hold trip text and photo ids only, never photo copies; keptElsewhere() keeps those photos from being swept. */
+  var snapCache = { loaded: false, list: [], photos: [] };
+  var SNAP_PREFIX = "snap:";
+  function dayKey(d) { return d.getFullYear() + "-" + z2(d.getMonth() + 1) + "-" + z2(d.getDate()); }
+  function isoWeek(d) {
+    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var day = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - day);
+    var y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    return t.getUTCFullYear() + "-W" + z2(Math.ceil(((t - y0) / 86400000 + 1) / 7));
+  }
+  function snapAll() {
+    if (mem.mode !== "idb") return Promise.resolve([]);
+    return idbRun("readonly", function (st, set) {
+      var q = st.getAll(), k = st.getAllKeys();
+      var build = function () {
+        if (q.readyState !== "done" || k.readyState !== "done") return;
+        var out = [];
+        (k.result || []).forEach(function (key, i) { if (String(key).indexOf(SNAP_PREFIX) === 0 && q.result[i] && typeof q.result[i] === "object") { var v = q.result[i]; v.key = String(key); out.push(v); } });
+        set(out);
+      };
+      q.onsuccess = build; k.onsuccess = build;
+    }).then(function (l) { return l || []; });
+  }
+  function snapRemember(list) {
+    snapCache.loaded = true; snapCache.list = list;
+    var ids = [];
+    list.forEach(function (sn) { (sn.photos || []).forEach(function (id) { ids.push(id); }); });
+    snapCache.photos = ids;
+  }
+  function snapState() {
+    var st = readState(), tr = readTrash();
+    if (st.status !== "ok" && st.status !== "empty") return null;
+    var trips = st.raw, trash = tr.status === "ok" || tr.status === "empty" ? tr.raw : null;
+    var hist = {}; try { hist = cloneTrip(historyAll()); } catch (e) { hist = {}; }
+    var photos = photoIdsIn([st.entries, tr.status === "ok" ? tr.entries : []]);
+    Object.keys(hist).forEach(function (id) { (Array.isArray(hist[id]) ? hist[id] : []).forEach(function (v) { if (v && v.trip) photoIdsOf(v.trip).forEach(function (pid) { if (photos.indexOf(pid) < 0) photos.push(pid); }); }); });
+    return { trips: trips, trash: trash, history: hist, photos: photos, n: st.entries.length, nt: tr.status === "ok" ? tr.entries.length : 0,
+      sig: JSON.stringify([trips, trash, hist]) };
+  }
+  function snapSig(sn) { return JSON.stringify([sn.trips, sn.trash, sn.history]); }
+  // which snapshots to keep
+  function snapKeep(list, now) {
+    var keep = new Set(), days = {}, weeks = {};
+    var sorted = list.slice().sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); });
+    var dayCut = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6); dayCut = dayKey(dayCut);
+    var wk = [];
+    for (var i = 0; i < 4; i++) { var dd = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 7 * i); wk.push(isoWeek(dd)); }
+    sorted.forEach(function (sn) {
+      if (sn.before) { keep.add(sn.key); return; }   // the state saved just before a restore is always kept until it ages out below
+      if (!days[sn.day]) { days[sn.day] = sn; if (sn.day >= dayCut) keep.add(sn.key); }
+      if (!weeks[sn.week]) { weeks[sn.week] = sn; if (wk.indexOf(sn.week) >= 0) keep.add(sn.key); }
+    });
+    // before-restore copies: keep the newest 3
+    var befores = sorted.filter(function (sn) { return sn.before; });
+    befores.slice(3).forEach(function (sn) { keep.delete(sn.key); });
+    return keep;
+  }
+  function snapWrite(rec, drop) {
+    return idbRun("readwrite", function (st) {
+      st.put(rec.v, rec.key);
+      (drop || []).forEach(function (k) { st.delete(k); });
+    });
+  }
+  var snapBusy = Promise.resolve();
+  // take a snapshot if the log changed since the newest one. force: keep it even on the same day (before a restore)
+  function takeSnapshot(force) {
+    if (mem.mode !== "idb") return Promise.resolve(false);
+    snapBusy = snapBusy.then(function () {
+      var cur = snapState();
+      if (!cur) return false;
+      return snapAll().then(function (list) {
+        var now = new Date(), today = dayKey(now);
+        var normal = list.filter(function (sn) { return !sn.before; }).sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); });
+        var newest = normal[0];
+        if (!force && newest && snapSig(newest) === cur.sig) { snapRemember(list); return false; }
+        if (!force && !newest && !cur.n && !cur.nt) { snapRemember(list); return false; }
+        var sameDay = !force && newest && newest.day === today ? newest : null;
+        var key = sameDay ? sameDay.key : SNAP_PREFIX + now.toISOString() + (force ? "-before" : "");
+        var rec = { at: now.toISOString(), day: today, week: isoWeek(now), trips: cur.trips, trash: cur.trash, history: cur.history, photos: cur.photos, n: cur.n, nt: cur.nt, before: !!force };
+        var after = list.filter(function (sn) { return sn.key !== key; }).concat([Object.assign({ key: key }, rec)]);
+        var keep = snapKeep(after, now);
+        var drop = after.filter(function (sn) { return !keep.has(sn.key); }).map(function (sn) { return sn.key; });
+        return snapWrite({ key: key, v: rec }, drop).then(function () { return snapAll(); }).then(function (l) { snapRemember(l); renderSnapshots(); return true; });
+      });
+    }).catch(function () { return false; });
+    return snapBusy;
+  }
+  var snapTimer = null, snapSeen = null;
+  function scheduleSnapshot() {
+    if (mem.mode !== "idb") return;
+    var cur = snapState(); if (!cur) return;
+    if (snapSeen === cur.sig && snapCache.loaded) return;
+    snapSeen = cur.sig;
+    clearTimeout(snapTimer);
+    snapTimer = setTimeout(function () { takeSnapshot(false); }, 400);
+  }
+  function snapWhen(iso) { return whenText(iso); }
+  // the snapshot time in its own <time>, so translated pages write the date in the picked language
+  function snapTime(sn) {
+    var t = document.createElement("time");
+    if (sn && typeof sn.at === "string" && /^\d{4}-\d{2}-\d{2}T/.test(sn.at)) t.setAttribute("datetime", sn.at);
+    t.textContent = snapWhen(sn && sn.at);
+    return t;
+  }
+  function snapSpan(text) { var sp = document.createElement("span"); sp.textContent = text; return sp; }
+  function renderSnapshots() {
+    var box = byId("log-snap-list");
+    if (!box) return;
+    box.textContent = "";
+    if (mem.mode !== "idb") { box.appendChild(mkP("Automatic snapshots need the larger storage, which this browser isn't letting the Log use. Save a Night Bite Log File instead.", "meta")); return; }
+    var list = snapCache.list.slice().sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); });
+    if (!list.length) { box.appendChild(mkP("No snapshots yet. One is saved when your trips change.", "meta")); return; }
+    var ul = document.createElement("ul"); ul.className = "log-snap-items";
+    list.forEach(function (sn) {
+      var li = document.createElement("li"); li.className = "log-snap-item";
+      var t = document.createElement("span");
+      if (sn.before) { t.appendChild(snapSpan("Before a restore:")); t.appendChild(document.createTextNode(" ")); }
+      t.appendChild(snapTime(sn));
+      t.appendChild(document.createTextNode(", "));
+      t.appendChild(snapSpan(plural(sn.n || 0, "trip") + (sn.nt ? " and " + sn.nt + " in the trash" : "")));
+      var b = mkBtn("Restore", true, function () { askSnapRestore(sn.key); });
+      b.setAttribute("data-snap", sn.key);
+      li.appendChild(t); li.appendChild(b); ul.appendChild(li);
+    });
+    box.appendChild(ul);
+  }
+  function askSnapRestore(key) {
+    var box = byId("log-snap-ask");
+    if (!box) return;
+    var sn = snapCache.list.filter(function (x) { return x.key === key; })[0];
+    if (!sn) return;
+    box.textContent = "";
+    var qp = document.createElement("p");
+    qp.appendChild(snapSpan("Restore the snapshot from"));
+    qp.appendChild(document.createTextNode(" "));
+    qp.appendChild(snapTime(sn));
+    qp.appendChild(snapSpan("? Your trips, trash and edit history go back to how they were then. The way they are now is saved as a snapshot first, so nothing is lost."));
+    box.appendChild(qp);
+    var row = document.createElement("div"); row.className = "form-actions";
+    row.appendChild(mkBtn("Restore this snapshot", false, function () { box.hidden = true; restoreSnapshot(key); }));
+    row.appendChild(mkBtn("Cancel", true, function () { box.hidden = true; box.textContent = ""; }));
+    box.appendChild(row);
+    box.hidden = false;
+  }
+  function restoreSnapshot(key) {
+    var say = function (t) { var o = byId("log-snap-status"); if (o) { putText(o, t); o.hidden = false; } };
+    if (mem.mode !== "idb") { say("Automatic snapshots aren't available in this browser."); return Promise.resolve(); }
+    return takeSnapshot(true).then(function () { return refreshMem(); }).then(function () {
+      return snapAll().then(function (list) {
+        var sn = list.filter(function (x) { return x.key === key; })[0];
+        if (!sn) { say("That snapshot isn't there any more."); return; }
+        var st = readState(), tr = readTrash();
+        if (st.status === "unreadable" || st.status === "blocked") { say("The saved trips can't be read, so nothing was restored."); return; }
+        var trips = parseList(sn.trips === undefined ? null : sn.trips), trash = parseList(sn.trash === undefined ? null : sn.trash);
+        if (trips.status === "unreadable" || trash.status === "unreadable") { say("That snapshot can't be read, so nothing was restored."); return; }
+        var hist = sn.history && typeof sn.history === "object" && !Array.isArray(sn.history) ? sn.history : null;
+        return writeList(TRASH_KEY, trash.entries, tr.raw).then(function (w1) {
+          if (w1) { say("Nothing was restored. Try again."); return; }
+          return saveEntries(trips.entries, undefined, hist).then(function (sv) {
+            if (!sv.ok) { say(failText(sv.reason, "restore")); return; }
+            noteChanged(); renderList(); renderTrash();
+            var so = byId("log-snap-status");
+            if (so) {
+              so.textContent = "";
+              so.appendChild(snapSpan("Restored the snapshot from"));
+              so.appendChild(document.createTextNode(" "));
+              so.appendChild(snapTime(sn));
+              so.appendChild(document.createTextNode(". "));
+              so.appendChild(snapSpan("The trips from just before are saved as a snapshot, so you can go back."));
+              so.hidden = false;
+            }
+            return takeSnapshot(false).then(function () { renderSnapshots(); });
+          });
+        });
+      });
+    });
+  }
+
+  /* ---------- history from a Night Bite Log File ---------- */
+  function mergeZipHistory(h) {
+    if (!h || typeof h !== "object" || !Object.keys(h).length || mem.mode !== "idb") return Promise.resolve();
+    return refreshMem().then(function () {
+      var cur = cloneTrip(historyAll()), changed = false;
+      var ids = {};
+      loadEntries().forEach(function (e) { ids[String(e.id)] = 1; });
+      var tr = readTrash(); if (tr.status === "ok") tr.entries.forEach(function (e) { ids[String(e.id)] = 1; });
+      Object.keys(h).forEach(function (id) {
+        if (!ids[id] || !Array.isArray(h[id])) return;
+        var mine = Array.isArray(cur[id]) ? cur[id] : [];
+        var have = mine.map(function (v) { return JSON.stringify(v); });
+        h[id].forEach(function (v) { if (v && v.trip && have.indexOf(JSON.stringify(v)) < 0) { mine.push(v); have.push(JSON.stringify(v)); changed = true; } });
+        mine.sort(function (a, b) { return String(b.at || "").localeCompare(String(a.at || "")); });
+        cur[id] = mine.slice(0, HIST_MAX);
+      });
+      if (!changed) return;
+      return idbRun("readwrite", function (st) { st.put(cur, "history"); }).then(function () { mem.history = cur; });
+    }).catch(function () {});
+  }
   function initBackup() {
     var out = document.getElementById("log-export"), btn = document.getElementById("log-import-btn"),
       input = document.getElementById("log-import"), status = document.getElementById("log-io-status"),
@@ -1774,19 +2085,29 @@
         });
       }]]);
     }
-    if (out) out.addEventListener("click", function () { buttons([]); doExport(say); });
+    if (out) out.addEventListener("click", function () { buttons([]); doExportZip(say); });
+    var jsonBtn = byId("log-export-json"), shareBtn = byId("log-share");
+    if (jsonBtn) jsonBtn.addEventListener("click", function () { buttons([]); doExport(say); });
+    if (shareBtn) {
+      shareBtn.hidden = !canShareFiles();
+      shareBtn.addEventListener("click", function () { buttons([]); doShareZip(say); });
+    }
+    var stepSave = byId("log-hs-save");
+    if (stepSave) stepSave.addEventListener("click", function () { doExportZip(function (t) { var o = byId("log-hs-status"); if (o) { putText(o, t); o.hidden = false; } }); });
+    showHomeScreenNudge();
     if (btn && input) {
       btn.addEventListener("click", function () { input.value = ""; input.click(); });
       input.addEventListener("change", function () {
         var f = input.files && input.files[0];
         if (!f) return;
         buttons([]);
-        if (f.size > MAX_CHARS * 4) { say(TOO_BIG); return; }   // bytes; the character limit is checked on the text itself
-        var r = new FileReader();
-        r.onload = function () {
-          var text = String(r.result);
-          input.value = "";
-          planWithPhotos(text).then(function (p) {
+        if (f.size > MAX_ZIP_BYTES) { say(TOO_BIG); return; }
+        input.value = "";
+        readPicked(f).then(function (got) {
+          if (got.error) { say(got.error); return; }
+          var text = got.zip ? "" : got.text;
+          if (!got.zip && f.size > MAX_CHARS * 4) { say(TOO_BIG); return; }
+          planWithPhotos(text, got.zip || null).then(function (p) {
             text = null;
             var photosOnly = !p.changes && p.photosHere > 0;   // no new trips, but photos for trips already here
             if (p.error || (!p.changes && !photosOnly)) { say(summary(p)); return; }
@@ -1795,8 +2116,9 @@
               [photosOnly ? "Add " + plural(p.photosHere, "photo") : p.added ? "Add " + plural(p.added, "trip") : "Add " + plural(p.trashAdded, "trashed trip"), false, function () {
                 buttons([]);
                 // the plan the dry run showed; refused if the saved trips changed since, in any tab
+                var zh = p.zipHistory;
                 applyWithPhotos(p).then(function (res) {
-                  if (!res.error) { stripPlan(res); noteChanged(); renderList(); }
+                  if (!res.error) { stripPlan(res); noteChanged(); renderList(); if (zh) mergeZipHistory(zh).then(renderList); }
                   say(summary(res));
                   if (res.error || !res.added) buttons([]); else offerUndo(res);
                 });
@@ -1805,9 +2127,7 @@
             ]);
             acts.setAttribute("data-dry", "");
           });
-        };
-        r.onerror = function () { say("Couldn't read that file."); };
-        r.readAsText(f);
+        }, function () { say("Couldn't read that file."); });
       });
     }
   }
@@ -1927,12 +2247,13 @@
     return writeBackupStatus(d);
   }
   // Read a picked file and say whether every current trip, log and trash, is in it. Saves no trips.
-  function testBackupText(text) {
+  function testBackupText(text, zipData) {
     if (typeof text !== "string" || text.length > MAX_CHARS) return { error: TOO_BIG };
     if (movedState() === "moved") return { error: MOVED_NOTE };   // this page's copy of the trips is out of date
     if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
     var data;
-    try { data = JSON.parse(text); } catch (e) { return { error: "That file isn't a Night Bite backup (it isn't JSON)." }; }
+    if (zipData) data = zipData;
+    else { try { data = JSON.parse(text); } catch (e) { return { error: "That file isn't a Night Bite backup (it isn't JSON)." }; } }
     var list = Array.isArray(data) ? data : (data && typeof data === "object" && Array.isArray(data.entries) ? data.entries : null);
     if (!list || (data && data.app && data.app !== "the-night-bite")) return { error: "That file isn't a Night Bite backup." };
     if (!Array.isArray(data) && data.version !== undefined) {
@@ -1969,6 +2290,20 @@
     var pairs = function () { var out = []; ids.forEach(function (id) { if (photoSums.has(id)) out.push([id, photoSums.get(id)]); }); return out; };
     if (!need.length) return Promise.resolve(pairs());
     return PH.info(need).then(function (m) { m.forEach(function (x, id) { photoSums.set(id, x.sum); }); return pairs(); });
+  }
+  // Test my backup on a Night Bite Log File: its checksums were checked while reading; then the same trip and photo checks
+  function testZip(z) {
+    var r = testBackupText("", z.data);
+    if (r.error) return Promise.resolve(r);
+    r.tripOk = r.ok;
+    var pool = [];
+    Object.keys(z.photos).forEach(function (id) { var o = z.photos[id]; if (o.sum && PH && PH.sumOf(o.full) === o.sum) pool.push([id, o.sum]); });
+    return currentPhotoPairs().then(function (mine) {
+      r.photoTotal = mine.length; r.photoMissing = missingCount(mine, pool); r.photoPairs = mine;
+      if (r.photoMissing) r.ok = false;
+      delete r.photoPool;
+      return r;
+    }, function () { r.ok = false; r.photoError = true; delete r.photoPool; return r; });
   }
   // Test my backup with photos: the trips as before, and every photo here must be in the file with the same bytes
   function testBackupWithPhotos(text) {
@@ -2038,12 +2373,13 @@
         if (!f) return;
         var out = byId("log-test-status");
         var say = function (t) { if (out) { putText(out, t); out.hidden = false; } };
-        if (f.size > MAX_CHARS * 4) { say(TOO_BIG); return; }
-        var r = new FileReader();
-        r.onload = function () {
-          testInput.value = "";
+        if (f.size > MAX_ZIP_BYTES) { say(TOO_BIG); return; }
+        testInput.value = "";
+        readPicked(f).then(function (got) {
+          if (got.error) { say(got.error); return; }
           var asked = { list: rawOf(STORAGE_KEY).raw, trash: rawOf(TRASH_KEY).raw };
-          testBackupWithPhotos(String(r.result)).then(function (res) {
+          var run = got.zip ? testZip(got.zip) : testBackupWithPhotos(String(got.text));
+          run.then(function (res) {
             var msg = [].concat(testResultText(res));
             // the trips changed while the photos were being read: say so rather than record a check of other trips
             if (rawOf(STORAGE_KEY).raw !== asked.list || rawOf(TRASH_KEY).raw !== asked.trash) { say("The saved trips changed while the file was being checked. Test it again."); return; }
@@ -2059,9 +2395,7 @@
             testShown = asked;
             renderBackupStatus();
           });
-        };
-        r.onerror = function () { say("Couldn't read that file."); };
-        r.readAsText(f);
+        }, function () { say("Couldn't read that file."); });
       });
     }
     if (pBtn) pBtn.addEventListener("click", askPersist);
@@ -2593,6 +2927,7 @@
     issueLake();
     initLakeFilter();
     initFind();
+    snapAll().then(function (l) { snapRemember(l); }, function () {}).then(function () { renderSnapshots(); sweepPhotos(); });
     renderList();
     if (staleMarkup()) holdOutOfDatePage();
     else { initForm(); initPhotoPicker(); initViewer(); initBackup(); initBackupStatus(); initChip(); }

@@ -50,6 +50,7 @@ async function run(eng, br, devName, files) {
   const tag = eng + ' ' + devName;
   const ctx = await br.newContext({ ...devices[devName], viewport: { width: 390, height: 844 }, serviceWorkers: 'block', timezoneId: 'America/New_York' });
   await na.block(ctx);
+  await ctx.addInitScript(require('./log-idb-store.cjs'));   // Slice 2+: trips and trash live in IndexedDB
   if (eng === 'webkit' && /^http:/.test(B)) await ctx.route(/\/log(\.html)?(\?.*)?$/, async route => {
     const res = await route.fetch();
     await route.fulfill({ response: res, body: (await res.text()).replace(/ upgrade-insecure-requests/, ''), headers: { ...res.headers(), 'content-type': 'text/html; charset=utf-8' } });
@@ -100,10 +101,10 @@ async function run(eng, br, devName, files) {
 
   await p.selectOption('#location', { index: 1 }); await p.fill('#bait', 'Jig'); await p.selectOption('#species', { index: 1 }); await p.selectOption('#disposition', 'Released');
   await p.click('#trip-form button[type=submit]');
-  await p.waitForFunction(() => { try { return JSON.parse(localStorage.getItem('nightbite-log-v1') || '[]').length >= 1; } catch (e) { return false; } }, null, { timeout: 10000 }).catch(() => {});
+  await p.waitForFunction(async () => { try { return ((await window.__nbLogStore.list('nightbite-log-v1')) || []).length >= 1; } catch (e) { return false; } }, null, { timeout: 10000 }).catch(() => {});
   await p.waitForTimeout(800);
   const saved = await p.evaluate(async () => {
-    const arr = JSON.parse(localStorage.getItem('nightbite-log-v1') || '[]');
+    const arr = ((await window.__nbLogStore.list('nightbite-log-v1')) || []);
     const ids = await window.NightBiteLogPhotos.allIds();
     return { trips: arr.length, photos: arr.map(e => (e.photos || []).length), inStore: ids.length, card: document.querySelectorAll('#log-list .trip-photo').length };
   });

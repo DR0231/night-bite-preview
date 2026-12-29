@@ -40,6 +40,7 @@ const INIT = ({ list }) => {
   async function open(o) {
     const ctx = await br.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block', acceptDownloads: true, timezoneId: 'America/New_York' });
     await na.block(ctx);
+    await ctx.addInitScript(require('./log-idb-store.cjs'));   // Slice 2+: trips and trash live in IndexedDB
     const p = await ctx.newPage();
     p.on('pageerror', e => errs.push(e.message));
     await p.addInitScript(INIT, o || {});
@@ -47,7 +48,7 @@ const INIT = ({ list }) => {
     await p.waitForTimeout(300);
     return { ctx, p };
   }
-  const getL = p => p.evaluate(k => JSON.parse(localStorage.getItem(k) || '[]'), KEY);
+  const getL = p => p.evaluate(async k => ((await window.__nbLogStore.list(k)) || []), KEY);
   const ids = p => p.evaluate(() => [...document.querySelectorAll('#log-list article[data-id]')].map(a => a.getAttribute('data-id').replace('user-', '')).join(''));
   const size = (p, id) => p.evaluate(id => (document.querySelector('#log-list article[data-id="' + id + '"] .trip-size') || {}).textContent || '', id);
   async function fillForm(p, o) {
@@ -61,7 +62,7 @@ const INIT = ({ list }) => {
     if (o.weight) await p.fill('#weight', o.weight);
     if (o.girth) await p.fill('#girth', o.girth);
   }
-  const save = async p => { await p.click('#trip-form button[type=submit]'); await p.waitForTimeout(300); };
+  const save = async p => { await p.click('#trip-form button[type=submit]'); await p.waitForTimeout(750); };   // IndexedDB writes finish asynchronously
 
   try {
     // form
@@ -88,6 +89,7 @@ const INIT = ({ list }) => {
       ok('Biggest first is still a sort option', f.sortBig && f.sortBigText === 'Biggest first', f);
       ok('nothing is wider than the phone (390 px)', f.wide <= 390, f.wide);
       await p.click('details.log-measure summary');
+      await p.waitForTimeout(450);   // IndexedDB writes finish asynchronously
       ok('tapping How to measure opens it', await p.evaluate(() => document.querySelector('details.log-measure').open && document.querySelector('details.log-measure a').offsetHeight > 0));
 
       // saving
@@ -111,7 +113,7 @@ const INIT = ({ list }) => {
     // old trips, sort, backup and import
     {
       const { ctx, p } = await open({ list: OLD });
-      ok('loading old trips writes nothing', (await p.evaluate(() => window.__w.length)) === 0);
+      ok('loading old trips writes nothing', (await p.evaluate(() => window.__w.filter(x => x[1] !== 'nightbite-log-store-moved').length)) === 0);
       ok('old trip with length and weight shows 27.5 in · 7.2 lb, as before', (await size(p, 'user-b')) === '27.5 in · 7.2 lb', await size(p, 'user-b'));
       ok('old trip with length only shows 19 in', (await size(p, 'user-a')) === '19 in', await size(p, 'user-a'));
       ok('old trip with no size shows none', (await size(p, 'user-d')) === '', await size(p, 'user-d'));
@@ -128,16 +130,20 @@ const INIT = ({ list }) => {
       ok('Biggest first with girth: by length, then weight; a girth only trip sorts with the no size trips, by date', order === big + 'bca' + gOnly + 'd', { order, big, gOnly });
 
       await p.click('#log-backup summary');
-      const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 5000 }), p.click('#log-export')]);
+      await p.waitForTimeout(450);   // IndexedDB writes finish asynchronously
+      const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 5000 }), p.click('#log-export-json')]);
       const file = path.join(OUT, dl.suggestedFilename()); await dl.saveAs(file);
       const data = JSON.parse(fs.readFileSync(file, 'utf8'));
       const ob = data.entries.find(e => e.id === 'user-b'), oc = data.entries.find(e => e.id === 'user-c');
       ok('the backup carries the old length and weight unchanged, and the new girth', ob && ob.length === 27.5 && ob.weight === 7.2 && !('girth' in ob) && oc && oc.length === '27.5' && data.entries.some(e => e.girth === 13.5 || e.girth === 30), { ob, oc });
       const n0 = data.entries.length;
       await p.click('#clear-user-entries');
+      await p.waitForTimeout(450);   // IndexedDB writes finish asynchronously
       await p.click('#log-ask-clear button:has-text("Move them to the trash")');
+      await p.waitForTimeout(450);   // IndexedDB writes finish asynchronously
       await p.setInputFiles('#log-import', file);
       await p.click('#log-io-actions button:has-text("Add")', { timeout: 5000 });
+      await p.waitForTimeout(450);   // IndexedDB writes finish asynchronously
       await p.waitForFunction(() => !document.getElementById('log-io-status').hidden && /Added|No new/.test(document.getElementById('log-io-status').textContent), null, { timeout: 5000 });
       const back = await getL(p);
       const bb = back.find(e => e.id === 'user-b');

@@ -43,6 +43,7 @@ const INIT = ({ seed }) => { if (seed && !sessionStorage.getItem('nb-seeded')) {
   async function open(seed) {
     const ctx = await br.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block', acceptDownloads: true });
     await na.block(ctx);
+    await ctx.addInitScript(require('./log-idb-store.cjs'));   // Slice 2+: trips and trash live in IndexedDB
     const p = await ctx.newPage();
     p.on('pageerror', e => errs.push(e.message));
     await p.addInitScript(INIT, SEED(seed));
@@ -50,9 +51,9 @@ const INIT = ({ seed }) => { if (seed && !sessionStorage.getItem('nb-seeded')) {
     return { ctx, p };
   }
   // run importText in the page; returns { r, saved } (saved = the parsed log afterwards)
-  const imp = (p, text) => p.evaluate(([t, k]) => { const r = window.NightBiteLogIO.importText(t); return { r, saved: JSON.parse(localStorage.getItem(k) || '[]') }; }, [text, KEY]);
-  const saved = p => p.evaluate(k => JSON.parse(localStorage.getItem(k) || '[]'), KEY);
-  const rawText = p => p.evaluate(k => localStorage.getItem(k), KEY);
+  const imp = (p, text) => p.evaluate(async ([t, k]) => { const r = await window.NightBiteLogIO.importText(t); return { r, saved: (await window.__nbLogStore.list(k)) || [] }; }, [text, KEY]);
+  const saved = p => p.evaluate(async k => (await window.__nbLogStore.list(k)) || [], KEY);
+  const rawText = p => p.evaluate(k => window.__nbLogStore.raw(k), KEY);
   async function runCase(name, fn) {
     try { await fn(); } catch (e) { ok(name + ': ran without crashing', false, e.message.split('\n')[0]); }
   }
@@ -195,6 +196,7 @@ const INIT = ({ seed }) => { if (seed && !sessionStorage.getItem('nb-seeded')) {
     fs.writeFileSync(f1, file([Bt({ id: 'user-501' }), T('user-502', { species: 'Largemouth bass', bait: 'Spinnerbait' }), A()]));
     const before = await rawText(p);
     await p.click('#log-backup summary');
+    await p.waitForTimeout(450);   // IndexedDB writes finish asynchronously
     await p.setInputFiles('#log-import', f1);
     await p.waitForFunction(() => /Nothing is saved until you tap Add/.test(document.getElementById('log-io-status').textContent), null, { timeout: 5000 }).catch(() => {});
     const st = await p.textContent('#log-io-status');
@@ -202,10 +204,12 @@ const INIT = ({ seed }) => { if (seed && !sessionStorage.getItem('nb-seeded')) {
     const btns = await p.$$eval('#log-io-actions button', b => b.map(x => x.textContent));
     ok('the dry run offers Add 2 trips and Cancel', btns.join('|') === 'Add 2 trips|Cancel', btns);
     await p.click('#log-io-actions button:has-text("Cancel")');
+    await p.waitForTimeout(450);   // IndexedDB writes finish asynchronously
     ok('Cancel saves nothing', await rawText(p) === before && /Nothing was added/.test(await p.textContent('#log-io-status')) && await p.$('#log-io-actions button') === null);
     await p.setInputFiles('#log-import', []); await p.setInputFiles('#log-import', f1);
     await p.waitForSelector('#log-io-actions button:has-text("Add 2 trips")', { timeout: 5000 });
     await p.click('#log-io-actions button:has-text("Add 2 trips")');
+    await p.waitForTimeout(450);   // IndexedDB writes finish asynchronously
     const mid = await saved(p);
     ok('Add saves the 2 new trips and says so', mid.length === 3 && /Added 2 trips/.test(await p.textContent('#log-io-status')), mid.length);
     await p.waitForSelector('#log-io-actions button:has-text("Undo this import")', { timeout: 3000 });
@@ -213,10 +217,12 @@ const INIT = ({ seed }) => { if (seed && !sessionStorage.getItem('nb-seeded')) {
     await p.evaluate(() => { document.getElementById('add-private').open = true; });
     await p.fill('#date', '2026-11-05'); await p.selectOption('#location', 'Twin Bridges ramp'); await p.fill('#bait', 'Jig');
     await p.selectOption('#species', 'Black crappie'); await p.selectOption('#disposition', 'Released'); await p.click('#trip-form button[type=submit]');
+    await p.waitForTimeout(450);   // IndexedDB writes finish asynchronously
     await p.evaluate(() => document.dispatchEvent(new Event('nb-lang')));
     await p.click('[data-log-filter="all"]'); await p.click('[data-log-filter="lake"]');
     ok('Undo this import is still there after the list redraws', await p.$('#log-io-actions button:has-text("Undo this import")') !== null);
     await p.click('#log-io-actions button:has-text("Undo this import")');
+    await p.waitForTimeout(450);   // IndexedDB writes finish asynchronously
     const after = await saved(p);
     ok('Undo moves only the imported trips to the trash; the old one and the new one stay', after.length === 2 && after.some(e => e.id === 'user-100') && after.some(e => e.date === '2026-11-05') && /2 trips are in the trash/.test(await p.textContent('#log-io-status')), after.map(e => e.id));
     const f2 = path.join(OUT, 'b2.json'); fs.writeFileSync(f2, file([T('user-9')], { version: 2 }));
@@ -231,9 +237,10 @@ const INIT = ({ seed }) => { if (seed && !sessionStorage.getItem('nb-seeded')) {
     const seed = [T('user-1', { weather: 'windy' }), T('user-2', { lake: 'erie-west', species: 'Walleye' }), T('user-3', { species: 'Bluegill', bait: 'Worm' })];
     const { ctx, p } = await open(seed);
     await p.click('#log-backup summary');
+    await p.waitForTimeout(450);   // IndexedDB writes finish asynchronously
     const names = [];
     for (let i = 0; i < 2; i++) {
-      const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 5000 }), p.click('#log-export')]);
+      const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 5000 }), p.click('#log-export-json')]);
       names.push(dl.suggestedFilename());
       await dl.saveAs(path.join(OUT, 'exp' + i + '.json'));
       if (!i) await p.waitForTimeout(1100);
