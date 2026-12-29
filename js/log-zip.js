@@ -339,6 +339,7 @@
   var ZIP = root.NightBiteZip;
   var APP = "the-night-bite", KIND = "trip-log", VERSION = 2;
   var EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+  var OEXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/heic": "heic", "image/heif": "heif", "image/gif": "gif", "image/avif": "avif", "image/bmp": "bmp" };
   var ID = /^[\w-]{1,100}$/;
   var LIMITS = { maxEntries: 20000, maxEntryBytes: 64 * 1024 * 1024, maxTotalBytes: 2000000000 };
 
@@ -408,6 +409,13 @@
           p.thumb = { file: "photos/thumbs/" + id + ".jpg", w: rec.tw, h: rec.th, bytes: small.byteLength, sha256: await sha256(small) };
           queue.push({ name: p.thumb.file, data: small, mtime: now });
         }
+        // Slice 4: a kept original goes in photos/originals/, named in an optional field older versions ignore
+        if (rec.orig && rec.orig.byteLength) {
+          var orig = await toBuffer(rec.orig);
+          var oext = OEXT[rec.origType] || "bin";
+          p.original = { file: "photos/originals/" + id + "." + oext, type: rec.origType || "", bytes: orig.byteLength, sum: rec.origSum || "", stripped: rec.origStripped === true, sha256: await sha256(orig) };
+          queue.push({ name: p.original.file, data: orig, mtime: now });
+        }
         listed.push(p);
         return { done: false, value: queue.shift() };
       }
@@ -476,6 +484,15 @@
         photos[p.id] = { id: p.id, type: own(EXT, p.type) ? p.type : "image/jpeg", w: num(p.w), h: num(p.h),
           tw: num(small ? p.thumb.w : p.w), th: num(small ? p.thumb.h : p.h), bytes: full.byteLength, sum: typeof p.sum === "string" ? p.sum : "",
           added: typeof p.added === "string" ? p.added.slice(0, 40) : new Date().toISOString(), full: full, thumb: thumb };
+        // a kept original that is missing or doesn't match its checksum is left out; the photo itself still comes in
+        if (isObject(p.original) && typeof p.original.file === "string" && zip.get(p.original.file)) {
+          try {
+            var ob = await checked(zip, p.original.file, p.original.sha256, "An original photo");
+            photos[p.id].orig = ob; photos[p.id].origType = typeof p.original.type === "string" ? p.original.type.slice(0, 40) : "";
+            photos[p.id].origBytes = ob.byteLength; photos[p.id].origSum = typeof p.original.sum === "string" ? p.original.sum : "";
+            photos[p.id].origStripped = p.original.stripped === true;
+          } catch (e4) { if (e4 && e4.reason === "nosha") throw e4; }
+        }
       } catch (e3) {
         if (e3 && e3.reason === "nosha") throw e3;
         damaged.push(p.id);

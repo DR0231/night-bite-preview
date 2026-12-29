@@ -787,6 +787,7 @@
       list.replaceChildren();
       list.hidden = true;
       if (empty) empty.hidden = true;
+      renderGallery();
       return;
     }
     var moreBtn = byId("log-more");
@@ -801,6 +802,7 @@
         empty.hidden = false;
       }
       if (add && !total) add.open = true;
+      renderGallery();
       return;
     }
     list.hidden = false;
@@ -851,6 +853,8 @@
       btn.addEventListener("click", function () { openViewer(btn.getAttribute("data-trip"), btn.getAttribute("data-photo")); });
     });
     fillThumbs(list);
+    renderGallery();
+    if (byId("log-photo-settings") && byId("log-photo-settings").open) renderSpaceMeter();
   }
 
   /* ---------- sort, filter and search your trips ---------- */
@@ -954,6 +958,225 @@
     return parts.length ? '<p class="trip-size">' + parts.join(" · ") + "</p>" : "";
   }
 
+
+  /* ---------- Slice 4: photo settings, kept originals, gallery, suggestions from the photo ---------- */
+  // Settings stay on this device in localStorage, written only when the user changes one. Defaults: space saver (1600 px
+  // JPEG), originals not kept. "Remove location when I save" is off by default, so a kept original keeps its location on
+  // this device unless the user turns removal on.
+  var PHOTO_PREFS_KEY = "nightbite-log-photo-prefs";
+  function photoPrefs() {
+    var p = { originals: false, removePlace: false };
+    try {
+      var o = JSON.parse(localStorage.getItem(PHOTO_PREFS_KEY) || "null");
+      if (o && typeof o === "object") { p.originals = o.originals === true; p.removePlace = o.removePlace === true; }
+    } catch (e) { /* defaults */ }
+    return p;
+  }
+  function savePhotoPrefs(p) { try { localStorage.setItem(PHOTO_PREFS_KEY, JSON.stringify({ originals: !!p.originals, removePlace: !!p.removePlace })); return true; } catch (e) { return false; } }
+  function prepOpts() { var p = photoPrefs(); return { keepOriginal: p.originals, stripLocation: p.removePlace }; }
+  function skippedNote(recs) {
+    var n = recs.filter(function (r) { return r && r.origSkipped; }).length;
+    return n ? (n === 1 ? "1 original couldn't have its location taken out safely, so only the smaller copy was kept." : n + " originals couldn't have their location taken out safely, so only the smaller copies were kept.") : "";
+  }
+  function initPhotoSettings() {
+    var box = byId("log-photo-settings");
+    if (!box) return;
+    if (!PH || !PH.supported()) { box.hidden = true; return; }
+    var orig = byId("log-photo-originals"), place = byId("log-photo-remove-place"), placeRow = byId("log-photo-place-row");
+    function show() { var p = photoPrefs(); orig.checked = p.originals; place.checked = p.removePlace; placeRow.hidden = !p.originals; }
+    show();
+    orig.addEventListener("change", function () { var p = photoPrefs(); p.originals = orig.checked; savePhotoPrefs(p); show(); });
+    place.addEventListener("change", function () { var p = photoPrefs(); p.removePlace = place.checked; savePhotoPrefs(p); show(); });
+    renderSpaceMeter();
+    box.addEventListener("toggle", function () { if (box.open) renderSpaceMeter(); });
+  }
+
+  // space meter: photo storage used, and the browser's estimate of this site's storage when it gives one. With no
+  // estimate, only the measured photo size is shown, and no percentage.
+  function sizeText(n) {
+    if (n >= 1073741824) return (n / 1073741824).toFixed(1) + " GB";
+    if (n >= 1048576) return (n / 1048576).toFixed(1) + " MB";
+    return Math.max(n > 0 ? 1 : 0, Math.round(n / 1024)) + " KB";
+  }
+  function renderSpaceMeter() {
+    var el = byId("log-photo-space");
+    if (!el || !PH || !PH.usage) return;
+    function put(parts, warn) {
+      el.textContent = "";
+      parts.forEach(function (t, i) { if (i && t !== ".") el.appendChild(document.createTextNode(" ")); var s = document.createElement("span"); s.textContent = t; el.appendChild(s); });
+      el.classList.toggle("is-warn", !!warn); el.hidden = false;
+    }
+    PH.usage().then(function (u) {
+      if (!u) { el.hidden = true; return; }
+      var parts = u.count === 0 ? ["No photos stored on this phone yet."] : ["Photos use", sizeText(u.bytes), "on this phone"].concat(u.originals ? [", including", u.originals === 1 ? "1 original" : u.originals + " originals"] : [], ["."]);
+      var est = navigator.storage && typeof navigator.storage.estimate === "function" ? navigator.storage.estimate() : Promise.resolve(null);
+      return Promise.resolve(est).then(function (e) {
+        var warn = false;
+        if (e && typeof e.usage === "number" && typeof e.quota === "number" && e.quota > 0) {
+          var pct = Math.min(100, Math.round(e.usage / e.quota * 100));
+          parts.push("This site uses", sizeText(e.usage), "of about", sizeText(e.quota), "the browser allows", "(" + pct + "%).");
+          if (pct >= 80) { parts.push("Storage is getting full. Save a backup, then remove photos you don't need."); warn = true; }
+        }
+        put(parts, warn);
+      }, function () { put(parts, false); });
+    }, function () { el.hidden = true; });
+  }
+
+  // viewer: say when the original is kept, and offer it as a file
+  function showViewerOriginal(id) {
+    var note = byId("log-viewer-orig"), link = byId("log-viewer-orig-save");
+    if (!note || !link) return;
+    note.hidden = true; link.hidden = true;
+    if (!PH || !id) return;
+    PH.get([id]).then(function (m) {
+      if (viewer.ids[viewer.i] !== id) return;
+      var rec = m.get(id);
+      if (!rec || !rec.orig || !rec.orig.byteLength) return;
+      var kb = rec.origBytes || rec.orig.byteLength;
+      note.textContent = "";
+      ["The original is kept too (", (kb >= 1048576 ? (kb / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(kb / 1024)) + " KB"), rec.origStripped ? "), with its location taken out." : ")."].forEach(function (t) { var s = document.createElement("span"); s.textContent = t; note.appendChild(s); });
+      note.hidden = false;
+      link.href = PH.dataUrl(rec.orig, rec.origType || "application/octet-stream");
+      link.download = id + "-original." + ((PH.ORIG_TYPES && PH.ORIG_TYPES[rec.origType]) || "jpg");
+      link.hidden = false;
+    }, function () {});
+  }
+
+  // gallery: every photo on the trips shown (the same lake choice and filters as the list), newest trip first
+  var galleryShown = 60, galleryKey = "";
+  function galleryItems() {
+    var st = readState();
+    if (st.status !== "ok") return [];
+    var list = findTrips(entriesToShow(st.entries)).slice().sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
+    var out = [];
+    list.forEach(function (e) { photoIdsOf(e).forEach(function (id) { out.push({ trip: e.id, photo: id, e: e }); }); });
+    return out;
+  }
+  function renderGallery() {
+    var fold = byId("log-gallery"), grid = byId("log-gallery-grid"), sum = byId("log-gallery-sum");
+    if (!fold || !grid) return;
+    var items = galleryItems();
+    fold.hidden = !items.length;
+    sum.textContent = "";
+    ["Photo gallery", " (", items.length === 1 ? "1 photo" : items.length + " photos", ")"].forEach(function (t) { var s = document.createElement("span"); s.textContent = t; sum.appendChild(s); });
+    if (!fold.open || !items.length) { if (!items.length) grid.textContent = ""; return; }
+    var show = items.slice(0, galleryShown);
+    grid.textContent = "";
+    show.forEach(function (it, i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "trip-photo"; b.setAttribute("data-trip", it.trip); b.setAttribute("data-photo", it.photo);
+      b.setAttribute("aria-label", "Open photo " + (i + 1) + " of " + items.length + ", " + (it.e.species || "trip"));
+      var img = document.createElement("img"); img.alt = ""; img.width = 96; img.height = 96; img.loading = "lazy"; img.decoding = "async";
+      b.appendChild(img);
+      b.addEventListener("click", function () { openViewer(it.trip, it.photo); });
+      grid.appendChild(b);
+    });
+    var more = byId("log-gallery-more");
+    if (more) { more.hidden = items.length <= galleryShown; more.textContent = ""; ["Show ", String(Math.min(60, items.length - galleryShown)), " more photos"].forEach(function (t) { var s = document.createElement("span"); s.textContent = t; more.appendChild(s); }); }
+    fillThumbs(grid);
+  }
+  function initGallery() {
+    var fold = byId("log-gallery");
+    if (!fold) return;
+    fold.addEventListener("toggle", function () { renderGallery(); });
+    var more = byId("log-gallery-more");
+    if (more) more.addEventListener("click", function () { galleryShown += 60; renderGallery(); });
+  }
+
+  // suggestions from the photo's own details: the date it was taken, and the nearest named spot of this water.
+  // They only fill an empty spot, or a date still at today's default that the user hasn't changed. Anything the user
+  // picked or typed is never changed; instead a button offers the photo's answer.
+  var mapCache = {};
+  function mapPlaces(lake) {
+    if (mapCache[lake]) return mapCache[lake];
+    var file = LAKES && LAKES.mapFile ? LAKES.mapFile(lake) : (lake === "hoover" ? "hoover-map-data.js" : "lake-map-data-" + lake + ".js");
+    mapCache[lake] = fetch("js/" + file).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
+      var a = t.indexOf("{"), z = t.lastIndexOf("}");
+      if (a < 0 || z < a) return [];
+      try { var d = JSON.parse(t.slice(a, z + 1)); return Array.isArray(d.places) ? d.places : []; } catch (e) { return []; }
+    }, function () { return []; });
+    return mapCache[lake];
+  }
+  function kmBetween(a, b, c, d) {
+    var R = 6371, r = Math.PI / 180, dl = (c - a) * r, dn = (d - b) * r;
+    var h = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(a * r) * Math.cos(c * r) * Math.sin(dn / 2) * Math.sin(dn / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+  // nearest ramp or access of this water that is also one of the form's spots, and only when the photo was taken within
+  // 1 km (about 0.6 mi) of it, so a photo from somewhere else suggests nothing. close: the next nearest spot is also
+  // within 1 km and less than 250 m farther than the nearest, so the photo can't say which one.
+  var SPOT_KM = 1, SPOT_TIE_KM = 0.25;
+  function nearestSpot(lake, lat, lng) {
+    return mapPlaces(lake).then(function (places) {
+      var names = spotsFor(lake), found = [];
+      places.forEach(function (p) {
+        if (!p || (p.type !== "ramp" && p.type !== "access") || !Array.isArray(p.directions)) return;
+        var nm = spotName({ lake: lake, location: p.name });
+        if (names.indexOf(p.name) < 0 && names.indexOf(nm) < 0) return;
+        var d = kmBetween(p.directions[0], p.directions[1], lat, lng);
+        found.push({ name: names.indexOf(p.name) >= 0 ? p.name : nm, km: d });
+      });
+      found.sort(function (a, b) { return a.km - b.km; });
+      var best = found[0];
+      if (!best || best.km > SPOT_KM) return null;
+      var second = found.filter(function (f) { return f.name !== best.name; })[0];
+      best.close = !!(second && second.km <= SPOT_KM && second.km - best.km < SPOT_TIE_KM);
+      if (best.close) best.other = second.name;
+      return best;
+    });
+  }
+  function hintDate(iso) { return dateLabel(iso); }
+  // form: { date, spot, lake(), dateTouched(), box }
+  function suggestFromPhotos(form, recs) {
+    var box = form.box;
+    if (!box) return;
+    box.textContent = ""; box.hidden = true;
+    var withExif = recs.filter(function (r) { return r && r.exif; });
+    if (!withExif.length) return;
+    var lines = [];
+    // parts: strings, or [text] for a value kept as written (a date or a spot name)
+    function addLine(parts, btnText, fn, btnParts) {
+      var p = document.createElement("p"); p.className = "log-photo-hint";
+      parts.forEach(function (t) { var s = document.createElement("span"); if (Array.isArray(t)) s.setAttribute("data-nb-keep", ""); s.textContent = Array.isArray(t) ? t[0] : t; p.appendChild(s); });
+      if (btnText) { var b = mkBtn(btnText, true, function () { fn(); p.remove(); if (!box.children.length) box.hidden = true; }); if (btnParts) { b.textContent = ""; btnParts.forEach(function (t) { var s = document.createElement("span"); if (Array.isArray(t)) s.setAttribute("data-nb-keep", ""); s.textContent = Array.isArray(t) ? t[0] : t; b.appendChild(s); }); } p.appendChild(b); }
+      box.appendChild(p); box.hidden = false;
+    }
+    var d = "";
+    withExif.forEach(function (r) { if (!d && r.exif.takenAt) d = r.exif.takenAt.slice(0, 10); });
+    if (d && DAY_RE.test(d) && form.date && form.date.value !== d) {
+      if (!form.dateTouched() && form.date.value === today()) {
+        form.date.value = d;
+        addLine(["Date filled in from the photo: ", [hintDate(d)], ". Change it if that's wrong."]);
+      } else {
+        addLine(["The photo was taken on ", [hintDate(d)], "."], "Use this date", function () { form.date.value = d; });
+      }
+    }
+    var g = null;
+    withExif.forEach(function (r) { if (!g && typeof r.exif.lat === "number" && typeof r.exif.lng === "number") g = r.exif; });
+    if (g && form.spot) {
+      nearestSpot(form.lake(), g.lat, g.lng).then(function (best) {
+        if (!best) return;
+        if (!form.spot.isConnected && form.spot !== byId("location")) return;
+        if (form.spot.value === best.name) return;
+        if (!form.spot.value && !best.close) {
+          form.spot.value = best.name;
+          if (form.spot.value === best.name) { addLine(["Spot filled in from the photo: ", [best.name], ". Change it if that's wrong."]); return; }
+        }
+        if (best.close && !form.spot.value) {
+          addLine(["The photo was taken near ", [best.name], " and ", [best.other], ". Pick the spot yourself, or use one of these."], "Use " + best.name, function () {
+            if (!Array.prototype.some.call(form.spot.options, function (o) { return o.value === best.name; })) return;
+            form.spot.value = best.name;
+          }, ["Use ", [best.name]]);
+          return;
+        }
+        addLine(["The photo looks nearest to ", [best.name], "."], "Use this spot", function () {
+          if (!Array.prototype.some.call(form.spot.options, function (o) { return o.value === best.name; })) return;
+          form.spot.value = best.name;
+        });
+      });
+    }
+  }
+
   /* ---------- photos on a card, the larger view, and the form's picker ---------- */
   // a strip of buttons; the pictures are filled in after (fillThumbs), read only from the photo store
   function photoStrip(e) {
@@ -1016,6 +1239,7 @@
     cnt.textContent = n > 1 ? "Photo " + (viewer.i + 1) + " of " + n : "";
     img.removeAttribute("src"); img.hidden = false;
     img.alt = (viewer.e.species || "Trip") + ", " + dateLabel(viewer.e.date);
+    showViewerOriginal(id);
     if (!PH) { img.hidden = true; cnt.textContent = "Photos can't be shown in this browser."; return; }
     PH.get([id]).then(function (m) {
       if (viewer.ids[viewer.i] !== id) return;
@@ -1137,7 +1361,7 @@
     return files.reduce(function (p, f) {
       return p.then(function () {
         if (pending.length >= MAX_PHOTOS) { over++; return; }
-        return PH.prepare(f, taken).then(function (rec) { pending.push(rec); taken.add(rec.id); },
+        return PH.prepare(f, taken, prepOpts()).then(function (rec) { pending.push(rec); taken.add(rec.id); },
           function (err) { if (err && err.reason === "notimage") notPic++; else bad++; });
       });
     }, Promise.resolve()).then(function () {
@@ -1147,6 +1371,7 @@
       if (over) lines.push(over === 1 ? "A trip can have up to 6 photos, so 1 wasn't added." : "A trip can have up to 6 photos, so " + over + " weren't added.");
       if (notPic) lines.push(notPic === 1 ? "1 file isn't a picture, so it wasn't added." : notPic + " files aren't pictures, so they weren't added.");
       if (bad) lines.push(bad === 1 ? "1 photo couldn't be read, so it wasn't added." : bad + " photos couldn't be read, so they weren't added.");
+      var sk = skippedNote(pending); if (sk) lines.push(sk);
       photoStatus(lines);
     });
   }
@@ -1169,9 +1394,12 @@
       var files = Array.prototype.slice.call(input.files || []);
       input.value = "";
       if (!files.length) return;
-      preparing = preparing.then(function () { return addPending(files); });
+      preparing = preparing.then(function () { return addPending(files); }).then(function () {
+        suggestFromPhotos({ date: byId("date"), spot: byId("location"), lake: function () { return LAKE; }, dateTouched: function () { return dateTouched; }, box: byId("log-photo-hints") }, pending);
+      });
     });
   }
+  var dateTouched = false;
   // Save a trip that has photos: the photos go into the store first (all or none, read back), then the trip is written with
   // their ids (compare and swap). If the trip can't be written, the photos just saved are deleted again.
   function saveTripWithPhotos(data) {
@@ -1284,11 +1512,15 @@
       el.hidden = !on;
     }
     form.addEventListener("input", function (e) { if (e.isTrusted) savedNote(false); });
+    var dateEl = form.querySelector('[name="date"]');
+    if (dateEl) ["input", "change"].forEach(function (ev) { dateEl.addEventListener(ev, function (e) { if (e.isTrusted) dateTouched = true; }); });
     function done(res) {
       if (!res.ok) { savedNote(false); showSaveStatus(res.photoReason ? photoFailText(res.photoReason, "add") : failText(res.reason, "add")); return; }   // the form keeps what was typed
       showSaveStatus("");
       form.reset();
       pending = []; renderPending(); photoStatus([]);
+      dateTouched = false;
+      var hb = byId("log-photo-hints"); if (hb) { hb.textContent = ""; hb.hidden = true; }
       // Set default date to today after reset
       var dateInput = form.querySelector('[name="date"]');
       if (dateInput) {
@@ -2553,6 +2785,8 @@
     }
     drawPhotos();
     if (PH && PH.supported()) { prow.appendChild(addLab); prow.appendChild(file); }
+    var hints = document.createElement("div"); hints.className = "log-photo-hints"; hints.setAttribute("role", "status"); hints.hidden = true;
+    prow.appendChild(hints);
     prow.appendChild(pstat); pstat.hidden = true;
     file.addEventListener("change", function () {
       var files = Array.prototype.slice.call(file.files || []); file.value = "";
@@ -2560,13 +2794,14 @@
       files.reduce(function (pr, f) {
         return pr.then(function () {
           if (keepPhotos.length + newRecs.length >= MAX_PHOTOS) { over++; return; }
-          return PH.prepare(f, new Set(keepPhotos.concat(newRecs.map(function (r) { return r.id; })))).then(function (rec) { newRecs.push(rec); }, function () {
+          return PH.prepare(f, new Set(keepPhotos.concat(newRecs.map(function (r) { return r.id; }))), prepOpts()).then(function (rec) { newRecs.push(rec); }, function () {
             pstat.textContent = "1 photo couldn't be read, so it wasn't added."; pstat.hidden = false;
           });
         });
       }, Promise.resolve()).then(function () {
         if (over) { pstat.textContent = "A trip can have up to 6 photos."; pstat.hidden = false; }
         drawPhotos();
+        suggestFromPhotos({ date: date, spot: spot, lake: function () { return water.value; }, dateTouched: function () { return true; }, box: hints }, newRecs);
       });
     });
     form.appendChild(prow);
@@ -2930,7 +3165,7 @@
     snapAll().then(function (l) { snapRemember(l); }, function () {}).then(function () { renderSnapshots(); sweepPhotos(); });
     renderList();
     if (staleMarkup()) holdOutOfDatePage();
-    else { initForm(); initPhotoPicker(); initViewer(); initBackup(); initBackupStatus(); initChip(); }
+    else { initForm(); initPhotoPicker(); initPhotoSettings(); initGallery(); initViewer(); initBackup(); initBackupStatus(); initChip(); }
   }
   if (document.getElementById("log-list")) storeReady().then(bootLog, bootLog);
   document.addEventListener("nb-lang", function () { if (document.getElementById("log-list")) renderList(); });

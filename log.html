@@ -32,11 +32,11 @@
   <link rel="preload" href="assets/fonts/pixelify-sans-latin.woff2?v=9c367c6a9e26" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/night-bite-pixel-regular.woff2?v=1458fee0d42d" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2?v=88c3215f1779" as="font" type="font/woff2" crossorigin>
-  <script src="js/clean-url.js?v=v184-2026-12-28"></script>
-  <script src="js/a11y-boot.js?v=v184-2026-12-28"></script>
-  <link rel="stylesheet" href="css/styles.css?v=v184-2026-12-28">
-  <script src="js/lakes-boot.js?v=v184-2026-12-28"></script>
-  <script src="js/lakes.js?v=v184-2026-12-28" defer></script>
+  <script src="js/clean-url.js?v=v185-2026-12-28"></script>
+  <script src="js/a11y-boot.js?v=v185-2026-12-28"></script>
+  <link rel="stylesheet" href="css/styles.css?v=v185-2026-12-28">
+  <script src="js/lakes-boot.js?v=v185-2026-12-28"></script>
+  <script src="js/lakes.js?v=v185-2026-12-28" defer></script>
 </head>
 <body>
   <a class="sr-only" href="#main">Skip to content</a>
@@ -156,15 +156,24 @@
         </noscript>
       </div>
       <button type="button" class="btn btn-ghost log-more" id="log-more" hidden>Show 20 more</button>
+      <details class="how-to-read log-fold log-gallery" id="log-gallery" hidden>
+        <summary id="log-gallery-sum">Photo gallery</summary>
+        <div class="how-to-read-body">
+          <div class="log-gallery-grid" id="log-gallery-grid"></div>
+          <button type="button" class="btn btn-ghost log-more" id="log-gallery-more" hidden>Show more photos</button>
+        </div>
+      </details>
 
       <dialog class="tt-dialog log-viewer" id="log-photo-viewer" aria-labelledby="log-viewer-h">
         <h2 id="log-viewer-h">Photo</h2>
         <p class="meta" id="log-viewer-count"></p>
+        <p class="meta" id="log-viewer-orig" hidden></p>
         <img id="log-viewer-img" alt="">
         <div class="tt-actions">
           <button type="button" class="btn btn-ghost" id="log-viewer-prev">Previous</button>
           <button type="button" class="btn btn-ghost" id="log-viewer-next">Next</button>
           <button type="button" class="btn btn-danger" id="log-viewer-remove">Remove this photo</button>
+          <a class="btn btn-ghost" id="log-viewer-orig-save" download hidden>Save the original</a>
           <button type="button" class="btn" id="log-viewer-close">Close</button>
         </div>
         <div class="log-guard" id="log-ask-photo" role="alert" hidden></div>
@@ -278,6 +287,17 @@
                 <label class="btn btn-ghost log-photo-pick" id="log-photo-btn" for="log-photo-input" role="button" tabindex="0">Add photos</label>
                 <input type="file" id="log-photo-input" class="log-photo-file" accept="image/*" multiple tabindex="-1">
                 <p class="meta log-io-status" id="log-photo-status" role="status" aria-live="polite" hidden></p>
+                <div class="log-photo-hints" id="log-photo-hints" role="status" aria-live="polite" hidden></div>
+                <details class="log-photo-settings" id="log-photo-settings">
+                  <summary>Photo settings</summary>
+                  <label class="log-check"><input type="checkbox" id="log-photo-originals"> Keep the original photos too (uses more space)</label>
+                  <p class="meta">Off: each photo is saved as a smaller copy, at most 1600 pixels on the long side, without the camera&rsquo;s details. On: the file you picked is kept as well, and it goes in your backup.</p>
+                  <div id="log-photo-place-row" hidden>
+                    <label class="log-check"><input type="checkbox" id="log-photo-remove-place"> Remove location when I save</label>
+                    <p class="meta">Off: a kept original keeps its location on this phone. On: the location is taken out of the kept original when the photo is added. The smaller copy never has it. The date stays either way.</p>
+                  </div>
+                  <p class="meta log-photo-space" id="log-photo-space" role="status" hidden></p>
+                </details>
               </div>
               <div class="form-actions">
                 <button type="submit" class="btn">Save trip</button>
@@ -549,18 +569,18 @@
       <p class="disclaimer-short">The Night Bite is unofficial and personal. Not affiliated with ODNR, the City of Columbus, USGS, or the US&nbsp;Army Corps of Engineers.</p>
     </div>
   </footer>
-  <script src="js/refresh.js?v=v184-2026-12-28" defer></script>
-  <script src="js/sw-update.js?v=v184-2026-12-28" defer></script>
-  <script src="js/alerts.js?v=v184-2026-12-28" defer></script>
-  <script src="js/nav.js?v=v184-2026-12-28" defer></script>
-  <script src="js/visits.js?v=v184-2026-12-28" defer></script>
-  <script src="js/lake-picker.js?v=v184-2026-12-28" defer></script>
-  <script src="js/log-zip.js?v=v184-2026-12-28" defer></script>
-  <script src="js/log-photos.js?v=v184-2026-12-28" defer></script>
-  <script src="js/log.js?v=v184-2026-12-28" defer></script>
-  <script src="js/community-log.js?v=v184-2026-12-28" defer></script>
-  <script src="js/tournaments.js?v=v184-2026-12-28" defer></script>
-  <script src="js/fold-anchors.js?v=v184-2026-12-28" defer></script>
-  <script src="js/a11y.js?v=v184-2026-12-28" defer></script>
+  <script src="js/refresh.js?v=v185-2026-12-28" defer></script>
+  <script src="js/sw-update.js?v=v185-2026-12-28" defer></script>
+  <script src="js/alerts.js?v=v185-2026-12-28" defer></script>
+  <script src="js/nav.js?v=v185-2026-12-28" defer></script>
+  <script src="js/visits.js?v=v185-2026-12-28" defer></script>
+  <script src="js/lake-picker.js?v=v185-2026-12-28" defer></script>
+  <script src="js/log-zip.js?v=v185-2026-12-28" defer></script>
+  <script src="js/log-photos.js?v=v185-2026-12-28" defer></script>
+  <script src="js/log.js?v=v185-2026-12-28" defer></script>
+  <script src="js/community-log.js?v=v185-2026-12-28" defer></script>
+  <script src="js/tournaments.js?v=v185-2026-12-28" defer></script>
+  <script src="js/fold-anchors.js?v=v185-2026-12-28" defer></script>
+  <script src="js/a11y.js?v=v185-2026-12-28" defer></script>
 </body>
 </html>

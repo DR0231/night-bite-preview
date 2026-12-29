@@ -5618,3 +5618,21 @@ html[data-contrast="more"] .night-chip { border-color: var(--amber); background:
 .log-hs-steps li { margin: 0.45rem 0; }
 .log-hs-steps .btn { margin: 0.35rem 0 0; }
 .log-hs-nudge { border-left: 3px solid var(--amber); padding-left: 0.6rem; }
+
+/* Log Slice 4: photo settings, suggestions from the photo, photo gallery */
+.log-photo-settings { margin: 0.5rem 0 0; }
+.log-photo-settings summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--amber); }
+.log-photo-settings .meta { margin: 0.25rem 0 0.5rem; }
+.log-photo-hints { margin: 0.5rem 0 0; }
+.log-photo-hints[hidden] { display: none; }
+.log-photo-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0.25rem 0; }
+.log-photo-hint .btn { min-height: 44px; }
+.log-gallery { margin-top: 0.75rem; }
+.log-gallery[hidden] { display: none; }
+.log-gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.log-gallery-grid .trip-photo { width: 100%; }
+.log-gallery-grid .trip-photo img { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+.log-gallery-grid .trip-photo.is-missing { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+@media (min-width: 640px) { .log-gallery-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.log-photo-space.is-warn { color: var(--amber); font-weight: 600; }
+.log-photo-space[hidden] { display: none; }
