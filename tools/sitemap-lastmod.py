@@ -43,6 +43,9 @@ def norm(text):
     body = m.group(1) if m else ""
     lds = " ".join(re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S))
     body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+    # <time> wrappers are added later by wrap-dates.py. Dropping the tags without a space keeps
+    # "2026</time>;" the same as "2026;", so a plain build does not look like a content change.
+    body = re.sub(r"</?time\b[^>]*>", "", body, flags=re.S)
     body = re.sub(r"<script\b[^>]*>.*?</script>", "", body, flags=re.S)
     body = re.sub(r"<style\b[^>]*>.*?</style>", "", body, flags=re.S)
     body = re.sub(r'<([a-zA-Z0-9]+)\b[^>]*\bclass="[^"]*\bsr-only\b[^"]*"[^>]*>.*?</\1>', "", body, flags=re.S)

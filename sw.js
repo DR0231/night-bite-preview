@@ -37,7 +37,7 @@
  * Kill switch: see SERVICE-WORKER.md.
  */
 var PREFIX = "nb-preview-";
-var VERSION = "v200-2026-12-29";
+var VERSION = "v202-2026-12-29";
 var SCOPE = new URL("./", self.location).href;
 var NETWORK_TIMEOUT = 4000;
 var PRECACHE_CACHE = PREFIX + "precache";
@@ -693,7 +693,7 @@ var REVISIONS = {
   "js/log-zip.js": "b31961cb2b53",
   "js/log-photos.js": "b5cc2364dafb",
   "js/log-conditions.js": "e4d03e00af37",
-  "js/log.js": "4ba128801dd0",
+  "js/log.js": "134573f038b3",
   "js/log-csv.js": "f071d257ef43",
   "js/log-more.js": "711b2637da52",
   "js/mode-toggle.js": "842ee5852866",
@@ -713,7 +713,7 @@ var REVISIONS = {
   "js/tonight-tools.js": "a7a6cf64125b",
   "js/tournaments.js": "61b04a26f274",
   "js/usgs.js": "7f88327dc7e8",
-  "js/dam-outflow.js": "018f0d616a47",
+  "js/dam-outflow.js": "dace4d4219ab",
   "js/water.js": "23040b9980b5",
   "js/visits.js": "e0f046529c59",
   "js/fold-anchors.js": "121638322787",

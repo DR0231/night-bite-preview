@@ -136,7 +136,7 @@ async function scenario(browser, name, opts, fn) {
   await ctx.route(OTHER, r => opts.legacy && /waterservices\.usgs\.gov/.test(r.request().url()) ? r.fulfill(opts.legacy()) : r.abort('failed'));
   await ctx.route(NWS, r => { hits.nws++; return opts.nws ? opts.nws(r) : r.abort('failed'); });
   await ctx.route(USGS_SERIES, r => { hits.series++; if (!opts.series) return r.abort('failed'); const body = opts.series(); return body ? r.fulfill(body) : r.abort('failed'); });
-  await ctx.route(USGS_LATEST, async r => { const n = hits.latest++; if (!opts.latest) return r.abort('failed'); const x = await opts.latest(n); return x ? r.fulfill(x) : r.abort('failed'); });
+  await ctx.route(USGS_LATEST, async r => { const n = /monitoring_location_id=USGS-03228400(?:&|$)/.test(r.request().url()) ? hits.latest++ : -1; if (!opts.latest) return r.abort('failed'); const x = await opts.latest(n); return x ? r.fulfill(x) : r.abort('failed'); });
   // the "old reading" path only replaces the baked first paint when the gauge's reading is newer than it
   // (js/usgs.js). Live's Hoover snapshot can be a few days old, so a 9-day-old test reading would be
   // dropped and the page would keep the snapshot. Backdate the Checked time so this case still runs.

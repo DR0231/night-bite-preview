@@ -299,6 +299,7 @@
       if (expectRaw !== undefined && st.raw !== expectRaw) return { ok: false, reason: "changed" };
       return writeList(STORAGE_KEY, entries, st.raw, hist).then(function (w) {
         if (!w) saveHistoryLS(hist);
+        if (!w) markHintDirty();
         return w ? { ok: false, reason: w } : { ok: true };
       });
     });
@@ -774,6 +775,8 @@
     var m = pbNow && pbNow[e.id];
     return m && m.length ? '<p class="trip-pb">' + m.map(function (x) { return "<span>" + escapeHtml(x) + "</span>"; }).join(" · ") + "</p>" : "";
   }
+  var hintDirty = false;
+  function markHintDirty() { hintDirty = true; }
   function renderList() {
     scheduleSnapshotSoon();
     try { pbNow = pbMarks(); } catch (e) { pbNow = {}; }
@@ -792,13 +795,16 @@
 
     requestAnimationFrame(function () {
       try {
+        document.documentElement.classList.remove("nb-log-empty");
+        // Layout hint for the next first paint. Do not write it just because the Log loaded.
+        if (!hintDirty) return;
+        hintDirty = false;
         var hintList = document.getElementById("log-list");
         var hintFind = document.getElementById("log-find");
         var hintN = readState().entries.length;
         var hintH = hintList && !hintList.hidden ? Math.round(hintList.getBoundingClientRect().height) : 0;
         var hintF = hintFind && !hintFind.hidden ? Math.round(hintFind.getBoundingClientRect().height) : 0;
         localStorage.setItem("nightbite-log-hint", JSON.stringify({ n: hintN, h: hintH, f: hintF }));
-        document.documentElement.classList.remove("nb-log-empty");
       } catch (e) { /* hint is only for the next first paint */ }
     });
     var empty = document.getElementById("log-empty"), add = document.getElementById("add-private");
@@ -3766,6 +3772,7 @@
     }
     var toast = byId("log-toast");
     if (toast && !toast.hidden) { hideToast(); closed = true; }
+    markHintDirty();
     renderList();
     showSaveStatus(["The log changed in another tab. This page shows the latest."].concat(closed ? ["A question, preview or Undo that was open here is closed, so nothing is done on old information."] : []));
   }

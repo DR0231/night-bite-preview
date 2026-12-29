@@ -114,6 +114,6 @@
     });
   }
 
-  load();
+  if (window.NightBiteRefresh && window.NightBiteRefresh.first) window.NightBiteRefresh.first(load); else load();
   if (window.NightBiteRefresh) window.NightBiteRefresh.add("dam-outflow", load);
 })();
