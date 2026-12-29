@@ -732,4 +732,46 @@ Museum records were reopened through the GBIF API. USGS records were reopened on
 
 Pleasant Hill Lake: ODNR's Pleasant Hill Reservoir Fishing Area page lists common carp, flathead catfish and muskellunge, added to the regular species list, and freshwater drum, which has no species page, so the lake home says ODNR lists it.
 
-Left off: tributary records, records before 1990, held-back.csv, the unapproved advisory table, the older Pymatuning carp record, and Seneca striped bass and Lake Rupert grass carp where the only ODNR mention is a stocking file title.
+Left off: tributary records, records before 1990, held-back.csv, the older Pymatuning carp record, and Seneca striped bass and Lake Rupert grass carp where the only ODNR mention is a stocking file title.
+
+## Fish consumption advisory notes (Dec. 29, 2026)
+
+Ohio Department of Health, 2026 Ohio Sport Fish Consumption Advisory, updated May 2026. The booklet says its table is the complete list of fish consumption advisories in Ohio for 2025. The notes name that 2025 advisory list. They do not treat 2025 as a survey year.
+
+Source: https://odh.ohio.gov/wps/wcm/connect/gov/cd619fce-6bcb-4e15-9bf4-8d4d50e4155f/BEHRP-FC-Advisory-Booklet-2026-12042026-ADA.pdf?MOD=AJPERES&CONVERT_TO=url&CACHEID=ROOTWORKSPACE.Z18_JQGCH4S04P41206HNUKVF31000-cd619fce-6bcb-4e15-9bf4-8d4d50e4155f-q9m3o4v
+
+The booklet page is https://odh.ohio.gov/know-our-programs/ohio-sport-fish-consumption-advisory/publications/oh-fish-advisory and names the 2026 PDF. Each row below was read in that booklet. The note sits under Species and more waters and links the PDF.
+
+Added, 22 notes:
+
+- O'Shaughnessy Reservoir: common carp.
+- Griggs Reservoir: common carp.
+- Indian Lake: common carp.
+- Delaware Lake: common carp. A 1987 museum record for carp in the lake was not added earlier because it is before 1990, and the lake home did not already list or note common carp.
+- Deer Creek Lake: common carp.
+- Madison Lake: common carp.
+- Knox Lake: common carp.
+- Lake Logan: common carp.
+- Berlin Lake: common carp.
+- Lake Milton: common carp.
+- Leesville Lake: common carp.
+- C.J. Brown Reservoir: common carp.
+- LaDue Reservoir: brown bullhead.
+- Paint Creek Lake: common carp.
+- Cowan Lake: common carp.
+- Acton Lake: channel catfish and common carp.
+- Atwood Lake: common carp.
+- Guilford Lake: common carp.
+- Lake White: common carp.
+- Wolf Run Lake: common carp.
+- Findlay Reservoirs: channel catfish, named in the booklet for Findlay Reservoir #2.
+
+Skipped, 5 rows, because that fish is already noted on the lake home:
+
+- Dillon Lake: common carp, already a 2008 USGS note.
+- Pymatuning Lake: common carp, already a 2012 USGS note.
+- Portage Lakes: redear sunfish at Turkeyfoot Lake, already a 2012 museum note.
+- Piedmont Lake: channel catfish, already an MWCD 2017 note.
+- Piedmont Lake: common carp, already a 2008 USGS note.
+
+No lake went over 3 notes, so none of these were folded under More fish records.

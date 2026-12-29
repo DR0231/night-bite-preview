@@ -325,6 +325,13 @@ def _note(text, href, label):
     return f'      <p class="meta lake-links-note">{text} <a href="{href}" target="_blank" rel="noopener">{label}</a></p>'
 
 _MWCD = "https://www.mwcd.org/wp-content/uploads/2023/08/2017-Annual-Report-of-Operations.pdf"
+# 2026 Ohio Sport Fish Consumption Advisory (ODH, updated May 2026). Its table is the 2025 advisory list.
+_ODH_ADV = "https://odh.ohio.gov/wps/wcm/connect/gov/cd619fce-6bcb-4e15-9bf4-8d4d50e4155f/BEHRP-FC-Advisory-Booklet-2026-12042026-ADA.pdf?MOD=AJPERES&amp;CONVERT_TO=url&amp;CACHEID=ROOTWORKSPACE.Z18_JQGCH4S04P41206HNUKVF31000-cd619fce-6bcb-4e15-9bf4-8d4d50e4155f-q9m3o4v"
+_ODH_LABEL = "Ohio fish consumption advisory"
+
+def _adv(text):
+    return _note(text, _ODH_ADV, _ODH_LABEL)
+
 ADDED_SPECIES_NOTES = {
     "alum": [
         _note("Brown bullheads aren&rsquo;t listed on ODNR&rsquo;s Alum Creek Lake page, but a 1996 Ohio State University Museum record shows brown bullheads in Alum Creek Lake (OSUM 78560).", "https://www.gbif.org/occurrence/868429146", "Museum record"),
@@ -354,6 +361,7 @@ ADDED_SPECIES_NOTES = {
     "leesville": [
         _note("MWCD lists northern pike at Leesville Lake in its 2017 annual report.", _MWCD, "MWCD 2017 annual report"),
         _note("MWCD lists bullheads at Leesville Lake in its 2017 annual report.", _MWCD, "MWCD 2017 annual report"),
+        _adv("Ohio&rsquo;s 2025 fish consumption advisory lists common carp at this water."),
     ],
     "eastfork": [
         _note("White perch aren&rsquo;t listed on ODNR&rsquo;s East Fork Lake page, but a 2007 Ohio State University Museum record shows white perch in East Fork Lake (OSUM 109345).", "https://www.gbif.org/occurrence/868368619", "Museum record"),
@@ -389,6 +397,7 @@ ADDED_SPECIES_NOTES = {
     "atwood": [
         _note("MWCD lists northern pike at Atwood Lake in its 2017 annual report.", _MWCD, "MWCD 2017 annual report"),
         _note("MWCD lists bullheads at Atwood Lake in its 2017 annual report.", _MWCD, "MWCD 2017 annual report"),
+        _adv("Ohio&rsquo;s 2025 fish consumption advisory lists common carp at this water."),
     ],
     "charlesmill": [
         _note("A 2009 USGS Nonindigenous Aquatic Species record shows common carp in Charles Mill Lake (NAS 1427898).", "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1427898", "USGS carp record"),
@@ -407,6 +416,64 @@ ADDED_SPECIES_NOTES = {
     ],
     "jackson": [
         _note("A 2012 USGS Nonindigenous Aquatic Species record shows redear sunfish in Jackson Lake (NAS 1427916).", "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1427916", "USGS redear record"),
+    ],
+    "oshaughnessy": [
+        _adv("Ohio&rsquo;s 2025 fish consumption advisory lists common carp at this water."),
+    ],
+    "griggs": [
+        _adv("Ohio&rsquo;s 2025 fish consumption advisory lists common carp at this water."),
+    ],
+    "indian": [
+        _adv("Ohio&rsquo;s 2025 fish consumption advisory lists common carp at this water."),
+    ],
+    "delaware": [
+        _adv("Ohio&rsquo;s 2025 fish consumption advisory lists common carp at this water."),
+    ],
+    "deercreek": [
+        _adv("Ohio&rsquo;s 2025 fish consumption advisory lists common carp at this water."),
+    ],
+    "madison": [
+        _adv("Ohio&rsquo;s 2025 fish consumption advisory lists common carp at this water."),
+    ],
+    "knox": [
+        _adv("Ohio&rsquo;s 2025 fish consumption advisory lists common carp at this water."),
+    ],
+    "logan": [
+        _adv("Ohio&rsquo;s 2025 fish consumption advisory lists common carp at this water."),
+    ],
+    "berlin": [
+        _adv("Ohio&rsquo;s 2025 fish consumption advisory lists common carp at this water."),
+    ],
+    "milton": [
+        _adv("Ohio&rsquo;s 2025 fish consumption advisory lists common carp at this water."),
+    ],
+    "cjbrown": [
+        _adv("Ohio&rsquo;s 2025 fish consumption advisory lists common carp at this water."),
+    ],
+    "ladue": [
+        _adv("Ohio&rsquo;s 2025 fish consumption advisory lists brown bullheads at this water."),
+    ],
+    "paintcreek": [
+        _adv("Ohio&rsquo;s 2025 fish consumption advisory lists common carp at this water."),
+    ],
+    "cowan": [
+        _adv("Ohio&rsquo;s 2025 fish consumption advisory lists common carp at this water."),
+    ],
+    "acton": [
+        _adv("Ohio&rsquo;s 2025 fish consumption advisory lists channel catfish at this water."),
+        _adv("Ohio&rsquo;s 2025 fish consumption advisory lists common carp at this water."),
+    ],
+    "guilford": [
+        _adv("Ohio&rsquo;s 2025 fish consumption advisory lists common carp at this water."),
+    ],
+    "lakewhite": [
+        _adv("Ohio&rsquo;s 2025 fish consumption advisory lists common carp at this water."),
+    ],
+    "wolfrun": [
+        _adv("Ohio&rsquo;s 2025 fish consumption advisory lists common carp at this water."),
+    ],
+    "findlayreservoirs": [
+        _adv("Ohio&rsquo;s 2025 fish consumption advisory lists channel catfish for Findlay Reservoir #2."),
     ],
 }
 
