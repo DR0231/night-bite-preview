@@ -7,6 +7,7 @@
  "strings": {
   "log.03a97110": "Itala ang trip na walang isda",
   "log.060c010a": "Ang pinakamahaba at pinakamabigat sa bawat uri sa iyong mga naka-save na trip, sa pulgada at libra. Kapag tabla ang dalawang trip, parehong namarkahan.",
+  "log.082bc378": "Buwan",
   "log.094c3107": "Pain",
   "log.0dc9d9b4": "Pangalan ng club o event",
   "log.120abe22": "Wala pang trip. Pindutin ang «Huli» kapag may kumagat na isda, o itala ang trip na walang isda.",
@@ -41,9 +42,13 @@
   "log.a7c51e67": "Huli",
   "log.a9a13761": "https://",
   "log.ae8f9492": "hal. Whopper Plopper",
+  "log.afa3582d": "Ang iyong mga personal best at life list ay nasa",
   "log.b377b314": "Tackle box",
   "log.b8f944ab": "Kanselahin ang pag-edit",
+  "log.be763e9a": "Estadistika",
   "log.c18657e6": "Isa ang bawas",
+  "log.c44c25d6": "Kahit anong buwan",
+  "log.c8c923fb": "Mga bilang mula sa mga trip na naka-save sa teleponong ito. Ipinapakita ng mga ito ang iyong naitala, hindi kung bakit kumagat ang isda. Walang ipinapadala kahit saan mula rito.",
   "log.c97b0c9e": "I-save ang pain",
   "log.cd05a6fc": "Magdagdag ng detalye",
   "log.ce88bdae": "Mga event ng third-party na club sa",
@@ -54,11 +59,13 @@
   "log.e310c018": "I-save ang trip na walang isda",
   "log.e48031ac": "Listahan ng uri",
   "log.e67ca5c9": "Iba pang uri",
+  "log.e6c56055": "tab na Gamit",
   "log.e832a53e": "Wala pang naka-save na haba o timbang. Idagdag ang mga ito kapag ine-edit mo ang huli.",
   "log.ebe76696": "Ang iyong tackle box ay nananatili sa teleponong ito, tulad ng iyong mga trip. I-save ang pain nang isang beses, pagkatapos ay piliin ito sa isang tap kapag nagtala ka ng huli.",
   "log.eeddc8ca": "hal. 1/2 oz",
   "log.f0bfa978": "Walang nakalistang event ngayon. May alam ka?",
   "log.f690c8ed": "Ang log mo",
+  "log.f86e95de": "Wala pang naka-save na trip. Magtala ng huli gamit ang button na Huli, at lalabas dito ang iyong estadistika.",
   "log.ff97dd35": "Panahon, buwan, ano ang sinubukan mo…"
  }
 }

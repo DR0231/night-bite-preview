@@ -7,6 +7,7 @@
  "strings": {
   "log.03a97110": "Anotar una salida sin peces",
   "log.060c010a": "El más largo y el más pesado de cada especie en tus salidas guardadas, en pulgadas y libras. Cuando dos salidas empatan, se marcan ambas.",
+  "log.082bc378": "Mes",
   "log.094c3107": "Señuelo",
   "log.0dc9d9b4": "Nombre del club o del evento",
   "log.120abe22": "Aún no hay salidas. Toca «Captura» cuando pique un pez, o anota una salida sin peces.",
@@ -41,9 +42,13 @@
   "log.a7c51e67": "Captura",
   "log.a9a13761": "https://",
   "log.ae8f9492": "p. ej., Whopper Plopper",
+  "log.afa3582d": "Tus mejores marcas personales y tu lista de especies están en la",
   "log.b377b314": "Caja de señuelos",
   "log.b8f944ab": "Cancelar edición",
+  "log.be763e9a": "Estadísticas",
   "log.c18657e6": "Uno menos",
+  "log.c44c25d6": "Cualquier mes",
+  "log.c8c923fb": "Conteos de las salidas guardadas en este teléfono. Muestran lo que anotaste, no por qué picaron los peces. Nada de esto se envía a ningún lado.",
   "log.c97b0c9e": "Guardar señuelo",
   "log.cd05a6fc": "Añadir detalles",
   "log.ce88bdae": "Eventos de clubes externos en",
@@ -54,11 +59,13 @@
   "log.e310c018": "Guardar salida sin peces",
   "log.e48031ac": "Lista de especies",
   "log.e67ca5c9": "Más especies",
+  "log.e6c56055": "pestaña Equipo",
   "log.e832a53e": "Aún no hay longitudes ni pesos guardados. Añádelos cuando edites una captura.",
   "log.ebe76696": "Tu caja de señuelos se queda en este teléfono, igual que tus salidas. Guarda un señuelo una vez y luego elígelo con un toque cuando anotes una captura.",
   "log.eeddc8ca": "p. ej., 1/2 oz",
   "log.f0bfa978": "No hay eventos por ahora. ¿Conoces alguno?",
   "log.f690c8ed": "Tu registro",
+  "log.f86e95de": "Aún no hay salidas guardadas. Anota una captura con el botón Captura y tus estadísticas aparecerán aquí.",
   "log.ff97dd35": "Clima, luna, lo que probaste…"
  }
 }

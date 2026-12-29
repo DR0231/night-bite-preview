@@ -32,11 +32,11 @@
   <link rel="preload" href="assets/fonts/pixelify-sans-latin.woff2?v=9c367c6a9e26" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/night-bite-pixel-regular.woff2?v=1458fee0d42d" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2?v=88c3215f1779" as="font" type="font/woff2" crossorigin>
-  <script src="js/clean-url.js?v=v188-2026-12-29"></script>
-  <script src="js/a11y-boot.js?v=v188-2026-12-29"></script>
-  <link rel="stylesheet" href="css/styles.css?v=v188-2026-12-29">
-  <script src="js/lakes-boot.js?v=v188-2026-12-29"></script>
-  <script src="js/lakes.js?v=v188-2026-12-29" defer></script>
+  <script src="js/clean-url.js?v=v189-2026-12-29"></script>
+  <script src="js/a11y-boot.js?v=v189-2026-12-29"></script>
+  <link rel="stylesheet" href="css/styles.css?v=v189-2026-12-29">
+  <script src="js/lakes-boot.js?v=v189-2026-12-29"></script>
+  <script src="js/lakes.js?v=v189-2026-12-29" defer></script>
 </head>
 <body>
   <a class="sr-only" href="#main">Skip to content</a>
@@ -153,6 +153,7 @@
     <div class="log-tabs" id="log-tabs" role="tablist" aria-label="Your log">
       <button type="button" class="log-tab" role="tab" id="log-tab-logbook" aria-controls="my-trips" aria-selected="true">Logbook</button>
       <button type="button" class="log-tab" role="tab" id="log-tab-trips" aria-controls="log-trips" aria-selected="false" tabindex="-1">Trips</button>
+      <button type="button" class="log-tab" role="tab" id="log-tab-stats" aria-controls="log-stats" aria-selected="false" tabindex="-1">Stats</button>
       <button type="button" class="log-tab" role="tab" id="log-tab-gear" aria-controls="log-gear" aria-selected="false" tabindex="-1">Gear</button>
     </div>
 
@@ -186,6 +187,26 @@
       </div>
       <p class="meta" id="log-trips-empty" hidden>No trips yet. Tap Catch when you hook a fish, or log a trip with no fish.</p>
       <div id="log-trips-list"></div>
+    </section>
+
+    <section class="log-stats" id="log-stats" role="tabpanel" aria-labelledby="log-tab-stats" hidden>
+      <h2 id="log-stats-h">Stats</h2>
+      <p class="meta">Counts from the trips saved on this phone. They show what you logged, not why fish bit. Nothing here is sent anywhere.</p>
+      <div class="log-stats-filters">
+        <div class="form-row">
+          <label for="log-stats-water">Water</label>
+          <select id="log-stats-water"><option value="">All waters</option></select>
+        </div>
+        <div class="form-row">
+          <label for="log-stats-month">Month</label>
+          <select id="log-stats-month"><option value="">Any month</option></select>
+        </div>
+      </div>
+      <p class="log-stats-scope" id="log-stats-scope"></p>
+      <p class="log-stats-sum" id="log-stats-sum" role="status"></p>
+      <p class="meta" id="log-stats-empty" hidden>No trips saved yet. Log a catch with the Catch button, and your stats show up here.</p>
+      <div id="log-stats-body"></div>
+      <p class="meta log-stats-gear">Personal bests and your life list are on the <button type="button" class="log-linkbtn" id="log-stats-gear">Gear tab</button>.</p>
     </section>
 
     <section class="log-gear" id="log-gear" role="tabpanel" aria-labelledby="log-tab-gear" hidden>
@@ -246,7 +267,7 @@
       <div class="log-find" id="log-find" hidden>
         <div class="log-find-top">
           <div class="form-row log-find-q">
-            <label for="log-find-q">Search notes, spots and bait</label>
+            <label for="log-find-q">Search notes, species, spots and bait</label>
             <input type="search" id="log-find-q" autocomplete="off" maxlength="80" placeholder="fog, full moon, cut shad…">
           </div>
           <div class="form-row log-find-sort">
@@ -277,8 +298,21 @@
               <label for="log-find-to">To date</label>
               <input type="date" id="log-find-to">
             </div>
+            <div class="form-row">
+              <label for="log-find-month">Month</label>
+              <input type="month" id="log-find-month">
+            </div>
+            <div class="form-row">
+              <label for="log-find-fate">Kept or released</label>
+              <select id="log-find-fate">
+                <option value="">Kept and released</option>
+                <option value="kept">Kept</option>
+                <option value="released">Released</option>
+              </select>
+            </div>
           </div>
           <label class="log-check"><input type="checkbox" id="log-find-photos"> Only trips with photos</label>
+          <label class="log-check"><input type="checkbox" id="log-find-cond"> Only trips with recorded conditions</label>
         </details>
         <div class="log-find-foot">
           <p class="meta" id="log-find-count" role="status" aria-live="polite"></p>
@@ -708,20 +742,20 @@
       <p class="disclaimer-short">The Night Bite is unofficial and personal. Not affiliated with ODNR, the City of Columbus, USGS, or the US&nbsp;Army Corps of Engineers.</p>
     </div>
   </footer>
-  <script src="js/refresh.js?v=v188-2026-12-29" defer></script>
-  <script src="js/sw-update.js?v=v188-2026-12-29" defer></script>
-  <script src="js/alerts.js?v=v188-2026-12-29" defer></script>
-  <script src="js/nav.js?v=v188-2026-12-29" defer></script>
-  <script src="js/visits.js?v=v188-2026-12-29" defer></script>
-  <script src="js/lake-picker.js?v=v188-2026-12-29" defer></script>
-  <script src="js/log-zip.js?v=v188-2026-12-29" defer></script>
-  <script src="js/log-photos.js?v=v188-2026-12-29" defer></script>
-  <script src="js/astro.js?v=v188-2026-12-29" defer></script>
-  <script src="js/log-conditions.js?v=v188-2026-12-29" defer></script>
-  <script src="js/log.js?v=v188-2026-12-29" defer></script>
-  <script src="js/community-log.js?v=v188-2026-12-29" defer></script>
-  <script src="js/tournaments.js?v=v188-2026-12-29" defer></script>
-  <script src="js/fold-anchors.js?v=v188-2026-12-29" defer></script>
-  <script src="js/a11y.js?v=v188-2026-12-29" defer></script>
+  <script src="js/refresh.js?v=v189-2026-12-29" defer></script>
+  <script src="js/sw-update.js?v=v189-2026-12-29" defer></script>
+  <script src="js/alerts.js?v=v189-2026-12-29" defer></script>
+  <script src="js/nav.js?v=v189-2026-12-29" defer></script>
+  <script src="js/visits.js?v=v189-2026-12-29" defer></script>
+  <script src="js/lake-picker.js?v=v189-2026-12-29" defer></script>
+  <script src="js/log-zip.js?v=v189-2026-12-29" defer></script>
+  <script src="js/log-photos.js?v=v189-2026-12-29" defer></script>
+  <script src="js/astro.js?v=v189-2026-12-29" defer></script>
+  <script src="js/log-conditions.js?v=v189-2026-12-29" defer></script>
+  <script src="js/log.js?v=v189-2026-12-29" defer></script>
+  <script src="js/community-log.js?v=v189-2026-12-29" defer></script>
+  <script src="js/tournaments.js?v=v189-2026-12-29" defer></script>
+  <script src="js/fold-anchors.js?v=v189-2026-12-29" defer></script>
+  <script src="js/a11y.js?v=v189-2026-12-29" defer></script>
 </body>
 </html>

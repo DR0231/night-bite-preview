@@ -7,6 +7,7 @@
  "strings": {
   "log.03a97110": "Noter une sortie sans poisson",
   "log.060c010a": "Le plus long et le plus lourd de chaque espèce dans tes sorties enregistrées, en pouces et en livres. Quand deux sorties sont à égalité, les deux sont marquées.",
+  "log.082bc378": "Mois",
   "log.094c3107": "Leurre",
   "log.0dc9d9b4": "Nom du club ou de l’événement",
   "log.120abe22": "Pas encore de sorties. Touche «Prise» quand un poisson mord, ou note une sortie sans poisson.",
@@ -41,9 +42,13 @@
   "log.a7c51e67": "Prise",
   "log.a9a13761": "https://",
   "log.ae8f9492": "p. ex. Whopper Plopper",
+  "log.afa3582d": "Tes records personnels et ta liste des espèces sont sur l'",
   "log.b377b314": "Boîte à leurres",
   "log.b8f944ab": "Annuler la modification",
+  "log.be763e9a": "Statistiques",
   "log.c18657e6": "Un de moins",
+  "log.c44c25d6": "Tous les mois",
+  "log.c8c923fb": "Des comptes tirés des sorties enregistrées sur ce téléphone. Ils montrent ce que tu as noté, pas pourquoi les poissons ont mordu. Rien ici n'est envoyé où que ce soit.",
   "log.c97b0c9e": "Enregistrer le leurre",
   "log.cd05a6fc": "Ajouter des détails",
   "log.ce88bdae": "Événements de clubs tiers sur",
@@ -54,11 +59,13 @@
   "log.e310c018": "Enregistrer la sortie sans poisson",
   "log.e48031ac": "Liste des espèces",
   "log.e67ca5c9": "Plus d'espèces",
+  "log.e6c56055": "onglet Matériel",
   "log.e832a53e": "Aucune longueur ni aucun poids enregistré pour l'instant. Ajoute-les quand tu modifies une prise.",
   "log.ebe76696": "Ta boîte à leurres reste sur ce téléphone, comme tes sorties. Enregistre un leurre une fois, puis choisis-le d'un seul toucher quand tu notes une prise.",
   "log.eeddc8ca": "p. ex. 1/2 oz",
   "log.f0bfa978": "Aucun événement pour le moment. Vous en connaissez un ?",
   "log.f690c8ed": "Votre journal",
+  "log.f86e95de": "Aucune sortie enregistrée pour l'instant. Note une prise avec le bouton Prise, et tes statistiques apparaîtront ici.",
   "log.ff97dd35": "Météo, lune, ce que tu as essayé…"
  }
 }

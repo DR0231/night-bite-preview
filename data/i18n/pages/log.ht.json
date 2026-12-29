@@ -7,6 +7,7 @@
  "strings": {
   "log.03a97110": "Anrejistre yon vwayaj san pwason",
   "log.060c010a": "Pi long ak pi lou nan chak espès nan vwayaj ou anrejistre yo, an pous ak liv. Lè de vwayaj egal, tou de make.",
+  "log.082bc378": "Mwa",
   "log.094c3107": "Le",
   "log.0dc9d9b4": "Non klib oswa evènman",
   "log.120abe22": "Poko gen vwayaj. Peze «Pran» lè yon pwason pran, oswa anrejistre yon vwayaj san pwason.",
@@ -41,9 +42,13 @@
   "log.a7c51e67": "Pran",
   "log.a9a13761": "https://",
   "log.ae8f9492": "egzanp Whopper Plopper",
+  "log.afa3582d": "Pi bon pèfòmans pèsonèl ou ak lis espès ou yo nan",
   "log.b377b314": "Bwat le",
   "log.b8f944ab": "Anile modifikasyon",
+  "log.be763e9a": "Estatistik",
   "log.c18657e6": "Youn mwens",
+  "log.c44c25d6": "Nenpòt mwa",
+  "log.c8c923fb": "Kantite ki soti nan vwayaj ki anrejistre sou telefòn sa a. Yo montre sa ou note, pa poukisa pwason yo mòde. Anyen isit pa voye okenn kote.",
   "log.c97b0c9e": "Anrejistre le",
   "log.cd05a6fc": "Ajoute detay",
   "log.ce88bdae": "Evènman klib endepandan nan",
@@ -54,11 +59,13 @@
   "log.e310c018": "Anrejistre vwayaj san pwason an",
   "log.e48031ac": "Lis espès",
   "log.e67ca5c9": "Plis espès",
+  "log.e6c56055": "onglè Ekipman",
   "log.e832a53e": "Poko gen longè oswa pwa anrejistre. Ajoute yo lè ou modifye yon pwason.",
   "log.ebe76696": "Bwat le ou rete sou telefòn sa a, tankou vwayaj ou yo. Anrejistre yon le yon fwa, epi chwazi l ak yon sèl touche lè ou note yon pwason.",
   "log.eeddc8ca": "egzanp 1/2 oz",
   "log.f0bfa978": "Pa gen evènman nan lis la kounye a. Ou konnen youn?",
   "log.f690c8ed": "Jounal ou",
+  "log.f86e95de": "Poko gen vwayaj anrejistre. Note yon pwason ak bouton Kapti a, epi estatistik ou yo ap parèt isit.",
   "log.ff97dd35": "Tan, lalin, sa ou te eseye…"
  }
 }

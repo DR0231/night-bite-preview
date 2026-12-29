@@ -7,6 +7,7 @@
  "strings": {
   "log.03a97110": "Tour ohne Fisch eintragen",
   "log.060c010a": "Der längste und der schwerste Fisch jeder Art in deinen gespeicherten Touren, in Zoll und Pfund. Bei Gleichstand werden beide Touren markiert.",
+  "log.082bc378": "Monat",
   "log.094c3107": "Köder",
   "log.0dc9d9b4": "Name des Vereins oder der Veranstaltung",
   "log.120abe22": "Noch keine Touren. Tippe auf «Fang», wenn ein Fisch anbeißt, oder trage eine Tour ohne Fisch ein.",
@@ -41,9 +42,13 @@
   "log.a7c51e67": "Fang",
   "log.a9a13761": "https://",
   "log.ae8f9492": "z. B. Whopper Plopper",
+  "log.afa3582d": "Persönliche Bestleistungen und deine Artenliste findest du im",
   "log.b377b314": "Köderbox",
   "log.b8f944ab": "Bearbeiten abbrechen",
+  "log.be763e9a": "Statistik",
   "log.c18657e6": "Eins weniger",
+  "log.c44c25d6": "Alle Monate",
+  "log.c8c923fb": "Zahlen aus den Touren, die auf diesem Handy gespeichert sind. Sie zeigen, was du eingetragen hast, nicht warum die Fische gebissen haben. Nichts davon wird irgendwohin gesendet.",
   "log.c97b0c9e": "Köder speichern",
   "log.cd05a6fc": "Details hinzufügen",
   "log.ce88bdae": "Vereinsveranstaltungen Dritter am",
@@ -54,11 +59,13 @@
   "log.e310c018": "Tour ohne Fisch speichern",
   "log.e48031ac": "Artenliste",
   "log.e67ca5c9": "Weitere Arten",
+  "log.e6c56055": "Ausrüstung-Tab",
   "log.e832a53e": "Noch keine Längen oder Gewichte gespeichert. Füge sie hinzu, wenn du einen Fang bearbeitest.",
   "log.ebe76696": "Deine Köderbox bleibt wie deine Touren auf diesem Handy. Speichere einen Köder einmal und wähle ihn dann mit einem Tippen, wenn du einen Fang einträgst.",
   "log.eeddc8ca": "z. B. 1/2 oz",
   "log.f0bfa978": "Gerade keine Veranstaltungen gelistet. Kennst du eine?",
   "log.f690c8ed": "Dein Logbuch",
+  "log.f86e95de": "Noch keine Touren gespeichert. Trag einen Fang mit der Fang-Schaltfläche ein, dann erscheinen deine Statistiken hier.",
   "log.ff97dd35": "Wetter, Mond, was du versucht hast…"
  }
 }

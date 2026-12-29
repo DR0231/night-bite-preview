@@ -6,6 +6,7 @@
  "strings": {
   "log.03a97110": "Log a trip with no fish",
   "log.060c010a": "The longest and heaviest of each species in your saved trips, in inches and pounds. When two trips tie, both are marked.",
+  "log.082bc378": "Month",
   "log.094c3107": "Lure",
   "log.0dc9d9b4": "Club or event name",
   "log.120abe22": "No trips yet. Tap Catch when you hook a fish, or log a trip with no fish.",
@@ -40,9 +41,13 @@
   "log.a7c51e67": "Catch",
   "log.a9a13761": "https://",
   "log.ae8f9492": "e.g. Whopper Plopper",
+  "log.afa3582d": "Personal bests and your life list are on the",
   "log.b377b314": "Tackle box",
   "log.b8f944ab": "Cancel edit",
+  "log.be763e9a": "Stats",
   "log.c18657e6": "One fewer",
+  "log.c44c25d6": "Any month",
+  "log.c8c923fb": "Counts from the trips saved on this phone. They show what you logged, not why fish bit. Nothing here is sent anywhere.",
   "log.c97b0c9e": "Save tackle",
   "log.cd05a6fc": "Add details",
   "log.ce88bdae": "Third-party club events at",
@@ -53,11 +58,13 @@
   "log.e310c018": "Save trip with no fish",
   "log.e48031ac": "Life list",
   "log.e67ca5c9": "More species",
+  "log.e6c56055": "Gear tab",
   "log.e832a53e": "No lengths or weights saved yet. Add them when you edit a catch.",
   "log.ebe76696": "Your tackle box stays on this phone, like your trips. Save a lure once, then pick it in one tap when you log a catch.",
   "log.eeddc8ca": "e.g. 1/2 oz",
   "log.f0bfa978": "No events listed right now. Know of one?",
   "log.f690c8ed": "Your log",
+  "log.f86e95de": "No trips saved yet. Log a catch with the Catch button, and your stats show up here.",
   "log.ff97dd35": "Weather, moon, what you tried…"
  }
 }

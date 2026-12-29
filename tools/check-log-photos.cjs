@@ -459,7 +459,7 @@ const MAKE = () => {
       const a = document.querySelector('#log-list article[data-id="user-1"]'), kids = [...a.children].map(k => k.tagName.toLowerCase() + (k.className ? '.' + k.className.split(' ')[0] : ''));
       return { kids, top: a.querySelector('.trip-top').textContent.replace(/\s+/g, ' ').trim(), time: a.querySelector('.trip-top time') && a.querySelector('.trip-top time').getAttribute('datetime'), h3: a.querySelector('h3').textContent, size: (a.querySelector('.trip-size') || {}).textContent };
     });
-    ok('the card has the date and the water on top, then the species and its size, then the details and the notes', c1.kids.slice(0, 5).join() === 'div.trip-top,h3,p.trip-size,dl.trip-dl,p.trip-notes' && c1.time === '2026-12-05' && /Dec 5, 2026/.test(c1.top) && /Hoover/.test(c1.top) && c1.h3 === 'Channel catfish', c1);
+    ok('the card has the date and the water on top, then the species and its size, then the details and the notes', c1.kids.filter(k => k !== 'p.trip-pb').slice(0, 5).join() === 'div.trip-top,h3,p.trip-size,dl.trip-dl,p.trip-notes' && c1.time === '2026-12-05' && /Dec 5, 2026/.test(c1.top) && /Hoover/.test(c1.top) && c1.h3 === 'Channel catfish', c1);
     ok('the size line reads 18.5 in · 3.2 lb', c1.size === '18.5 in · 3.2 lb', c1.size);
     const c2 = await p.evaluate(() => { const a = document.querySelector('#log-list article[data-id="user-2"]'); return { size: !!a.querySelector('.trip-size'), notes: !!a.querySelector('.trip-notes'), dl: a.querySelector('.trip-dl').textContent }; });
     ok('a trip with no size and no notes shows neither (nothing is made up); empty details say Not listed', !c2.size && !c2.notes && (c2.dl.match(/Not listed/g) || []).length === 3, c2);

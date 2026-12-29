@@ -7,6 +7,7 @@
  "strings": {
   "log.03a97110": "Ghi chuyến đi không có cá",
   "log.060c010a": "Con dài nhất và nặng nhất của mỗi loài trong các chuyến câu đã lưu, tính bằng inch và pound. Khi hai chuyến bằng nhau, cả hai đều được đánh dấu.",
+  "log.082bc378": "Tháng",
   "log.094c3107": "Mồi",
   "log.0dc9d9b4": "Tên câu lạc bộ hoặc sự kiện",
   "log.120abe22": "Chưa có chuyến nào. Chạm «Bắt được» khi cá cắn câu, hoặc ghi một chuyến không có cá.",
@@ -41,9 +42,13 @@
   "log.a7c51e67": "Bắt được",
   "log.a9a13761": "https://",
   "log.ae8f9492": "vd: Whopper Plopper",
+  "log.afa3582d": "Kỷ lục cá nhân và danh sách loài của bạn nằm ở",
   "log.b377b314": "Hộp đồ câu",
   "log.b8f944ab": "Hủy chỉnh sửa",
+  "log.be763e9a": "Thống kê",
   "log.c18657e6": "Bớt một",
+  "log.c44c25d6": "Mọi tháng",
+  "log.c8c923fb": "Số liệu từ các chuyến câu đã lưu trên điện thoại này. Chúng cho thấy những gì bạn đã ghi, không phải vì sao cá cắn câu. Không có gì ở đây được gửi đi đâu cả.",
   "log.c97b0c9e": "Lưu mồi",
   "log.cd05a6fc": "Thêm chi tiết",
   "log.ce88bdae": "Sự kiện của câu lạc bộ bên thứ ba tại",
@@ -54,11 +59,13 @@
   "log.e310c018": "Lưu chuyến không có cá",
   "log.e48031ac": "Danh sách loài",
   "log.e67ca5c9": "Thêm loài cá",
+  "log.e6c56055": "thẻ Dụng cụ",
   "log.e832a53e": "Chưa lưu chiều dài hay cân nặng nào. Thêm chúng khi chỉnh sửa lần câu được.",
   "log.ebe76696": "Hộp đồ câu của bạn được lưu trên điện thoại này, giống như các chuyến câu. Lưu mồi một lần, rồi chọn bằng một lần chạm khi ghi lần câu được.",
   "log.eeddc8ca": "vd: 1/2 oz",
   "log.f0bfa978": "Hiện chưa có sự kiện nào. Bạn biết một sự kiện?",
   "log.f690c8ed": "Nhật ký của bạn",
+  "log.f86e95de": "Chưa có chuyến câu nào được lưu. Ghi một lần câu được bằng nút Câu được, và thống kê của bạn sẽ hiện ở đây.",
   "log.ff97dd35": "Thời tiết, mặt trăng, bạn đã thử gì…"
  }
 }

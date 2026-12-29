@@ -7,6 +7,7 @@
  "strings": {
   "log.03a97110": "Zapisz wyprawę bez ryby",
   "log.060c010a": "Najdłuższa i najcięższa ryba każdego gatunku w zapisanych wyprawach, w calach i funtach. Gdy dwie wyprawy mają taki sam wynik, oznaczone są obie.",
+  "log.082bc378": "Miesiąc",
   "log.094c3107": "Przynęta",
   "log.0dc9d9b4": "Nazwa klubu lub wydarzenia",
   "log.120abe22": "Brak wypraw. Dotknij «Połów», gdy ryba weźmie, albo zapisz wyprawę bez ryby.",
@@ -41,9 +42,13 @@
   "log.a7c51e67": "Połów",
   "log.a9a13761": "https://",
   "log.ae8f9492": "np. Whopper Plopper",
+  "log.afa3582d": "Twoje najlepsze wyniki i lista gatunków są w",
   "log.b377b314": "Skrzynka z przynętami",
   "log.b8f944ab": "Anuluj edycję",
+  "log.be763e9a": "Statystyki",
   "log.c18657e6": "O jedną mniej",
+  "log.c44c25d6": "Dowolny miesiąc",
+  "log.c8c923fb": "Zestawienia z wypraw zapisanych na tym telefonie. Pokazują, co zapisałeś, a nie dlaczego ryby brały. Nic stąd nie jest nigdzie wysyłane.",
   "log.c97b0c9e": "Zapisz przynętę",
   "log.cd05a6fc": "Dodaj szczegóły",
   "log.ce88bdae": "Wydarzenia zewnętrznych klubów na",
@@ -54,11 +59,13 @@
   "log.e310c018": "Zapisz wyprawę bez ryby",
   "log.e48031ac": "Lista gatunków",
   "log.e67ca5c9": "Więcej gatunków",
+  "log.e6c56055": "karcie Sprzęt",
   "log.e832a53e": "Nie zapisano jeszcze długości ani wagi. Dodaj je, gdy edytujesz złowioną rybę.",
   "log.ebe76696": "Twoja skrzynka z przynętami zostaje na tym telefonie, tak jak twoje wyprawy. Zapisz przynętę raz, a potem wybierz ją jednym dotknięciem, gdy zapisujesz złowioną rybę.",
   "log.eeddc8ca": "np. 1/2 oz",
   "log.f0bfa978": "Obecnie brak wydarzeń. Znasz jakieś?",
   "log.f690c8ed": "Twój dziennik",
+  "log.f86e95de": "Nie zapisano jeszcze żadnych wypraw. Zapisz złowioną rybę przyciskiem Złów, a twoje statystyki pojawią się tutaj.",
   "log.ff97dd35": "Pogoda, księżyc, co próbowałeś…"
  }
 }

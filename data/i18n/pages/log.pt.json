@@ -7,6 +7,7 @@
  "strings": {
   "log.03a97110": "Registrar pescaria sem peixe",
   "log.060c010a": "O mais longo e o mais pesado de cada espécie nas suas pescarias salvas, em polegadas e libras. Quando duas pescarias empatam, ambas são marcadas.",
+  "log.082bc378": "Mês",
   "log.094c3107": "Isca",
   "log.0dc9d9b4": "Nome do clube ou evento",
   "log.120abe22": "Ainda não há pescarias. Toque em «Captura» quando um peixe fisgar, ou registre uma pescaria sem peixe.",
@@ -41,9 +42,13 @@
   "log.a7c51e67": "Captura",
   "log.a9a13761": "https://",
   "log.ae8f9492": "ex.: Whopper Plopper",
+  "log.afa3582d": "Seus recordes pessoais e sua lista de espécies estão na",
   "log.b377b314": "Caixa de iscas",
   "log.b8f944ab": "Cancelar edição",
+  "log.be763e9a": "Estatísticas",
   "log.c18657e6": "Menos um",
+  "log.c44c25d6": "Qualquer mês",
+  "log.c8c923fb": "Contagens das pescarias salvas neste telefone. Mostram o que você registrou, não por que os peixes morderam. Nada aqui é enviado para lugar nenhum.",
   "log.c97b0c9e": "Salvar isca",
   "log.cd05a6fc": "Adicionar detalhes",
   "log.ce88bdae": "Eventos de clubes externos em",
@@ -54,11 +59,13 @@
   "log.e310c018": "Salvar pescaria sem peixe",
   "log.e48031ac": "Lista de espécies",
   "log.e67ca5c9": "Mais espécies",
+  "log.e6c56055": "aba Equipamento",
   "log.e832a53e": "Nenhum comprimento ou peso salvo ainda. Adicione ao editar uma captura.",
   "log.ebe76696": "Sua caixa de iscas fica neste celular, como suas pescarias. Salve uma isca uma vez e depois escolha com um toque quando registrar uma captura.",
   "log.eeddc8ca": "ex.: 1/2 oz",
   "log.f0bfa978": "Nenhum evento listado agora. Conhece algum?",
   "log.f690c8ed": "Seu registro",
+  "log.f86e95de": "Nenhuma pescaria salva ainda. Registre uma captura com o botão Captura e suas estatísticas aparecerão aqui.",
   "log.ff97dd35": "Tempo, lua, o que você tentou…"
  }
 }

@@ -7,6 +7,7 @@
  "strings": {
   "log.03a97110": "Registra un'uscita senza pesci",
   "log.060c010a": "Il più lungo e il più pesante di ogni specie nelle tue uscite salvate, in pollici e libbre. Quando due uscite sono pari, vengono segnate entrambe.",
+  "log.082bc378": "Mese",
   "log.094c3107": "Esca",
   "log.0dc9d9b4": "Nome del club o dell’evento",
   "log.120abe22": "Ancora nessuna uscita. Tocca «Cattura» quando abbocca un pesce, o registra un'uscita senza pesci.",
@@ -41,9 +42,13 @@
   "log.a7c51e67": "Cattura",
   "log.a9a13761": "https://",
   "log.ae8f9492": "es. Whopper Plopper",
+  "log.afa3582d": "I tuoi record personali e il tuo elenco delle specie sono nella",
   "log.b377b314": "Scatola delle esche",
   "log.b8f944ab": "Annulla modifica",
+  "log.be763e9a": "Statistiche",
   "log.c18657e6": "Uno in meno",
+  "log.c44c25d6": "Qualsiasi mese",
+  "log.c8c923fb": "Conteggi dalle uscite salvate su questo telefono. Mostrano cosa hai annotato, non perché i pesci hanno abboccato. Niente di tutto questo viene inviato da nessuna parte.",
   "log.c97b0c9e": "Salva esca",
   "log.cd05a6fc": "Aggiungi dettagli",
   "log.ce88bdae": "Eventi di club esterni a",
@@ -54,11 +59,13 @@
   "log.e310c018": "Salva uscita senza pesci",
   "log.e48031ac": "Elenco delle specie",
   "log.e67ca5c9": "Altre specie",
+  "log.e6c56055": "scheda Attrezzatura",
   "log.e832a53e": "Nessuna lunghezza o peso salvato per ora. Aggiungili quando modifichi una cattura.",
   "log.ebe76696": "La tua scatola delle esche resta su questo telefono, come le tue uscite. Salva un'esca una volta, poi sceglila con un tocco quando registri una cattura.",
   "log.eeddc8ca": "es. 1/2 oz",
   "log.f0bfa978": "Al momento nessun evento in elenco. Ne conosci uno?",
   "log.f690c8ed": "Il tuo diario",
+  "log.f86e95de": "Nessuna uscita salvata per ora. Registra una cattura con il pulsante Cattura e le tue statistiche compariranno qui.",
   "log.ff97dd35": "Meteo, luna, cosa hai provato…"
  }
 }

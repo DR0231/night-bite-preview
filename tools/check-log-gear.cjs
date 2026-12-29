@@ -70,7 +70,7 @@ async function importFile(p, f) {
 
   // tabs
   const tabs = await p.locator('#log-tabs [role="tab"]').allTextContents();
-  ok('Gear tab sits beside Logbook and Trips', JSON.stringify(tabs.map(t => t.trim())) === JSON.stringify(['Logbook', 'Trips', 'Gear']), tabs);
+  ok('Gear tab sits beside Logbook, Trips and Stats', JSON.stringify(tabs.map(t => t.trim())) === JSON.stringify(['Logbook', 'Trips', 'Stats', 'Gear']), tabs);
   await p.click('#log-tab-gear');
   ok('Gear tab shows the Gear panel and hides the logbook', await p.isVisible('#log-gear') && !(await p.isVisible('#my-trips')) && (await p.getAttribute('#log-tab-gear', 'aria-selected')) === 'true');
   ok('empty tackle box says so plainly', /No tackle saved yet/.test(await p.locator('#log-tackle-empty').textContent()) && await p.isVisible('#log-tackle-empty'));

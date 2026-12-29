@@ -867,6 +867,7 @@
     renderGallery();
     if (byId("log-photo-settings") && byId("log-photo-settings").open) renderSpaceMeter();
     if (byId("log-trips")) { renderFishing(); if (!byId("log-trips").hidden) renderTrips(); }
+    if (byId("log-stats") && !byId("log-stats").hidden) renderStats();
   }
 
   /* ---------- sort, filter and search your trips ---------- */
@@ -874,6 +875,7 @@
   // Loading reads them and writes nothing; anything odd in the saved text is ignored. The trips are never rewritten.
   var VIEW_KEY = "nightbite-log-view-v1", PAGE = 20, shownCount = PAGE;
   var DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+  var MONTH_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
   function cleanView(v) {
     v = v && typeof v === "object" ? v : {};
     var str = function (x, max) { return typeof x === "string" && x.length <= max ? x : ""; };
@@ -883,13 +885,23 @@
       species: str(v.species, 80),
       photos: v.photos === true,
       from: DAY_RE.test(str(v.from, 10)) ? v.from : "",
-      to: DAY_RE.test(str(v.to, 10)) ? v.to : ""
+      to: DAY_RE.test(str(v.to, 10)) ? v.to : "",
+      month: MONTH_RE.test(str(v.month, 7)) ? v.month : "",
+      fate: v.fate === "kept" || v.fate === "released" ? v.fate : "",
+      cond: v.cond === true
     };
   }
   var view = (function () { try { return cleanView(JSON.parse(localStorage.getItem(VIEW_KEY))); } catch (e) { return cleanView(null); } })();
   var findText = "";
   function saveView() { try { localStorage.setItem(VIEW_KEY, JSON.stringify(view)); } catch (e) { /* not remembered; still works on this visit */ } }
-  function filtersOn() { return !!((showAll() && view.water) || view.species || view.photos || view.from || view.to || findText.trim()); }
+  function filtersOn() { return !!((showAll() && view.water) || view.species || view.photos || view.from || view.to || view.month || view.fate || view.cond || findText.trim()); }
+  // Slice 8: a trip has recorded conditions when at least one official reading (level, water temp, outflow temp, air,
+  // wind, sky, pressure) is saved on it. Pending, not recorded, and the calculated moon and sun do not count.
+  var COND_READINGS = ["level", "waterTemp", "outflowTemp", "airTemp", "wind", "sky", "pressure"];
+  function hasRecordedCond(e) {
+    var c = e && e.conditions;
+    return !!c && typeof c === "object" && COND_READINGS.some(function (k) { return c[k] && c[k].s === "ok"; });
+  }
   function findTrips(entries) {
     var q = findText.trim().toLowerCase();
     var out = entries.filter(function (e) {
@@ -898,6 +910,10 @@
       if (view.photos && !photoIdsOf(e).length) return false;
       if (view.from && !((e.date || "") >= view.from)) return false;
       if (view.to && !((e.date || "") && e.date <= view.to)) return false;
+      if (view.month && String(e.date || "").slice(0, 7) !== view.month) return false;
+      if (view.fate === "kept" && (isNoFish(e) || !keptOf(e))) return false;
+      if (view.fate === "released" && (isNoFish(e) || keptOf(e))) return false;
+      if (view.cond && !hasRecordedCond(e)) return false;
       if (q && [e.notes, e.bait, spotName(e), e.species].join(" ").toLowerCase().indexOf(q) < 0) return false;
       return true;
     });
@@ -933,6 +949,9 @@
     byId("log-find-photos").checked = view.photos;
     byId("log-find-from").value = view.from;
     byId("log-find-to").value = view.to;
+    if (byId("log-find-month")) byId("log-find-month").value = view.month;
+    if (byId("log-find-fate")) byId("log-find-fate").value = view.fate;
+    if (byId("log-find-cond")) byId("log-find-cond").checked = view.cond;
     var on = filtersOn();
     byId("log-find-count").textContent = (on ? matched + " of " : "") + inScope + (inScope === 1 ? " trip" : " trips");
     byId("log-find-clear").hidden = !on;
@@ -946,6 +965,9 @@
     byId("log-find-water").addEventListener("change", function () { view.water = this.value; changed(true); });
     byId("log-find-species").addEventListener("change", function () { view.species = this.value; changed(true); });
     byId("log-find-photos").addEventListener("change", function () { view.photos = this.checked; changed(true); });
+    if (byId("log-find-month")) byId("log-find-month").addEventListener("change", function () { view.month = MONTH_RE.test(this.value) ? this.value : ""; changed(true); });
+    if (byId("log-find-fate")) byId("log-find-fate").addEventListener("change", function () { view.fate = this.value === "kept" || this.value === "released" ? this.value : ""; changed(true); });
+    if (byId("log-find-cond")) byId("log-find-cond").addEventListener("change", function () { view.cond = this.checked; changed(true); });
     ["from", "to"].forEach(function (k) {
       byId("log-find-" + k).addEventListener("change", function () { view[k] = DAY_RE.test(this.value) ? this.value : ""; changed(true); });
     });
@@ -957,7 +979,7 @@
     var moreBtn = byId("log-more");
     if (moreBtn) moreBtn.addEventListener("click", function () { shownCount += PAGE; renderList(); });
     var fold = byId("log-find-more");
-    if (fold && (view.water || view.species || view.photos || view.from || view.to)) fold.open = true;
+    if (fold && (view.water || view.species || view.photos || view.from || view.to || view.month || view.fate || view.cond)) fold.open = true;
   }
 
   // the fish, as the user typed it: length and girth in inches, weight in pounds. All optional. Nothing is shown when none was given.
@@ -3232,7 +3254,7 @@
     snapAll().then(function (l) { snapRemember(l); }, function () {}).then(function () { renderSnapshots(); sweepPhotos(); });
     renderList();
     if (staleMarkup()) holdOutOfDatePage();
-    else { initForm(); initPhotoPicker(); initPhotoSettings(); initGallery(); initViewer(); initBackup(); initBackupStatus(); initChip();  initQuick(); initSpots(); initGear(); }
+    else { initForm(); initPhotoPicker(); initPhotoSettings(); initGallery(); initViewer(); initBackup(); initBackupStatus(); initChip();  initQuick(); initSpots(); initGear(); initStats(); }
     catchUpSoon(1500);
   }
   if (document.getElementById("log-list")) storeReady().then(bootLog, bootLog);
@@ -3596,14 +3618,19 @@
     var book = byId("log-tab-logbook"), trips = byId("log-tab-trips"), mine = byId("my-trips"), tv = byId("log-trips");
     if (!book || !trips || !mine || !tv) return;
     var gearTab = byId("log-tab-gear"), gv = byId("log-gear");
-    var onTrips = which === "trips", onGear = which === "gear" && !!gearTab && !!gv, onBook = !onTrips && !onGear;
+    var statsTab = byId("log-tab-stats"), sv = byId("log-stats");
+    var onTrips = which === "trips", onGear = which === "gear" && !!gearTab && !!gv, onStats = which === "stats" && !!statsTab && !!sv;
+    var onBook = !onTrips && !onGear && !onStats;
     book.setAttribute("aria-selected", onBook ? "true" : "false"); book.tabIndex = onBook ? 0 : -1;
     trips.setAttribute("aria-selected", onTrips ? "true" : "false"); trips.tabIndex = onTrips ? 0 : -1;
     if (gearTab) { gearTab.setAttribute("aria-selected", onGear ? "true" : "false"); gearTab.tabIndex = onGear ? 0 : -1; }
+    if (statsTab) { statsTab.setAttribute("aria-selected", onStats ? "true" : "false"); statsTab.tabIndex = onStats ? 0 : -1; }
     mine.hidden = !onBook; tv.hidden = !onTrips;
     if (gv) gv.hidden = !onGear;
+    if (sv) sv.hidden = !onStats;
     if (onTrips) renderTrips();
     if (onGear) renderGear();
+    if (onStats) renderStats();
   }
   function initNoFish() {
     var btn = byId("log-nofish-btn"), form = byId("log-nofish-form");
@@ -3660,12 +3687,14 @@
     byId("log-catch-done").addEventListener("click", function () { hideAfter(); byId("log-catch").focus(); });
     byId("log-fishing-end").addEventListener("click", function () { endTrip(); });
     var book = byId("log-tab-logbook"), trips = byId("log-tab-trips"), gearTab = byId("log-tab-gear");
+    var statsTab = byId("log-tab-stats");
     book.addEventListener("click", function () { selectTab("logbook"); });
     trips.addEventListener("click", function () { selectTab("trips"); });
     if (gearTab) gearTab.addEventListener("click", function () { selectTab("gear"); });
+    if (statsTab) statsTab.addEventListener("click", function () { selectTab("stats"); });
     byId("log-tabs").addEventListener("keydown", function (ev) {
       if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
-      var order = gearTab ? ["logbook", "trips", "gear"] : ["logbook", "trips"];
+      var order = ["logbook", "trips"].concat(statsTab ? ["stats"] : [], gearTab ? ["gear"] : []);
       var cur = order.filter(function (n) { return byId("log-tab-" + n).getAttribute("aria-selected") === "true"; })[0] || "logbook";
       var next = order[(order.indexOf(cur) + (ev.key === "ArrowRight" ? 1 : order.length - 1)) % order.length];
       selectTab(next); byId("log-tab-" + next).focus(); ev.preventDefault();
@@ -4157,6 +4186,213 @@
         renderGear(); renderQuickTackle(); renderFormTackle();
       });
     });
+  }
+
+
+  /* ---------- Slice 8: Stats tab ----------
+   * Worked out from the saved entries each time the tab is drawn; nothing is stored and nothing is sent.
+   * Samples are dropped when entries load and trashed entries live in the trash, so neither is counted.
+   * A catch entry counts its quick catch count (count, else 1). A fishing trip is a tripId group, or, for older entries
+   * without a tripId, the entries of one water on one day (the same grouping as the Trips tab). A trip with no fish is a
+   * fishing trip whose entries are all no fish. Pending or not recorded conditions are left out of that breakdown and
+   * the number left out is shown. Every row shows the catches and trips behind it; under 10 catches it says
+   * "too few to call a pattern". Rows are counts only and never say why. */
+  var statsPick = { water: "", month: "" };
+  var STATS_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var STATS_FEW = 10;
+
+  function statsEntries() { return loadEntries().filter(function (e) { return e && !e.sample; }); }
+  function statsTripKey(e) {
+    return typeof e.tripId === "string" && e.tripId ? "t:" + e.tripId : "d:" + (e.lake || "hoover") + ":" + e.date;
+  }
+  function statsTime(e) {
+    if (e.caughtAt && localDayOf(e.caughtAt) === e.date) return e.caughtAt;
+    var c = e.conditions;
+    if (c && typeof c === "object" && c.timeKnown && c.at && localDayOf(c.at) === e.date) return c.at;
+    return "";
+  }
+  function statsHour(e) { var t = statsTime(e); if (!t) return -1; var d = new Date(t); return isNaN(d.getTime()) ? -1 : d.getHours(); }
+  function condOk(e, k) { var c = e && e.conditions, f = c && typeof c === "object" ? c[k] : null; return f && f.s === "ok" && typeof f.v === "number" && isFinite(f.v) ? f : null; }
+  function monthName(m) { var i = parseInt(m, 10); return STATS_MONTHS[i - 1] || m; }
+
+  // groups: [{ key, label, order }] chosen per entry by fn, which returns null when the entry has no value for it
+  function statsBreakdown(catches, fn, opts) {
+    opts = opts || {};
+    var rows = {}, left = { catches: 0, trips: {} };
+    catches.forEach(function (e) {
+      var g = fn(e), n = countOf(e);
+      if (!g) { left.catches += n; left.trips[statsTripKey(e)] = 1; return; }
+      var r = rows[g.key] || (rows[g.key] = { key: g.key, label: g.label, order: g.order, keep: g.keep, parts: g.parts, suffix: g.suffix, catches: 0, trips: {}, kept: 0 });
+      r.catches += n; r.trips[statsTripKey(e)] = 1;
+      if (keptOf(e)) r.kept += n;
+    });
+    var list = Object.keys(rows).map(function (k) { var r = rows[k]; r.tripCount = Object.keys(r.trips).length; return r; });
+    if (opts.byCount) list.sort(function (a, b) { return b.catches - a.catches || b.tripCount - a.tripCount || a.label.localeCompare(b.label); });
+    else list.sort(function (a, b) { return a.order - b.order || a.label.localeCompare(b.label); });
+    if (opts.top) list = list.slice(0, opts.top);
+    return { rows: list, leftCatches: left.catches, leftTrips: Object.keys(left.trips).length };
+  }
+
+  function statsEl(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text !== undefined) x.textContent = text; return x; }
+  function statsParts(el, parts) { putParts(el, parts); return el; }
+  function nCatches(n) { return n === 1 ? [{ t: "1" , keep: true }, { t: "catch" }] : [{ t: String(n), keep: true }, { t: "catches" }]; }
+  function nTrips(n) { return n === 1 ? [{ t: "1", keep: true }, { t: "trip" }] : [{ t: String(n), keep: true }, { t: "trips" }]; }
+
+  function statsSection(body, id, title, bd, leftWhat) {
+    var sec = statsEl("section", "log-stat"); sec.setAttribute("data-stat", id);
+    sec.appendChild(statsEl("h3", "", title));
+    if (!bd.rows.length) {
+      sec.appendChild(statsEl("p", "meta", "Nothing logged for this yet."));
+    } else {
+      var max = 1; bd.rows.forEach(function (r) { if (r.catches > max) max = r.catches; });
+      var ul = statsEl("ul", "log-stat-rows");
+      bd.rows.forEach(function (r) {
+        var li = statsEl("li", "log-stat-row"); li.setAttribute("data-key", r.key);
+        var top = statsEl("p", "log-stat-label"); if (r.parts) r.parts.forEach(function (pt) { top.appendChild(span(pt[0], pt[1])); }); else top.appendChild(span(r.label, !!r.keep)); if (r.suffix) { top.appendChild(document.createTextNode(" ")); top.appendChild(span(r.suffix)); } li.appendChild(top);
+        var bar = statsEl("div", "log-stat-bar"); bar.setAttribute("aria-hidden", "true");
+        var fill = statsEl("span", "log-stat-fill"); fill.style.width = Math.max(2, Math.round(r.catches / max * 100)) + "%";
+        bar.appendChild(fill); li.appendChild(bar);
+        var line = statsEl("p", "meta log-stat-n");
+        statsParts(line, nCatches(r.catches).concat([{ t: "from" }], nTrips(r.tripCount)));
+        li.appendChild(line);
+        if (r.catches < STATS_FEW) li.appendChild(statsEl("p", "meta log-stat-few", "Too few to call a pattern."));
+        ul.appendChild(li);
+      });
+      sec.appendChild(ul);
+    }
+    if (leftWhat && bd.leftCatches) {
+      var lp = statsEl("p", "meta log-stat-left");
+      statsParts(lp, nCatches(bd.leftCatches).concat([{ t: "left out:" }, { t: leftWhat }]));
+      sec.appendChild(lp);
+    }
+    body.appendChild(sec);
+  }
+
+  function fillStatsSelect(sel, first, values, label, want) {
+    var key = JSON.stringify(values);
+    if (sel.getAttribute("data-opts") !== key) {
+      sel.textContent = "";
+      [""].concat(values).forEach(function (v) { var o = document.createElement("option"); o.value = v; o.textContent = v ? label(v) : first; sel.appendChild(o); });
+      sel.setAttribute("data-opts", key);
+    }
+    sel.value = values.indexOf(want) >= 0 ? want : "";
+    return sel.value;
+  }
+
+  function renderStats() {
+    var body = byId("log-stats-body");
+    if (!body) return;
+    var t0 = (window.performance && performance.now) ? performance.now() : 0;
+    var st = readState();
+    body.textContent = "";
+    var scope = byId("log-stats-scope"), sum = byId("log-stats-sum"), empty = byId("log-stats-empty");
+    scope.textContent = ""; sum.textContent = "";
+    if (st.status === "unreadable" || st.status === "blocked") { if (empty) empty.hidden = true; return; }
+    var all = statsEntries();
+    if (empty) empty.hidden = all.length > 0;
+    var waters = []; all.forEach(function (e) { var l = e.lake || "hoover"; if (waters.indexOf(l) < 0) waters.push(l); });
+    waters.sort(function (a, b) { return lakeShort(a).localeCompare(lakeShort(b)); });
+    statsPick.water = fillStatsSelect(byId("log-stats-water"), "All waters", waters, lakeShort, statsPick.water);
+    var months = []; all.forEach(function (e) { var m = String(e.date || "").slice(5, 7); if (/^(0[1-9]|1[0-2])$/.test(m) && months.indexOf(m) < 0) months.push(m); });
+    months.sort();
+    statsPick.month = fillStatsSelect(byId("log-stats-month"), "Any month", months, monthName, statsPick.month);
+    if (!all.length) return;
+
+    var picked = all.filter(function (e) {
+      if (statsPick.water && (e.lake || "hoover") !== statsPick.water) return false;
+      if (statsPick.month && String(e.date || "").slice(5, 7) !== statsPick.month) return false;
+      return true;
+    });
+    var where = [];
+    if (statsPick.water) where.push({ t: lakeShort(statsPick.water), keep: true });
+    if (statsPick.month) where.push({ t: monthName(statsPick.month) });
+    statsParts(scope, where.length ? [{ t: "Showing" }].concat(where.length === 2 ? [where[0], { t: "in" }, where[1]] : where) : [{ t: "Showing all your saved trips" }]);
+
+    // trips in view, and which of them had no fish
+    var trips = {}, order = [];
+    picked.forEach(function (e) { var k = statsTripKey(e); if (!trips[k]) { trips[k] = { fish: 0 }; order.push(k); } if (!isNoFish(e)) trips[k].fish += countOf(e); });
+    var noFishTrips = order.filter(function (k) { return trips[k].fish === 0; }).length;
+    var catches = picked.filter(function (e) { return !isNoFish(e); });
+    var nCatch = 0, kept = 0;
+    catches.forEach(function (e) { nCatch += countOf(e); if (keptOf(e)) kept += countOf(e); });
+    var sp = [{ t: String(nCatch), keep: true }, { t: nCatch === 1 ? "catch" : "catches" }, { t: "from" }, { t: String(order.length), keep: true },
+      { t: order.length === 1 ? "fishing trip" : "fishing trips" }, { t: "," }, { t: String(noFishTrips), keep: true }, { t: "with no fish" }, { t: "." }];
+    if (nCatch) sp.push({ t: String(kept), keep: true }, { t: "kept" }, { t: "," }, { t: String(nCatch - kept), keep: true }, { t: "released" }, { t: "." });
+    statsParts(sum, sp);
+    if (nCatch && nCatch < STATS_FEW) body.appendChild(statsEl("p", "meta log-stat-few", "Under 10 catches in this view, too few to call a pattern."));
+    if (!picked.length) { body.appendChild(statsEl("p", "meta", "No trips match this water and month.")); return; }
+
+    statsSection(body, "species", "Species", statsBreakdown(catches, function (e) {
+      var s = typeof e.species === "string" ? e.species.trim() : "";
+      return s ? { key: norm(s), label: s, keep: true, order: 0 } : null;
+    }, { byCount: true }), "no species written");
+    if (!statsPick.water) statsSection(body, "lake", "By water", statsBreakdown(catches, function (e) {
+      var l = e.lake || "hoover"; return { key: l, label: lakeShort(l), keep: true, order: 0 };
+    }, { byCount: true }));
+    if (!statsPick.month) statsSection(body, "month", "By month", statsBreakdown(catches, function (e) {
+      var m = String(e.date || "").slice(5, 7); return /^(0[1-9]|1[0-2])$/.test(m) ? { key: m, label: monthName(m), order: parseInt(m, 10) } : null;
+    }), "no date saved");
+    statsSection(body, "year", "By year and month", statsBreakdown(catches, function (e) {
+      var d = String(e.date || ""); if (!DAY_RE.test(d)) return null;
+      return { key: d.slice(0, 7), label: monthName(d.slice(5, 7)) + " " + d.slice(0, 4), parts: [[monthName(d.slice(5, 7)), false], [" " + d.slice(0, 4), true]], order: parseInt(d.slice(0, 4) + d.slice(5, 7), 10) };
+    }), "no date saved");
+    var TOD = [["night", "Night, 9 PM to 5 AM", 0], ["morning", "Morning, 5 AM to 11 AM", 1], ["midday", "Midday, 11 AM to 4 PM", 2], ["evening", "Evening, 4 PM to 9 PM", 3]];
+    statsSection(body, "time", "Time of day", statsBreakdown(catches, function (e) {
+      var h = statsHour(e); if (h < 0) return null;
+      var i = h >= 21 || h < 5 ? 0 : h < 11 ? 1 : h < 16 ? 2 : 3;
+      return { key: TOD[i][0], label: TOD[i][1], order: TOD[i][2] };
+    }), "no time of day saved");
+    var MOONS = ["New moon", "Waxing crescent", "First quarter", "Waxing gibbous", "Full moon", "Waning gibbous", "Last quarter", "Waning crescent"];
+    statsSection(body, "moon", "Moon phase", statsBreakdown(catches, function (e) {
+      var c = e.conditions, m = c && typeof c === "object" ? c.moon : null;
+      if (!m || m.s !== "ok" || !m.name) return null;
+      var label = MOON_WORDS[m.name] || m.name, i = MOONS.indexOf(label);
+      return { key: label, label: label, order: i < 0 ? 99 : i };
+    }), "moon not worked out");
+    var TB = [[50, "Under 50°F", [["Under", false], [" 50°F", true]]], [60, "50 to 59°F", [["50", true], [" to ", false], ["59°F", true]]],
+      [70, "60 to 69°F", [["60", true], [" to ", false], ["69°F", true]]], [80, "70 to 79°F", [["70", true], [" to ", false], ["79°F", true]]], [Infinity, "80°F and up", [["80°F", true], [" and up", false]]]];
+    statsSection(body, "watertemp", "Water temp", statsBreakdown(catches, function (e) {
+      var f = condOk(e, "waterTemp"); if (!f) return null;
+      for (var i = 0; i < TB.length; i++) if (f.v < TB[i][0]) return { key: "t" + i, label: TB[i][1], order: i };
+      return null;
+    }), "water temp pending or not recorded");
+    var LB = [[-1, "More than 1 ft below full pool", [["More than", false], [" 1 ft ", true], ["below full pool", false]]],
+      [-0.25, "0.25 to 1 ft below full pool", [["0.25", true], [" to ", false], ["1 ft ", true], ["below full pool", false]]],
+      [0.25, "Within 0.25 ft of full pool", [["Within", false], [" 0.25 ft ", true], ["of full pool", false]]], [Infinity, "Above full pool"]];
+    statsSection(body, "level", "Level vs full pool", statsBreakdown(catches, function (e) {
+      var f = condOk(e, "vsFull"); if (!f) return null;
+      for (var i = 0; i < LB.length; i++) if (i === 2 ? f.v <= LB[i][0] : f.v < LB[i][0] || i === 3) return { key: "l" + i, label: LB[i][1], order: i };
+      return null;
+    }), "level pending or not recorded");
+    var PB = [[29.8, "Below 29.80 inHg"], [30.2, "29.80 to 30.20 inHg"], [Infinity, "Above 30.20 inHg"]];
+    statsSection(body, "pressure", "Pressure", statsBreakdown(catches, function (e) {
+      var f = condOk(e, "pressure"); if (!f) return null;
+      for (var i = 0; i < PB.length; i++) if (f.v < PB[i][0]) return { key: "p" + i, label: PB[i][1], order: i };
+      return null;
+    }), "pressure pending or not recorded");
+    statsSection(body, "lures", "Top lures and bait", statsBreakdown(catches, function (e) {
+      var b = typeof e.bait === "string" ? e.bait.trim() : "";
+      return b ? { key: norm(b), label: b, keep: true, order: 0 } : null;
+    }, { byCount: true, top: 10 }), "no lure or bait written");
+    statsSection(body, "tackle", "Top tackle box items", statsBreakdown(catches, function (e) {
+      if (typeof e.lureId !== "string" || !e.lureId) return null;
+      var it = tackleById(e.lureId);
+      if (it) return { key: e.lureId, label: tackleLabel(it), keep: true, order: 0 };
+      var b = typeof e.bait === "string" ? e.bait.trim() : "";
+      return { key: e.lureId, label: b || "Removed from your tackle box", suffix: b ? "(removed from your tackle box)" : "", keep: !b, order: 0 };
+    }, { byCount: true, top: 10 }), "no tackle box item picked");
+    statsSection(body, "spots", "Top spots", statsBreakdown(catches, function (e) {
+      var s = spotName(e); s = typeof s === "string" ? s.trim() : "";
+      return s ? { key: (e.lake || "hoover") + ":" + norm(s), label: statsPick.water ? s : s + ", " + lakeShort(e.lake || "hoover"), keep: true, order: 0 } : null;
+    }, { byCount: true, top: 10 }), "no spot written");
+    if (t0) body.setAttribute("data-ms", String(Math.round(performance.now() - t0)));
+  }
+
+  function initStats() {
+    if (!byId("log-stats")) return;
+    byId("log-stats-water").addEventListener("change", function () { statsPick.water = this.value; renderStats(); });
+    byId("log-stats-month").addEventListener("change", function () { statsPick.month = this.value; renderStats(); });
+    byId("log-stats-gear").addEventListener("click", function () { selectTab("gear"); byId("log-tab-gear").focus(); });
   }
 
   /* Personal bests and life list, from saved non-sample entries */
