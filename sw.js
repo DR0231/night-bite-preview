@@ -37,7 +37,7 @@
  * Kill switch: see SERVICE-WORKER.md.
  */
 var PREFIX = "nb-preview-";
-var VERSION = "v181-2026-12-28";
+var VERSION = "v182-2026-12-28";
 var SCOPE = new URL("./", self.location).href;
 var NETWORK_TIMEOUT = 4000;
 var PRECACHE_CACHE = PREFIX + "precache";
@@ -707,7 +707,7 @@ var REVISIONS = {
   "js/your-water.js": "da7865eb55a2",
   "js/local-notes.js": "d68fc177c5f1",
   "js/docks.js": "a1a7f6febfb1",
-  "data/quick-facts.json": "0b1ae14edcb6",
+  "data/quick-facts.json": "69fd895598de",
   "data/bait-shops.json": "2a13412f3883",
   "data/community-log.json": "11d7942a8e63",
   "data/tournaments.json": "d843f370ad46",
@@ -1056,7 +1056,7 @@ var REVISIONS = {
   "js/biting/nimisila.js": "c68fd4c54c3f",
   "assets/map/nimisila-map-tall.png": "ba1aa383793b",
   "assets/map/nimisila-map-wide.png": "01d63520cf96",
-  "cowan/": "9597be70fb5d",
+  "cowan/": "c8a1abcf3d13",
   "assets/cowan-chart.png": "9705f25dda90",
   "assets/cowan-pool-chart.png": "51ccfd47557d",
   "js/lake-map-data-cowan.js": "4d37ed8ccbd7",
@@ -1126,14 +1126,14 @@ var REVISIONS = {
   "js/biting/wingfoot.js": "10388d13a23e",
   "assets/map/wingfoot-map-tall.png": "c1ce380c5bba",
   "assets/map/wingfoot-map-wide.png": "10a8a2a71e8f",
-  "eastbranch/": "938e4efdae36",
+  "eastbranch/": "2546ca7d7a71",
   "assets/eastbranch-chart.png": "e1643a053f6a",
   "assets/eastbranch-pool-chart.png": "429d80d0e85b",
   "js/lake-map-data-eastbranch.js": "03405143a1ca",
   "js/biting/eastbranch.js": "8a8ff80f9f38",
   "assets/map/eastbranch-map-tall.png": "1be479b72836",
   "assets/map/eastbranch-map-wide.png": "32a67f51a58d",
-  "guilford/": "3fb0364cd71d",
+  "guilford/": "2361b9d4e82c",
   "assets/guilford-chart.png": "0b2f53702f0a",
   "assets/guilford-pool-chart.png": "8cad18f0376a",
   "js/lake-map-data-guilford.js": "89846a9e0364",
@@ -1154,10 +1154,10 @@ var REVISIONS = {
   "js/biting/punderson.js": "58177dd08932",
   "assets/map/punderson-map-tall.png": "bb10daaeeecf",
   "assets/map/punderson-map-wide.png": "6937a26a8398",
-  "wellington/": "013140d56a59",
+  "wellington/": "9a5b4f2c97ab",
   "assets/wellington-chart.png": "16ed1eac23b1",
   "assets/wellington-pool-chart.png": "21930fa06532",
-  "js/lake-map-data-wellington.js": "3505ca50f1d6",
+  "js/lake-map-data-wellington.js": "0bc6ad0e21bc",
   "js/biting/wellington.js": "aa5fe79e5d1e",
   "assets/map/wellington-map-tall.png": "3718dfd9adb2",
   "assets/map/wellington-map-wide.png": "a0fbcd0c598d",

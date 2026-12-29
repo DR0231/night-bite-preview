@@ -1460,7 +1460,7 @@
   },
   "cowan": {
    "name": "Cowan Lake",
-   "checked": "2026-12-08",
+   "checked": "2026-12-28",
    "items": [
     {
      "name": "Lake level",
@@ -1468,6 +1468,20 @@
      "label": "Drawdown",
      "note": "ODNR: the lake is being drawn down 13.5 ft from Nov. 1, 2026 for dam work, with construction from early 2027 to spring 2028 and a refill target of summer 2028.",
      "source": "odnr-cowan"
+    },
+    {
+     "name": "Docks and fishing piers",
+     "status": "out",
+     "label": "Removed for the drawdown",
+     "note": "ODNR: all docks and fishing piers, the new paddle dock included, are removed and stored on land for the duration of the drawdown. They will be reinstalled once the lake returns to normal summer pool, targeted for summer 2028.",
+     "source": "odnr-cowan-dam"
+    },
+    {
+     "name": "Marina",
+     "status": "out",
+     "label": "Closed",
+     "note": "ODNR: the marina is closed for the dam rehabilitation and a later boating access improvement project, a closure expected to last through 2028. The marina contract ends Dec. 31, 2026, and ODNR will not put it out for bid again until normal operating pool is established.",
+     "source": "odnr-cowan-dam"
     },
     {
      "name": "Winter drawdown",
@@ -1480,7 +1494,7 @@
      "name": "Launch ramps",
      "status": "unannounced",
      "label": "Open at your own risk",
-     "note": "ODNR: open until there is not enough water and the ramps cannot be used.",
+     "note": "ODNR: open until there is not enough water and the ramps cannot be used. ODNR&rsquo;s dam page says the boat ramps will most likely be inaccessible once the lake level drops, and kayaks, canoes and hand carried boats may still reach the water by carrying across exposed lakebed, away from the spillway work.",
      "source": "odnr-cowan"
     }
    ],
@@ -1496,7 +1510,8 @@
    ],
    "sources": [
     "odnr-cowan",
-    "odnr-drawdowns"
+    "odnr-drawdowns",
+    "odnr-cowan-dam"
    ]
   },
   "acton": {
@@ -1861,13 +1876,13 @@
   },
   "guilford": {
    "name": "Guilford Lake",
-   "checked": "2026-12-08",
+   "checked": "2026-12-28",
    "items": [
     {
      "name": "Lake level",
      "status": "unannounced",
      "label": "Drawdown",
-     "note": "ODNR&rsquo;s Nov. 3, 2026 update: the lake is about 20 ft below normal pool at full drawdown for dam rehabilitation; refill may start before the end of 2026 and should finish in spring 2027, weather permitting.",
+     "note": "ODNR&rsquo;s Dec. 18, 2026 update: the lake is in an interim refill stage after the 20 ft drawdown, so the water will begin to rise somewhat. Full refill waits until monitoring equipment due in early January 2027 is in place and ODNR Dam Safety approves it, with refill finished in spring 2027, weather permitting. ODNR says the lake level could change rapidly and all ice should be considered unsafe and avoided.",
      "source": "odnr-guilford-dam"
     },
     {
@@ -3813,6 +3828,25 @@
    "url": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/ferguson-metzger-reservoirs-fishing-area",
    "lakes": [
     "fergusonmetzger"
+   ],
+   "keywords": [
+    "dock",
+    "ramp",
+    "launch",
+    "drawdown",
+    "closed",
+    "closure",
+    "remov",
+    "alert",
+    "marina"
+   ]
+  },
+  {
+   "id": "odnr-cowan-dam",
+   "label": "ODNR, Cowan Lake Dam Rehabilitation",
+   "url": "https://ohiodnr.gov/business-and-industry/business-opportunities/improvement-projects/cowan-lake-dam-rehabilitation",
+   "lakes": [
+    "cowan"
    ],
    "keywords": [
     "dock",

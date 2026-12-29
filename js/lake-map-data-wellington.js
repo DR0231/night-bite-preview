@@ -2,7 +2,7 @@
    listed in DATA-SOURCES.md. Positions are percentages of each map image, projected from real lat/lng. */
 window.NightBiteMapDataWellington = {
  "title": "Ramps & access at Wellington Upground Reservoir",
- "notes": "Village of Wellington water supply reservoir with an ODNR fishing agreement: paddle craft and electric motors only, boats up to 23 ft. Public access sunrise to sunset daily (ODNR). Shoreline traced from OpenStreetMap, not for navigation.",
+ "notes": "Village of Wellington water supply reservoir with an ODNR fishing agreement: paddle craft and electric motors only, boats up to 23 ft. The Village of Wellington opens the reservoir half an hour before sunup and closes it half an hour after sunset. Shoreline traced from OpenStreetMap, not for navigation.",
  "maps": {
   "wellington-map-wide": {
    "src": "assets/map/wellington-map-wide.png?v=a0fbcd0c598d",
@@ -24,7 +24,7 @@ window.NightBiteMapDataWellington = {
    "shortLabel": "Jones Rd launch",
    "address": "Jones Rd, Wellington",
    "parking": "Yes",
-   "note": "Public launch and parking on the south side, west of SR 58. Paddle craft and electric motors only, up to 23 ft (ODNR). Public access sunrise to sunset (ODNR).",
+   "note": "Public launch and parking on the south side, west of SR 58. Paddle craft and electric motors only, up to 23 ft (ODNR). Open half an hour before sunup to half an hour after sunset (Village of Wellington).",
    "phone": "+13306442293",
    "phoneText": "(330) 644-2293",
    "directions": [
