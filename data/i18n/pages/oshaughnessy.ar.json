@@ -61,7 +61,6 @@
   "oshaughnessy.57898f11": "المزيد من المياه في وسط ولاية أوهايو",
   "oshaughnessy.5cba4b24": ". انخفاض بطيء",
   "oshaughnessy.5dd822aa": "، لذلك تنحرف الخطوط الكنتورية بنحو",
-  "oshaughnessy.5e122912": ": مقياس USGS عند السد يقرأ المنسوب فقط، وتقول المدينة إن حرارة خزاناتها غير مراقبة. تظهر خانة الحرارة n/a. لا شيء مُقدَّر.",
   "oshaughnessy.673b36ec": "مركز صيد غير رسمي في أوهايو مع أجواء الرصيف الليلي: Hoover ، Alum Creek ، Buckeye Lake ، أوشوغنيسي، Griggs ، Indian Lake ، Delaware Lake ، Deer Creek Lake ، بحيرة Madison Lake ، Knox Lake ، Clear Fork Reservoir ، Seneca Lake ، Dillon Lake Salt Fork Lake Lake Logan Burr Oak Lake ، Dow Lake بور أوك، Mosquito Creek Lake., Berlin Lake, West Branch Reservoir, Pymatuning Lake, بحيرة Lake Milton, بحيرة Leesville Lake, بحيرة Grand Lake St. Marys, East Fork Lake Caesar Creek Lake, بحيرة CJ Brown Reservoir, خزان سي Rocky Fork Lake LaDue Reservoir, Paint Creek Lake, خزان لادو, Portage Lakes Mogadore Reservoir, Nimisila Reservoir Lake Loramie Cowan Lake Acton Lake خزان نيميسيلا, بحيرة كوان, Piedmont Lake Tappan Lake Clendening Lake ، Charles Mill Lake Atwood Lake ، بحيرة Pleasant Hill Lake ، Beach City Lake تشارلز ميل، Wingfoot Lake ، East Branch Reservoir ، Guilford Lake ، خزان إيست Highlandtown Lake ، Punderson Lake ، بحيرة هايلاندتاون، Kiser Lake Hargus Creek Lake Wellington Upground Reservoir ويلينغتون أبغراوند، Stonelick Lake ، Grant Lake ، Lake White ، بحيرة Lake Rupert ، Jackson Lake وايت، بحيرة روبرت، Tycoon Lake Wolf Run Lake وبحيرة تايكون Lake Hope Findlay Reservoirs Bresler Reservoir Ferguson and Metzger Reservoirs",
   "oshaughnessy.6df2b200": "The Bite قاعدة تقريبية خاصة بهذا الموقع، وليست علم صيد ولا توقعًا. تجمع النقاط من القراءات الموجودة في هذه الصفحة.",
   "oshaughnessy.6e6b02b1": "أنت تستخدم التطبيق. الصفحات التي فتحتها تعمل حتى بلا إشارة.",
@@ -74,6 +73,7 @@
   "oshaughnessy.7f9dad89": "بلا حساب ولا خادم إشعارات. ملف التقويم يعمل على أي هاتف. تذكير الهاتف يحتاج إلى إذن، وفي معظم الهواتف يجب أن يكون التطبيق مفتوحًا.",
   "oshaughnessy.812b4fb5": "أو 3 تعني متوسط، والأقل صعب. القراءة المفقودة تُحسب 0، وبلا اتجاه للبارومتر وبلا رياح لا يوجد تقييم.",
   "oshaughnessy.8550f8b5": "تعرف متجرًا؟ أخبرنا",
+  "oshaughnessy.85602b09": "لا يوجد مقياس عام لحرارة سطح البحيرة",
   "oshaughnessy.86df14bd": "، أكثر من 18 mph",
   "oshaughnessy.8ae9ad38": "لم تُحمَّل الرياح بعد",
   "oshaughnessy.90468774": "منحدر قوارب عام",
@@ -132,6 +132,7 @@
   "oshaughnessy.f82eb2f1": "AM أو PM",
   "oshaughnessy.f8aa7552": "Bluegill / sunfish",
   "oshaughnessy.f9bb7357": "إلغاء التذكير",
+  "oshaughnessy.f9d034dd": ": مقياس مستوى البحيرة من USGS يقرأ المستوى فقط. يبلّغ USGS 03220510 عند السد عن حرارة الماء، وتظهر في سطر خاص بها ولا يستخدمها تصنيف العض. خانة الحرارة تظهر n/a لسطح البحيرة. لا شيء مُقدَّر.",
   "oshaughnessy.fff94a00": "10 mph من الغروب إلى الشروق (قانون المدينة). ساعات متنزه المدينة من 7:00 إلى 23:00؛ راجع اللافتات المعلنة قبل رحلة ليلية. المصدر:"
  }
 }

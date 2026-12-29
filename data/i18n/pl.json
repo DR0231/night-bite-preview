@@ -1325,6 +1325,13 @@
   "pg.live_gauge_updated": "Odczyt wodowskazu na żywo zaktualizowany.",
   "pg.live_gauge_failed": "Odświeżenie wodowskazu na żywo nie powiodło się.",
   "pg.forecast_updated": "Prognoza zaktualizowana.",
-  "pg.forecast_unavailable": "Prognoza niedostępna."
+  "pg.forecast_unavailable": "Prognoza niedostępna.",
+  "pg.dam_outflow": "Odpływ z zapory: {num} stóp sześciennych na sekundę",
+  "pg.dam_outflow_at": "Odpływ przy zaporze: {num} stóp sześciennych na sekundę",
+  "pg.dam_west_outlet": "Odpływ z zachodniego upustu: {num} stóp sześciennych na sekundę",
+  "pg.dam_feeder_gate": "Zasuwa zasilająca Long Lake: {num} stóp sześciennych na sekundę",
+  "pg.dam_temp_at": "Temperatura wody przy zaporze: {num}",
+  "pg.dam_temp_below": "Temperatura wody poniżej zapory: {num}",
+  "pg.dam_when": "· {time} ·"
  }
 }

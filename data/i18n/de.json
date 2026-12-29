@@ -1325,6 +1325,13 @@
   "pg.live_gauge_updated": "Live-Pegelstand aktualisiert.",
   "pg.live_gauge_failed": "Live-Aktualisierung des Pegels fehlgeschlagen.",
   "pg.forecast_updated": "Vorhersage aktualisiert.",
-  "pg.forecast_unavailable": "Vorhersage nicht verfügbar."
+  "pg.forecast_unavailable": "Vorhersage nicht verfügbar.",
+  "pg.dam_outflow": "Abfluss an der Talsperre: {num} Kubikfuß pro Sekunde",
+  "pg.dam_outflow_at": "Abfluss an der Talsperre selbst: {num} Kubikfuß pro Sekunde",
+  "pg.dam_west_outlet": "Abfluss am westlichen Auslass: {num} Kubikfuß pro Sekunde",
+  "pg.dam_feeder_gate": "Zulaufschütz von Long Lake: {num} Kubikfuß pro Sekunde",
+  "pg.dam_temp_at": "Wassertemperatur an der Talsperre: {num}",
+  "pg.dam_temp_below": "Wassertemperatur unterhalb der Talsperre: {num}",
+  "pg.dam_when": "· {time} ·"
  }
 }

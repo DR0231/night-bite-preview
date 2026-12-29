@@ -61,7 +61,6 @@
   "oshaughnessy.57898f11": "中央オハイオ州のその他の海域",
   "oshaughnessy.5cba4b24": "）。ゆっくり下降",
   "oshaughnessy.5dd822aa": "なので、等深線のずれは約",
-  "oshaughnessy.5e122912": "：ダムの USGS 水位計は水位のみで、市によると貯水池の水温は測定していません。水温欄は n/a です。推定値は出しません。",
   "oshaughnessy.673b36ec": "ナイトドックの雰囲気のある非公式のオハイオ釣りハブ： Hoover、 Alum Creek、 Buckeye Lake、オショーネシー、 Griggs、 Indian Lake、 Delaware Lake、 Deer Creek Lake、 Madison Lake、 Knox Lake、 Clear Fork Reservoir、 Seneca Lake、 Dillon Lake湖、 Lake Logan、 Salt Fork Lake、 Burr Oak Lake、 Dow Lake、 Mosquito Creek Lake、 Berlin Lake、 West Branch Reservoir、 Pymatuning Lake、 Lake Milton、 Leesville Lake湖、グランドGrand Lake St. Marys、 Caesar Creek Lake、 East Fork Lake、 CJ Brown Reservoir、 Rocky Fork Lake、 LaDue Reservoir、 Paint Creek Lake、 Portage Lakes、 Mogadore Reservoir、 Lake Loramie、 Nimisila Reservoir、 Cowan Lake、 Acton Lake、 Tappan Lake、 Piedmont Lake、 Clendening Lake、 Atwood Lake、 Charles Mill Lake湖、 Pleasant Hill Lake湖、 Beach City Lake、 Wingfoot Lake、 East Branch Reservoir、 Guilford Lake、 Highlandtown Lake、 Punderson Lake、 Wellington Upground Reservoir、 Kiser Lake、 Hargus Creek Lake、 Stonelick Lake、 Grant Lake、 Lake White、 Lake Rupert、 Jackson Lake、 Wolf Run Lake、 Tycoon Lake、ホープLake Hope、 Findlay Reservoirs、ブレスラー貯水池、 Bresler Reservoir Ferguson and Metzger Reservoirs",
   "oshaughnessy.6df2b200": "The Bite はこのサイト独自の目安で、釣りの科学でも予報でもありません。このページの数値から点数を足して出します。",
   "oshaughnessy.6e6b02b1": "アプリで利用中です。一度開いたページは電波がなくても使えます。",
@@ -74,6 +73,7 @@
   "oshaughnessy.7f9dad89": "アカウント不要、プッシュサーバーなし。カレンダーファイルはどの端末でも使えます。端末での通知には許可が必要で、多くの端末ではアプリを開いておく必要があります。",
   "oshaughnessy.812b4fb5": "か3は「まずまず」、それ未満は「厳しい」。欠けた値は0点で、気圧の傾向も風もなければ評価は出ません。",
   "oshaughnessy.8550f8b5": "お店を知っていますか？教えてください",
+  "oshaughnessy.85602b09": "公開の湖面水温計なし",
   "oshaughnessy.86df14bd": "、18 mph 超",
   "oshaughnessy.8ae9ad38": "風の情報はまだ読み込まれていません",
   "oshaughnessy.90468774": "公共ボートスロープ",
@@ -132,6 +132,7 @@
   "oshaughnessy.f82eb2f1": "午前または午後",
   "oshaughnessy.f8aa7552": "Bluegill / sunfish",
   "oshaughnessy.f9bb7357": "リマインダーを取り消す",
+  "oshaughnessy.f9d034dd": "：USGS の湖水位計は水位だけを読みます。ダムにある USGS 03220510 は水温を報告し、別の行に表示され、バイト評価には使いません。湖面水温の欄は n/a です。推定値は出しません。",
   "oshaughnessy.fff94a00": "日没から日の出までは 10 mph（市条例）。市の公園の開園時間は 7:00 から 23:00 までです。夜の釣行前に掲示を確認してください。出典："
  }
 }

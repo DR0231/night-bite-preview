@@ -35,12 +35,12 @@
   <link rel="preload" href="assets/fonts/pixelify-sans-latin.woff2?v=9c367c6a9e26" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/night-bite-pixel-regular.woff2?v=1458fee0d42d" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2?v=88c3215f1779" as="font" type="font/woff2" crossorigin>
-  <script src="js/clean-url.js?v=v194-2026-12-29"></script>
-  <script src="js/a11y-boot.js?v=v194-2026-12-29"></script>
-  <link rel="stylesheet" href="css/styles.css?v=v194-2026-12-29">
-  <noscript><style>.glance-actions{display:none}.pool-trend[data-pending]{display:none!important}</style></noscript>
-  <script src="js/lakes-boot.js?v=v194-2026-12-29"></script>
-  <script src="js/lakes.js?v=v194-2026-12-29" defer></script>
+  <script src="js/clean-url.js?v=v195-2026-12-29"></script>
+  <script src="js/a11y-boot.js?v=v195-2026-12-29"></script>
+  <link rel="stylesheet" href="css/styles.css?v=v195-2026-12-29">
+  <noscript><style>.glance-actions{display:none}.pool-trend[data-pending]{display:none!important}.dam-outflow{display:none!important}</style></noscript>
+  <script src="js/lakes-boot.js?v=v195-2026-12-29"></script>
+  <script src="js/lakes.js?v=v195-2026-12-29" defer></script>
   <!-- nb:jsonld (tools/build-lake-pages.py) -->
   <script type="application/ld+json">
   [{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://nightbiteoh.com/caesarcreek/#webpage", "url": "https://nightbiteoh.com/caesarcreek/", "name": "Caesar Creek Lake Fishing: Level, Ramps, Rules", "isPartOf": {"@id": "https://nightbiteoh.com/#website"}, "about": {"@type": "LakeBodyOfWater", "name": "Caesar Creek Lake"}, "dateModified": "2026-11-09", "inLanguage": "en-US", "breadcrumb": {"@id": "https://nightbiteoh.com/caesarcreek/#breadcrumb"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "@id": "https://nightbiteoh.com/caesarcreek/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nightbiteoh.com/"}, {"@type": "ListItem", "position": 2, "name": "Caesar Creek Lake", "item": "https://nightbiteoh.com/caesarcreek/"}]}]
@@ -207,7 +207,7 @@
         <p class="meta" id="correction-checked">
           Last saved reading: 846.91 ft on <time datetime="2026-11-09T14:45:00-05:00">Nov. 9, 2:45 PM ET</time>. <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03242340/" target="_blank" rel="noopener">Live USGS gauge</a>.
         </p>
-        <script src="js/pool-readout.js?v=v194-2026-12-29" defer></script>
+        <script src="js/pool-readout.js?v=v195-2026-12-29" defer></script>
         <figure class="pool-chart pool-chart-1x">
           <button type="button" class="pool-chart-open" id="map-open" aria-haspopup="dialog" aria-controls="hoover-map">
             <img src="assets/caesarcreek-pool-chart.png?v=e6788d3db317" alt="" width="96" height="96" data-for="caesarcreek" loading="lazy" decoding="async">
@@ -226,7 +226,8 @@
           Provisional snapshot; your browser may refresh it from USGS. No live water temp; the Corps posts a temperature profile. Never invented.
         </p>
         <p class="sr-only" role="status" id="live-say"></p>
-        <script src="js/lake-snapshot.js?v=v194-2026-12-29" defer></script>
+        <p class="meta dam-outflow dam-pending" id="dam-outflow"></p>
+        <script src="js/lake-snapshot.js?v=v195-2026-12-29" defer></script>
         <div class="pool-trend" id="pool-trend" hidden data-pending>
           <div class="pool-trend-head">
             <span class="pool-trend-label">Pool, last 7 days</span>
@@ -241,7 +242,7 @@
             <ul data-for="caesarcreek">
               <li><strong>Pool</strong> is lake surface elevation in feet as USGS posts it, not the depth of any hole or channel.</li>
               <li>The ODNR fishing map&rsquo;s depths are based on the <strong>849 ft</strong> normal summer pool (10 ft contours, surveyed 1997, revised 2018). Contours are off by about <strong>(849 − pool)</strong>. The Corps lists 846 ft as its winter level.</li>
-              <li><strong>No live water temp.</strong> The Corps posts a temperature profile for Caesar Creek Lake; the latest is dated <time datetime="2026-10-19">Oct. 19, 2026</time>. It is a dated reading, not current, and the bite rating does not use it. <a href="https://www.lrl-wc.usace.army.mil/reports/wq/CCK.html" target="_blank" rel="noopener">USACE Caesar Creek Lake temperature profile</a>.</li>
+              <li><strong>No live lake surface temperature.</strong> The Corps posts a temperature profile for Caesar Creek Lake; the latest is dated <time datetime="2026-10-19">Oct. 19, 2026</time>. It is a dated reading, not current, and the bite rating does not use it. <a href="https://www.lrl-wc.usace.army.mil/reports/wq/CCK.html" target="_blank" rel="noopener">USACE Caesar Creek Lake temperature profile</a>. USGS reports water temperature below the dam, shown on its own line and not used by the bite rating.</li>
               <li>Lake level comes from USGS gauge 03242340 near Wellman. It is <strong>provisional</strong> and can be revised. <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03242340/" target="_blank" rel="noopener">USGS-03242340</a>.</li>
               <li><strong>Unlimited horsepower</strong> (ODNR). No paddlefish may be taken in the lake or within 2,000 ft of it and the dam (2026–27 rules).</li>
             </ul>
@@ -346,10 +347,10 @@
       </section>
         </div>
       </div>
-      <script src="js/bait-nearby.js?v=v194-2026-12-29" defer></script>
+      <script src="js/bait-nearby.js?v=v195-2026-12-29" defer></script>
 
     </div>
-    <script src="js/glance.js?v=v194-2026-12-29" defer></script>
+    <script src="js/glance.js?v=v195-2026-12-29" defer></script>
 
 
 
@@ -400,7 +401,7 @@
         </details>
       </div>
     </section>
-    <script src="js/get-app.js?v=v194-2026-12-29" defer></script>
+    <script src="js/get-app.js?v=v195-2026-12-29" defer></script>
 
     <hr class="divider">
 
@@ -475,24 +476,25 @@
       <p class="disclaimer-short">The Night Bite is unofficial and personal. Not affiliated with ODNR, the City of Columbus, USGS, or the US&nbsp;Army Corps of Engineers.</p>
     </div>
   </footer>
-  <script src="js/refresh.js?v=v194-2026-12-29" defer></script>
-  <script src="js/sw-update.js?v=v194-2026-12-29" defer></script>
-  <script src="js/alerts.js?v=v194-2026-12-29" defer></script>
-  <script src="js/nav.js?v=v194-2026-12-29" defer></script>
-  <script src="js/visits.js?v=v194-2026-12-29" defer></script>
-  <script src="js/lake-picker.js?v=v194-2026-12-29" defer></script>
-  <script src="js/usgs.js?v=v194-2026-12-29" defer></script>
-  <script src="js/home-log.js?v=v194-2026-12-29" defer></script>
-  <script src="js/log-history.js?v=v194-2026-12-29" defer></script>
-  <script src="js/astro.js?v=v194-2026-12-29" defer></script>
-  <script src="js/night-rules.js?v=v194-2026-12-29" defer></script>
-  <script src="js/conditions.js?v=v194-2026-12-29" defer></script>
-  <script src="js/fold-anchors.js?v=v194-2026-12-29" defer></script>
-  <script src="js/pool-trend.js?v=v194-2026-12-29" defer></script>
-  <script src="js/lake-map-data-caesarcreek.js?v=v194-2026-12-29" defer></script>
-  <script src="js/hoover-map.js?v=v194-2026-12-29" defer></script>
-  <script src="js/install-tip.js?v=v194-2026-12-29" defer></script>
-  <script src="js/tonight-tools.js?v=v194-2026-12-29" defer></script>
-  <script src="js/a11y.js?v=v194-2026-12-29" defer></script>
+  <script src="js/refresh.js?v=v195-2026-12-29" defer></script>
+  <script src="js/sw-update.js?v=v195-2026-12-29" defer></script>
+  <script src="js/alerts.js?v=v195-2026-12-29" defer></script>
+  <script src="js/nav.js?v=v195-2026-12-29" defer></script>
+  <script src="js/visits.js?v=v195-2026-12-29" defer></script>
+  <script src="js/lake-picker.js?v=v195-2026-12-29" defer></script>
+  <script src="js/usgs.js?v=v195-2026-12-29" defer></script>
+  <script src="js/dam-outflow.js?v=v195-2026-12-29" defer></script>
+  <script src="js/home-log.js?v=v195-2026-12-29" defer></script>
+  <script src="js/log-history.js?v=v195-2026-12-29" defer></script>
+  <script src="js/astro.js?v=v195-2026-12-29" defer></script>
+  <script src="js/night-rules.js?v=v195-2026-12-29" defer></script>
+  <script src="js/conditions.js?v=v195-2026-12-29" defer></script>
+  <script src="js/fold-anchors.js?v=v195-2026-12-29" defer></script>
+  <script src="js/pool-trend.js?v=v195-2026-12-29" defer></script>
+  <script src="js/lake-map-data-caesarcreek.js?v=v195-2026-12-29" defer></script>
+  <script src="js/hoover-map.js?v=v195-2026-12-29" defer></script>
+  <script src="js/install-tip.js?v=v195-2026-12-29" defer></script>
+  <script src="js/tonight-tools.js?v=v195-2026-12-29" defer></script>
+  <script src="js/a11y.js?v=v195-2026-12-29" defer></script>
 </body>
 </html>

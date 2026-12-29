@@ -9072,6 +9072,12 @@
   "ffdfff2f": "Gli attrattori dei pesci sulla mappa ODNR. Piccoli jig o vermi sotto un galleggiante.",
   "ffe0851b": "Oggi Seneca Lake bass sono 5 al giorno con un minimo 15″ (2026, 27 regole). L'Ohio Wildlife Council ha votato",
   "ffe0b3dd": "Le regole dei bassi diventano più semplici dal 1 marzo 2027",
-  "fff94a00": "10 mph dal tramonto all’alba (codice cittadino). Il parco cittadino è aperto dalle 7 alle 23; controlla i cartelli affissi prima di un’uscita notturna. Fonte:"
+  "fff94a00": "10 mph dal tramonto all’alba (codice cittadino). Il parco cittadino è aperto dalle 7 alle 23; controlla i cartelli affissi prima di un’uscita notturna. Fonte:",
+  "85602b09": "Nessuna sonda pubblica della temperatura di superficie del lago",
+  "f9d034dd": ": la sonda di livello USGS legge solo il livello. La sonda USGS 03220510 alla diga riporta la temperatura dell’acqua, mostrata su una riga propria e non usata dalla valutazione del morso. La casella della temperatura indica n/a per la superficie del lago. Nulla è stimato.",
+  "fcc8b021": "La sonda di livello USGS misura solo il livello. La sonda USGS 03220510 alla diga riporta la temperatura dell’acqua, mostrata su una riga propria e non usata dalla valutazione del morso.",
+  "874316bf": "sul lago, quindi la casella della temperatura indica n/a. L’USGS riporta la temperatura dell’acqua a valle della diga, mostrata su una riga propria e non usata dalla valutazione del morso. Nulla è stimato.",
+  "3f105364": "Nessuna temperatura di superficie del lago in tempo reale.",
+  "cc7d6e8e": ". L’USGS riporta la temperatura dell’acqua a valle della diga, mostrata su una riga propria e non usata dalla valutazione del morso."
  }
 }

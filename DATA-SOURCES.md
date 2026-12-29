@@ -673,3 +673,32 @@ Quick facts always has a Night rules row now (tools/build-lake-pages.py stops if
 | Highlandtown Lake | No hours on either ODNR page; absence line. | ODNR Highlandtown Lake Fishing Area and Highlandtown Wildlife Area pages |
 | LaDue Reservoir | No access hours; absence line. The City of Akron page gives only boathouse hours (about sunrise to sunset, April to Labor Day), not access hours. | ODNR LaDue Reservoir Fishing Area; City of Akron, Watershed Division (https://www.akronohio.gov/departments/service/water_supply_bureau/watershed_division.php) |
 | Mogadore Reservoir | No access hours; absence line. Same City of Akron page, boathouse hours only. | ODNR Mogadore Reservoir Fishing Area; City of Akron, Watershed Division |
+
+## Dam outflow and at-dam or below-dam temperature
+
+Separate line on the pool card, not the pool snapshot and not the bite rating. USGS Water Data API, parameter 00060 (discharge, cfs) and 00010 (water temperature, °C, shown in °F). Checked Dec. 29, 2026.
+
+| Water | Sensor | What it is |
+|---|---|---|
+| Hoover Reservoir | USGS 03228500 | Dam outflow, about 0.4 mile below the dam |
+| Alum Creek Lake | USGS 03228805 | Dam outflow, about 0.5 mile below the dam |
+| O'Shaughnessy Reservoir | USGS 03221000 | Dam outflow, below the dam |
+| O'Shaughnessy Reservoir | USGS 03220510 | Water temperature at the dam. USGS does not say which side of the dam |
+| Delaware Lake | USGS 03225500 | Dam outflow, about 0.3 mile below the lake gauge |
+| Seneca Lake | USGS 03141500 | Dam outflow, below Senecaville Dam |
+| Mosquito Creek Lake | USGS 03095500 | Dam outflow and water temperature below the dam |
+| Berlin Lake | USGS 03090500 | Dam outflow and water temperature below the dam |
+| West Branch Reservoir | USGS 03092460 | Dam outflow and water temperature below the dam |
+| Pymatuning Lake | USGS 03101500 | Outflow at the dam, on the river below it |
+| Lake Milton | USGS 03091500 | Dam outflow and water temperature below the dam |
+| Leesville Lake | USGS 03120500 | Dam outflow, about 0.2 mile below the dam |
+| Grand Lake St. Marys | USGS 03322485 | West outlet outflow. The lake also drains east |
+| Caesar Creek Lake | USGS 03242350 | Water temperature below the dam |
+| C.J. Brown Reservoir | USGS 03268100 | Water temperature below the dam |
+| Portage Lakes | USGS 410121081330300 | Long Lake feeder gate, where water leaves Long Lake for the canal |
+| Tappan Lake | USGS 03128500 | Dam outflow, below the dam |
+| Piedmont Lake | USGS 03126000 | Dam outflow, about 0.5 mile below the dam. Boggs Fork joins nearby |
+| Clendening Lake | USGS 03126910 | Dam outflow, about 0.4 mile below the dam |
+| Atwood Lake | USGS 03121500 | Dam outflow, below the dam |
+
+Gauge pages: https://waterdata.usgs.gov/monitoring-location/USGS-<id>/

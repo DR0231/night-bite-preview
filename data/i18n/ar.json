@@ -1326,6 +1326,13 @@
   "pg.live_gauge_updated": "تم تحديث قراءة المقياس المباشرة.",
   "pg.live_gauge_failed": "فشل تحديث المقياس المباشر.",
   "pg.forecast_updated": "تم تحديث التوقع.",
-  "pg.forecast_unavailable": "التوقع غير متاح."
+  "pg.forecast_unavailable": "التوقع غير متاح.",
+  "pg.dam_outflow": "تدفق الخروج من السد: {num} قدم مكعب في الثانية",
+  "pg.dam_outflow_at": "تدفق الخروج عند السد: {num} قدم مكعب في الثانية",
+  "pg.dam_west_outlet": "تدفق المخرج الغربي: {num} قدم مكعب في الثانية",
+  "pg.dam_feeder_gate": "بوابة تغذية Long Lake: {num} قدم مكعب في الثانية",
+  "pg.dam_temp_at": "حرارة الماء عند السد: {num}",
+  "pg.dam_temp_below": "حرارة الماء أسفل السد: {num}",
+  "pg.dam_when": "· {time} ·"
  }
 }

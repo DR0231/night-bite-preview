@@ -61,7 +61,6 @@
   "oshaughnessy.57898f11": "آب های بیشتر در مرکز اوهایو",
   "oshaughnessy.5cba4b24": ". کاهش آهسته",
   "oshaughnessy.5dd822aa": "، پس خطوط هم‌عمق حدود",
-  "oshaughnessy.5e122912": ": سنجه USGS در سد فقط سطح آب را می‌خواند، و شهر می‌گوید دمای مخزن‌هایش پایش نمی‌شود. خانه دما n/a نشان می‌دهد. هیچ چیزی تخمینی نیست.",
   "oshaughnessy.673b36ec": "مرکز ماهیگیری غیررسمی اوهایو با فضای اسکله شبانه: Hoover ، Alum Creek ، Buckeye Lake ، اوشاگنسی، Griggs ، Indian Lake ، Delaware Lake ، Deer Creek Lake ، Madison Lake ، Knox Lake ، Clear Fork Reservoir ، Seneca Lake لوک، Dillon Lake لوک Salt Fork Lake ، Lake Logan Burr Oak Lake ، Dow Lake ، Mosquito Creek Lake ، Berlin Lake ، West Branch Reservoir ، Pymatuning Lake Lake Milton ، Leesville Lake ، Grand Lake St. Marys ، دریاچه Caesar Creek Lake ، دریاچه East Fork Lake ، CJ Brown Reservoir ، Rocky Fork Lake LaDue Reservoir Paint Creek Lake ، Portage Lakes ، Mogadore Reservoir ، Lake Loramie ، Nimisila Reservoir ، Acton Lake ، دریاچه Cowan Lake ، Piedmont Lake Tappan Lake ، Clendening Lake ، دریاچه Atwood Lake ، Charles Mill Lake ، Beach City Lake Pleasant Hill Lake ، East Branch Reservoir Wingfoot Lake ، Guilford Lake ، ، Highlandtown Lake ، Punderson Lake Kiser Lake Wellington Upground Reservoir ، Stonelick Lake Hargus Creek Lake Lake White Grant Lake ، دریاچه گرانت ، Lake Rupert ، Lake Hope Jackson Lake Tycoon Lake Wolf Run Lake ، دریاچه Findlay Reservoirs Bresler Reservoir و Ferguson and Metzger Reservoirs",
   "oshaughnessy.6df2b200": "The Bite قاعده سرانگشتی خود این سایت است، نه علم ماهیگیری و نه پیش‌بینی. از خوانش‌هایی که همین حالا در این صفحه هست امتیاز جمع می‌کند.",
   "oshaughnessy.6e6b02b1": "شما در حال استفاده از اپ هستید. صفحه‌هایی که باز کرده‌اید بدون آنتن هم کار می‌کنند.",
@@ -74,6 +73,7 @@
   "oshaughnessy.7f9dad89": "بدون حساب کاربری، بدون سرور اعلان. فایل تقویم روی هر گوشی کار می‌کند. یادآوری گوشی به اجازه نیاز دارد و در بیشتر گوشی‌ها اپ باید باز باشد.",
   "oshaughnessy.812b4fb5": "یا 3 متوسط است، کمتر سخت است. خوانش ناموجود 0 حساب می‌شود و بدون روند فشارسنج و بدون باد، رتبه‌ای در کار نیست.",
   "oshaughnessy.8550f8b5": "فروشگاهی می‌شناسید؟ به ما بگویید",
+  "oshaughnessy.85602b09": "سنجه عمومی دمای سطح دریاچه وجود ندارد",
   "oshaughnessy.86df14bd": "، بیشتر از 18 mph",
   "oshaughnessy.8ae9ad38": "باد هنوز بارگذاری نشده",
   "oshaughnessy.90468774": "سکوی عمومی قایق",
@@ -132,6 +132,7 @@
   "oshaughnessy.f82eb2f1": "ق.ظ یا ب.ظ",
   "oshaughnessy.f8aa7552": "Bluegill / sunfish",
   "oshaughnessy.f9bb7357": "لغو یادآوری",
+  "oshaughnessy.f9d034dd": ": سنجه سطح USGS فقط سطح را می‌خواند. USGS 03220510 کنار سد دمای آب را گزارش می‌کند که در خط جدا نشان داده می‌شود و رتبه نیش از آن استفاده نمی‌کند. خانه دما برای سطح دریاچه n/a نشان می‌دهد. هیچ چیزی تخمینی نیست.",
   "oshaughnessy.fff94a00": "10 mph از غروب تا طلوع (قانون شهر). ساعات کاری پارک شهری 7 صبح تا 11 شب است؛ پیش از سفر شبانه تابلوهای نصب‌شده را بررسی کنید. منبع:"
  }
 }

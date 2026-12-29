@@ -1223,6 +1223,13 @@
   "pg.live_gauge_updated": "Live gauge reading updated.",
   "pg.live_gauge_failed": "Live gauge refresh failed.",
   "pg.forecast_updated": "Forecast updated.",
-  "pg.forecast_unavailable": "Forecast unavailable."
+  "pg.forecast_unavailable": "Forecast unavailable.",
+  "pg.dam_outflow": "Dam outflow: {num} cubic feet per second",
+  "pg.dam_outflow_at": "Outflow at the dam: {num} cubic feet per second",
+  "pg.dam_west_outlet": "West outlet outflow: {num} cubic feet per second",
+  "pg.dam_feeder_gate": "Long Lake feeder gate: {num} cubic feet per second",
+  "pg.dam_temp_at": "Water temperature at the dam: {num}",
+  "pg.dam_temp_below": "Water temperature below the dam: {num}",
+  "pg.dam_when": "· {time} ·"
  }
 }

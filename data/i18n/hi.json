@@ -1325,6 +1325,13 @@
   "pg.live_gauge_updated": "लाइव गेज रीडिंग अपडेट हुई।",
   "pg.live_gauge_failed": "लाइव गेज रीफ़्रेश विफल।",
   "pg.forecast_updated": "पूर्वानुमान अपडेट हुआ।",
-  "pg.forecast_unavailable": "पूर्वानुमान उपलब्ध नहीं।"
+  "pg.forecast_unavailable": "पूर्वानुमान उपलब्ध नहीं।",
+  "pg.dam_outflow": "बांध से निकास: {num} घन फुट प्रति सेकंड",
+  "pg.dam_outflow_at": "बांध पर निकास: {num} घन फुट प्रति सेकंड",
+  "pg.dam_west_outlet": "पश्चिमी निकास का बहाव: {num} घन फुट प्रति सेकंड",
+  "pg.dam_feeder_gate": "Long Lake फीडर गेट: {num} घन फुट प्रति सेकंड",
+  "pg.dam_temp_at": "बांध पर पानी का तापमान: {num}",
+  "pg.dam_temp_below": "बांध के नीचे पानी का तापमान: {num}",
+  "pg.dam_when": "· {time} ·"
  }
 }

@@ -1325,6 +1325,13 @@
   "pg.live_gauge_updated": "Leitura do medidor ao vivo atualizada.",
   "pg.live_gauge_failed": "Falha na atualização do medidor ao vivo.",
   "pg.forecast_updated": "Previsão atualizada.",
-  "pg.forecast_unavailable": "Previsão indisponível."
+  "pg.forecast_unavailable": "Previsão indisponível.",
+  "pg.dam_outflow": "Vazão de saída da barragem: {num} pés cúbicos por segundo",
+  "pg.dam_outflow_at": "Vazão de saída na barragem: {num} pés cúbicos por segundo",
+  "pg.dam_west_outlet": "Vazão da saída oeste: {num} pés cúbicos por segundo",
+  "pg.dam_feeder_gate": "Comporta de alimentação de Long Lake: {num} pés cúbicos por segundo",
+  "pg.dam_temp_at": "Temperatura da água na barragem: {num}",
+  "pg.dam_temp_below": "Temperatura da água abaixo da barragem: {num}",
+  "pg.dam_when": "· {time} ·"
  }
 }

@@ -61,7 +61,6 @@
   "oshaughnessy.57898f11": "Больше воды в Центральном Огайо",
   "oshaughnessy.5cba4b24": ". Медленно падает",
   "oshaughnessy.5dd822aa": ", поэтому изобаты смещены примерно на",
-  "oshaughnessy.5e122912": ": датчик USGS у плотины измеряет только уровень, а город сообщает, что температуру в своих водохранилищах не отслеживает. В графе температуры стоит «н/д». Ничего не оценивается на глаз.",
   "oshaughnessy.673b36ec": "Неофициальный рыболовный центр Огайо с атмосферой ночного причала: Hoover, Alum Creek, Buckeye Lake, О'Шонесси, Griggs, Indian Lake, Delaware Lake, Deer Creek Lake, Madison Lake, Knox Lake, Clear Fork Reservoir, Seneca Lake, Dillon Lake Диллон, Lake Logan, Salt Fork Lake, Burr Oak Lake, Dow Lake, Mosquito Creek Lake, Berlin Lake, West Branch Reservoir, Pymatuning Lake, Lake Milton, Leesville Lake, Grand Lake St. Marys, East Fork Lake Caesar Creek Lake, Озеро Ист-Форк, CJ Brown Reservoir, Rocky Fork Lake LaDue Reservoir, Водохранилище Paint Creek Lake -Крик, Portage Lakes Lake Loramie Mogadore Reservoir Могадор, Cowan Lake Лорами, Nimisila Reservoir, Acton Lake, Tappan Lake, Piedmont Lake, Clendening Lake, Озеро Atwood Lake, Charles Mill Lake, Pleasant Hill Lake, Beach City Lake, Wingfoot Lake, East Branch Reservoir, Озеро Guilford Lake, Highlandtown Lake, Punderson Lake, Wellington Upground Reservoir, Kiser Lake, Hargus Creek Lake, Stonelick Lake, Grant Lake, Lake White, Lake Rupert, Jackson Lake, Wolf Run Lake, Tycoon Lake, Lake Hope, Findlay Reservoirs, Bresler Reservoir и Ferguson and Metzger Reservoirs",
   "oshaughnessy.6df2b200": "Клёв: это собственное эмпирическое правило сайта, а не наука о рыбалке и не прогноз. Оно складывает баллы из показаний, которые уже есть на этой странице.",
   "oshaughnessy.6e6b02b1": "Вы пользуетесь приложением. Открытые страницы работают и без связи.",
@@ -74,6 +73,7 @@
   "oshaughnessy.7f9dad89": "Без аккаунта и без push-сервера. Файл календаря работает на любом телефоне. Для напоминания на телефоне нужно разрешение, а на большинстве телефонов ещё и открытое приложение.",
   "oshaughnessy.812b4fb5": "или 3: «Средне», меньше: «Плохо». Отсутствующее показание даёт 0, а без тренда давления и без ветра оценки нет.",
   "oshaughnessy.8550f8b5": "Знаете магазин? Расскажите нам",
+  "oshaughnessy.85602b09": "Нет общедоступного датчика температуры поверхности озера",
   "oshaughnessy.86df14bd": ", больше 18 mph",
   "oshaughnessy.8ae9ad38": "Ветер ещё не загружен",
   "oshaughnessy.90468774": "Общественный спуск для лодок",
@@ -132,6 +132,7 @@
   "oshaughnessy.f82eb2f1": "AM или PM",
   "oshaughnessy.f8aa7552": "Bluegill / sunfish",
   "oshaughnessy.f9bb7357": "Отменить напоминание",
+  "oshaughnessy.f9d034dd": ": датчик уровня USGS показывает только уровень. USGS 03220510 у плотины сообщает температуру воды, она показана отдельной строкой и не используется в рейтинге поклевки. В графе температуры для поверхности озера стоит «н/д». Ничего не оценивается на глаз.",
   "oshaughnessy.fff94a00": "10 mph от заката до рассвета (городской кодекс). Городской парк открыт с 7 утра до 11 вечера; перед ночной поездкой проверьте знаки на месте. Источник:"
  }
 }

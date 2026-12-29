@@ -1325,6 +1325,13 @@
   "pg.live_gauge_updated": "Đã cập nhật số đo trực tiếp của trạm đo.",
   "pg.live_gauge_failed": "Làm mới trạm đo trực tiếp thất bại.",
   "pg.forecast_updated": "Đã cập nhật dự báo.",
-  "pg.forecast_unavailable": "Không có dự báo."
+  "pg.forecast_unavailable": "Không có dự báo.",
+  "pg.dam_outflow": "Lưu lượng xả đập: {num} feet khối mỗi giây",
+  "pg.dam_outflow_at": "Lưu lượng xả tại đập: {num} feet khối mỗi giây",
+  "pg.dam_west_outlet": "Lưu lượng cửa xả phía tây: {num} feet khối mỗi giây",
+  "pg.dam_feeder_gate": "Cửa cấp nước Long Lake: {num} feet khối mỗi giây",
+  "pg.dam_temp_at": "Nhiệt độ nước tại đập: {num}",
+  "pg.dam_temp_below": "Nhiệt độ nước phía dưới đập: {num}",
+  "pg.dam_when": "· {time} ·"
  }
 }

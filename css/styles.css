@@ -5754,3 +5754,45 @@ html[data-light="red"] .log-species-chip, html[data-light="red"] .log-catch-pane
 .log-csv-preview { border-collapse: collapse; width: 100%; font-size: 0.95rem; color: var(--cream); }
 .log-csv-preview th, .log-csv-preview td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--cream); white-space: nowrap; }
 .log-csv-preview th { color: var(--amber); font-weight: 600; }
+
+/* Dam outflow and below-dam temperature: space is held while the reading loads, then the line shows or the slot goes. */
+.dam-outflow { display: none; margin: 0.35rem 0 0.5rem; }
+.dam-outflow[hidden] { display: none !important; }
+html[data-lake="hoover"] .dam-outflow,
+html[data-lake="alum"] .dam-outflow,
+html[data-lake="oshaughnessy"] .dam-outflow,
+html[data-lake="delaware"] .dam-outflow,
+html[data-lake="seneca"] .dam-outflow,
+html[data-lake="mosquito"] .dam-outflow,
+html[data-lake="berlin"] .dam-outflow,
+html[data-lake="westbranch"] .dam-outflow,
+html[data-lake="pymatuning"] .dam-outflow,
+html[data-lake="milton"] .dam-outflow,
+html[data-lake="leesville"] .dam-outflow,
+html[data-lake="grandlakestmarys"] .dam-outflow,
+html[data-lake="caesarcreek"] .dam-outflow,
+html[data-lake="cjbrown"] .dam-outflow,
+html[data-lake="portagelakes"] .dam-outflow,
+html[data-lake="tappan"] .dam-outflow,
+html[data-lake="piedmont"] .dam-outflow,
+html[data-lake="clendening"] .dam-outflow,
+html[data-lake="atwood"] .dam-outflow { display: block; }
+html[data-lake="hoover"] .dam-outflow.dam-pending,
+html[data-lake="alum"] .dam-outflow.dam-pending,
+html[data-lake="oshaughnessy"] .dam-outflow.dam-pending,
+html[data-lake="delaware"] .dam-outflow.dam-pending,
+html[data-lake="seneca"] .dam-outflow.dam-pending,
+html[data-lake="mosquito"] .dam-outflow.dam-pending,
+html[data-lake="berlin"] .dam-outflow.dam-pending,
+html[data-lake="westbranch"] .dam-outflow.dam-pending,
+html[data-lake="pymatuning"] .dam-outflow.dam-pending,
+html[data-lake="milton"] .dam-outflow.dam-pending,
+html[data-lake="leesville"] .dam-outflow.dam-pending,
+html[data-lake="grandlakestmarys"] .dam-outflow.dam-pending,
+html[data-lake="caesarcreek"] .dam-outflow.dam-pending,
+html[data-lake="cjbrown"] .dam-outflow.dam-pending,
+html[data-lake="portagelakes"] .dam-outflow.dam-pending,
+html[data-lake="tappan"] .dam-outflow.dam-pending,
+html[data-lake="piedmont"] .dam-outflow.dam-pending,
+html[data-lake="clendening"] .dam-outflow.dam-pending,
+html[data-lake="atwood"] .dam-outflow.dam-pending { visibility: hidden; min-height: 2.8em; }

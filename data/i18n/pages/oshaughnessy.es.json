@@ -61,7 +61,6 @@
   "oshaughnessy.57898f11": "Más aguas en el centro de Ohio",
   "oshaughnessy.5cba4b24": ". Bajando despacio",
   "oshaughnessy.5dd822aa": ", así que las curvas de nivel varían en unos",
-  "oshaughnessy.5e122912": ": el medidor USGS de la presa solo mide el nivel, y la ciudad dice que no monitorea la temperatura de sus embalses. La casilla de temperatura dice n/a. No se estima nada.",
   "oshaughnessy.673b36ec": "Centro de pesca no oficial de Ohio con atmósfera de muelle nocturno: Hoover, Alum Creek, Buckeye Lake, O'Shaughnessy, Griggs, Indian Lake, Delaware Lake, Deer Creek Lake, Madison Lake, Knox Lake, Clear Fork Reservoir, Seneca Lake, Dillon Lake Lake, Lake Logan, Salt Fork Lake, Burr Oak Lake, Dow Lake, Mosquito Creek Lake, Berlin Lake, West Branch Reservoir, Pymatuning Lake, Lake Milton, Leesville Lake, Grand Lake St. Marys, Caesar Creek Lake, East Fork Lake, CJ Brown Reservoir, Rocky Fork Lake, LaDue Reservoir, Paint Creek Lake, Portage Lakes, Mogadore Reservoir, Lake Loramie, Nimisila Reservoir, Cowan Lake, Acton Lake, Tappan Lake, Piedmont Lake, Clendening Lake, Atwood Lake, Charles Mill Lake, Pleasant Hill Lake, Lago Beach City Lake, Wingfoot Lake, East Branch Reservoir, Guilford Lake, Highlandtown Lake, Punderson Lake, Embalse Wellington Upground Reservoir, Kiser Lake, Hargus Creek Lake, Stonelick Lake, Grant Lake, Lake White, Lago Lake Rupert Jackson Lake, Wolf Run Lake, Tycoon Lake, Lake Hope, Findlay Reservoirs, Bresler Reservoir y Ferguson and Metzger Reservoirs",
   "oshaughnessy.6df2b200": "La Picada es la regla práctica de este sitio, no ciencia pesquera ni un pronóstico. Suma puntos de lecturas que ya están en esta página.",
   "oshaughnessy.6e6b02b1": "Estás usando la app. Las páginas que ya abriste funcionan sin señal.",
@@ -74,6 +73,7 @@
   "oshaughnessy.7f9dad89": "Sin cuenta, sin servidor de notificaciones. El archivo de calendario funciona en cualquier teléfono. Un recordatorio en el teléfono necesita permiso y, en la mayoría de los teléfonos, la app abierta.",
   "oshaughnessy.812b4fb5": "o 3 es Regular, menos es Difícil. Una lectura que falta cuenta 0, y sin tendencia del barómetro ni viento no hay calificación.",
   "oshaughnessy.8550f8b5": "¿Conoces una tienda? Avísanos",
+  "oshaughnessy.85602b09": "No hay medidor público de temperatura de la superficie del lago",
   "oshaughnessy.86df14bd": ", más de 18 mph",
   "oshaughnessy.8ae9ad38": "El viento aún no se ha cargado",
   "oshaughnessy.90468774": "Rampa pública para botes",
@@ -132,6 +132,7 @@
   "oshaughnessy.f82eb2f1": "AM o PM",
   "oshaughnessy.f8aa7552": "Bluegill / pez sol",
   "oshaughnessy.f9bb7357": "Cancelar recordatorio",
+  "oshaughnessy.f9d034dd": ": el medidor de nivel del USGS solo lee el nivel. El USGS 03220510 en la presa informa la temperatura del agua, que se muestra en su propia línea y no la usa el índice de mordida. La casilla de temperatura dice n/a para la superficie del lago. No se estima nada.",
   "oshaughnessy.fff94a00": "10 mph de la puesta a la salida del sol (código de la ciudad). El horario de los parques de la ciudad es de 7 a.m. a 11 p.m.; revisa los letreros antes de salir de noche. Fuente:"
  }
 }

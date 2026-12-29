@@ -9136,6 +9136,12 @@
   "ffdfff2f": "Los atractores de peces en el mapa ODNR. Pequeñas plantillas o gusanos debajo de un corcho.",
   "ffe0851b": "Hoy en día, las lubinas Seneca Lake son 5 por día con un mínimo 15″ (reglas 2026, 27). El Consejo de Vida Silvestre de Ohio votó a favor",
   "ffe0b3dd": "Las reglas del bajo se vuelven más simples el 1 de marzo de 2027",
-  "fff94a00": "10 mph de la puesta a la salida del sol (código de la ciudad). El horario de los parques de la ciudad es de 7 a.m. a 11 p.m.; revisa los letreros antes de salir de noche. Fuente:"
+  "fff94a00": "10 mph de la puesta a la salida del sol (código de la ciudad). El horario de los parques de la ciudad es de 7 a.m. a 11 p.m.; revisa los letreros antes de salir de noche. Fuente:",
+  "85602b09": "No hay medidor público de temperatura de la superficie del lago",
+  "f9d034dd": ": el medidor de nivel del USGS solo lee el nivel. El USGS 03220510 en la presa informa la temperatura del agua, que se muestra en su propia línea y no la usa el índice de mordida. La casilla de temperatura dice n/a para la superficie del lago. No se estima nada.",
+  "fcc8b021": "El medidor de nivel del USGS solo mide el nivel. El USGS 03220510 en la presa informa la temperatura del agua, que se muestra en su propia línea y no la usa el índice de mordida.",
+  "874316bf": "en el lago, así que la casilla de temperatura dice n/a. El USGS informa la temperatura del agua debajo de la presa, que se muestra en su propia línea y no la usa el índice de mordida. No se estima nada.",
+  "3f105364": "No hay temperatura en vivo de la superficie del lago.",
+  "cc7d6e8e": ". El USGS informa la temperatura del agua debajo de la presa, que se muestra en su propia línea y no la usa el índice de mordida."
  }
 }

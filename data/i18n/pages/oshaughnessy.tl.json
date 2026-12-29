@@ -61,7 +61,6 @@
   "oshaughnessy.57898f11": "Mas maraming tubig sa Central Ohio",
   "oshaughnessy.5cba4b24": ". Dahan-dahang bumababa",
   "oshaughnessy.5dd822aa": ", kaya lihis ang mga contour nang mga",
-  "oshaughnessy.5e122912": ": lebel lang ang binabasa ng USGS gauge sa dam, at sabi ng City, hindi minomonitor ang temperatura ng reservoir nito. n/a ang nasa puwesto ng temp. Walang tinantiya.",
   "oshaughnessy.673b36ec": "Hindi opisyal na sentro ng pangingisda sa Ohio na may night-dock na atmosphere: Hoover, Alum Creek, Buckeye Lake, O'Shaughnessy, Griggs, Indian Lake, Delaware Lake Deer Creek Lake Madison Lake Knox Lake Lake, Clear Fork Reservoir, Seneca Lake Lake Logan, Dillon Lake Lake, Salt Fork Lake Logan, Burr Oak Lake Dow Lake, Mosquito Creek Lake, Berlin Lake, West Branch Reservoir, Pymatuning Lake, Lake Milton, Leesville Lake, Grand Lake St. Marys, Caesar Creek Lake, East Fork Lake, CJ Brown Reservoir, Rocky Fork Lake, LaDue Reservoir, Paint Creek Lake, Portage Lakes, Mogadore Reservoir, Lake Loramie, Lake ng Nimisila Reservoir Cowan Lake, Tappan Acton Lake, Piedmont Tappan Lake, Clendening Lake Piedmont Lake, Atwood Lake Lake, Charles Mill Lake Lake, Pleasant Hill Lake Lake, Beach City Lake Lake, Wingfoot Lake, East Branch Reservoir, Guilford Lake, Highlandtown Lake, Punderson Lake, Wellington Upground Reservoir, Kiser Lake, Hargus Creek Lake, Lake Stonelick Lake, Grant Lake, Lake White ng Hargus Creek, Lake Rupert, Wolf Run Lake Jackson Lake, Tycoon Lake, Lake Hope, Findlay Reservoirs, Bresler Reservoir at Ferguson and Metzger Reservoirs",
   "oshaughnessy.6df2b200": "Ang Bite ay sariling tantiya ng site na ito, hindi agham ng pangingisda at hindi forecast. Nagdaragdag ito ng puntos mula sa mga reading na nasa pahinang ito na.",
   "oshaughnessy.6e6b02b1": "Ginagamit mo ang app. Gumagana pa rin ang mga pahinang nabuksan mo kahit walang signal.",
@@ -74,6 +73,7 @@
   "oshaughnessy.7f9dad89": "Walang account, walang push server. Gumagana ang calendar file sa kahit anong telepono. Kailangan ng pahintulot ang paalala sa telepono at, sa karamihan ng telepono, nakabukas ang app.",
   "oshaughnessy.812b4fb5": "o 3 ay Fair, mas mababa ay Tough. Ang nawawalang reading ay 0, at kapag walang trend ng barometro at walang hangin, walang rating.",
   "oshaughnessy.8550f8b5": "May alam kang shop? Sabihin sa amin",
+  "oshaughnessy.85602b09": "Walang pampublikong gauge ng temperatura sa ibabaw ng lawa",
   "oshaughnessy.86df14bd": ", higit sa 18 mph",
   "oshaughnessy.8ae9ad38": "Hindi pa na-load ang hangin",
   "oshaughnessy.90468774": "Pampublikong boat ramp",
@@ -132,6 +132,7 @@
   "oshaughnessy.f82eb2f1": "AM o PM",
   "oshaughnessy.f8aa7552": "Bluegill / sunfish",
   "oshaughnessy.f9bb7357": "Kanselahin ang paalala",
+  "oshaughnessy.f9d034dd": ": ang USGS pool gauge ay antas lang ang binabasa. Ang USGS 03220510 sa dam ay nag-uulat ng temperatura ng tubig, ipinapakita sa sarili nitong linya at hindi ginagamit ng rating ng kagat. Ang puwesto ng temperatura ay n/a para sa ibabaw ng lawa. Walang tinantiya.",
   "oshaughnessy.fff94a00": "10 mph mula paglubog hanggang pagsikat ng araw (City code). Bukas ang parke ng City mula 7 a.m. hanggang 11 p.m.; tingnan ang mga nakapaskil na karatula bago bumiyahe sa gabi. Pinagmulan:"
  }
 }

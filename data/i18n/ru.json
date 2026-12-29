@@ -1325,6 +1325,13 @@
   "pg.live_gauge_updated": "Показание датчика обновлено.",
   "pg.live_gauge_failed": "Не удалось обновить показание датчика.",
   "pg.forecast_updated": "Прогноз обновлён.",
-  "pg.forecast_unavailable": "Прогноз недоступен."
+  "pg.forecast_unavailable": "Прогноз недоступен.",
+  "pg.dam_outflow": "Сброс через плотину: {num} куб. футов в секунду",
+  "pg.dam_outflow_at": "Сброс у плотины: {num} куб. футов в секунду",
+  "pg.dam_west_outlet": "Сброс через западный водовыпуск: {num} куб. футов в секунду",
+  "pg.dam_feeder_gate": "Питающий затвор Long Lake: {num} куб. футов в секунду",
+  "pg.dam_temp_at": "Температура воды у плотины: {num}",
+  "pg.dam_temp_below": "Температура воды ниже плотины: {num}",
+  "pg.dam_when": "· {time} ·"
  }
 }

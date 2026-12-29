@@ -1325,6 +1325,13 @@
   "pg.live_gauge_updated": "실시간 수위 측정값이 업데이트되었습니다.",
   "pg.live_gauge_failed": "실시간 수위 새로고침에 실패했습니다.",
   "pg.forecast_updated": "예보가 업데이트되었습니다.",
-  "pg.forecast_unavailable": "예보를 사용할 수 없습니다."
+  "pg.forecast_unavailable": "예보를 사용할 수 없습니다.",
+  "pg.dam_outflow": "댐 방류량: {num} 세제곱피트/초",
+  "pg.dam_outflow_at": "댐에서의 방류량: {num} 세제곱피트/초",
+  "pg.dam_west_outlet": "서쪽 방류구 유량: {num} 세제곱피트/초",
+  "pg.dam_feeder_gate": "Long Lake 급수 수문: {num} 세제곱피트/초",
+  "pg.dam_temp_at": "댐 수온: {num}",
+  "pg.dam_temp_below": "댐 아래쪽 수온: {num}",
+  "pg.dam_when": "· {time} ·"
  }
 }

@@ -9072,6 +9072,12 @@
   "ffdfff2f": "Les attracteurs de poissons sur la carte ODNR. Petits jigs ou vers sous un bobber.",
   "ffe0851b": "Aujourd’hui, les bars Seneca Lake sont 5 par jour avec un minimum 15″ (2026, 27 règles). L'Ohio Wildlife Council a voté sur",
   "ffe0b3dd": "Les règles de basse deviennent plus simples le 1 mars 2027",
-  "fff94a00": "10 mph du coucher au lever du soleil (code municipal). Le parc municipal est ouvert de 7 h à 23 h ; vérifiez les panneaux avant une sortie de nuit. Source :"
+  "fff94a00": "10 mph du coucher au lever du soleil (code municipal). Le parc municipal est ouvert de 7 h à 23 h ; vérifiez les panneaux avant une sortie de nuit. Source :",
+  "85602b09": "Pas de sonde publique de température de surface du lac",
+  "f9d034dd": " : la sonde de niveau USGS ne lit que le niveau. La sonde USGS 03220510 au barrage indique la température de l’eau, affichée sur sa propre ligne et non utilisée par l’indice de morsure. La case température indique n/a pour la surface du lac. Rien n’est estimé.",
+  "fcc8b021": "La sonde de niveau USGS ne mesure que le niveau. La sonde USGS 03220510 au barrage indique la température de l’eau, affichée sur sa propre ligne et non utilisée par l’indice de morsure.",
+  "874316bf": "sur le lac, donc la case température indique n/a. L’USGS indique la température de l’eau en aval du barrage, affichée sur sa propre ligne et non utilisée par l’indice de morsure. Rien n’est estimé.",
+  "3f105364": "Pas de température de surface du lac en direct.",
+  "cc7d6e8e": ". L’USGS indique la température de l’eau en aval du barrage, affichée sur sa propre ligne et non utilisée par l’indice de morsure."
  }
 }

@@ -2163,8 +2163,52 @@
     var al = LAKES[lake || "hoover"] && LAKES[lake || "hoover"].spotAliases;
     return (al && name && Object.prototype.hasOwnProperty.call(al, name)) ? al[name] : name;
   }
+
+  // Latest readings for several USGS sites in one Water Data API call. No legacy waterservices fallback.
+  // Resolves to { site: { code: { value, dateTime } } }.
+  function usgsLatestMany(sites, codes) {
+    var ids = sites.map(function (s) { return "USGS-" + s; }).join(",");
+    var url = USGS_API + "latest-continuous/items?f=json&monitoring_location_id=" + ids +
+      "&parameter_code=" + codes.join(",") + "&skipGeometry=true&properties=monitoring_location_id,parameter_code,time,value";
+    return getJson(url, 8000).then(function (j) {
+      var out = {};
+      (j.features || []).forEach(function (f) {
+        var p = f && f.properties, n = p && num(p.value);
+        if (n === null || !p.time || !p.monitoring_location_id) return;
+        var site = String(p.monitoring_location_id).replace(/^USGS-/, "");
+        if (!out[site]) out[site] = {};
+        var prev = out[site][p.parameter_code];
+        if (!prev || new Date(p.time) > new Date(prev.dateTime)) out[site][p.parameter_code] = { value: n, dateTime: p.time };
+      });
+      return out;
+    });
+  }
+
+  // Confirmed USGS sensors at the dam or just below it. Not lake surface. Not used by the bite rating.
+  var DAM = {
+    hoover: { flow: { site: "03228500", label: "Dam outflow" } },
+    alum: { flow: { site: "03228805", label: "Dam outflow" } },
+    oshaughnessy: { flow: { site: "03221000", label: "Dam outflow" }, temp: { site: "03220510", label: "Water temperature at the dam" } },
+    delaware: { flow: { site: "03225500", label: "Dam outflow" } },
+    seneca: { flow: { site: "03141500", label: "Dam outflow" } },
+    mosquito: { flow: { site: "03095500", label: "Dam outflow" }, temp: { site: "03095500", label: "Water temperature below the dam" } },
+    berlin: { flow: { site: "03090500", label: "Dam outflow" }, temp: { site: "03090500", label: "Water temperature below the dam" } },
+    westbranch: { flow: { site: "03092460", label: "Dam outflow" }, temp: { site: "03092460", label: "Water temperature below the dam" } },
+    pymatuning: { flow: { site: "03101500", label: "Outflow at the dam" } },
+    milton: { flow: { site: "03091500", label: "Dam outflow" }, temp: { site: "03091500", label: "Water temperature below the dam" } },
+    leesville: { flow: { site: "03120500", label: "Dam outflow" } },
+    grandlakestmarys: { flow: { site: "03322485", label: "West outlet outflow" } },
+    caesarcreek: { temp: { site: "03242350", label: "Water temperature below the dam" } },
+    cjbrown: { temp: { site: "03268100", label: "Water temperature below the dam" } },
+    portagelakes: { flow: { site: "410121081330300", label: "Long Lake feeder gate" } },
+    tappan: { flow: { site: "03128500", label: "Dam outflow" } },
+    piedmont: { flow: { site: "03126000", label: "Dam outflow" } },
+    clendening: { flow: { site: "03126910", label: "Dam outflow" } },
+    atwood: { flow: { site: "03121500", label: "Dam outflow" } }
+  };
+
   window.NightBiteLakes = { all: LAKES, order: ORDER, regions: REGIONS, speciesNames: SPECIES, storageKey: KEY, hrefFor: hrefFor, homeFor: homeFor, base: BASE, cwmsFor: cwmsFor,
-    usgsLatest: usgsLatest, usgsSeries: usgsSeries, bitingVar: bitingVar, biting: biting, mapFile: mapFile, spotName: spotName };
+    usgsLatest: usgsLatest, usgsLatestMany: usgsLatestMany, dam: DAM, usgsSeries: usgsSeries, bitingVar: bitingVar, biting: biting, mapFile: mapFile, spotName: spotName };
   window.NightBiteLake = { id: id, cfg: LAKES[id], key: key, cwms: cwms, outflow: function (h) { return outflowTemp(id, h); }, home: homeLake, chosen: chosen, root: atRoot, browsing: browsing };
   if (wantsBiting) biting(id);
 

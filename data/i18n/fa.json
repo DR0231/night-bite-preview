@@ -1326,6 +1326,13 @@
   "pg.live_gauge_updated": "قرائت زندهٔ ایستگاه به‌روز شد.",
   "pg.live_gauge_failed": "به‌روزرسانی زندهٔ ایستگاه ناموفق بود.",
   "pg.forecast_updated": "پیش‌بینی به‌روز شد.",
-  "pg.forecast_unavailable": "پیش‌بینی در دسترس نیست."
+  "pg.forecast_unavailable": "پیش‌بینی در دسترس نیست.",
+  "pg.dam_outflow": "خروجی سد: {num} فوت مکعب در ثانیه",
+  "pg.dam_outflow_at": "خروجی کنار سد: {num} فوت مکعب در ثانیه",
+  "pg.dam_west_outlet": "خروجی دهانه غربی: {num} فوت مکعب در ثانیه",
+  "pg.dam_feeder_gate": "دریچه تغذیه Long Lake: {num} فوت مکعب در ثانیه",
+  "pg.dam_temp_at": "دمای آب کنار سد: {num}",
+  "pg.dam_temp_below": "دمای آب پایین‌دست سد: {num}",
+  "pg.dam_when": "· {time} ·"
  }
 }

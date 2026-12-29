@@ -1325,6 +1325,13 @@
   "pg.live_gauge_updated": "实时水位读数已更新。",
   "pg.live_gauge_failed": "实时水位刷新失败。",
   "pg.forecast_updated": "预报已更新。",
-  "pg.forecast_unavailable": "预报不可用。"
+  "pg.forecast_unavailable": "预报不可用。",
+  "pg.dam_outflow": "大坝出流量：{num} 立方英尺每秒",
+  "pg.dam_outflow_at": "大坝处出流量：{num} 立方英尺每秒",
+  "pg.dam_west_outlet": "西出水口出流量：{num} 立方英尺每秒",
+  "pg.dam_feeder_gate": "Long Lake 供水闸：{num} 立方英尺每秒",
+  "pg.dam_temp_at": "大坝处水温：{num}",
+  "pg.dam_temp_below": "大坝下游水温：{num}",
+  "pg.dam_when": "· {time} ·"
  }
 }

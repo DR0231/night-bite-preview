@@ -1325,6 +1325,13 @@
   "pg.live_gauge_updated": "Lekti jauge an dirèk la mete ajou.",
   "pg.live_gauge_failed": "Mizajou jauge an dirèk la echwe.",
   "pg.forecast_updated": "Previzyon mete ajou.",
-  "pg.forecast_unavailable": "Previzyon pa disponib."
+  "pg.forecast_unavailable": "Previzyon pa disponib.",
+  "pg.dam_outflow": "Debi soti nan baraj la: {num} pye kib pa segonn",
+  "pg.dam_outflow_at": "Debi soti nan baraj la menm: {num} pye kib pa segonn",
+  "pg.dam_west_outlet": "Debi soti nan sòti lwès la: {num} pye kib pa segonn",
+  "pg.dam_feeder_gate": "Pòt alimantasyon Long Lake: {num} pye kib pa segonn",
+  "pg.dam_temp_at": "Tanperati dlo nan baraj la: {num}",
+  "pg.dam_temp_below": "Tanperati dlo anba baraj la: {num}",
+  "pg.dam_when": "· {time} ·"
  }
 }

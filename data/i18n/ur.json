@@ -1326,6 +1326,13 @@
   "pg.live_gauge_updated": "لائیو گیج ریڈنگ اپ ڈیٹ ہو گئی۔",
   "pg.live_gauge_failed": "لائیو گیج ریفریش ناکام۔",
   "pg.forecast_updated": "پیشگوئی اپ ڈیٹ ہو گئی۔",
-  "pg.forecast_unavailable": "پیشگوئی دستیاب نہیں۔"
+  "pg.forecast_unavailable": "پیشگوئی دستیاب نہیں۔",
+  "pg.dam_outflow": "بند سے اخراج: {num} مکعب فٹ فی سیکنڈ",
+  "pg.dam_outflow_at": "بند پر اخراج: {num} مکعب فٹ فی سیکنڈ",
+  "pg.dam_west_outlet": "مغربی نکاسی کا اخراج: {num} مکعب فٹ فی سیکنڈ",
+  "pg.dam_feeder_gate": "Long Lake فیڈر گیٹ: {num} مکعب فٹ فی سیکنڈ",
+  "pg.dam_temp_at": "بند پر پانی کا درجہ حرارت: {num}",
+  "pg.dam_temp_below": "بند کے نیچے پانی کا درجہ حرارت: {num}",
+  "pg.dam_when": "· {time} ·"
  }
 }

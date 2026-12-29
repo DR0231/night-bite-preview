@@ -60,7 +60,6 @@
   "oshaughnessy.57898f11": "More waters in Central Ohio",
   "oshaughnessy.5cba4b24": ". Falling slowly",
   "oshaughnessy.5dd822aa": ", so contours are off by about",
-  "oshaughnessy.5e122912": ": the USGS gauge at the dam reads level only, and the City says its reservoir temperatures are not monitored. The temp slot says n/a. Nothing is estimated.",
   "oshaughnessy.673b36ec": "Unofficial Ohio fishing hub with night-dock atmosphere: Hoover, Alum Creek, Buckeye Lake, O’Shaughnessy, Griggs, Indian Lake, Delaware Lake, Deer Creek Lake, Madison Lake, Knox Lake, Clear Fork Reservoir, Seneca Lake, Dillon Lake, Lake Logan, Salt Fork Lake, Burr Oak Lake, Dow Lake, Mosquito Creek Lake, Berlin Lake, West Branch Reservoir, Pymatuning Lake, Lake Milton, Leesville Lake, Grand Lake St. Marys, Caesar Creek Lake, East Fork Lake, C.J. Brown Reservoir, Rocky Fork Lake, LaDue Reservoir, Paint Creek Lake, Portage Lakes, Mogadore Reservoir, Lake Loramie, Nimisila Reservoir, Cowan Lake, Acton Lake, Tappan Lake, Piedmont Lake, Clendening Lake, Atwood Lake, Charles Mill Lake, Pleasant Hill Lake, Beach City Lake, Wingfoot Lake, East Branch Reservoir, Guilford Lake, Highlandtown Lake, Punderson Lake, Wellington Upground Reservoir, Kiser Lake, Hargus Creek Lake, Stonelick Lake, Grant Lake, Lake White, Lake Rupert, Jackson Lake, Wolf Run Lake, Tycoon Lake, Lake Hope, Findlay Reservoirs, Bresler Reservoir and Ferguson and Metzger Reservoirs",
   "oshaughnessy.6df2b200": "The Bite is this site’s own rule of thumb, not fishing science and not a forecast. It adds points from readings already on this page.",
   "oshaughnessy.6e6b02b1": "You’re using the app. Pages you’ve opened still work with no signal.",
@@ -73,6 +72,7 @@
   "oshaughnessy.7f9dad89": "No account, no push server. The calendar file works on any phone. A phone reminder needs permission and, on most phones, the app open.",
   "oshaughnessy.812b4fb5": "or 3 is Fair, less is Tough. A missing reading counts 0, and with no barometer trend and no wind there is no rating.",
   "oshaughnessy.8550f8b5": "Know a shop? Tell us",
+  "oshaughnessy.85602b09": "No public lake surface temperature gauge",
   "oshaughnessy.86df14bd": ", over 18 mph",
   "oshaughnessy.8ae9ad38": "Wind not loaded yet",
   "oshaughnessy.90468774": "Public boat ramp",
@@ -131,6 +131,7 @@
   "oshaughnessy.f82eb2f1": "AM or PM",
   "oshaughnessy.f8aa7552": "Bluegill / sunfish",
   "oshaughnessy.f9bb7357": "Cancel reminder",
+  "oshaughnessy.f9d034dd": ": the USGS pool gauge reads level only. USGS 03220510 at the dam reports water temperature, shown on its own line and not used by the bite rating. The temp slot says n/a for lake surface. Nothing is estimated.",
   "oshaughnessy.fff94a00": "10 mph from sunset to sunrise (City code). City park hours are 7 a.m. to 11 p.m.; check posted signs before a night trip. Source:"
  }
 }

@@ -61,7 +61,6 @@
   "oshaughnessy.57898f11": "मध्य ओहियो में अधिक पानी",
   "oshaughnessy.5cba4b24": "। धीरे गिर रहा",
   "oshaughnessy.5dd822aa": ", इसलिए कंटूर लगभग इतने अलग हैं:",
-  "oshaughnessy.5e122912": ": बाँध पर लगा USGS गेज सिर्फ़ स्तर पढ़ता है, और City के अनुसार उसके जलाशय का तापमान मापा नहीं जाता। तापमान वाली जगह n/a दिखाती है। कुछ भी अनुमान से नहीं भरा गया।",
   "oshaughnessy.673b36ec": "नाइट-डॉक वातावरण के साथ अनौपचारिक ओहियो मछली पकड़ने का केंद्र: Hoover, Alum Creek, Buckeye Lake, ओ'शॉघनेसी, Griggs, Indian Lake, Delaware Lake, Deer Creek Lake, Madison Lake, Knox Lake, Clear Fork Reservoir, Seneca Lake, Dillon Lake झील, Lake Logan, Salt Fork Lake, Burr Oak Lake, Dow Lake, Mosquito Creek Lake, Berlin Lake, West Branch Reservoir, Pymatuning Lake, Lake Milton, Leesville Lake, Grand Lake St. Marys, Caesar Creek Lake, East Fork Lake, CJ Brown Reservoir, Rocky Fork Lake, LaDue Reservoir, Paint Creek Lake, Portage Lakes, Mogadore Reservoir, Lake Loramie, Nimisila Reservoir, Cowan Lake, Acton Lake, Tappan Lake, Piedmont Lake, Clendening Lake, Atwood Lake, Charles Mill Lake, Pleasant Hill Lake, Beach City Lake, Wingfoot Lake, East Branch Reservoir, Guilford Lake, Highlandtown Lake, Punderson Lake, Wellington Upground Reservoir जलाशय, Kiser Lake, Hargus Creek Lake, Stonelick Lake, Grant Lake, Lake White, रूपर्ट झील, Jackson Lake Lake Rupert, Wolf Run Lake, Tycoon Lake झील, Lake Hope, Findlay Reservoirs, Bresler Reservoir और Ferguson and Metzger Reservoirs",
   "oshaughnessy.6df2b200": "The Bite इस साइट का अपना अंदाज़ा है, न मछली विज्ञान, न पूर्वानुमान। यह इसी पेज पर पहले से मौजूद रीडिंग से अंक जोड़ता है।",
   "oshaughnessy.6e6b02b1": "आप ऐप इस्तेमाल कर रहे हैं। जो पेज आपने खोले हैं, वे बिना सिग्नल के भी चलते हैं।",
@@ -74,6 +73,7 @@
   "oshaughnessy.7f9dad89": "न अकाउंट, न पुश सर्वर। कैलेंडर फ़ाइल हर फ़ोन पर चलती है। फ़ोन रिमाइंडर के लिए अनुमति चाहिए और ज़्यादातर फ़ोन पर ऐप खुला होना चाहिए।",
   "oshaughnessy.812b4fb5": "या 3 Fair है, इससे कम Tough। जो रीडिंग नहीं है वह 0 गिनी जाती है, और बैरोमीटर का रुझान और हवा दोनों न हों तो कोई रेटिंग नहीं।",
   "oshaughnessy.8550f8b5": "कोई दुकान जानते हैं? हमें बताएँ",
+  "oshaughnessy.85602b09": "झील की सतह के तापमान का कोई सार्वजनिक गेज नहीं",
   "oshaughnessy.86df14bd": ", 18 mph से ज़्यादा",
   "oshaughnessy.8ae9ad38": "हवा अभी लोड नहीं हुई",
   "oshaughnessy.90468774": "सार्वजनिक बोट रैंप",
@@ -132,6 +132,7 @@
   "oshaughnessy.f82eb2f1": "AM या PM",
   "oshaughnessy.f8aa7552": "Bluegill / sunfish",
   "oshaughnessy.f9bb7357": "रिमाइंडर रद्द करें",
+  "oshaughnessy.f9d034dd": ": USGS झील स्तर गेज केवल स्तर पढ़ता है। बांध पर USGS 03220510 पानी का तापमान बताता है, जो अपनी अलग पंक्ति में दिखता है और बाइट रेटिंग इसका उपयोग नहीं करती। झील की सतह के लिए तापमान वाली जगह n/a दिखाती है। कुछ भी अनुमान से नहीं भरा गया।",
   "oshaughnessy.fff94a00": "सूर्यास्त से सूर्योदय तक 10 mph (City code)। City पार्क सुबह 7 बजे से रात 11 बजे तक खुले रहते हैं; रात की यात्रा से पहले लगे हुए बोर्ड देखें। स्रोत:"
  }
 }

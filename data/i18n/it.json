@@ -1325,6 +1325,13 @@
   "pg.live_gauge_updated": "Lettura dell’idrometro dal vivo aggiornata.",
   "pg.live_gauge_failed": "Aggiornamento dell’idrometro dal vivo non riuscito.",
   "pg.forecast_updated": "Previsione aggiornata.",
-  "pg.forecast_unavailable": "Previsione non disponibile."
+  "pg.forecast_unavailable": "Previsione non disponibile.",
+  "pg.dam_outflow": "Deflusso dalla diga: {num} piedi cubi al secondo",
+  "pg.dam_outflow_at": "Deflusso alla diga: {num} piedi cubi al secondo",
+  "pg.dam_west_outlet": "Deflusso dello scarico ovest: {num} piedi cubi al secondo",
+  "pg.dam_feeder_gate": "Paratoia di alimentazione di Long Lake: {num} piedi cubi al secondo",
+  "pg.dam_temp_at": "Temperatura dell’acqua alla diga: {num}",
+  "pg.dam_temp_below": "Temperatura dell’acqua a valle della diga: {num}",
+  "pg.dam_when": "· {time} ·"
  }
 }

@@ -1325,6 +1325,13 @@
   "pg.live_gauge_updated": "Na-update ang live na basa ng gauge.",
   "pg.live_gauge_failed": "Hindi nag-update ang live na gauge.",
   "pg.forecast_updated": "Na-update ang forecast.",
-  "pg.forecast_unavailable": "Walang forecast."
+  "pg.forecast_unavailable": "Walang forecast.",
+  "pg.dam_outflow": "Daloy palabas ng dam: {num} cubic feet bawat segundo",
+  "pg.dam_outflow_at": "Daloy palabas sa dam: {num} cubic feet bawat segundo",
+  "pg.dam_west_outlet": "Daloy palabas ng kanlurang labasan: {num} cubic feet bawat segundo",
+  "pg.dam_feeder_gate": "Pintuang tagapagpakain ng Long Lake: {num} cubic feet bawat segundo",
+  "pg.dam_temp_at": "Temperatura ng tubig sa dam: {num}",
+  "pg.dam_temp_below": "Temperatura ng tubig sa ibaba ng dam: {num}",
+  "pg.dam_when": "· {time} ·"
  }
 }

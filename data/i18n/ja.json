@@ -1325,6 +1325,13 @@
   "pg.live_gauge_updated": "ライブの水位測定値が更新されました。",
   "pg.live_gauge_failed": "ライブの水位更新に失敗しました。",
   "pg.forecast_updated": "予報が更新されました。",
-  "pg.forecast_unavailable": "予報を取得できません。"
+  "pg.forecast_unavailable": "予報を取得できません。",
+  "pg.dam_outflow": "ダム放流量: {num} 立方フィート毎秒",
+  "pg.dam_outflow_at": "ダムでの放流量: {num} 立方フィート毎秒",
+  "pg.dam_west_outlet": "西放水口の流量: {num} 立方フィート毎秒",
+  "pg.dam_feeder_gate": "Long Lake の導水ゲート: {num} 立方フィート毎秒",
+  "pg.dam_temp_at": "ダムの水温: {num}",
+  "pg.dam_temp_below": "ダム下流の水温: {num}",
+  "pg.dam_when": "· {time} ·"
  }
 }

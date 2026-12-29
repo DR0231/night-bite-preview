@@ -61,7 +61,6 @@
   "oshaughnessy.57898f11": "俄亥俄州中部更多水域",
   "oshaughnessy.5cba4b24": "。缓慢下降",
   "oshaughnessy.5dd822aa": "，所以等深线偏差约为",
-  "oshaughnessy.5e122912": "：大坝的 USGS 水文站只测水位，市政府说水库水温不做监测。水温一栏显示 n/a。没有任何估算。",
   "oshaughnessy.673b36ec": "拥有夜间码头氛围的俄亥俄州非官方钓鱼中心： Hoover、 Alum Creek、 Buckeye Lake、奥肖内西、 Griggs、 Indian Lake、 Delaware Lake、 Deer Creek Lake、 Madison Lake、 Knox Lake、 Clear Fork Reservoir、 Seneca Lake、 Dillon Lake、 Lake Logan、 Salt Fork Lake、 Burr Oak Lake、 Dow Lake、 Mosquito Creek Lake、 Berlin Lake, West Branch Reservoir, Pymatuning Lake, Lake Milton, Leesville Lake, Grand Lake St. Marys, Caesar Creek Lake, East Fork Lake, CJ Brown Reservoir, Rocky Fork Lake, LaDue Reservoir, Paint Creek Lake, Portage Lakes, Mogadore Reservoir, Lake Loramie, Nimisila Reservoir, Cowan Lake, Acton Lake, Tappan Lake, Piedmont Lake, Clendening Lake, Atwood Lake, Charles Mill Lake, Pleasant Hill Lake, Beach City Lake, Wingfoot Lake, East Branch Reservoir, Guilford Lake, Highlandtown Lake, Punderson Lake, Wellington Upground Reservoir, Kiser Lake, Stonelick Lake Hargus Creek Lake Grant Lake, 格兰特Lake White, Lake Rupert Jackson Lake湖、 Wolf Run Lake、 Tycoon Lake、 Lake Hope、 Findlay Reservoirs、 Bresler Reservoir以及Ferguson and Metzger Reservoirs",
   "oshaughnessy.6df2b200": "咬口评分是本站自己的经验法则，不是钓鱼科学，也不是预报。它根据本页已有的读数加分。",
   "oshaughnessy.6e6b02b1": "你正在使用应用。打开过的页面在没有信号时也能用。",
@@ -74,6 +73,7 @@
   "oshaughnessy.7f9dad89": "无需账户，也没有推送服务器。日历文件在任何手机上都能用。手机提醒需要授权，而且大多数手机需要保持应用打开。",
   "oshaughnessy.812b4fb5": "或 3 分为“一般”，更低为“困难”。缺失的读数计 0 分；如果没有气压趋势也没有风，就不评分。",
   "oshaughnessy.8550f8b5": "知道哪家店？告诉我们",
+  "oshaughnessy.85602b09": "无公共湖面水温监测站",
   "oshaughnessy.86df14bd": "，超过 18 mph",
   "oshaughnessy.8ae9ad38": "风况尚未加载",
   "oshaughnessy.90468774": "公共船坡道",
@@ -132,6 +132,7 @@
   "oshaughnessy.f82eb2f1": "上午或下午",
   "oshaughnessy.f8aa7552": "Bluegill / sunfish",
   "oshaughnessy.f9bb7357": "取消提醒",
+  "oshaughnessy.f9d034dd": "：USGS 湖水位计只读水位。大坝处的 USGS 03220510 报告水温，单独一行显示，咬合评级不使用它。湖面水温一栏显示 n/a。没有任何估算。",
   "oshaughnessy.fff94a00": "日落到日出期间限速 10 mph（市法规）。市立公园开放时间为早上 7 点到晚上 11 点；夜钓前请查看现场告示。来源："
  }
 }

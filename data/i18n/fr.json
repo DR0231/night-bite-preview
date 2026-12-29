@@ -1325,6 +1325,13 @@
   "pg.live_gauge_updated": "Relevé de la jauge en direct mis à jour.",
   "pg.live_gauge_failed": "Échec de l’actualisation de la jauge en direct.",
   "pg.forecast_updated": "Prévision mise à jour.",
-  "pg.forecast_unavailable": "Prévision indisponible."
+  "pg.forecast_unavailable": "Prévision indisponible.",
+  "pg.dam_outflow": "Débit sortant du barrage : {num} pieds cubes par seconde",
+  "pg.dam_outflow_at": "Débit sortant au barrage : {num} pieds cubes par seconde",
+  "pg.dam_west_outlet": "Débit de la sortie ouest : {num} pieds cubes par seconde",
+  "pg.dam_feeder_gate": "Vanne d’alimentation de Long Lake : {num} pieds cubes par seconde",
+  "pg.dam_temp_at": "Température de l’eau au barrage : {num}",
+  "pg.dam_temp_below": "Température de l’eau en aval du barrage : {num}",
+  "pg.dam_when": "· {time} ·"
  }
 }

@@ -9072,6 +9072,12 @@
   "ffdfff2f": "Die Fischattraktoren auf der ODNR -Karte. Kleine Vorrichtungen oder Würmer unter einem Bobber.",
   "ffe0851b": "Heute gibt es 5 Seneca Lake Barsche pro Tag mit einer Mindestlänge 27 15″ (Regeln 2026). Der Ohio Wildlife Council stimmte darüber ab",
   "ffe0b3dd": "Ab 1 März 2027 werden die Bassregeln einfacher",
-  "fff94a00": "10 mph von Sonnenuntergang bis Sonnenaufgang (City code). Der Stadtpark ist von 7 Uhr bis 23 Uhr geöffnet; prüfe vor einem Nachtausflug die ausgehängten Schilder. Quelle:"
+  "fff94a00": "10 mph von Sonnenuntergang bis Sonnenaufgang (City code). Der Stadtpark ist von 7 Uhr bis 23 Uhr geöffnet; prüfe vor einem Nachtausflug die ausgehängten Schilder. Quelle:",
+  "85602b09": "Kein öffentlicher Pegel für die Oberflächentemperatur des Sees",
+  "f9d034dd": ": Der USGS-Seepegel liest nur den Wasserstand. USGS 03220510 an der Talsperre meldet die Wassertemperatur, die in einer eigenen Zeile steht und von der Bissbewertung nicht verwendet wird. Im Temperaturfeld steht n/a für die Seeoberfläche. Nichts wird geschätzt.",
+  "fcc8b021": "Der USGS-Seepegel misst nur den Wasserstand. USGS 03220510 an der Talsperre meldet die Wassertemperatur, die in einer eigenen Zeile steht und von der Bissbewertung nicht verwendet wird.",
+  "874316bf": "am See, daher steht im Temperaturfeld n/a. USGS meldet die Wassertemperatur unterhalb der Talsperre, die in einer eigenen Zeile steht und von der Bissbewertung nicht verwendet wird. Nichts wird geschätzt.",
+  "3f105364": "Keine aktuelle Oberflächentemperatur des Sees.",
+  "cc7d6e8e": ". USGS meldet die Wassertemperatur unterhalb der Talsperre, die in einer eigenen Zeile steht und von der Bissbewertung nicht verwendet wird."
  }
 }

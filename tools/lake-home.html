@@ -38,7 +38,7 @@
   <script src="js/clean-url.js"></script>
   <script src="js/a11y-boot.js"></script>
   <link rel="stylesheet" href="css/styles.css">
-  <noscript><style>.glance-actions{display:none}.pool-trend[data-pending]{display:none!important}</style></noscript>
+  <noscript><style>.glance-actions{display:none}.pool-trend[data-pending]{display:none!important}.dam-outflow{display:none!important}</style></noscript>
   <script src="js/lakes-boot.js"></script>
   <script src="js/lakes.js" defer></script>
   <!-- nb:jsonld (tools/build-lake-pages.py) -->
@@ -533,6 +533,7 @@
           Provisional snapshot; your browser may refresh it from USGS. Never invented.
         </p>
         <p class="sr-only" role="status" id="live-say"></p>
+        <p class="meta dam-outflow dam-pending" id="dam-outflow"></p>
         <script src="js/lake-snapshot.js" defer></script>
         <div class="pool-trend" id="pool-trend" hidden data-pending>
           <div class="pool-trend-head">
@@ -570,7 +571,7 @@
             <ul data-for="oshaughnessy">
               <li><strong>Pool</strong> is lake surface elevation (ft NGVD29), not the depth of any hole or channel.</li>
               <li>Full pool here is the City of Columbus dam crest, <strong>848.5 ft</strong>. The ODNR fishing map&rsquo;s depths are based on <strong>847.9 ft</strong>, so contours are off by about <strong>(847.9 − pool)</strong>. If pool is lower, real water is shallower than printed.</li>
-              <li><strong>No public water temp gauge</strong>: the USGS gauge at the dam reads level only, and the City says its reservoir temperatures are not monitored. The temp slot says n/a. Nothing is estimated.</li>
+              <li><strong>No public lake surface temperature gauge</strong>: the USGS pool gauge reads level only. USGS 03220510 at the dam reports water temperature, shown on its own line and not used by the bite rating. The temp slot says n/a for lake surface. Nothing is estimated.</li>
               <li>USGS values are <strong>provisional</strong> (param 62614) and can be revised. <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03220500/" target="_blank" rel="noopener">USGS-03220500</a>.</li>
               <li>City of Columbus drinking-water reservoir: unlimited horsepower, <strong>40 mph</strong> by day and <strong>10 mph from sunset to sunrise</strong>, boats 22 ft or shorter, no personal watercraft, tubing or swimming, and idle speed within 100 ft of shore and bridges (City of Columbus).</li>
             </ul>
@@ -661,21 +662,21 @@
             <ul data-for="mosquito">
               <li><strong>Pool</strong> is lake surface elevation in feet as USGS posts it, not the depth of any hole or channel.</li>
               <li>The ODNR fishing map&rsquo;s depths are based on the <strong>901 ft</strong> normal summer pool (3 ft contours, surveyed 2004). Contours are off by about <strong>(901 − pool)</strong>.</li>
-              <li><strong>No public water temp gauge</strong> on the lake, so the temp slot says n/a. Nothing is estimated.</li>
+              <li><strong>No public lake surface temperature gauge</strong> on the lake, so the temp slot says n/a. USGS reports water temperature below the dam, shown on its own line and not used by the bite rating. Nothing is estimated.</li>
               <li>Lake level comes from USGS gauge 03095000 near Cortland. It is <strong>provisional</strong> and can be revised. <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03095000/" target="_blank" rel="noopener">USGS-03095000</a>.</li>
               <li><strong>No horsepower limit</strong>; no wake within 300 ft of shore, and no skiing, tubing or PWCs north of the SR 88 causeway (ODNR). ODNR notice: road construction at the marina and beach lots since Oct. 3, 2026.</li>
             </ul>
             <ul data-for="berlin">
               <li><strong>Pool</strong> is lake surface elevation in feet as USGS posts it, not the depth of any hole or channel.</li>
               <li>The Corps summer pool is <strong>1,024 ft</strong>, and the lake can swing as much as 20 ft in a year. The ODNR fishing map (10 ft contours, surveyed 1999) labels its pool 832 ft on another datum, so no pool correction is worked out here.</li>
-              <li><strong>No public water temp gauge</strong> on the lake, so the temp slot says n/a. Nothing is estimated.</li>
+              <li><strong>No public lake surface temperature gauge</strong> on the lake, so the temp slot says n/a. USGS reports water temperature below the dam, shown on its own line and not used by the bite rating. Nothing is estimated.</li>
               <li>Lake level comes from USGS gauge 03090000 near Berlin Center. It is <strong>provisional</strong> and can be revised. <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03090000/" target="_blank" rel="noopener">USGS-03090000</a>.</li>
               <li><strong>Bonner Road ramp is closed</strong> for renovation from Sept. 14, 2026 to May 28, 2027 (ODNR). No horsepower limit by day, 10 mph on the whole lake at night. The Corps manual says the German Church Road ramp is dry below 1,009.31 ft.</li>
             </ul>
             <ul data-for="westbranch">
               <li><strong>Pool</strong> is lake surface elevation in feet as USGS posts it, not the depth of any hole or channel.</li>
               <li>The ODNR fishing map&rsquo;s depths are based on the <strong>985.5 ft</strong> summer pool (5 ft contours, surveyed 2010). Contours are off by about <strong>(985.5 − pool)</strong>.</li>
-              <li><strong>No public water temp gauge</strong> on the lake, so the temp slot says n/a. Nothing is estimated.</li>
+              <li><strong>No public lake surface temperature gauge</strong> on the lake, so the temp slot says n/a. USGS reports water temperature below the dam, shown on its own line and not used by the bite rating. Nothing is estimated.</li>
               <li>Lake level comes from USGS gauge 03092450 at Kirwan Reservoir. It is <strong>provisional</strong> and can be revised. <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03092450/" target="_blank" rel="noopener">USGS-03092450</a>.</li>
               <li><strong>Unlimited horsepower</strong>; no wake within 300 ft of shore and everywhere west of the Rock Spring Road causeway (ODNR).</li>
             </ul>
@@ -688,7 +689,7 @@
             <ul data-for="milton">
               <li><strong>Pool</strong> is lake surface elevation in feet as USGS posts it, not the depth of any hole or channel.</li>
               <li>The ODNR fishing map&rsquo;s depths are based on the <strong>948 ft</strong> summer pool (3 ft contours, surveyed 1998). Contours are off by about <strong>(948 − pool)</strong>. ODNR says the fall drawdown usually starts Oct. 15 and takes the lake down about 8 ft; refill starts March 15.</li>
-              <li><strong>No public water temp gauge</strong> on the lake, so the temp slot says n/a. Nothing is estimated.</li>
+              <li><strong>No public lake surface temperature gauge</strong> on the lake, so the temp slot says n/a. USGS reports water temperature below the dam, shown on its own line and not used by the bite rating. Nothing is estimated.</li>
               <li>Lake level comes from USGS gauge 03091000 at Lake Milton. It is <strong>provisional</strong> and can be revised. <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03091000/" target="_blank" rel="noopener">USGS-03091000</a>.</li>
               <li><strong>No horsepower limit</strong> (ODNR). Three lit state park ramps.</li>
             </ul>
@@ -709,7 +710,7 @@
             <ul data-for="caesarcreek">
               <li><strong>Pool</strong> is lake surface elevation in feet as USGS posts it, not the depth of any hole or channel.</li>
               <li>The ODNR fishing map&rsquo;s depths are based on the <strong>849 ft</strong> normal summer pool (10 ft contours, surveyed 1997, revised 2018). Contours are off by about <strong>(849 − pool)</strong>. The Corps lists 846 ft as its winter level.</li>
-              <li><strong>No live water temp.</strong> The Corps posts a temperature profile for Caesar Creek Lake; the latest is dated <time datetime="2026-10-19">Oct. 19, 2026</time>. It is a dated reading, not current, and the bite rating does not use it. <a href="https://www.lrl-wc.usace.army.mil/reports/wq/CCK.html" target="_blank" rel="noopener">USACE Caesar Creek Lake temperature profile</a>.</li>
+              <li><strong>No live lake surface temperature.</strong> The Corps posts a temperature profile for Caesar Creek Lake; the latest is dated <time datetime="2026-10-19">Oct. 19, 2026</time>. It is a dated reading, not current, and the bite rating does not use it. <a href="https://www.lrl-wc.usace.army.mil/reports/wq/CCK.html" target="_blank" rel="noopener">USACE Caesar Creek Lake temperature profile</a>. USGS reports water temperature below the dam, shown on its own line and not used by the bite rating.</li>
               <li>Lake level comes from USGS gauge 03242340 near Wellman. It is <strong>provisional</strong> and can be revised. <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03242340/" target="_blank" rel="noopener">USGS-03242340</a>.</li>
               <li><strong>Unlimited horsepower</strong> (ODNR). No paddlefish may be taken in the lake or within 2,000 ft of it and the dam (2026–27 rules).</li>
             </ul>
@@ -724,7 +725,7 @@
             <ul data-for="cjbrown">
               <li><strong>Pool</strong> is lake surface elevation in feet as USGS posts it, not the depth of any hole or channel.</li>
               <li>The ODNR fishing map&rsquo;s depths are based on the <strong>1012 ft</strong> normal summer pool (5 ft contours, surveyed 1998). Contours are off by about <strong>(1012 − pool)</strong>.</li>
-              <li><strong>No live water temp.</strong> The Corps posts a temperature profile for C.J. Brown Reservoir; the latest is dated <time datetime="2026-10-07">Oct. 7, 2026</time>. It is a dated reading, not current, and the bite rating does not use it. <a href="https://www.lrl-wc.usace.army.mil/reports/wq/CBR.html" target="_blank" rel="noopener">USACE C.J. Brown Reservoir temperature profile</a>.</li>
+              <li><strong>No live lake surface temperature.</strong> The Corps posts a temperature profile for C.J. Brown Reservoir; the latest is dated <time datetime="2026-10-07">Oct. 7, 2026</time>. It is a dated reading, not current, and the bite rating does not use it. <a href="https://www.lrl-wc.usace.army.mil/reports/wq/CBR.html" target="_blank" rel="noopener">USACE C.J. Brown Reservoir temperature profile</a>. USGS reports water temperature below the dam, shown on its own line and not used by the bite rating.</li>
               <li>Lake level comes from USGS gauge 03268090 near Springfield. It is <strong>provisional</strong> and can be revised. <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03268090/" target="_blank" rel="noopener">USGS-03268090</a>.</li>
               <li><strong>Unlimited horsepower</strong> (ODNR). Walleye, saugeye and sauger: 6 a day combined, 15″ minimum (2026–27 rules).</li>
             </ul>
@@ -1427,6 +1428,7 @@
   <script src="js/visits.js" defer></script>
   <script src="js/lake-picker.js" defer></script>
   <script src="js/usgs.js" defer></script>
+  <script src="js/dam-outflow.js" defer></script>
   <script src="js/home-log.js" defer></script>
   <script src="js/log-history.js" defer></script>
   <script src="js/astro.js" defer></script>
