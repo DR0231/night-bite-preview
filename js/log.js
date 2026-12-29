@@ -771,7 +771,7 @@
   var pbNow = {};
   function pbLine(e) {
     var m = pbNow && pbNow[e.id];
-    return m && m.length ? '<p class="trip-pb">' + m.map(escapeHtml).join(" · ") + "</p>" : "";
+    return m && m.length ? '<p class="trip-pb">' + m.map(function (x) { return "<span>" + escapeHtml(x) + "</span>"; }).join(" · ") + "</p>" : "";
   }
   function renderList() {
     scheduleSnapshotSoon();
@@ -4062,7 +4062,7 @@
   }
 
   /* Gear tab: tackle list and form */
-  function tackleDetail(it) { return [["Type", it.type], ["Color", it.color], ["Size", it.size], ["Rod setup", it.rod]].filter(function (p) { return p[1]; }); }
+  function tackleDetail(it) { return [["Type", it.type], ["Color", it.color], ["Lure size", it.size], ["Rod setup", it.rod]].filter(function (p) { return p[1]; }); }
   function renderTackleList() {
     var ul = byId("log-tackle-list"), empty = byId("log-tackle-empty"); if (!ul) return;
     var ts = tackleState();
@@ -4072,7 +4072,8 @@
     tackleSorted(ts.items).forEach(function (it) {
       var li = document.createElement("li"); li.className = "log-tackle-item"; li.setAttribute("data-lure", it.id);
       var n = document.createElement("p"); n.className = "log-tackle-name"; n.textContent = it.name; li.appendChild(n);
-      tackleDetail(it).forEach(function (p) { var d = document.createElement("p"); d.className = "log-tackle-detail"; d.textContent = p[0] + ": " + p[1]; li.appendChild(d); });
+      tackleDetail(it).forEach(function (p) { var d = document.createElement("p"); d.className = "log-tackle-detail"; var dl = document.createElement("span"); dl.textContent = p[0]; d.appendChild(dl); d.appendChild(document.createTextNode(": "));
+      var dv = document.createElement("span"); dv.textContent = p[1]; dv.setAttribute("data-nb-keep", ""); d.appendChild(dv); li.appendChild(d); });
       var acts = document.createElement("div"); acts.className = "log-tackle-actions";
       acts.appendChild(mkBtn("Edit", true, function () { startTackleEdit(it.id); }));
       acts.appendChild(mkBtn("Remove", true, function () { askTackleRemove(li, it.id); }));
@@ -4084,7 +4085,12 @@
     if (li.querySelector(".log-tackle-ask")) return;
     var it = tackleById(id); if (!it) return;
     var ask = document.createElement("div"); ask.className = "log-tackle-ask";
-    var p = document.createElement("p"); p.textContent = "Remove " + it.name + " from your tackle box? Catches that already name it keep what they recorded."; ask.appendChild(p);
+    var p = document.createElement("p");
+    var r1 = document.createElement("span"); r1.textContent = "Remove"; p.appendChild(r1); p.appendChild(document.createTextNode(" "));
+    var rn = document.createElement("span"); rn.textContent = it.name; rn.setAttribute("data-nb-keep", ""); p.appendChild(rn);
+    var r2 = document.createElement("span"); r2.textContent = "from your tackle box?"; p.appendChild(r2); p.appendChild(document.createTextNode(" "));
+    var r3 = document.createElement("span"); r3.textContent = "Catches that already name it keep what they recorded."; p.appendChild(r3);
+    ask.appendChild(p);
     var row = document.createElement("div"); row.className = "log-tackle-actions";
     row.appendChild(mkBtn("Remove it", false, function () { removeTackle(id); }));
     row.appendChild(mkBtn("Keep it", true, function () { ask.remove(); }));
@@ -4178,7 +4184,10 @@
   function bestLine(label, ids, value, unit) {
     var li = document.createElement("li");
     var dates = ids.map(function (id) { var e = entryById(id); return e ? formatDate(e.date) : ""; }).filter(Boolean);
-    li.textContent = label + ": " + value + " " + unit + (ids.length > 1 ? ", tied by " + ids.length + " trips" : "") + (dates.length ? " (" + dates.join(", ") + ")" : "");
+    var add = function (txt, keep) { var sp = document.createElement("span"); sp.textContent = txt; if (keep) sp.setAttribute("data-nb-keep", ""); li.appendChild(sp); };
+    add(label); li.appendChild(document.createTextNode(": ")); add(value + " " + unit, true);
+    if (ids.length > 1) { li.appendChild(document.createTextNode(", ")); add("tied by " + ids.length + " trips"); }
+    if (dates.length) { li.appendChild(document.createTextNode(" (")); dates.forEach(function (dt, i) { if (i) li.appendChild(document.createTextNode(", ")); var tm = document.createElement("time"); tm.textContent = dt; li.appendChild(tm); }); li.appendChild(document.createTextNode(")")); }
     return li;
   }
   function renderBests() {
@@ -4209,7 +4218,7 @@
     keys.forEach(function (k) {
       var li = document.createElement("li"); li.setAttribute("data-species", by[k].species);
       var n = document.createElement("span"); n.className = "log-life-species"; n.textContent = by[k].species;
-      li.appendChild(n); li.appendChild(document.createTextNode(", first logged "));
+      li.appendChild(n); li.appendChild(document.createTextNode(", ")); var fl = document.createElement("span"); fl.textContent = "first logged"; li.appendChild(fl); li.appendChild(document.createTextNode(" "));
       var t = document.createElement("time"); t.dateTime = by[k].date; t.textContent = formatDate(by[k].date); li.appendChild(t);
       ul.appendChild(li);
     });

@@ -28,9 +28,15 @@
     if (headers) opts.headers = headers;
     return fetch(url, opts).then(function (r) {
       clearTimeout(timer);
-      if (!r.ok) throw new Error("http " + r.status);
+      if (!r.ok) { var err = new Error("http " + r.status); err.status = r.status; throw err; }
       return r.json();
     }, function (e) { clearTimeout(timer); throw e; });
+  }
+  // A source that rejects a range ending in the future gets the same range ending now.
+  // The answer then only reaches now. A missing reading is a real gap only when now is past
+  // catch + 90 min and the source has a reading after catch + 90 min (missOrPending).
+  function rejectedFuture(e, to) {
+    return !!(e && e.status >= 400 && e.status < 500 && to > Date.now());
   }
   function iso(ms) { return new Date(ms).toISOString().replace(/\.\d+Z$/, "Z"); }
   function r2(n) { return Math.round(n * 100) / 100; }
@@ -67,7 +73,12 @@
   function usgsFetch(site, codes, from, to) {
     var url = USGS_API + encodeURIComponent(site) + "&parameter_code=" + codes.join(",") + "&datetime=" +
       encodeURIComponent(iso(from) + "/" + iso(to)) + "&skipGeometry=true&properties=parameter_code,time,value,monitoring_location_id&limit=1000";
-    return getJson(url, 10000).then(function (j) {
+    return getJson(url, 10000).catch(function (e) {
+      if (!rejectedFuture(e, to)) throw e;
+      var url2 = USGS_API + encodeURIComponent(site) + "&parameter_code=" + codes.join(",") + "&datetime=" +
+        encodeURIComponent(iso(from) + "/" + iso(Date.now())) + "&skipGeometry=true&properties=parameter_code,time,value,monitoring_location_id&limit=1000";
+      return getJson(url2, 10000);
+    }).then(function (j) {
       var out = {};
       (j.features || []).forEach(function (f) {
         var p = f && f.properties; if (!p) return;
@@ -87,7 +98,12 @@
   function cwmsFetch(office, ts, from, to, english) {
     var url = "https://cwms-data.usace.army.mil/cwms-data/timeseries?office=" + encodeURIComponent(office) + "&name=" + encodeURIComponent(ts) +
       (english ? "&unit=EN" : "") + "&begin=" + iso(from) + "&end=" + iso(to) + "&page-size=1000";
-    return getJson(url, 10000, { Accept: "application/json;version=2" }).then(function (j) {
+    return getJson(url, 10000, { Accept: "application/json;version=2" }).catch(function (e) {
+      if (!rejectedFuture(e, to)) throw e;
+      var url2 = "https://cwms-data.usace.army.mil/cwms-data/timeseries?office=" + encodeURIComponent(office) + "&name=" + encodeURIComponent(ts) +
+        (english ? "&unit=EN" : "") + "&begin=" + iso(from) + "&end=" + iso(Date.now()) + "&page-size=1000";
+      return getJson(url2, 10000, { Accept: "application/json;version=2" });
+    }).then(function (j) {
       var c = /^(C|degC|celsius)$/i.test(String(j.units || "")), out = [];
       (j.values || []).forEach(function (row) {
         var v = row && row[1];
@@ -103,7 +119,11 @@
   }
   function nwsFetch(station, from, to) {
     var url = "https://api.weather.gov/stations/" + encodeURIComponent(station) + "/observations?start=" + encodeURIComponent(iso(from)) + "&end=" + encodeURIComponent(iso(to));
-    return getJson(url, 10000, { Accept: "application/geo+json" }).then(function (j) {
+    return getJson(url, 10000, { Accept: "application/geo+json" }).catch(function (e) {
+      if (!rejectedFuture(e, to)) throw e;
+      var url2 = "https://api.weather.gov/stations/" + encodeURIComponent(station) + "/observations?start=" + encodeURIComponent(iso(from)) + "&end=" + encodeURIComponent(iso(Date.now()));
+      return getJson(url2, 10000, { Accept: "application/geo+json" });
+    }).then(function (j) {
       var out = [];
       (j.features || []).forEach(function (f) {
         var p = f && f.properties; if (!p) return;
