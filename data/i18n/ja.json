@@ -1321,6 +1321,10 @@
   "pg.log_s10_num_sizes_couldn_t_be_read_and_are_7530": "{num} 件のサイズ は読み取れなかったため空欄になります。",
   "pg.log_s10_num_row_named_a_water_that_isn_t_o_ebcd": "{num} 行 はサイトにない水域を挙げていたため、次の水域に入れます: {name}.",
   "pg.log_s10_num_rows_named_a_water_that_isn_t__7625": "{num} 行 はサイトにない水域を挙げていたため、次の水域に入れます: {name}.",
-  "pg.log_s10_column_num_73eb": "列 {num}"
+  "pg.log_s10_column_num_73eb": "列 {num}",
+  "pg.live_gauge_updated": "ライブの水位測定値が更新されました。",
+  "pg.live_gauge_failed": "ライブの水位更新に失敗しました。",
+  "pg.forecast_updated": "予報が更新されました。",
+  "pg.forecast_unavailable": "予報を取得できません。"
  }
 }

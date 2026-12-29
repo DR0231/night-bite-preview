@@ -1321,6 +1321,10 @@
   "pg.log_s10_num_sizes_couldn_t_be_read_and_are_7530": "{num} medidas não puderam ser lidas e ficam em branco.",
   "pg.log_s10_num_row_named_a_water_that_isn_t_o_ebcd": "{num} linha indicou uma água que não está no site, então ela vai para {name}.",
   "pg.log_s10_num_rows_named_a_water_that_isn_t__7625": "{num} linhas indicaram uma água que não está no site, então elas vão para {name}.",
-  "pg.log_s10_column_num_73eb": "Coluna {num}"
+  "pg.log_s10_column_num_73eb": "Coluna {num}",
+  "pg.live_gauge_updated": "Leitura do medidor ao vivo atualizada.",
+  "pg.live_gauge_failed": "Falha na atualização do medidor ao vivo.",
+  "pg.forecast_updated": "Previsão atualizada.",
+  "pg.forecast_unavailable": "Previsão indisponível."
  }
 }

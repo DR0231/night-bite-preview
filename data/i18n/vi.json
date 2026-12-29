@@ -1321,6 +1321,10 @@
   "pg.log_s10_num_sizes_couldn_t_be_read_and_are_7530": "{num} kích thước không đọc được và được để trống.",
   "pg.log_s10_num_row_named_a_water_that_isn_t_o_ebcd": "{num} hàng nêu một vùng nước không có trên trang, nên nó được xếp vào {name}.",
   "pg.log_s10_num_rows_named_a_water_that_isn_t__7625": "{num} hàng nêu một vùng nước không có trên trang, nên chúng được xếp vào {name}.",
-  "pg.log_s10_column_num_73eb": "Cột {num}"
+  "pg.log_s10_column_num_73eb": "Cột {num}",
+  "pg.live_gauge_updated": "Đã cập nhật số đo trực tiếp của trạm đo.",
+  "pg.live_gauge_failed": "Làm mới trạm đo trực tiếp thất bại.",
+  "pg.forecast_updated": "Đã cập nhật dự báo.",
+  "pg.forecast_unavailable": "Không có dự báo."
  }
 }

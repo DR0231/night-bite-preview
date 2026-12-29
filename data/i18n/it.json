@@ -1321,6 +1321,10 @@
   "pg.log_s10_num_sizes_couldn_t_be_read_and_are_7530": "{num} misure non si potevano leggere e restano vuote.",
   "pg.log_s10_num_row_named_a_water_that_isn_t_o_ebcd": "{num} riga ha indicato un’acqua che non è sul sito, quindi va sotto {name}.",
   "pg.log_s10_num_rows_named_a_water_that_isn_t__7625": "{num} righe hanno indicato un’acqua che non è sul sito, quindi vanno sotto {name}.",
-  "pg.log_s10_column_num_73eb": "Colonna {num}"
+  "pg.log_s10_column_num_73eb": "Colonna {num}",
+  "pg.live_gauge_updated": "Lettura dell’idrometro dal vivo aggiornata.",
+  "pg.live_gauge_failed": "Aggiornamento dell’idrometro dal vivo non riuscito.",
+  "pg.forecast_updated": "Previsione aggiornata.",
+  "pg.forecast_unavailable": "Previsione non disponibile."
  }
 }

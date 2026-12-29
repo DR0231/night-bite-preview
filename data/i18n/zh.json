@@ -1321,6 +1321,10 @@
   "pg.log_s10_num_sizes_couldn_t_be_read_and_are_7530": "{num} 个尺寸 无法读取，已留空。",
   "pg.log_s10_num_row_named_a_water_that_isn_t_o_ebcd": "{num} 行 写了一个不在本站的水域，因此归入 {name}.",
   "pg.log_s10_num_rows_named_a_water_that_isn_t__7625": "{num} 行 写了一个不在本站的水域，因此归入 {name}.",
-  "pg.log_s10_column_num_73eb": "列 {num}"
+  "pg.log_s10_column_num_73eb": "列 {num}",
+  "pg.live_gauge_updated": "实时水位读数已更新。",
+  "pg.live_gauge_failed": "实时水位刷新失败。",
+  "pg.forecast_updated": "预报已更新。",
+  "pg.forecast_unavailable": "预报不可用。"
  }
 }

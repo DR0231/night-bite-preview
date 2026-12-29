@@ -39,4 +39,29 @@
     save: function (s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} apply(s); } };
   apply(read());
   applyLang(lang());
+
+  /* Log: before first paint, mark whether this phone has saved trips, from a small hint js/log.js writes.
+     The trips themselves live in IndexedDB, which cannot be read before paint. css/styles.css uses the class. */
+  if (/\/log(?:\.html)?$/.test(location.pathname)) {
+    var n = null, h = 0, f = 0;
+    try {
+      var hint = JSON.parse(localStorage.getItem("nightbite-log-hint") || "null");
+      if (hint && typeof hint.n === "number") { n = hint.n; h = +hint.h || 0; f = +hint.f || 0; }
+    } catch (e) {}
+    if (n === null) {
+      try {
+        var raw = localStorage.getItem("nightbite-log-v1");
+        if (raw) { var arr = JSON.parse(raw); if (Array.isArray(arr)) n = arr.length; }
+      } catch (e) {}
+    }
+    var root = d.documentElement;
+    if (n && n > 0) {
+      root.classList.add("nb-log-saved");
+      if (n >= 2 || f) root.classList.add("nb-log-find");
+      root.style.setProperty("--nb-log-reserve", (h > 0 ? h : 278) + "px");
+      if (f > 0) root.style.setProperty("--nb-log-find", f + "px");
+    } else {
+      root.classList.add("nb-log-empty");
+    }
+  }
 })(document);

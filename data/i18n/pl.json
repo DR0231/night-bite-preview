@@ -1321,6 +1321,10 @@
   "pg.log_s10_num_sizes_couldn_t_be_read_and_are_7530": "{num} wymiary nie dało się odczytać i zostają puste.",
   "pg.log_s10_num_row_named_a_water_that_isn_t_o_ebcd": "{num} wiersz podała wodę, której nie ma w witrynie, więc trafia pod {name}.",
   "pg.log_s10_num_rows_named_a_water_that_isn_t__7625": "{num} wierszy podały wodę, której nie ma w witrynie, więc trafiają pod {name}.",
-  "pg.log_s10_column_num_73eb": "Kolumna {num}"
+  "pg.log_s10_column_num_73eb": "Kolumna {num}",
+  "pg.live_gauge_updated": "Odczyt wodowskazu na żywo zaktualizowany.",
+  "pg.live_gauge_failed": "Odświeżenie wodowskazu na żywo nie powiodło się.",
+  "pg.forecast_updated": "Prognoza zaktualizowana.",
+  "pg.forecast_unavailable": "Prognoza niedostępna."
  }
 }

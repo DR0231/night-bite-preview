@@ -1321,6 +1321,10 @@
   "pg.log_s10_num_sizes_couldn_t_be_read_and_are_7530": "{num} माप पढ़ी नहीं जा सकीं और खाली छोड़ी गईं।",
   "pg.log_s10_num_row_named_a_water_that_isn_t_o_ebcd": "{num} पंक्ति ने ऐसा जल बताया जो साइट पर नहीं है, इसलिए वह इसके अंतर्गत जाती है: {name}.",
   "pg.log_s10_num_rows_named_a_water_that_isn_t__7625": "{num} पंक्तियाँ ने ऐसा जल बताया जो साइट पर नहीं है, इसलिए वे इसके अंतर्गत जाती हैं: {name}.",
-  "pg.log_s10_column_num_73eb": "कॉलम {num}"
+  "pg.log_s10_column_num_73eb": "कॉलम {num}",
+  "pg.live_gauge_updated": "लाइव गेज रीडिंग अपडेट हुई।",
+  "pg.live_gauge_failed": "लाइव गेज रीफ़्रेश विफल।",
+  "pg.forecast_updated": "पूर्वानुमान अपडेट हुआ।",
+  "pg.forecast_unavailable": "पूर्वानुमान उपलब्ध नहीं।"
  }
 }

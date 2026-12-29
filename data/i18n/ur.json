@@ -1322,6 +1322,10 @@
   "pg.log_s10_num_sizes_couldn_t_be_read_and_are_7530": "{num} پیمائشیں پڑھی نہیں جا سکیں اور خالی چھوڑی گئیں۔",
   "pg.log_s10_num_row_named_a_water_that_isn_t_o_ebcd": "{num} قطار نے ایسا پانی بتایا جو سائٹ پر نہیں، اس لیے وہ اس کے تحت جاتی ہے: {name}.",
   "pg.log_s10_num_rows_named_a_water_that_isn_t__7625": "{num} قطاریں نے ایسا پانی بتایا جو سائٹ پر نہیں، اس لیے وہ اس کے تحت جاتی ہیں: {name}.",
-  "pg.log_s10_column_num_73eb": "کالم {num}"
+  "pg.log_s10_column_num_73eb": "کالم {num}",
+  "pg.live_gauge_updated": "لائیو گیج ریڈنگ اپ ڈیٹ ہو گئی۔",
+  "pg.live_gauge_failed": "لائیو گیج ریفریش ناکام۔",
+  "pg.forecast_updated": "پیشگوئی اپ ڈیٹ ہو گئی۔",
+  "pg.forecast_unavailable": "پیشگوئی دستیاب نہیں۔"
  }
 }

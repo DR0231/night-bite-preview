@@ -1322,6 +1322,10 @@
   "pg.log_s10_num_sizes_couldn_t_be_read_and_are_7530": "{num} اندازه خوانده نشدند و خالی می‌مانند.",
   "pg.log_s10_num_row_named_a_water_that_isn_t_o_ebcd": "{num} ردیف آبی را نام برد که در سایت نیست، پس زیر {name}.",
   "pg.log_s10_num_rows_named_a_water_that_isn_t__7625": "{num} ردیف آبی را نام بردند که در سایت نیست، پس زیر {name}.",
-  "pg.log_s10_column_num_73eb": "ستون {num}"
+  "pg.log_s10_column_num_73eb": "ستون {num}",
+  "pg.live_gauge_updated": "قرائت زندهٔ ایستگاه به‌روز شد.",
+  "pg.live_gauge_failed": "به‌روزرسانی زندهٔ ایستگاه ناموفق بود.",
+  "pg.forecast_updated": "پیش‌بینی به‌روز شد.",
+  "pg.forecast_unavailable": "پیش‌بینی در دسترس نیست."
  }
 }

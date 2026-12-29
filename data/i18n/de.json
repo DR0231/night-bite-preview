@@ -1321,6 +1321,10 @@
   "pg.log_s10_num_sizes_couldn_t_be_read_and_are_7530": "{num} Größen konnten nicht gelesen werden und bleiben leer.",
   "pg.log_s10_num_row_named_a_water_that_isn_t_o_ebcd": "{num} Zeile nannte ein Gewässer, das nicht auf der Website ist, und kommt daher unter {name}.",
   "pg.log_s10_num_rows_named_a_water_that_isn_t__7625": "{num} Zeilen nannten ein Gewässer, das nicht auf der Website ist, und kommen daher unter {name}.",
-  "pg.log_s10_column_num_73eb": "Spalte {num}"
+  "pg.log_s10_column_num_73eb": "Spalte {num}",
+  "pg.live_gauge_updated": "Live-Pegelstand aktualisiert.",
+  "pg.live_gauge_failed": "Live-Aktualisierung des Pegels fehlgeschlagen.",
+  "pg.forecast_updated": "Vorhersage aktualisiert.",
+  "pg.forecast_unavailable": "Vorhersage nicht verfügbar."
  }
 }

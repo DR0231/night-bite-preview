@@ -6,9 +6,13 @@
  */
 (function () {
   var card = document.getElementById("biting");
+  if (!card) return;
+  var LKID = document.documentElement.getAttribute("data-lake") || "hoover";
+  var key = LKID === "hoover" ? "NightBiteBiting" : "NightBiteBiting" + LKID.charAt(0).toUpperCase() + LKID.slice(1);
+  if (window[key]) { start(window[key]); return; }
   var LS = window.NightBiteLakes;
-  if (!card || !LS || !LS.biting) return;
-  var LKID = window.NightBiteLake ? window.NightBiteLake.id : "hoover";
+  if (!LS || !LS.biting) return;
+  LKID = window.NightBiteLake ? window.NightBiteLake.id : LKID;
   LS.biting(LKID).then(function (data) { if (data) start(data); });
   function start(data) {
     var NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];

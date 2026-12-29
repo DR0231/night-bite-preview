@@ -1321,6 +1321,10 @@
   "pg.log_s10_num_sizes_couldn_t_be_read_and_are_7530": "크기 {num}개 읽을 수 없어 비워 둡니다.",
   "pg.log_s10_num_row_named_a_water_that_isn_t_o_ebcd": "{num}행 사이트에 없는 수역을 적어 다음 수역 아래에 들어갑니다: {name}.",
   "pg.log_s10_num_rows_named_a_water_that_isn_t__7625": "{num}행 사이트에 없는 수역을 적어 다음 수역 아래에 들어갑니다: {name}.",
-  "pg.log_s10_column_num_73eb": "열 {num}"
+  "pg.log_s10_column_num_73eb": "열 {num}",
+  "pg.live_gauge_updated": "실시간 수위 측정값이 업데이트되었습니다.",
+  "pg.live_gauge_failed": "실시간 수위 새로고침에 실패했습니다.",
+  "pg.forecast_updated": "예보가 업데이트되었습니다.",
+  "pg.forecast_unavailable": "예보를 사용할 수 없습니다."
  }
 }

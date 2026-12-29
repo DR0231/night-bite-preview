@@ -790,6 +790,17 @@
     var entries = findTrips(scoped);
     renderFindBar(st.entries, scoped.length, entries.length);
 
+    requestAnimationFrame(function () {
+      try {
+        var hintList = document.getElementById("log-list");
+        var hintFind = document.getElementById("log-find");
+        var hintN = readState().entries.length;
+        var hintH = hintList && !hintList.hidden ? Math.round(hintList.getBoundingClientRect().height) : 0;
+        var hintF = hintFind && !hintFind.hidden ? Math.round(hintFind.getBoundingClientRect().height) : 0;
+        localStorage.setItem("nightbite-log-hint", JSON.stringify({ n: hintN, h: hintH, f: hintF }));
+        document.documentElement.classList.remove("nb-log-empty");
+      } catch (e) { /* hint is only for the next first paint */ }
+    });
     var empty = document.getElementById("log-empty"), add = document.getElementById("add-private");
     var total = st.entries.length;
     if (st.status === "unreadable" || st.status === "blocked") {

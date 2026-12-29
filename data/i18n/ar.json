@@ -1322,6 +1322,10 @@
   "pg.log_s10_num_sizes_couldn_t_be_read_and_are_7530": "{num} مقاسات تعذّرت قراءتها وتُركت فارغة.",
   "pg.log_s10_num_row_named_a_water_that_isn_t_o_ebcd": "{num} صف ذكرت مياهًا ليست على الموقع، لذا تذهب تحت {name}.",
   "pg.log_s10_num_rows_named_a_water_that_isn_t__7625": "{num} صفوف ذكرت مياهًا ليست على الموقع، لذا تذهب تحت {name}.",
-  "pg.log_s10_column_num_73eb": "العمود {num}"
+  "pg.log_s10_column_num_73eb": "العمود {num}",
+  "pg.live_gauge_updated": "تم تحديث قراءة المقياس المباشرة.",
+  "pg.live_gauge_failed": "فشل تحديث المقياس المباشر.",
+  "pg.forecast_updated": "تم تحديث التوقع.",
+  "pg.forecast_unavailable": "التوقع غير متاح."
  }
 }

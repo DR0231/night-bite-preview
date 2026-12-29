@@ -1321,6 +1321,10 @@
   "pg.log_s10_num_sizes_couldn_t_be_read_and_are_7530": "{num} mesures n’ont pas pu être lues et restent vides.",
   "pg.log_s10_num_row_named_a_water_that_isn_t_o_ebcd": "{num} ligne a nommé un plan d’eau qui n’est pas sur le site, elle va donc sous {name}.",
   "pg.log_s10_num_rows_named_a_water_that_isn_t__7625": "{num} lignes ont nommé un plan d’eau qui n’est pas sur le site, elles vont donc sous {name}.",
-  "pg.log_s10_column_num_73eb": "Colonne {num}"
+  "pg.log_s10_column_num_73eb": "Colonne {num}",
+  "pg.live_gauge_updated": "Relevé de la jauge en direct mis à jour.",
+  "pg.live_gauge_failed": "Échec de l’actualisation de la jauge en direct.",
+  "pg.forecast_updated": "Prévision mise à jour.",
+  "pg.forecast_unavailable": "Prévision indisponible."
  }
 }

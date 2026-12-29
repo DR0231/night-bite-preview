@@ -1321,6 +1321,10 @@
   "pg.log_s10_num_sizes_couldn_t_be_read_and_are_7530": "{num} gwosè pa t ka li epi yo rete vid.",
   "pg.log_s10_num_row_named_a_water_that_isn_t_o_ebcd": "{num} ranje te nonmen yon dlo ki pa sou sit la, kidonk li ale anba {name}.",
   "pg.log_s10_num_rows_named_a_water_that_isn_t__7625": "{num} ranje te nonmen yon dlo ki pa sou sit la, kidonk yo ale anba {name}.",
-  "pg.log_s10_column_num_73eb": "Kolòn {num}"
+  "pg.log_s10_column_num_73eb": "Kolòn {num}",
+  "pg.live_gauge_updated": "Lekti jauge an dirèk la mete ajou.",
+  "pg.live_gauge_failed": "Mizajou jauge an dirèk la echwe.",
+  "pg.forecast_updated": "Previzyon mete ajou.",
+  "pg.forecast_unavailable": "Previzyon pa disponib."
  }
 }

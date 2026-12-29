@@ -1219,6 +1219,10 @@
   "pg.log_s10_num_sizes_couldn_t_be_read_and_are_7530": "{num} sizes couldn't be read and are left blank.",
   "pg.log_s10_num_row_named_a_water_that_isn_t_o_ebcd": "{num} row named a water that isn't on the site, so it goes under {name}.",
   "pg.log_s10_num_rows_named_a_water_that_isn_t__7625": "{num} rows named a water that isn't on the site, so they go under {name}.",
-  "pg.log_s10_column_num_73eb": "Column {num}"
+  "pg.log_s10_column_num_73eb": "Column {num}",
+  "pg.live_gauge_updated": "Live gauge reading updated.",
+  "pg.live_gauge_failed": "Live gauge refresh failed.",
+  "pg.forecast_updated": "Forecast updated.",
+  "pg.forecast_unavailable": "Forecast unavailable."
  }
 }

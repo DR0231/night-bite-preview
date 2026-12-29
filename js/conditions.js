@@ -834,6 +834,22 @@
 
   // final failure with no forecast on screen and nothing saved: a plain line and the lake's own NWS forecast page.
   // Built from text nodes, so the sentence and the link text stay separate pieces for js/i18n.js (pg.no_forecast_check).
+
+  var saidWx = false, saidWxFail = false;
+  function sayWx(kind) {
+    var el = document.getElementById("live-say");
+    if (!el) return;
+    if (kind === "ok") {
+      if (saidWx) return;
+      saidWx = true;
+      el.textContent = "Forecast updated.";
+    } else {
+      if (saidWxFail) return;
+      saidWxFail = true;
+      el.textContent = "Forecast unavailable.";
+    }
+  }
+
   function setNoForecast() {
     if (!statusEl) return;
     statusEl.textContent = "No forecast right now. Check ";   // pg.no_forecast_check
@@ -844,6 +860,7 @@
   }
 
   function fail() {
+    sayWx("fail");
     card.setAttribute("data-state", "error");
     if (statusEl) {
       setNoForecast();
@@ -860,6 +877,7 @@
     var t = timeEt(when || new Date());
     if (statusEl) {
       var b = pressureAt && timeEt(pressureAt);
+      sayWx("ok");
       statusEl.innerHTML = "NWS hourly forecast for " + LAKE_SHORT + ", barometer from " + usedName + (b ? " at " + b.value + " " + b.unit : "") +
         ". Checked " + t.value + " " + t.unit +
         ' ET. <a href="' + WX_PAGE + '" target="_blank" rel="noopener">Full forecast</a>.';
@@ -923,6 +941,7 @@
     if (statusEl) {
       // OFF.when carries the weekday and date when the last good fetch was not today in Ohio
       var when = lastOk && OFF && OFF.when ? OFF.when(lastOk) : null;
+      sayWx("fail");
       statusEl.innerHTML = "Weather update failed, check " + '<a href="' + WX_PAGE + '" target="_blank" rel="noopener">weather.gov</a>.' +
         (when ? " Showing the " + when + " reading." : "");
     }

@@ -1321,6 +1321,10 @@
   "pg.log_s10_num_sizes_couldn_t_be_read_and_are_7530": "{num} sukat ay hindi mabasa at iniiwang blangko.",
   "pg.log_s10_num_row_named_a_water_that_isn_t_o_ebcd": "{num} row ay nagbanggit ng tubig na wala sa site, kaya mapupunta ito sa ilalim ng {name}.",
   "pg.log_s10_num_rows_named_a_water_that_isn_t__7625": "{num} rows ay nagbanggit ng tubig na wala sa site, kaya mapupunta ang mga ito sa ilalim ng {name}.",
-  "pg.log_s10_column_num_73eb": "Column {num}"
+  "pg.log_s10_column_num_73eb": "Column {num}",
+  "pg.live_gauge_updated": "Na-update ang live na basa ng gauge.",
+  "pg.live_gauge_failed": "Hindi nag-update ang live na gauge.",
+  "pg.forecast_updated": "Na-update ang forecast.",
+  "pg.forecast_unavailable": "Walang forecast."
  }
 }

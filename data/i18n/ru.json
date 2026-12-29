@@ -1321,6 +1321,10 @@
   "pg.log_s10_num_sizes_couldn_t_be_read_and_are_7530": "{num} размеров не удалось прочитать, и они остаются пустыми.",
   "pg.log_s10_num_row_named_a_water_that_isn_t_o_ebcd": "{num} строка указала водоём, которого нет на сайте, поэтому она попадает в {name}.",
   "pg.log_s10_num_rows_named_a_water_that_isn_t__7625": "{num} строк указали водоём, которого нет на сайте, поэтому они попадают в {name}.",
-  "pg.log_s10_column_num_73eb": "Столбец {num}"
+  "pg.log_s10_column_num_73eb": "Столбец {num}",
+  "pg.live_gauge_updated": "Показание датчика обновлено.",
+  "pg.live_gauge_failed": "Не удалось обновить показание датчика.",
+  "pg.forecast_updated": "Прогноз обновлён.",
+  "pg.forecast_unavailable": "Прогноз недоступен."
  }
 }
