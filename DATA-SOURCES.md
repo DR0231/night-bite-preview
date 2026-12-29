@@ -326,7 +326,7 @@ Map pins (`js/lake-map-data-mosquito.js`, `-berlin.js`, `-westbranch.js`, `-pyma
 | Leesville Lake | South Fork Marina ramp (ramp) | 4131 Deer Rd SW, Bowerston | MWCD Leesville Lake page (10 hp, two public ramps, 4131 Deer Road SW, Bowerston); MWCD South Fork Marina listing (boating and fishing supplies); OpenStreetMap way 1423647133 (coordinates) |
 | Leesville Lake | North Fork Marina (ramp) | 2126 Azalea Rd SW, Carrollton | MWCD Leesville Lake page (two public ramps, marinas); MWCD North Fork Marina listing (fishing supplies); Google listing (address, coordinates) |
 
-Bait nearby (`data/bait-shops.json`): each shop's Google Maps listing was open with recent reviews on Nov. 3, 2026. No confirmed open bait shop near West Branch; Leesville's nearest confirmed shop is about 50 minutes away.
+Bait nearby (`data/bait-shops.json`): each shop's Google Maps listing was open with recent reviews on Nov. 3, 2026. West Branch now lists Dan's West Branch Bait & Tackle, JS mart-Convenience, bait-Tackle Store, and Les's Bait & Marina. Leesville Lake South Fork Marina is listed at about 5 minutes; Last Stop Tackle Shop stays at about 50 minutes. Checked Dec. 29, 2026.
 
 Gaps (said on the site, never filled in):
 - No public water temperature at any of the six. Pymatuning's level gauge is stale since June 4, 2026.
@@ -416,11 +416,11 @@ ODNR Fish Stocking dashboard (read Nov. 9, 2026), 2016 to 2025: Tappan saugeye e
 
 Map pins: ramp names, roads and coordinates from the ODNR Watercraft boating facilities layer (gis.ohiodnr.gov), checked against MWCD lake pages. Beach City has one pin, the dam day use area (USACE). Shorelines traced from OpenStreetMap, not for navigation.
 
-Bait nearby (`data/bait-shops.json`): each shop's Google Maps listing was open with recent reviews on Nov. 9, 2026. No shop confirmed near Beach City.
+Bait nearby (`data/bait-shops.json`): each shop's Google Maps listing was open with recent reviews on Nov. 9, 2026. Beach City now lists TownHouse Drive Thru & General Store, about 30 minutes away. Checked Dec. 29, 2026.
 
 Gaps (said on the site, never filled in):
 - No lake surface water temperature at any of the seven.
-- Beach City: no ODNR fishing page, no contour map, no ramp, no stocking rows, no bait shop confirmed.
+- Beach City: no ODNR fishing page, no contour map, no ramp, no stocking rows. TownHouse Drive Thru & General Store is listed for bait, about 30 minutes away.
 - ODNR's Tappan, Clendening, Atwood and Charles Mill pages post no species list; the Waterbody Report and stocking are used instead.
 - No ODNR ice reports, and no community trips logged at these lakes yet.
 

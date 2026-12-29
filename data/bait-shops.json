@@ -186,7 +186,7 @@
    },
    {
     "name": "Deer Creek Marina",
-    "address": "21001 Deercreek Rd, Mt Sterling, OH 43143",
+    "address": "21001 Deercreek Rd, New Holland, OH 43145",
     "min": 5,
     "lat": 39.6147651,
     "lng": -83.2484593
@@ -273,6 +273,14 @@
     "min": 10,
     "lat": 40.1481438,
     "lng": -81.5413464
+   },
+   {
+    "name": "Lakeside Carryout",
+    "address": "67933 Allen Ln, Lore City, OH 43755",
+    "min": 20,
+    "lat": 40.07952,
+    "lng": -81.46144,
+    "q": "Lakeside Carryout 67933 Allen Ln, Lore City, OH 43755"
    }
   ],
   "burroak": [
@@ -327,9 +335,58 @@
     "lat": 41.02509,
     "lng": -81.009434,
     "q": "Les's Bait & Marina 10583 Cobb Rd, Deerfield, OH 44411"
+   },
+   {
+    "name": "Tall Tales Bait & Tackle",
+    "address": "12016 Union Ave NE, Alliance, OH 44601",
+    "min": 15,
+    "lat": 40.9445239,
+    "lng": -81.1003632,
+    "q": "Tall Tales Bait & Tackle 12016 Union Ave NE, Alliance, OH 44601"
+   },
+   {
+    "name": "North Coast Bait & Tackle",
+    "address": "16963 Mahoning Ave, Lake Milton, OH 44429",
+    "min": 15,
+    "lat": 41.0944681,
+    "lng": -80.9757406,
+    "q": "North Coast Bait & Tackle 16963 Mahoning Ave, Lake Milton, OH 44429"
+   },
+   {
+    "name": "Dan's West Branch Bait & Tackle",
+    "address": "5353 OH-14, Ravenna, OH 44266",
+    "min": 20,
+    "lat": 41.1353913,
+    "lng": -81.1968988,
+    "q": "Dan's West Branch Bait & Tackle 5353 OH-14, Ravenna, OH 44266"
    }
   ],
-  "westbranch": [],
+  "westbranch": [
+   {
+    "name": "Dan's West Branch Bait & Tackle",
+    "address": "5353 OH-14, Ravenna, OH 44266",
+    "min": 15,
+    "lat": 41.1353913,
+    "lng": -81.1968988,
+    "q": "Dan's West Branch Bait & Tackle 5353 OH-14, Ravenna, OH 44266"
+   },
+   {
+    "name": "JS mart-Convenience, bait-Tackle Store",
+    "address": "7231 OH-14, Ravenna, OH 44266",
+    "min": 20,
+    "lat": 41.1873709,
+    "lng": -81.2814838,
+    "q": "JS mart-Convenience, bait-Tackle Store 7231 OH-14, Ravenna, OH 44266"
+   },
+   {
+    "name": "Les's Bait & Marina",
+    "address": "10583 Cobb Rd, Deerfield, OH 44411",
+    "min": 30,
+    "lat": 41.02509,
+    "lng": -81.009434,
+    "q": "Les's Bait & Marina 10583 Cobb Rd, Deerfield, OH 44411"
+   }
+  ],
   "pymatuning": [
    {
     "name": "Gateway Bait & Tackle",
@@ -338,6 +395,22 @@
     "lat": 41.607509,
     "lng": -80.5498555,
     "q": "Gateway Bait & Tackle 6517 OH-85, Andover, OH 44003"
+   },
+   {
+    "name": "Poff's Place",
+    "address": "10672 Perry Dr, Linesville, PA 16424",
+    "min": 10,
+    "lat": 41.6061055,
+    "lng": -80.4965564,
+    "q": "Poff's Place 10672 Perry Dr, Linesville, PA 16424"
+   },
+   {
+    "name": "Pymatuning Outdoors",
+    "address": "2629 US-6, Linesville, PA 16424",
+    "min": 30,
+    "lat": 41.675945,
+    "lng": -80.476177,
+    "q": "Pymatuning Outdoors 2629 US-6, Linesville, PA 16424"
    }
   ],
   "milton": [
@@ -348,9 +421,25 @@
     "lat": 41.0944681,
     "lng": -80.9757406,
     "q": "North Coast Bait & Tackle 16963 Mahoning Ave, Lake Milton, OH 44429"
+   },
+   {
+    "name": "Les's Bait & Marina",
+    "address": "10583 Cobb Rd, Deerfield, OH 44411",
+    "min": 20,
+    "lat": 41.02509,
+    "lng": -81.009434,
+    "q": "Les's Bait & Marina 10583 Cobb Rd, Deerfield, OH 44411"
    }
   ],
   "leesville": [
+   {
+    "name": "Leesville Lake South Fork Marina",
+    "address": "4131 Deer Rd SW, Bowerston, OH 44695",
+    "min": 5,
+    "lat": 40.4657046,
+    "lng": -81.1846971,
+    "q": "Leesville Lake South Fork Marina 4131 Deer Rd SW, Bowerston, OH 44695"
+   },
    {
     "name": "Last Stop Tackle Shop",
     "address": "7815 OH-800, Uhrichsville, OH 44683",
@@ -437,7 +526,7 @@
     "min": 10,
     "lat": 39.9566241,
     "lng": -83.7208478,
-    "q": "Buck Creek State Park marina store 2451 Grant Rd, Springfield, OH"
+    "q": "Buck Creek Marina 2250 Buck Creek Ln, Springfield, OH"
    }
   ],
   "rockyfork": [
@@ -476,16 +565,24 @@
     "lat": 39.2196578,
     "lng": -83.4217201,
     "q": "Crossroads Bait Tackle and Ammo 12882 US-50, Hillsboro, OH"
+   },
+   {
+    "name": "Bayview Bait & Tackle",
+    "address": "11104 N Shore Dr, Hillsboro, OH",
+    "min": 30,
+    "lat": 39.1978083,
+    "lng": -83.4846906,
+    "q": "Bayview Bait & Tackle 11104 N Shore Dr, Hillsboro, OH"
    }
   ],
   "portagelakes": [
    {
     "name": "Fisherman's Central",
-    "address": "5461 Manchester Rd, Akron, OH",
+    "address": "5461 Manchester Rd, New Franklin, OH 44319",
     "min": 5,
     "lat": 40.9568195,
     "lng": -81.5652927,
-    "q": "Fisherman's Central 5461 Manchester Rd, Akron, OH"
+    "q": "Fisherman's Central 5461 Manchester Rd, New Franklin, OH 44319"
    },
    {
     "name": "Cast Cray PLX Bait & Tackle",
@@ -502,6 +599,14 @@
     "lat": 41.0036991,
     "lng": -81.5446969,
     "q": "Long Lake Bait & Tackle 855 Portage Lakes Dr, Akron, OH"
+   },
+   {
+    "name": "The Pipe Rack",
+    "address": "2200 Manchester Rd, Akron, OH 44314",
+    "min": 15,
+    "lat": 41.0387038,
+    "lng": -81.5466739,
+    "q": "The Pipe Rack 2200 Manchester Rd, Akron, OH 44314"
    }
   ],
   "mogadore": [
@@ -512,6 +617,30 @@
     "lat": 41.0473092,
     "lng": -81.3652267,
     "q": "Mogadore Bait, Tackle & Marine Repair 780 Randolph Rd, Mogadore, OH"
+   },
+   {
+    "name": "Chappy's Cruise Thru",
+    "address": "2379 Canfield Rd, Akron, OH",
+    "min": 15,
+    "lat": 41.0349427,
+    "lng": -81.4437466,
+    "q": "Chappy's Cruise Thru 2379 Canfield Rd, Akron, OH"
+   },
+   {
+    "name": "Dan's West Branch Bait & Tackle",
+    "address": "5353 OH-14, Ravenna, OH 44266",
+    "min": 20,
+    "lat": 41.1353913,
+    "lng": -81.1968988,
+    "q": "Dan's West Branch Bait & Tackle 5353 OH-14, Ravenna, OH 44266"
+   },
+   {
+    "name": "The Pipe Rack",
+    "address": "2200 Manchester Rd, Akron, OH 44314",
+    "min": 25,
+    "lat": 41.0387038,
+    "lng": -81.5466739,
+    "q": "The Pipe Rack 2200 Manchester Rd, Akron, OH 44314"
    }
   ],
   "loramie": [
@@ -535,11 +664,19 @@
    },
    {
     "name": "Fisherman's Central",
-    "address": "5461 Manchester Rd, Akron, OH",
+    "address": "5461 Manchester Rd, New Franklin, OH 44319",
     "min": 10,
     "lat": 40.9568195,
     "lng": -81.5652927,
-    "q": "Fisherman's Central 5461 Manchester Rd, Akron, OH"
+    "q": "Fisherman's Central 5461 Manchester Rd, New Franklin, OH 44319"
+   },
+   {
+    "name": "The Pipe Rack",
+    "address": "2200 Manchester Rd, Akron, OH 44314",
+    "min": 15,
+    "lat": 41.0387038,
+    "lng": -81.5466739,
+    "q": "The Pipe Rack 2200 Manchester Rd, Akron, OH 44314"
    }
   ],
   "cowan": [
@@ -614,6 +751,22 @@
     "lat": 40.2516068,
     "lng": -81.2562614,
     "q": "Woodland Outdoor & Supply 79550 Freeport Tippecanoe Rd, Tippecanoe, OH"
+   },
+   {
+    "name": "Clendening Lake Marina and Campground",
+    "address": "79100 Bose Rd, Freeport, OH 43973",
+    "min": 15,
+    "lat": 40.24281,
+    "lng": -81.22306,
+    "q": "Clendening Lake Marina and Campground 79100 Bose Rd, Freeport, OH 43973"
+   },
+   {
+    "name": "Last Stop Tackle Shop",
+    "address": "7815 OH-800, Uhrichsville, OH 44683",
+    "min": 15,
+    "lat": 40.3638639,
+    "lng": -81.2916961,
+    "q": "Last Stop Tackle Shop 7815 OH-800, Uhrichsville, OH 44683"
    }
   ],
   "atwood": [
@@ -642,6 +795,22 @@
     "lat": 40.7740974,
     "lng": -82.3660964,
     "q": "The Island Trading Post 60 Maine St, Ashland, OH"
+   },
+   {
+    "name": "Charles Mill Marina",
+    "address": "1277 OH-430, Mansfield, OH 44903",
+    "min": 5,
+    "lat": 40.7650527,
+    "lng": -82.3720245,
+    "q": "Charles Mill Marina 1277 OH-430, Mansfield, OH 44903"
+   },
+   {
+    "name": "Big Fish General Store & Bait",
+    "address": "3911 OH-95, Perrysville, OH",
+    "min": 20,
+    "lat": 40.64936,
+    "lng": -82.3574162,
+    "q": "Big Fish General Store & Bait 3911 OH-95, Perrysville, OH"
    }
   ],
   "pleasanthill": [
@@ -662,7 +831,16 @@
     "q": "Mohican Hardware and Outdoors 21100 Pealer Mill Rd, Danville, OH"
    }
   ],
-  "beachcity": [],
+  "beachcity": [
+   {
+    "name": "TownHouse Drive Thru & General Store",
+    "address": "6054 OH-212, Somerdale, OH",
+    "min": 30,
+    "lat": 40.5666047,
+    "lng": -81.3583158,
+    "q": "TownHouse Drive Thru & General Store 6054 OH-212, Somerdale, OH"
+   }
+  ],
   "wingfoot": [
    {
     "name": "Mogadore Bait, Tackle & Marine Repair",
@@ -776,6 +954,14 @@
     "lat": 38.9823636,
     "lng": -83.9164133,
     "q": "68 Bait & Tackle 12540 US-68, Mt Orab, OH"
+   },
+   {
+    "name": "Boars Head Bait & Carry Out",
+    "address": "2818 Old State Rte 32, Batavia, OH 45103",
+    "min": 25,
+    "lat": 39.0586371,
+    "lng": -84.1018352,
+    "q": "Boars Head Bait & Carry Out 2818 Old State Rte 32, Batavia, OH 45103"
    }
   ],
   "lakewhite": [
