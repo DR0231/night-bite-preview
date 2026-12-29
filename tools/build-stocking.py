@@ -407,6 +407,263 @@ DB_STOCK = {
     "bresler": [('Walleye', ('Fingerlings',), [(2016, '33,108'), (2017, '118,076'), (2018, '35,959'), (2019, '80,752'), (2020, '58,515'), (2021, '58,542'), (2022, '204,770'), (2023, '116,771'), (2024, '117,990'), (2025, '87,390')]), ('Yellow perch', ('Fingerlings', 'Fry'), [(2016, '', '945,000'), (2017, '', '990,000'), (2018, '', '615,000'), (2019, '', '607,500'), (2020, '', '292,500'), (2021, '', '750,000'), (2022, '', '582,000'), (2024, '72,794', ''), (2025, '145,708', '')])],
     "fergusonmetzger": [('Walleye, Ferguson', ('Fingerlings',), [(2016, '16,554'), (2017, '62,833'), (2018, '19,679'), (2019, '40,376'), (2020, '30,803'), (2021, '31,108'), (2022, '30,831'), (2023, '31,246'), (2024, '31,152'), (2025, '30,756')]), ('Saugeye, Ferguson', ('Fingerlings',), [(2017, '62,046'), (2018, '31,122'), (2019, '31,107'), (2020, '31,180'), (2021, '30,835'), (2022, '31,208'), (2023, '30,987'), (2024, '30,837'), (2025, '30,959')]), ('Yellow perch, Ferguson', ('Fingerlings',), [(2016, '158,976'), (2017, '80,845'), (2018, '17,367'), (2019, '114,804'), (2020, '77,595'), (2021, '77,789'), (2022, '78,260'), (2023, '77,470'), (2024, '38,608'), (2025, '77,093')]), ('Saugeye, Metzger', ('Fingerlings',), [(2016, '16,179'), (2017, '32,747'), (2018, '16,673'), (2019, '16,771'), (2020, '15,730'), (2021, '31,698'), (2022, '15,843'), (2023, '15,831'), (2024, '15,772'), (2025, '15,847')]), ('Yellow perch, Metzger', ('Fingerlings',), [(2016, '86,670'), (2017, '40,848'), (2018, '12,212'), (2019, '66,133'), (2020, '39,288'), (2021, '39,746'), (2022, '40,424'), (2023, '39,522'), (2024, '19,669'), (2025, '39,911')]), ('Channel catfish, Metzger', ('Advanced fingerlings',), [(2024, '8,016')])],
 }
+
+# 2026 update, checked Dec. 29, 2026 against ODNR's Fish Stocking dashboard (data updated 12/22/2026),
+# Crosstab export of the Fish Stocking-Export sheet. Dashboard years available: 2018 to 2026.
+# ADD_2026: lake -> list of (site table label, year, {column: value}). New columns are added when a year uses a size the table did not have.
+ADD_2026 = {
+    'deercreek': [
+        ('Saugeye', 2026, {'Fingerlings': '131,640'}),
+    ],
+    'madison': [
+        ('Channel catfish', 2026, {'Advanced fingerlings': '2,459'}),
+    ],
+    'knox': [
+        ('Yellow perch', 2026, {'Fingerlings': '26,970'}),
+    ],
+    'clearfork': [
+        ('Muskellunge', 2026, {'Advanced fingerlings': '764'}),
+    ],
+    'seneca': [
+        ('Saugeye', 2026, {'Fingerlings': '359,501'}),
+        ('Blue catfish', 2026, {'Advanced fingerlings': '36,223'}),
+    ],
+    'dillon': [
+        ('Hybrid striped bass', 2026, {'Fingerlings': '64,455'}),
+        ('Saugeye', 2026, {'Fingerlings': '129,196'}),
+        ('Blue catfish', 2026, {'Advanced fingerlings': '9,486', 'Sac fry': '80,217'}),
+    ],
+    'logan': [
+        ('Saugeye', 2026, {'Fingerlings': '34,730'}),
+        ('Channel catfish', 2026, {'Advanced fingerlings': '10,080'}),
+    ],
+    'saltfork': [
+        ('Muskellunge', 2026, {'Advanced fingerlings': '2,201'}),
+        ('Saugeye', 2026, {'Fingerlings': '306,751'}),
+    ],
+    'burroak': [
+        ('Channel catfish', 2026, {'Advanced fingerlings': '10,080'}),
+        ('Blue catfish', 2026, {'Advanced fingerlings': '6,875'}),
+    ],
+    'dow': [
+        ('Saugeye', 2026, {'Fingerlings': '17,882'}),
+    ],
+    'mosquito': [
+        ('Walleye', 2026, {'Fingerlings': '723,244', 'Fry': '1,775,458'}),
+    ],
+    'berlin': [
+        ('Walleye', 2026, {'Fingerlings': '313,200'}),
+    ],
+    'westbranch': [
+        ('Muskellunge', 2026, {'Advanced fingerlings': '1,836'}),
+        ('Blue catfish', 2026, {'Advanced fingerlings': '26,215'}),
+    ],
+    'milton': [
+        ('Walleye', 2026, {'Fingerlings': '46,104'}),
+        ('Muskellunge', 2026, {'Advanced fingerlings': '1,239'}),
+    ],
+    'leesville': [
+        ('Saugeye', 2026, {'Fingerlings': '101,922'}),
+        ('Muskellunge', 2026, {'Advanced fingerlings': '1,059'}),
+    ],
+    'grandlakestmarys': [
+        ('Yellow perch', 2026, {'Fingerlings': '259,308'}),
+        ('Triploid saugeye', 2026, {'Yearlings': '249'}),
+    ],
+    'caesarcreek': [
+        ('Saugeye', 2026, {'Fingerlings': '286,494', 'Fry': '1,057,605'}),
+        ('Muskellunge', 2026, {'Advanced fingerlings': '1,974', 'Fry': '54,043'}),
+        ('Blue catfish', 2026, {'Advanced fingerlings': '28,073'}),
+    ],
+    'eastfork': [
+        ('Saugeye', 2026, {'Fingerlings': '211,821'}),
+        ('Blue catfish', 2026, {'Advanced fingerlings': '21,071'}),
+    ],
+    'cjbrown': [
+        ('Walleye', 2026, {'Fingerlings': '8,724'}),
+        ('Muskellunge', 2026, {'Advanced fingerlings': '1,384'}),
+    ],
+    'rockyfork': [
+        ('Saugeye', 2026, {'Fingerlings': '200,540'}),
+    ],
+    'ladue': [
+        ('Channel catfish', 2026, {'Advanced fingerlings': '9,513'}),
+    ],
+    'paintcreek': [
+        ('Saugeye', 2026, {'Fingerlings': '117,844'}),
+    ],
+    'loramie': [
+        ('Saugeye', 2026, {'Fingerlings': '87,697'}),
+    ],
+    'nimisila': [
+        ('Channel catfish', 2026, {'Advanced fingerlings': '5,944'}),
+    ],
+    'cowan': [
+        ('Saugeye', 2026, {'Fingerlings': '94,340'}),
+    ],
+    'acton': [
+        ('Saugeye', 2026, {'Fingerlings': '59,710'}),
+    ],
+    'tappan': [
+        ('Saugeye', 2026, {'Fingerlings': '227,512'}),
+    ],
+    'piedmont': [
+        ('Muskellunge', 2026, {'Advanced fingerlings': '1,660'}),
+        ('Saugeye', 2026, {'Fingerlings': '238,688'}),
+    ],
+    'clendening': [
+        ('Saugeye', 2026, {'Fingerlings': '170,802'}),
+    ],
+    'atwood': [
+        ('Saugeye', 2026, {'Fingerlings': '156,873'}),
+        ('Blue catfish', 2026, {'Advanced fingerlings': '15,640'}),
+    ],
+    'charlesmill': [
+        ('Saugeye', 2026, {'Fingerlings': '136,480'}),
+        ('Hybrid striped bass', 2026, {'Fingerlings': '67,845'}),
+    ],
+    'pleasanthill': [
+        ('Saugeye', 2026, {'Fingerlings': '78,441'}),
+    ],
+    'wingfoot': [
+        ('Channel catfish', 2026, {'Advanced fingerlings': '9,238'}),
+    ],
+    'wellington': [
+        ('Yellow perch', 2026, {'Fingerlings': '30,164'}),
+        ('Channel catfish', 2026, {'Advanced fingerlings': '1,908'}),
+    ],
+    'kiser': [
+        ('Hybrid striped bass', 2026, {'Fingerlings': '19,774'}),
+        ('Yellow perch', 2026, {'Fingerlings': '25,409'}),
+    ],
+    'hargus': [
+        ('Channel catfish', 2026, {'Advanced fingerlings': '3,604'}),
+    ],
+    'stonelick': [
+        ('Channel catfish', 2026, {'Advanced fingerlings': '4,028'}),
+    ],
+    'grant': [
+        ('Channel catfish', 2026, {'Advanced fingerlings': '4,452'}),
+    ],
+    'lakewhite': [
+        ('Saugeye', 2026, {'Fingerlings': '26,879'}),
+    ],
+    'lakerupert': [
+        ('Saugeye', 2026, {'Fingerlings': '32,653'}),
+    ],
+    'wolfrun': [
+        ('Saugeye', 2026, {'Fingerlings': '23,696'}),
+        ('Yellow perch', 2026, {'Fingerlings': '39,024'}),
+    ],
+    'findlayreservoirs': [
+        ('Saugeye, Reservoir 1', 2026, {'Fingerlings': '9,305'}),
+        ('Yellow perch, Reservoir 1', 2026, {'Fingerlings': '34,927'}),
+        ('Walleye, Reservoir 2', 2026, {'Fingerlings': '32,277'}),
+        ('Saugeye, Reservoir 2', 2026, {'Fingerlings': '32,368'}),
+        ('Yellow perch, Reservoir 2', 2026, {'Fingerlings': '121,716'}),
+    ],
+    'bresler': [
+        ('Yellow perch', 2026, {'Fingerlings': '36,299'}),
+    ],
+    'fergusonmetzger': [
+        ('Saugeye, Ferguson', 2026, {'Fingerlings': '15,720'}),
+        ('Yellow perch, Ferguson', 2026, {'Fingerlings': '19,412'}),
+        ('Saugeye, Metzger', 2026, {'Fingerlings': '15,984'}),
+        ('Yellow perch, Metzger', 2026, {'Fingerlings': '29,635'}),
+    ],
+}
+
+# New species tables from the same dashboard export, 2018 to 2026 (the dashboard window on Dec. 29, 2026).
+NEW_TABLES = {
+    'knox': [
+        ('Hybrid striped bass', ('Fingerlings',), [(2026, '20,592')]),
+    ],
+    # Portage Lakes: the site showed Turkeyfoot Lake only. ODNR's dashboard also lists East, West and North Reservoir and Long Lake,
+    # which the site's Portage Lakes facts list as part of the chain. Rows below are the dashboard export, 2018 to 2026.
+    'portagelakes': [
+        ('Channel catfish, East Reservoir', ('Advanced fingerlings', 'Yearlings'), [(2019, '', '5,021'), (2021, '', '4,996'), (2023, '2,784', ''), (2025, '3,050', '')]),
+        ('Channel catfish, West Reservoir', ('Advanced fingerlings', 'Yearlings'), [(2019, '', '2,294'), (2021, '', '2,455'), (2023, '2,450', ''), (2025, '2,600', '')]),
+        ('Channel catfish, North Reservoir', ('Advanced fingerlings', 'Yearlings'), [(2018, '', '2,790'), (2020, '', '3,513'), (2022, '', '1,668'), (2024, '', '1,751'), (2026, '1,668', '')]),
+        ('Channel catfish, Long Lake', ('Advanced fingerlings', 'Yearlings'), [(2019, '', '5,002'), (2021, '', '2,701'), (2023, '2,688', ''), (2025, '2,725', '')]),
+    ],
+}
+
+# Hoover, Alum Creek, Indian Lake: dashboard rows after the lake PDF tables (2020 to 2026).
+PDF_LATER = {
+    'hoover': [
+        ('Blue catfish', ('Advanced fingerlings',), [(2020, '63,262'), (2022, '28,859'), (2024, '11,547'), (2026, '14,435')]),
+        ('Saugeye', ('Fingerlings',), [(2020, '307,456'), (2021, '288,877'), (2022, '305,214'), (2023, '577,230'), (2024, '578,201'), (2025, '291,702'), (2026, '288,584')]),
+        ('Walleye', ('Fingerlings',), [(2020, '288,568'), (2021, '288,454')]),
+    ],
+    'alum': [
+        ('Blue catfish', ('Advanced fingerlings',), [(2023, '33,330'), (2024, '33,315'), (2025, '33,338'), (2026, '33,318')]),
+        ('Muskellunge', ('Advanced fingerlings', 'Fry'), [(2020, '3,760', ''), (2021, '3,282', ''), (2022, '3,418', ''), (2023, '3,352', ''), (2024, '4,949', '82,350'), (2025, '2,088', ''), (2026, '2,720', '')]),
+        ('Saugeye', ('Fingerlings', 'Fry'), [(2020, '', '3,472,680'), (2021, '', '3,350,000'), (2022, '644,244', '1,672,000'), (2023, '333,377', '1,550,620'), (2024, '668,168', '1,666,048'), (2025, '167,222', '1,699,995'), (2026, '167,592', '800,000')]),
+    ],
+    'indian': [
+        ('Saugeye', ('Fingerlings', 'Fry'), [(2020, '312,833', '1,017,170'), (2021, '325,890', '185,495'), (2022, '', '6,049,288'), (2023, '537,680', '2,154,815'), (2024, '1,111,541', '4,485,318'), (2025, '376,244', '3,059,120'), (2026, '410,854', '1,118,928')]),
+    ],
+}
+
+# Buckeye Lake, O'Shaughnessy Reservoir, Griggs Reservoir: dashboard rows 2018 to 2026. These lakes had no stocking table on the site.
+NONE_STOCK = {
+    'buckeye': [
+        ('Hybrid striped bass', ('Fingerlings', 'Fry'), [(2018, '28,339', '750,000'), (2019, '', '700,000'), (2020, '', '700,000'), (2021, '', '1,450,000'), (2022, '', '1,425,500'), (2023, '', '1,475,500'), (2024, '142,550', ''), (2025, '25,904', ''), (2026, '143,363', '')]),
+        ('Saugeye', ('Fingerlings', 'Fry'), [(2018, '172,080', ''), (2019, '442,843', ''), (2020, '102,952', '2,000,000'), (2021, '225,905', '1,700,000'), (2022, '', '2,850,000'), (2023, '', '2,833,262'), (2024, '', '2,853,185'), (2025, '', '3,400,988'), (2026, '222,631', '637,411')]),
+        ('Yellow perch', ('Fingerlings', 'Fry'), [(2018, '', '2,475,000'), (2019, '58,179', '3,240,000'), (2020, '', '1,440,000'), (2021, '', '3,600,000'), (2022, '', '2,850,000'), (2023, '', '3,045,000'), (2024, '', '2,107,500'), (2025, '', '2,077,500'), (2026, '', '1,929,920')]),
+        ('Bluegill', ('Fingerlings',), [(2024, '95,770')]),
+    ],
+    'oshaughnessy': [
+        ('Blue catfish', ('Advanced fingerlings',), [(2022, '29,878'), (2023, '5,020'), (2025, '5,875'), (2026, '9,635')]),
+        ('Hybrid striped bass', ('Fingerlings',), [(2018, '48,689'), (2019, '19,138'), (2020, '46,245'), (2021, '5,466'), (2022, '44,800'), (2023, '90,096'), (2024, '47,827'), (2025, '15,025'), (2026, '44,940')]),
+        ('Saugeye', ('Fingerlings',), [(2018, '55,151'), (2019, '270,185'), (2020, '135,441'), (2021, '89,808'), (2022, '133,530'), (2023, '89,515'), (2024, '183,768'), (2025, '101,094'), (2026, '89,726')]),
+    ],
+    'griggs': [
+        ('Hybrid striped bass', ('Fingerlings',), [(2018, '19,670'), (2020, '21,332'), (2022, '10,407'), (2023, '38,700'), (2024, '19,384'), (2025, '5,117'), (2026, '19,774')]),
+        ('Saugeye', ('Fingerlings',), [(2018, '60,164'), (2020, '61,521'), (2021, '38,750'), (2022, '39,069'), (2023, '39,009'), (2024, '47,202'), (2025, '39,664'), (2026, '38,853')]),
+    ],
+}
+
+def _apply_2026():
+    for lake, adds in ADD_2026.items():
+        tables = DB_STOCK[lake]
+        for label, year, vals in adds:
+            for k, (sp, cols, rows) in enumerate(tables):
+                if sp != label: continue
+                cols = list(cols)
+                rows = [list(r) for r in rows]
+                for c in vals:
+                    if c not in cols:
+                        cols.append(c)
+                        for r in rows: r.append("")
+                rows.append([year] + [vals.get(c, "") for c in cols])
+                tables[k] = (sp, tuple(cols), [tuple(r) for r in rows])
+                break
+            else:
+                raise SystemExit("no table " + lake + " " + label)
+    for lake, tabs in NEW_TABLES.items():
+        DB_STOCK[lake] = list(DB_STOCK[lake]) + list(tabs)
+    for lake, tabs in PDF_LATER.items():
+        st = STOCK[lake]
+        for label, cols, rows in tabs:
+            hit = False
+            for k, (sp, f, ocols, orows) in enumerate(st):
+                if sp != label: continue
+                ocols = list(ocols); orows = [list(r) for r in orows]
+                for c in cols:
+                    if c not in ocols:
+                        ocols.append(c)
+                        for r in orows: r.append("")
+                for r in rows:
+                    vals = dict(zip(cols, r[1:]))
+                    orows.append([r[0]] + [vals.get(c, "") for c in ocols])
+                st[k] = (sp, f, tuple(ocols), [tuple(r) for r in orows])
+                hit = True
+                break
+            if not hit:
+                st.append((label, None, cols, rows))
+_apply_2026()
+
 DB_SAYS = {
     "deercreek": "What ODNR does say: the Corps of Engineers finished the dam in 1968. The lake impounds 1,290 acres from Deer Creek and Clark Run, and its level can change up to 20 ft because the watershed is large for the lake. ODNR says early spring saugeye below the dam is the fishery the park is famous for.",
     "madison": "What ODNR does say: a dam across Deer Creek filled the 106 acre lake by 1947. Anglers catch bass, bluegill, crappie, channel catfish and bullhead. Electric motors only.",
@@ -472,7 +729,9 @@ def db_block(lake):
     st = DB_STOCK[lake]
     # a lake with no dashboard rows (Beach City) says so instead of inventing a species or a year
     species = ", ".join(s[0].lower() if i else s[0] for i, s in enumerate(st)) if st else "None listed on the ODNR dashboard"
-    newest = f"{max(r[0] for s in st for r in s[2])} stockings" if st else "No stocking rows, 2016 to 2025"
+    if lake == "portagelakes":
+        species = "Channel catfish: Turkeyfoot Lake, East Reservoir, West Reservoir, North Reservoir and Long Lake"
+    newest = f"{max(r[0] for s in st for r in s[2])} stockings" if st else "No stocking rows, 2016 to 2026"
     t, u = AREA[lake]
     return f'''      <div class="card data-glance">
         <dl class="data-glance-list">
@@ -489,7 +748,10 @@ def db_block(lake):
 def db_stocked(lake):
     s = ""
     for sp, cols, rows in DB_STOCK[lake]:
-        body = table(("Year",) + cols, rows) + f'            <p class="meta">ODNR, <a href="{DASH}"{EXT}>Fish Stocking dashboard</a>, {DB_NAME[lake]}. Years with no row had no stocking listed; a dash means none of that size.</p>\n'
+        where = DB_NAME[lake]
+        if ", " in sp and lake == "portagelakes":
+            where = sp.split(", ", 1)[1]
+        body = table(("Year",) + cols, rows) + f'            <p class="meta">ODNR, <a href="{DASH}"{EXT}>Fish Stocking dashboard</a>, {where}. Years with no row had no stocking listed; a dash means none of that size.</p>\n'
         s += details(f'{sp} <span class="data-sum">{years_text(rows)}</span>', body)
     return s
 
@@ -516,7 +778,7 @@ def lake_block(lake):
     st = STOCK[lake]
     # glance
     species = ", ".join(s[0].lower() if i else s[0] for i, s in enumerate(st)) or "No table posted"
-    newest = "2019 stockings" if st else "None in the lake PDFs"
+    newest = f"{max(r[0] for t in st for r in t[3])} stockings" if st else "None in the lake PDFs"
     out.append(f'''      <div class="card data-glance">
         <dl class="data-glance-list">
           <div><dt>Stocked</dt><dd>{species}</dd></div>
@@ -531,10 +793,14 @@ def lake_block(lake):
 
 def stocked(lake):
     if not STOCK[lake]:
-        return (f'        <p class="data-none">ODNR&rsquo;s lake PDFs for {NAME[lake]} have no stocking table. Stocking records, if any, are in ODNR&rsquo;s <a href="{STOCK_DB}"{EXT}>Fish Stocking Database</a>. Nothing is filled in here.</p>\n')
+        return (f'        <p class="data-none">ODNR&rsquo;s lake PDFs for {NAME[lake]} have no stocking table. ODNR&rsquo;s <a href="{DASH}"{EXT}>Fish Stocking dashboard</a> lists no Delaware Lake rows for 2018 to 2026. Nothing is filled in here.</p>\n')
     s = ""
     for sp, f, cols, rows in STOCK[lake]:
-        body = table(("Year",) + cols, rows) + f'            <p class="meta">ODNR, <a href="{pdf(f)}"{EXT}>{sp} stocking table (PDF)</a>. {NOTE}</p>\n'
+        if f:
+            src = f'ODNR, <a href="{pdf(f)}"{EXT}>{sp} stocking table (PDF)</a>, through 2019. 2020 to 2026: ODNR, <a href="{DASH}"{EXT}>Fish Stocking dashboard</a>.'
+        else:
+            src = f'ODNR, <a href="{DASH}"{EXT}>Fish Stocking dashboard</a>, {NAME[lake]}.'
+        body = table(("Year",) + cols, rows) + f'            <p class="meta">{src} Years with no row had no stocking listed; a dash means none of that size.</p>\n'
         s += details(f'{sp} <span class="data-sum">{years_text(rows)}</span>', body)
     return s
 
@@ -730,29 +996,39 @@ main = f'''  <main id="main">
 {db_block("fergusonmetzger")}    </div>
     <div data-for="buckeye">
       <div class="card data-glance">
-        <p class="data-none">ODNR&rsquo;s Buckeye Lake fishing area page has no stocking tables, net surveys, angler survey or fishing forecast. This page says so rather than guess.</p>
+        <p class="data-none">Stocking numbers below are from ODNR&rsquo;s Fish Stocking dashboard. ODNR&rsquo;s Buckeye Lake fishing area page has no net surveys, angler survey or fishing forecast.</p>
         <p class="meta">What ODNR does say: Buckeye Lake was built about 1830. It averages about 6 ft deep with a maximum of about 14 ft, and has a relatively flat bottom without much underwater woody cover. No horsepower limit.
         Source: <a href="{AREA["buckeye"][1]}"{EXT}>{AREA["buckeye"][0]}</a>.</p>
       </div>
     </div>
     <div data-for="oshaughnessy">
       <div class="card data-glance">
-        <p class="data-none">ODNR&rsquo;s O&rsquo;Shaughnessy Reservoir fishing area page has no stocking tables, net surveys, angler survey or fishing forecast. This page says so rather than guess.</p>
+        <p class="data-none">Stocking numbers below are from ODNR&rsquo;s Fish Stocking dashboard. ODNR&rsquo;s O&rsquo;Shaughnessy Reservoir fishing area page has no net surveys, angler survey or fishing forecast.</p>
         <p class="meta">What ODNR does say: the City of Columbus built the reservoir in 1925 on the Scioto River. It is 912 acres with 18.4 miles of shoreline, over 40 ft deep near the dam though much of it is 20 ft or less, with rock bottom in the south and mud and silt in the north.
         Source: <a href="{AREA["oshaughnessy"][1]}"{EXT}>{AREA["oshaughnessy"][0]}</a>. ODNR&rsquo;s <a href="https://ohiodnr.gov/discover-and-learn/education-training/wild-ohio-harvest-community/fishing-tips"{EXT}>Hybrid Striped Bass Fishing Tips</a> list O&rsquo;Shaughnessy among the lakes the Division of Wildlife stocks with hybrid striped bass; the numbers aren&rsquo;t posted there.</p>
       </div>
     </div>
     <div data-for="griggs">
       <div class="card data-glance">
-        <p class="data-none">ODNR&rsquo;s Griggs Reservoir fishing area page has no stocking tables, net surveys, angler survey or fishing forecast. This page says so rather than guess.</p>
+        <p class="data-none">Stocking numbers below are from ODNR&rsquo;s Fish Stocking dashboard. ODNR&rsquo;s Griggs Reservoir fishing area page has no net surveys, angler survey or fishing forecast.</p>
         <p class="meta">What ODNR does say: the dam was built on the Scioto River in 1904, making a narrow lake about six miles long with 387 surface acres. Depths can pass 20 ft near the dam, but most of the lake is 10 to 15 ft. It is generally clear but turns muddy after heavy rain.
         Source: <a href="{AREA["griggs"][1]}"{EXT}>{AREA["griggs"][0]}</a>. ODNR&rsquo;s <a href="https://ohiodnr.gov/discover-and-learn/education-training/wild-ohio-harvest-community/fishing-tips"{EXT}>Hybrid Striped Bass Fishing Tips</a> list Griggs among the lakes stocked with hybrid striped bass, and ODNR&rsquo;s <a href="https://ohiodnr.gov/discover-and-learn/safety-conservation/about-ODNR/news/central-ohio-is-a-fishing-destination-for-crappie-bass-and-catfish"{EXT}>June 12, 2026 news release</a> says Griggs has a strong population of large hybrids, often over 20 inches. No numbers are posted.</p>
       </div>
     </div>
-    <p class="meta data-dates" data-for="{" ".join(DB)}">Stocking numbers for <span data-lk="name">Hoover Reservoir</span> are read from ODNR&rsquo;s public <a href="{DASH}"{EXT}>Fish Stocking dashboard</a> (data updated Oct. 27, 2026), last ten years. Checked Oct. 30, 2026; the six east and southeast lakes Oct. 31, 2026; the six northeast lakes Nov. 3, 2026; Grand Lake St. Marys, Caesar Creek Lake, East Fork Lake, C.J. Brown Reservoir, Rocky Fork Lake, LaDue Reservoir, Paint Creek Lake, the Portage Lakes, Mogadore Reservoir, Lake Loramie, Nimisila Reservoir, Cowan Lake, Acton Lake, Tappan Lake, Piedmont Lake, Clendening Lake, Atwood Lake, Charles Mill Lake, Pleasant Hill Lake and Beach City Lake Nov. 9, 2026; Wingfoot Lake, East Branch Reservoir, Guilford Lake, Highlandtown Lake, Punderson Lake and Wellington Upground Reservoir Nov. 10, 2026.</p>
-    <p class="meta data-dates" data-for="{" ".join(DATA + NONE)}">ODNR&rsquo;s lake PDFs run through 2019. Newer stocking is in ODNR&rsquo;s <a href="{STOCK_DB}"{EXT}>Fish Stocking Database</a> on DataOhio, which asked for a sign in, so it isn&rsquo;t copied here. Checked Oct. 27, 2026.</p>
+    <p class="meta data-dates" data-for="{" ".join(DB)}">Stocking numbers for <span data-lk="name">Hoover Reservoir</span> are read from ODNR&rsquo;s public <a href="{DASH}"{EXT}>Fish Stocking dashboard</a> (data updated Dec. 22, 2026). 2025 and 2026 rows checked Dec. 29, 2026. Earlier checks: Checked Oct. 30, 2026; the six east and southeast lakes Oct. 31, 2026; the six northeast lakes Nov. 3, 2026; Grand Lake St. Marys, Caesar Creek Lake, East Fork Lake, C.J. Brown Reservoir, Rocky Fork Lake, LaDue Reservoir, Paint Creek Lake, the Portage Lakes, Mogadore Reservoir, Lake Loramie, Nimisila Reservoir, Cowan Lake, Acton Lake, Tappan Lake, Piedmont Lake, Clendening Lake, Atwood Lake, Charles Mill Lake, Pleasant Hill Lake and Beach City Lake Nov. 9, 2026; Wingfoot Lake, East Branch Reservoir, Guilford Lake, Highlandtown Lake, Punderson Lake and Wellington Upground Reservoir Nov. 10, 2026.</p>
+    <p class="meta data-dates" data-for="hoover alum indian">ODNR&rsquo;s lake PDFs run through 2019. 2020 to 2026 are from ODNR&rsquo;s public <a href="{DASH}"{EXT}>Fish Stocking dashboard</a> (data updated Dec. 22, 2026). Checked Dec. 29, 2026.</p>
+    <p class="meta data-dates" data-for="buckeye oshaughnessy griggs">Stocking numbers are from ODNR&rsquo;s public <a href="{DASH}"{EXT}>Fish Stocking dashboard</a> (data updated Dec. 22, 2026), 2018 to 2026. Checked Dec. 29, 2026.</p>
+    <p class="meta data-dates" data-for="delaware">ODNR&rsquo;s lake PDFs have no stocking table for Delaware Lake. ODNR&rsquo;s <a href="{DASH}"{EXT}>Fish Stocking dashboard</a> (data updated Dec. 22, 2026) lists no Delaware Lake rows for 2018 to 2026. Checked Dec. 29, 2026.</p>
 '''
-main += section("stocked", "Fish stocked", stocked, "", db_stocked)
+def none_stocked(lake):
+    s = ""
+    none_name = {"buckeye": "Buckeye Lake", "oshaughnessy": "O&rsquo;Shaughnessy Reservoir", "griggs": "Griggs Reservoir"}[lake]
+    for sp, cols, rows in NONE_STOCK[lake]:
+        body = table(("Year",) + cols, rows) + f'            <p class="meta">ODNR, <a href="{DASH}"{EXT}>Fish Stocking dashboard</a>, {none_name}. Years with no row had no stocking listed; a dash means none of that size.</p>\n'
+        s += details(f'{sp} <span class="data-sum">{years_text(rows)}</span>', body)
+    return s
+
+main += section("stocked", "Fish stocked", stocked, none_stocked, db_stocked)
 main += section("growth", "Net surveys: growth", growth, "")
 main += section("anglers", "Angler survey", anglers, "")
 main += section("forecast", "ODNR&rsquo;s fishing forecast", forecast, "")

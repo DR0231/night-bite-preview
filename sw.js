@@ -37,7 +37,7 @@
  * Kill switch: see SERVICE-WORKER.md.
  */
 var PREFIX = "nb-preview-";
-var VERSION = "v192-2026-12-29";
+var VERSION = "v193-2026-12-29";
 var SCOPE = new URL("./", self.location).href;
 var NETWORK_TIMEOUT = 4000;
 var PRECACHE_CACHE = PREFIX + "precache";
@@ -842,21 +842,21 @@ var REVISIONS = {
   "js/biting/alum.js": "6ade0ece8c7f",
   "assets/map/alum-map-tall.png": "6690ef553cf0",
   "assets/map/alum-map-wide.png": "764c9fd37d01",
-  "buckeye/": "f9d1f977a73f",
+  "buckeye/": "9f9c0d2f4d54",
   "assets/buckeye-chart.png": "bfe2966578a3",
   "assets/buckeye-pool-chart.png": "b73ef11e17c9",
   "js/lake-map-data-buckeye.js": "7781547d9636",
   "js/biting/buckeye.js": "24951d36fadb",
   "assets/map/buckeye-map-tall.png": "64957d8aef76",
   "assets/map/buckeye-map-wide.png": "5025bb2f3a4f",
-  "oshaughnessy/": "d666f53de1ff",
+  "oshaughnessy/": "e9eadea779ac",
   "assets/oshaughnessy-chart.png": "3b40fae44c40",
   "assets/oshaughnessy-pool-chart.png": "934d347f19e9",
   "js/lake-map-data-oshaughnessy.js": "1901aeeef26e",
   "js/biting/oshaughnessy.js": "2d70498b6974",
   "assets/map/oshaughnessy-map-tall.png": "17fa0ebfc502",
   "assets/map/oshaughnessy-map-wide.png": "81aa41f82d1f",
-  "griggs/": "79fbd86f00b4",
+  "griggs/": "956c3f550c07",
   "assets/griggs-chart.png": "8a264a3b7c7d",
   "assets/griggs-pool-chart.png": "16e32b75516b",
   "js/lake-map-data-griggs.js": "71177e706386",
