@@ -2028,9 +2028,102 @@
       map: { data: "NightBiteMapDataBelmontlake", chart: "assets/belmontlake-chart.png?v=0674f840f385" },
       spots: ["Belmont Lake boat ramp"],
       species: ["largemouth-bass", "bluegill", "channel-catfish", "white-crappie", "black-crappie", "saugeye", "yellow-perch", "white-bass"]
+    },
+    chippewalake: {
+      id: "chippewalake",
+      name: "Chippewa Lake",
+      short: "Chippewa Lake",
+      area: "Northeast Ohio",
+      lat: 41.0665, lng: -81.91048,
+      region: "northeast", owner: null,
+      aliases: ["Chippewa Lake", "Chippewa Lake Park"],
+      pool: {
+        // no public gauge: the site says so and fetches nothing (tools/new-lake.py)
+        src: null,
+        srcName: null,
+        temp: null,
+        fullPool: 987,
+        gaugeUrl: null
+      },
+      nws: {
+        hourly: "https://api.weather.gov/gridpoints/CLE/78,45/forecast/hourly",
+        point: "https://api.weather.gov/points/41.0665,-81.91048",
+        grid: "https://api.weather.gov/gridpoints/CLE/78,45",
+        station: "KBJJ",
+        stationName: "Wooster airport (KBJJ)",
+        page: "https://forecast.weather.gov/MapClick.php?lat=41.0665&lon=-81.91048"
+      },
+      alerts: { zones: "OHC103,OHZ020", counties: "the Chippewa Lake area" },
+      push: null,
+      map: { data: "NightBiteMapDataChippewalake", chart: "assets/chippewalake-chart.png?v=40116bf07ae4" },
+      spots: ["Chippewa Lake boat launch"],
+      species: ["largemouth-bass", "bluegill", "black-crappie", "white-crappie", "saugeye"]      // Where to Fish: largemouth bass, bluegill, black crappie, white crappie; saugeye from ODNR stocking 2025 and 2026
+    },
+    willscreek: {
+      id: "willscreek",
+      name: "Wills Creek Lake",
+      short: "Wills Creek",
+      area: "East and Southeast Ohio",
+      lat: 40.15626, lng: -81.81438,
+      region: "southeast", owner: "Muskingum Watershed Conservancy District",
+      aliases: ["Wills Creek", "Wills Creek Lake", "Wills Creek Reservoir"],
+      pool: {
+        // Army Corps CWMS LRH WillsCr-Lake.Elev.Inst.15Minutes.0.OBS (tools/new-lake.py)
+        src: "cwms",
+        srcName: "USACE",
+        office: "LRH",
+        ts: "WillsCr-Lake.Elev.Inst.15Minutes.0.OBS",
+        temp: null,
+        fullPool: 742,
+        gaugeUrl: "https://water.usace.army.mil/overview/lrh/locations/willscr",
+        snapshot: { line: "744.67 ft · no temp · ~2.7 ft above full pool", at: "2026-12-29T16:45:00-05:00", when: "2026-12-29 16:45 ET" }
+      },
+      nws: {
+        hourly: "https://api.weather.gov/gridpoints/PBZ/16,47/forecast/hourly",
+        point: "https://api.weather.gov/points/40.15626,-81.81438",
+        grid: "https://api.weather.gov/gridpoints/PBZ/16,47",
+        station: "KZZV",
+        stationName: "Zanesville Municipal Airport (KZZV)",
+        page: "https://forecast.weather.gov/MapClick.php?lat=40.15626&lon=-81.81438"
+      },
+      alerts: { zones: "OHC031,OHZ048", counties: "the Wills Creek area" },
+      push: null,
+      map: { data: "NightBiteMapDataWillscreek", chart: "assets/willscreek-chart.png?v=82f56ee97b5b" },
+      spots: ["Wills Creek boat ramp"],
+      species: ["largemouth-bass", "channel-catfish", "black-crappie", "white-crappie", "saugeye", "white-bass"]      // Where to Fish; spotted bass left off, no species page
+    },
+    findleylake: {
+      id: "findleylake",
+      name: "Findley Lake",
+      short: "Findley Lake",
+      area: "Northeast Ohio",
+      lat: 41.13144, lng: -82.2114,
+      region: "northeast", owner: "ODNR Ohio State Parks",
+      aliases: ["Findley Lake", "Findley State Park"],
+      pool: {
+        // no public gauge: the site says so and fetches nothing (tools/new-lake.py)
+        src: null,
+        srcName: null,
+        temp: null,
+        fullPool: 880,
+        gaugeUrl: null
+      },
+      nws: {
+        hourly: "https://api.weather.gov/gridpoints/CLE/67,47/forecast/hourly",
+        point: "https://api.weather.gov/points/41.13144,-82.2114",
+        grid: "https://api.weather.gov/gridpoints/CLE/67,47",
+        station: "KLPR",
+        stationName: "Lorain / Elyria airport (KLPR)",
+        page: "https://forecast.weather.gov/MapClick.php?lat=41.13144&lon=-82.2114"
+      },
+      alerts: { zones: "OHC093,OHZ010", counties: "the Findley Lake area" },
+      push: null,
+      map: { data: "NightBiteMapDataFindleylake", chart: "assets/findleylake-chart.png?v=0c70f7fbc80f" },
+      spots: ["Main boat ramp", "Campground boat ramp"],
+      species: ["channel-catfish", "largemouth-bass", "smallmouth-bass", "white-crappie", "bluegill"]      // Where to Fish: channel catfish, largemouth bass, smallmouth bass, white crappie; bluegill named on the ODNR park page
     }
   };
-  var ORDER = ["hoover", "alum", "buckeye", "oshaughnessy", "griggs", "indian", "delaware", "deercreek", "madison", "knox", "clearfork", "seneca", "dillon", "logan", "saltfork", "burroak", "dow", "mosquito", "berlin", "westbranch", "pymatuning", "milton", "leesville", "grandlakestmarys", "caesarcreek", "eastfork", "cjbrown", "rockyfork", "ladue", "paintcreek", "portagelakes", "mogadore", "loramie", "nimisila", "cowan", "acton", "tappan", "piedmont", "clendening", "atwood", "charlesmill", "pleasanthill", "beachcity", "wingfoot", "eastbranch", "guilford", "highlandtown", "punderson", "wellington", "kiser", "hargus", "stonelick", "grant", "lakewhite", "lakerupert", "jackson", "wolfrun", "tycoon", "lakehope", "findlayreservoirs", "bresler", "fergusonmetzger", "walborn", "deercreekalliance", "belmontlake"];
+  var ORDER = ["hoover", "alum", "buckeye", "oshaughnessy", "griggs", "indian", "delaware", "deercreek", "madison", "knox", "clearfork", "seneca", "dillon", "logan", "saltfork", "burroak", "dow", "mosquito", "berlin", "westbranch", "pymatuning", "milton", "leesville", "grandlakestmarys", "caesarcreek", "eastfork", "cjbrown", "rockyfork", "ladue", "paintcreek", "portagelakes", "mogadore", "loramie", "nimisila", "cowan", "acton", "tappan", "piedmont", "clendening", "atwood", "charlesmill", "pleasanthill", "beachcity", "wingfoot", "eastbranch", "guilford", "highlandtown", "punderson", "wellington", "kiser", "hargus", "stonelick", "grant", "lakewhite", "lakerupert", "jackson", "wolfrun", "tycoon", "lakehope", "findlayreservoirs", "bresler", "fergusonmetzger", "walborn", "deercreekalliance", "belmontlake", "chippewalake", "willscreek", "findleylake"];
   // picker regions, in this order (js/lake-picker.js). A region with no lakes yet is hidden. Every lake above sets
   // region to one of these ids; lat and lng above (the lake's NWS forecast point, on the water) give Near me distances.
   var REGIONS = [

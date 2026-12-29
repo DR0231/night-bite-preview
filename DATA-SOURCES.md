@@ -836,3 +836,56 @@ Slug `belmontlake`. Not pushed.
 - Bass: 3 per day, no more than 2 under 14 in, no more than 1 at 20 in or longer.
 - Drawdown: ODNR lists a 3 ft winter drawdown. Shown on the dock season notes, linked to ODNR winter drawdowns. The refill date is left off because the saved table prints it as 02/01/26 - 02/28/27.
 - Bait: Old Barn Bait, already a verified shop on the site.
+
+## Chippewa Lake (local build, Dec. 29, 2026)
+
+Slug `chippewalake`. Not pushed.
+
+- Shoreline: ODNR Division of Wildlife Lake Fishing map service, Lake Background layer, CHIPPEWA LAKE. Pixel map and refined pool-card chart are drawn from that polygon.
+- Size: 325 acres (ODNR page; 335 on the fishing map; 330 from the park district).
+- Shoreline length: 3.1 miles on the fishing map.
+- Depth: maximum depth not published. Deepest contour label on the fishing map is 24 ft.
+- Normal summer pool: 987 ft on the ODNR fishing map, surveyed 2012. No live gauge.
+- Ramp: boat launch at 7830 Westfield Landing, southwest shore, 41.0610, -81.9099. The public ramp is not in the ODNR facilities layer.
+- Motors: 399 hp limit (ODNR). Idle speed from sunset to sunrise. No wake at any time in the south bay, western shore and eastern shore zones.
+- Night: the boat ramp area and the water are open 24 hours (the park district). No hours chip.
+- Species: ODNR Where to Fish lists largemouth bass, bluegill, black crappie and white crappie. Saugeye is from ODNR stocking: 34,000 fingerlings in 2025 and 33,566 in 2026.
+- Bass: statewide, 5 a day, 12 in minimum (2026-27 rules).
+- Bait: verified shops already on the site near Chippewa Lake: Chatham General Store, The Pipe Rack, Long Lake Bait & Tackle, Chet & Fran's Country Store. Drive minutes are the site estimate, rounded to 5.
+- Share card: `assets/og/og-chippewalake.png`, the site art with the lake name.
+
+## Wills Creek Lake (local build, Dec. 29, 2026)
+
+Slug `willscreek`. Not pushed.
+
+- Shoreline: ODNR Division of Wildlife Lake Fishing map service, Lake Background layer, WILLS CREEK. Pixel map and refined pool-card chart are drawn from that polygon.
+- Size: 375 acres (ODNR page and fishing map; MWCD lists 900 acres).
+- Shoreline length: 20.3 miles on the fishing map.
+- Depth: maximum depth 12 ft (ODNR).
+- Normal summer pool: 742 ft, the ODNR map summer pool and the MWCD conservation pool. Live level is the Army Corps CWMS series WillsCr-Lake.Elev.Inst.15Minutes.0.OBS. Outflow is not shown: the outflow series did not return recent values.
+- Ramp: boat ramp off State Route 83 and CR 410, 40.15349, -81.79667, from the ODNR boating facilities layer.
+- Motors: 10 hp limit (ODNR). Idle or no wake speed in the shore zone, within 300 ft of shore or between shore and the buoys, and in buoyed no wake zones, at any time (MWCD).
+- Night: 6 mph and no towing from sunset to sunrise (MWCD rule). MWCD areas close from 11 p.m. to 6 a.m. except to people fishing, hunting or boating.
+- Species: largemouth bass, channel catfish, black crappie, white crappie, saugeye and white bass. Spotted bass is left off because there is no species page.
+- Stocking: saugeye fingerlings, 37,613 in 2025 and 37,500 in 2026.
+- Bass: statewide, 5 a day, 12 in minimum (2026-27 rules).
+- Bait: Salt Fork Outdoors (Bait Shop), already a verified shop on the site, about 40 minutes by the site drive estimate.
+- Share card: `assets/og/og-willscreek.png`, the site art with the lake name.
+
+## Findley Lake (local build, Dec. 29, 2026)
+
+Slug `findleylake`. Not pushed. Not Findlay Reservoirs (`/findlayreservoirs/`).
+
+- Shoreline: ODNR Division of Wildlife Lake Fishing map service, Lake Background layer, FINDLEY LAKE. Pixel map and refined pool-card chart are drawn from that polygon.
+- Size: 93 acres (ODNR park page; 83 on the fishing map).
+- Shoreline length: 4.2 miles on the fishing map.
+- Depth: maximum depth not published. Deepest contour label on the fishing map is 21 ft.
+- Normal summer pool: 880 ft on the ODNR fishing map, revised 2012. No live gauge.
+- Ramps: main boat ramp on the west side, Park Road 4, 41.12867, -82.21473, and campground boat ramp on the east side, Park Road 10, 41.12512, -82.21479, from the ODNR facilities layer.
+- Motors: electric motors only (ODNR).
+- Night: fishing is allowed at any time under the state park rule (ODNR).
+- Species: ODNR Where to Fish lists channel catfish (2023), largemouth bass (2017), smallmouth bass (2006) and white crappie (2012). Bluegill is named on the ODNR park page.
+- Stocking: 1,423 channel catfish in 2025. No 2026 row.
+- Bass: 4 a day, 2 less than 15 inches and 2 at 15 inches or longer (2026-27 rules).
+- Bait: verified shops already on the site near Findley Lake: Chet & Fran's Country Store and Chatham General Store. Drive minutes are the site estimate, rounded to 5.
+- Share card: `assets/og/og-findleylake.png`, the site art with the lake name.

@@ -2745,6 +2745,105 @@
           "https://codes.ohio.gov/ohio-administrative-code/rule-1501:46-7-01"
         ]
       ]
+    },
+    "chippewalake": {
+      "checked": "2026-12-29",
+      "title": "Chippewa Lake Fishing: Map, Ramp, Rules",
+      "description": "Chippewa Lake fishing: 399 hp limit, boat launch at 7830 Westfield Landing, saugeye stocked, no live gauge. Unofficial.",
+      "motors": "399 hp limit (ODNR). Idle speed from sunset to sunrise (the park district).",
+      "ramps": "Boat launch at 7830 Westfield Landing, southwest shore (the park district).",
+      "pool": "Normal summer pool is 987 ft, the level the ODNR fishing map is drawn at.",
+      "night": "The boat ramp area and the water are open 24 hours (the park district).",
+      "hours": {
+        "none": true,
+        "note": "The boat ramp area and the water are open 24 hours. No hours chip is shown.",
+        "checked": "2026-12-29"
+      },
+      "sources": [
+        [
+          "ODNR, Chippewa Lake Fishing Area",
+          "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/chippewa-lake-fishing-area"
+        ],
+        [
+          "ODNR Chippewa Lake fishing map",
+          "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/chippewalake.pdf"
+        ],
+        [
+          "Chippewa Lake Park",
+          "https://medinacountyparks.com/park/chippewa-lake-park/"
+        ],
+        [
+          "Chippewa Lake Park rules",
+          "https://medinacountyparks.com/rules-regulations/"
+        ]
+      ]
+    },
+    "willscreek": {
+      "checked": "2026-12-29",
+      "title": "Wills Creek Lake Fishing: Level, Ramp, Rules",
+      "description": "Wills Creek Lake fishing: live Corps level, 10 hp limit, ramp off State Route 83, saugeye stocked. Unofficial.",
+      "motors": "10 hp limit (ODNR). Idle or no wake speed in the shore zone (within 300 ft of shore, or between shore and the buoys) and in buoyed no wake zones, at any time.",
+      "ramps": "Boat ramp off State Route 83 and CR 410 (ODNR).",
+      "pool": "Normal summer pool is 742 ft, the level the ODNR fishing map is drawn at.",
+      "night": "6 mph and no towing from sunset to sunrise (MWCD rule). MWCD areas close from 11 p.m. to 6 a.m. except to people fishing, hunting or boating.",
+      "hours": {
+        "authority": "mwcd",
+        "open": "06:00",
+        "close": "23:00",
+        "fishing_after_hours": true,
+        "chip": "Closed 11 p.m. to 6 a.m. except fishing (MWCD)",
+        "source": [
+          "MWCD Rules and Regulations, rule 1.13",
+          "https://www.mwcd.org/wp-content/uploads/2023/11/rules_and_regulations_for_web2.pdf"
+        ],
+        "checked": "2026-12-29"
+      },
+      "sources": [
+        [
+          "ODNR, Wills Creek Fishing Area",
+          "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/wills-creek-fishing-area"
+        ],
+        [
+          "ODNR Wills Creek fishing map",
+          "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/willscreeklake2.pdf"
+        ],
+        [
+          "MWCD, Wills Creek Lake",
+          "https://www.mwcd.org/places/wills-creek-lake/"
+        ],
+        [
+          "MWCD Rules and Regulations",
+          "https://www.mwcd.org/wp-content/uploads/2023/11/rules_and_regulations_for_web2.pdf"
+        ]
+      ]
+    },
+    "findleylake": {
+      "checked": "2026-12-29",
+      "title": "Findley Lake Fishing: Map, Ramps, Rules",
+      "description": "Findley Lake fishing at Findley State Park: electric motors only, two boat ramps, no live gauge. Not Findlay Reservoirs. Unofficial.",
+      "motors": "Electric motors only (ODNR).",
+      "ramps": "Main boat ramp on the west side, Park Road 4, and campground boat ramp on the east side, Park Road 10 (ODNR).",
+      "pool": "Normal summer pool is 880 ft, the level the ODNR fishing map is drawn at.",
+      "night": "Fishing is allowed at any time under the state park rule (ODNR).",
+      "hours": {
+        "none": true,
+        "note": "State park hours close overnight, but people actually engaged in fishing may be there at any time (ODNR). No hours chip is shown.",
+        "checked": "2026-12-29"
+      },
+      "sources": [
+        [
+          "ODNR, Findley State Park",
+          "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/findley-state-park"
+        ],
+        [
+          "ODNR Findley Lake fishing map",
+          "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/findleylake2.pdf"
+        ],
+        [
+          "Ohio Administrative Code 1501:46-7-01",
+          "https://codes.ohio.gov/ohio-administrative-code/rule-1501:46-7-01"
+        ]
+      ]
     }
   }
 }

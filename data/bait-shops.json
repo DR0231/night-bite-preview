@@ -1158,6 +1158,67 @@
     "lng": -81.1863703,
     "q": "Old Barn Bait 66527 Hendrysburg Freeport Rd, Barnesville, OH"
    }
+  ],
+  "chippewalake": [
+   {
+    "name": "Chatham General Store",
+    "address": "6403 Avon Lake Rd, Medina, OH",
+    "min": 20,
+    "lat": 41.099162,
+    "lng": -82.023919,
+    "q": "Chatham General Store 6403 Avon Lake Rd, Medina, OH"
+   },
+   {
+    "name": "The Pipe Rack",
+    "address": "2200 Manchester Rd, Akron, OH 44314",
+    "min": 35,
+    "lat": 41.0387038,
+    "lng": -81.5466739,
+    "q": "The Pipe Rack 2200 Manchester Rd, Akron, OH 44314"
+   },
+   {
+    "name": "Long Lake Bait & Tackle",
+    "address": "855 Portage Lakes Dr, Akron, OH",
+    "min": 35,
+    "lat": 41.0036991,
+    "lng": -81.5446969,
+    "q": "Long Lake Bait & Tackle 855 Portage Lakes Dr, Akron, OH"
+   },
+   {
+    "name": "Chet & Fran's Country Store",
+    "address": "27050 OH-58, Wellington, OH",
+    "min": 35,
+    "lat": 41.0997212,
+    "lng": -82.2204961,
+    "q": "Chet & Fran's Country Store 27050 OH-58, Wellington, OH"
+   }
+  ],
+  "willscreek": [
+   {
+    "name": "Salt Fork Outdoors (Bait Shop)",
+    "address": "Kimbolton, OH 43749",
+    "min": 40,
+    "lat": 40.1481438,
+    "lng": -81.5413464
+   }
+  ],
+  "findleylake": [
+   {
+    "name": "Chet & Fran's Country Store",
+    "address": "27050 OH-58, Wellington, OH",
+    "min": 10,
+    "lat": 41.0997212,
+    "lng": -82.2204961,
+    "q": "Chet & Fran's Country Store 27050 OH-58, Wellington, OH"
+   },
+   {
+    "name": "Chatham General Store",
+    "address": "6403 Avon Lake Rd, Medina, OH",
+    "min": 30,
+    "lat": 41.099162,
+    "lng": -82.023919,
+    "q": "Chatham General Store 6403 Avon Lake Rd, Medina, OH"
+   }
   ]
  }
 }

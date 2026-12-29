@@ -4,7 +4,7 @@ Test copy of nightbiteoh.com, served at https://dr0231.github.io/night-bite-prev
 
 # The Night Bite
 
-Static website: unofficial night fishing notebook for 65 Ohio waters, starting at Hoover Reservoir. Species pages, water and maps, trip log, tournaments, and gear kits. Cabin-notebook look. Night fishing is still a strength. Not ODNR, not City of Columbus, not USGS.
+Static website: unofficial night fishing notebook for 68 Ohio waters, starting at Hoover Reservoir. Species pages, water and maps, trip log, tournaments, and gear kits. Cabin-notebook look. Night fishing is still a strength. Not ODNR, not City of Columbus, not USGS.
 
 **Site name spelling:** *The Night Bite* (Night, not Nite).  
 **Live domain:** `nightbiteoh.com` (CNAME in repo). Serve over **HTTPS** in production.

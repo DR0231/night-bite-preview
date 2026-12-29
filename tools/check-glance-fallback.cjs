@@ -89,12 +89,26 @@ function read(page) {
           check(t + ' no gauge: intentional state linked to the pool card note', r.pool.state && r.pool.v === 'No reading' && /#pool-snapshot$/.test(r.pool.href) && /#pool-snapshot$/.test(r.temp.href), JSON.stringify([r.pool.v, r.pool.s, r.pool.href]));
           check(t + ' no gauge: the stamp says so', r.stampVis && /last reported/.test(r.stamp), r.stamp);
         } else if (lake !== 'hoover') {
+          // lakes other than Hoover: a saved snapshot older than 72 hours is never shown as the current level;
+          // the strip says "Check gauge" and the card gives the old reading only as a dated "Last saved reading" sentence.
+          // With JavaScript on, a snapshot still under 72 hours old is shown as the level, with its own time
+          // (js/lake-snapshot.js). With JavaScript off, the baked card always uses the dated "Last saved reading" words.
+          const snap = (R.lakes()[lake].pool || {}).snapshot;
+          const snapAt = snap && snap.at ? Date.parse(snap.at) : NaN;
+          const fresh = mode !== 'js-off' && Number.isFinite(snapAt) && Date.now() - snapAt <= 72 * 36e5;
+          if (fresh) {
+            check(t + ' fresh saved reading shown as the level', !r.pool.state && /^\d+\.\d+\s*ft$/.test((r.pool.v || '').replace(/\s+/g, ' ')), JSON.stringify([r.pool.v, r.pool.s]));
+            check(t + ' timestamp visible', r.stampVis && !!r.time && r.time.vis && !!r.time.txt && !isNaN(Date.parse(r.time.dt)), JSON.stringify([r.stamp, r.time]));
+            check(t + ' stamp dates the fresh saved reading and does not call it live', /last updated/.test(r.stamp) && !/\blive from\b/.test(r.stamp), r.stamp);
+            check(t + ' pool card keeps the fresh saved reading', !/unavailable/i.test(r.card) && /\d+\.\d+ ft/.test(r.card), r.card);
+          } else {
           // lakes other than Hoover: the saved snapshot is not refreshed weekly, so it is never shown as the current level;
           // the strip says "Check gauge" and the card gives the old reading only as a dated "Last saved reading" sentence
           check(t + ' old saved reading not shown as the level: "Check gauge"', r.pool.state && r.pool.v === 'Check gauge', JSON.stringify([r.pool.v, r.pool.s]));
           check(t + ' timestamp visible', r.stampVis && !!r.time && r.time.vis && !!r.time.txt && !isNaN(Date.parse(r.time.dt)), JSON.stringify([r.stamp, r.time]));
           check(t + ' stamp dates the last saved reading and says it is too old', /Last saved/.test(r.stamp) && /too old to show as current/.test(r.stamp), r.stamp);
           check(t + ' pool card: words, old reading only as a dated last saved reading', !/unavailable/i.test(r.card) && /^Check the live gauge/.test(r.card.trim()) && /Last saved reading: \d+\.\d+ ft on/.test(r.checked), r.card);
+          }
         } else {
           check(t + ' level is the stamped reading in ft', /^\d+\.\d+\s*ft$/.test(r.pool.v) && !r.pool.state, JSON.stringify([r.pool.v, r.pool.s]));
           check(t + ' timestamp visible', r.stampVis && !!r.time && r.time.vis && !!r.time.txt && !isNaN(Date.parse(r.time.dt)), JSON.stringify([r.stamp, r.time]));
