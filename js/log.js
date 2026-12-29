@@ -52,7 +52,10 @@
   function readList(key) {
     var raw;
     try { raw = localStorage.getItem(key); } catch (e) { return { status: "blocked", entries: [], raw: null }; }
-    if (raw === null) return { status: "empty", entries: [], raw: null };
+    return parseList(raw);
+  }
+  function parseList(raw) {
+    if (raw === null || raw === undefined) return { status: "empty", entries: [], raw: null };
     var parsed, bad = { status: "unreadable", entries: [], raw: raw };
     try { parsed = JSON.parse(raw); } catch (e) { return bad; }
     if (!Array.isArray(parsed)) return bad;
@@ -61,8 +64,7 @@
     }
     return { status: "ok", entries: parsed, raw: raw };
   }
-  function readState() {
-    var st = readList(STORAGE_KEY);
+  function tidy(st) {
     if (st.status !== "ok") return st;
     // SAMPLE demos are never shown or kept; entries saved before lakes existed are Hoover trips (in memory only)
     st.entries = st.entries.filter(function (e) { return !e.sample; }).map(function (e) {
@@ -71,6 +73,114 @@
     });
     giveUniqueIds(st.entries);
     return st;
+  }
+
+  /* ---------- where the trips are kept (Slice 2) ----------
+   * IndexedDB database nightbite-log, one store "kv": trips (the list), trash (the list), history ({ trip id: [older
+   * versions] }) and meta ({ migrated }). Each list is kept as its JSON text, the same text localStorage held, so every
+   * check that compares "the text it was worked out from" works as before.
+   * On the first load after this change, the trips and trash in localStorage are copied in, in one transaction, with the
+   * migrated mark. nightbite-log-v1 and nightbite-log-trash-v1 are never written or deleted after that: they stay as the
+   * copy from before the move. The mark stops a later load from copying them again (a deleted trip stays deleted).
+   * If IndexedDB can't be opened or read, the page uses localStorage as before and says so.
+   * Reads stay synchronous: the lists are read into memory (mem) before the page draws, and again after another tab writes.
+   * Writes are one IndexedDB transaction that checks the text first (compare and swap) and are queued one after another.
+   * Every function that writes returns a promise for its old result. */
+  var IDB_NAME = "nightbite-log", IDB_STORE = "kv", PING_KEY = "nightbite-log-idb-rev";
+  var HIST_LS_KEY = "nightbite-log-history-v1";   // version history when the page has to use localStorage
+  var mem = { mode: "ls", trips: null, trash: null, history: {}, rev: 0, stale: false };
+  var storeError = false;   // a write failed in this visit: the status chip turns red
+  var idbP = null;
+  function idbOpen() {
+    if (idbP) return idbP;
+    var p = new Promise(function (resolve, reject) {
+      var ok = false; try { ok = !!window.indexedDB; } catch (e) { ok = false; }
+      if (!ok) { reject(new Error("blocked")); return; }
+      var req;
+      try { req = indexedDB.open(IDB_NAME, 1); } catch (e) { reject(e); return; }
+      req.onupgradeneeded = function () { var db = req.result; if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE); };
+      req.onsuccess = function () {
+        var db = req.result;
+        db.onversionchange = function () { db.close(); idbP = null; };
+        db.onclose = function () { idbP = null; };   // iOS can close it in the background: the next call opens a new one
+        resolve(db);
+      };
+      req.onerror = function () { reject(req.error || new Error("failed")); };
+      req.onblocked = function () { /* another tab holds an older version; it closes on versionchange */ };
+    });
+    idbP = p;
+    p.then(null, function () { idbP = null; });
+    return p;
+  }
+  // Run fn(store, setOut) inside one transaction. fn issues its requests straight away (Safari ends a transaction that is
+  // left waiting on anything else). Resolves with what setOut was given, after the transaction completes.
+  function idbRun(mode, fn, retried) {
+    return idbOpen().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx;
+        try { tx = db.transaction(IDB_STORE, mode); }
+        catch (e) {
+          if (!retried && e && e.name === "InvalidStateError") { idbP = null; idbRun(mode, fn, true).then(resolve, reject); return; }
+          reject(e); return;
+        }
+        var out, err = null;
+        tx.oncomplete = function () { resolve(out); };
+        tx.onabort = function () { reject(err || tx.error || new Error("abort")); };
+        try { fn(tx.objectStore(IDB_STORE), function (v) { out = v; }); }
+        catch (e) { err = e; try { tx.abort(); } catch (e2) { /* already ending */ } }
+      });
+    });
+  }
+  function idbAll() {
+    return idbRun("readonly", function (st, set) {
+      var q = st.getAll(), k = st.getAllKeys();
+      var build = function () { if (q.readyState !== "done" || k.readyState !== "done") return; var o = {}; (k.result || []).forEach(function (key, i) { o[key] = q.result[i]; }); set(o); };
+      q.onsuccess = build; k.onsuccess = build;
+    });
+  }
+  function lsRaw(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  // Copy the localStorage lists in, once. Resolves with all records.
+  function idbMigrate() {
+    var lt = lsRaw(STORAGE_KEY), lr = lsRaw(TRASH_KEY);
+    return idbRun("readwrite", function (st, set) {
+      var q = st.get("meta");
+      q.onsuccess = function () {
+        if (q.result && q.result.migrated) return;
+        st.put({ text: lt, from: "nightbite-log-v1" }, "trips");
+        st.put({ text: lr, from: "nightbite-log-trash-v1" }, "trash");
+        st.put({}, "history");
+        st.put({ migrated: new Date().toISOString(), rev: 1 }, "meta");
+      };
+    }).then(idbAll);
+  }
+  function fillMem(all) {
+    var t = all.trips, r = all.trash;
+    mem.trips = t && t.text !== undefined ? t.text : null;
+    mem.trash = r && r.text !== undefined ? r.text : null;
+    mem.history = all.history && typeof all.history === "object" && !Array.isArray(all.history) ? all.history : {};
+    mem.rev = all.meta && all.meta.rev || 0;
+  }
+  // Open the store and bring memory up to date. Never rejects.
+  function storeReady() {
+    return idbMigrate().then(function (all) {
+      fillMem(all);
+      mem.mode = "idb"; mem.stale = false;
+      // old copies of js/log.js (an old tab) must stop writing the old localStorage lists
+      try { if (localStorage.getItem(MOVED_KEY) === null) localStorage.setItem(MOVED_KEY, new Date().toISOString()); } catch (e) { /* the old lists stay as they are */ }
+    }, function () {
+      mem.mode = "ls";
+      // moved before, but IndexedDB can't be opened now: the old localStorage copy may be out of date
+      mem.stale = lsRaw(MOVED_KEY) !== null;
+    });
+  }
+  function refreshMem() {
+    if (mem.mode !== "idb") return Promise.resolve();
+    return idbAll().then(fillMem, function () { storeError = true; });
+  }
+
+  function readState() {
+    if (mem.mode !== "idb") return tidy(readList(STORAGE_KEY));
+    return tidy(parseList(mem.trips));
   }
   // Every trip needs an id of its own, because Remove, Clear, Restore and Undo find trips by id. A trip with no usable id
   // (missing, empty, a number is turned into text, an odd shape), or an id another trip already has, gets one in memory (user-legacy-<hash of its content>, then -2, -3 if two trips are
@@ -89,21 +199,61 @@
       taken.add(id); e.id = id;
     });
   }
-  function readTrash() { return readList(TRASH_KEY); }
+  function readTrash() { return mem.mode === "idb" ? parseList(mem.trash) : readList(TRASH_KEY); }
   function loadEntries() { return readState().entries; }
 
   // Is the store-moved marker set? If it can't be read, say so ("blocked") and don't write.
+  // In IndexedDB mode this page is the new place, so the marker doesn't stop it. In localStorage mode after a move, the
+  // old copy may be out of date, so nothing is written over it.
   function movedState() {
+    if (mem.mode === "idb") return "";
     try { var v = localStorage.getItem(MOVED_KEY); return v !== null && v !== "" ? "moved" : ""; }
     catch (e) { return "blocked"; }
   }
-  function rawOf(key) { try { return { ok: true, raw: localStorage.getItem(key) }; } catch (e) { return { ok: false }; } }
+  function rawOf(key) {
+    if (mem.mode === "idb" && (key === STORAGE_KEY || key === TRASH_KEY)) return { ok: true, raw: key === STORAGE_KEY ? mem.trips : mem.trash };
+    try { return { ok: true, raw: localStorage.getItem(key) }; } catch (e) { return { ok: false }; }
+  }
 
-  // Write a list, read it back, and put the old text back if anything went wrong. Returns "" when it stuck, or a reason:
+  // Writes go one after another, so two quick taps can't both pass the compare and swap on the same old text.
+  var wq = Promise.resolve();
+  function queued(fn) {
+    var p = wq.then(fn, fn);
+    wq = p.then(function () {}, function () {});
+    return p;
+  }
+  function recName(key) { return key === STORAGE_KEY ? "trips" : "trash"; }
+  function ping() {
+    mem.rev++;
+    try { localStorage.setItem(PING_KEY, String(Date.now()) + "-" + mem.rev); } catch (e) { /* other tabs refresh on their next load */ }
+  }
+  // Write one list in IndexedDB if the stored text is still prevRaw. Resolves "" or a reason.
+  function idbWrite(key, text, prevRaw, hist) {
+    var name = recName(key), why = "";
+    return idbRun("readwrite", function (st, set) {
+      var q = st.get(name);
+      q.onsuccess = function () {
+        var cur = q.result && q.result.text !== undefined ? q.result.text : null;
+        if (prevRaw !== undefined && cur !== prevRaw) { why = "changed"; return; }
+        st.put({ text: text }, name);
+        if (hist) st.put(hist, "history");
+        var m = st.get("meta");
+        m.onsuccess = function () { var v = m.result || { migrated: new Date().toISOString() }; v.rev = (v.rev || 0) + 1; st.put(v, "meta"); };
+      };
+    }).then(function () {
+      if (why) return refreshMem().then(function () { return why; });
+      if (key === STORAGE_KEY) mem.trips = text; else mem.trash = text;
+      if (hist) mem.history = hist;
+      ping();
+      return "";
+    }, function () { storeError = true; return "failed"; });
+  }
+
+  // Write a list, read it back, and put the old text back if anything went wrong. Resolves "" when it stuck, or a reason:
   // "moved" (the store moved), "blocked", "changed" (the saved text isn't prevRaw any more: another tab wrote), "failed".
   // prevRaw is the text the new list was worked out from. The check and the write are two steps, so there is still a tiny
   // window in which another tab can write between them (see tools/README.md).
-  function writeList(key, list, prevRaw) {
+  function writeListLS(key, list, prevRaw) {
     var mv = movedState();
     if (mv) return mv;
     var text;
@@ -117,21 +267,67 @@
     } catch (e) {
       // put the old text back, but only if what is there is still what we wrote (never write over another tab's newer text)
       if (prevRaw !== null && rawOf(key).raw === text) { try { localStorage.setItem(key, prevRaw); } catch (e2) { /* nothing more to do */ } }
+      storeError = true;
       return "failed";
     }
     return "";
   }
-  // The only place that writes the trips. Returns { ok: true } or { ok: false, reason: "unreadable" | "blocked" | "failed" |
+  function writeList(key, list, prevRaw, hist) {
+    if (mem.mode !== "idb") return Promise.resolve(writeListLS(key, list, prevRaw));
+    var text;
+    try { text = JSON.stringify(list); } catch (e) { return Promise.resolve("failed"); }
+    return queued(function () {
+      // another tab may have written since this page last read: read again before comparing
+      return refreshMem().then(function () {
+        var cur = key === STORAGE_KEY ? mem.trips : mem.trash;
+        if (prevRaw !== undefined && cur !== prevRaw) return "changed";
+        return idbWrite(key, text, cur, hist);
+      });
+    });
+  }
+  // The only place that writes the trips. Resolves { ok: true } or { ok: false, reason: "unreadable" | "blocked" | "failed" |
   // "moved" | "changed" }. expectRaw is the text the entries were worked out from; if the saved text is not that any more,
   // nothing is written. It re-reads first, so it never writes over text it couldn't read, and reads back after to be sure it stuck.
-  function saveEntries(entries, expectRaw) {
-    var st = readState();
-    if (st.status === "unreadable" || st.status === "blocked") return { ok: false, reason: st.status };
-    if (expectRaw !== undefined && st.raw !== expectRaw) return { ok: false, reason: "changed" };
-    var w = writeList(STORAGE_KEY, entries, st.raw);
-    return w ? { ok: false, reason: w } : { ok: true };
+  function saveEntries(entries, expectRaw, hist) {
+    var pre = mem.mode === "idb" ? refreshMem() : Promise.resolve();
+    return pre.then(function () {
+      var st = readState();
+      if (st.status === "unreadable" || st.status === "blocked") return { ok: false, reason: st.status };
+      if (expectRaw !== undefined && st.raw !== expectRaw) return { ok: false, reason: "changed" };
+      return writeList(STORAGE_KEY, entries, st.raw, hist).then(function (w) {
+        if (!w) saveHistoryLS(hist);
+        return w ? { ok: false, reason: w } : { ok: true };
+      });
+    });
   }
 
+
+  /* ---------- version history (Slice 2) ---------- */
+  // { trip id: [ { at, why, trip } ] }, newest first, at most 10 per trip. In IndexedDB it is written in the same
+  // transaction as the trip; in localStorage mode it has its own key.
+  var HIST_MAX = 10;
+  function historyAll() {
+    if (mem.mode === "idb") return mem.history || {};
+    try { var h = JSON.parse(localStorage.getItem(HIST_LS_KEY) || "{}"); return h && typeof h === "object" && !Array.isArray(h) ? h : {}; }
+    catch (e) { return {}; }
+  }
+  function historyOf(id) {
+    var h = historyAll(), l = Object.prototype.hasOwnProperty.call(h, String(id)) ? h[String(id)] : null;
+    return Array.isArray(l) ? l.filter(function (v) { return v && v.trip && typeof v.trip === "object"; }) : [];
+  }
+  function cloneTrip(e) { return JSON.parse(JSON.stringify(e)); }
+  // the history with this trip's current state added as its newest older version
+  function historyWith(e, why) {
+    var h = cloneTrip(historyAll()), id = String(e.id);
+    var l = Array.isArray(h[id]) ? h[id] : [];
+    l.unshift({ at: new Date().toISOString(), why: why || "edit", trip: cloneTrip(e) });
+    h[id] = l.slice(0, HIST_MAX);
+    return h;
+  }
+  function saveHistoryLS(h) {
+    if (!h || mem.mode === "idb") return;
+    try { localStorage.setItem(HIST_LS_KEY, JSON.stringify(h)); } catch (e) { /* the edit is saved; only its older version isn't kept */ }
+  }
   function entriesToShow(entries) {
     return showAll() ? entries : entries.filter(function (e) { return e.lake === LAKE; });
   }
@@ -142,7 +338,7 @@
   function failText(reason, what) {
     var head = what === "remove" ? "That trip wasn't removed." : what === "clear" ? "Nothing was cleared."
       : what === "photo" ? "That photo wasn't removed." : what === "photoback" ? "That photo wasn't put back."
-      : what === "restore" ? "Nothing was brought back." : what === "empty" ? "The trash wasn't emptied." : "That trip wasn't saved.";
+      : what === "restore" ? "Nothing was brought back." : what === "edit" ? "The changes weren't saved." : what === "empty" ? "The trash wasn't emptied." : "That trip wasn't saved.";
     var tail = reason === "unreadable" ? ["The saved trips can't be read, so nothing can change until that's sorted out. See the note above."]
       : reason === "trash" ? ["The trash can't be read, so nothing was changed. See the note under Trash."]
       : reason === "changed" ? ["The saved trips changed after you started, in another tab or another window, so nothing was changed here. Look at it again, then try again."]
@@ -222,11 +418,12 @@
       showSaveStatus("The old text couldn't be copied, so nothing was changed. Save it to a file first.");
       return;
     }
-    var w = writeList(o.key, [], st.raw);   // compare and swap: only if the text is still the one that was copied
+    return writeList(o.key, [], st.raw).then(function (w) {   // compare and swap: only if the text is still the one that was copied
     if (w === "changed") { showSaveStatus("The saved text changed while it was being copied, so it wasn't reset. The copy is kept."); renderList(); return; }
     if (w) { showSaveStatus(["The log wasn't reset."].concat(w === "moved" ? [MOVED_NOTE] : ["This browser said no."], ["The copy of the old text is kept."])); return; }
     showSaveStatus(o.done);
     renderList();
+    });
   }
   function startNewLog() {
     askFresh({ read: readState, key: STORAGE_KEY, prefix: COPY_PREFIX, ask: "log-ask-new-log", label: "Start a new log", done: "Started a new log. The old text is kept on this phone.",
@@ -290,9 +487,22 @@
   // Undo our own write to a key, only while the key still holds exactly what we wrote. If another tab wrote since, its text
   // stays. writtenText is the text we wrote; "[]" is what we write when the list was missing before.
   function putBack(key, st, writtenText) {
+    if (mem.mode === "idb" && (key === STORAGE_KEY || key === TRASH_KEY)) {
+      var name = recName(key), ok = false;
+      return queued(function () {
+        return idbRun("readwrite", function (s, set) {
+          var q = s.get(name);
+          q.onsuccess = function () {
+            var cur = q.result && q.result.text !== undefined ? q.result.text : null;
+            if (cur !== writtenText) return;
+            s.put({ text: st.raw }, name); ok = true;
+          };
+        }).then(function () { return refreshMem(); }, function () { ok = false; }).then(function () { if (ok) ping(); return ok; });
+      });
+    }
     var now = rawOf(key);
-    if (!now.ok || now.raw !== writtenText) return false;
-    try { if (st.raw !== null) localStorage.setItem(key, st.raw); else localStorage.removeItem(key); return true; } catch (e) { return false; }
+    if (!now.ok || now.raw !== writtenText) return Promise.resolve(false);
+    try { if (st.raw !== null) localStorage.setItem(key, st.raw); else localStorage.removeItem(key); return Promise.resolve(true); } catch (e) { return Promise.resolve(false); }
   }
   function textOf(list) { return JSON.stringify(list); }
 
@@ -301,6 +511,9 @@
   // If another tab changes the list between the two writes, the trips are not taken out of the list here and the trash copy
   // stays, so they are in both places (never in neither), and the reason is "changed".
   function moveToTrash(ids) {
+    return refreshMem().then(function () { return moveToTrashNow(ids); });
+  }
+  function moveToTrashNow(ids) {
     var st = readState();
     if (st.status === "unreadable" || st.status === "blocked") return { ok: false, reason: st.status };
     var tr = readTrash();
@@ -312,19 +525,25 @@
     });
     if (!moved.length) return { ok: true, moved: [] };
     var newTrash = tr.entries.concat(moved);
-    var w = writeList(TRASH_KEY, newTrash, tr.raw);
+    return writeList(TRASH_KEY, newTrash, tr.raw).then(function (w) {
     if (w) return { ok: false, reason: w };
-    var sv = saveEntries(keep, st.raw);
+    return saveEntries(keep, st.raw).then(function (sv) {
     if (!sv.ok) {
-      var undone = putBack(TRASH_KEY, tr, textOf(newTrash));
+      return putBack(TRASH_KEY, tr, textOf(newTrash)).then(function (undone) {
       if (!undone) return { ok: false, reason: sv.reason, both: true };
       return { ok: false, reason: sv.reason };
+      });
     }
     return { ok: true, moved: moved };
+    });
+    });
   }
   // Bring trips back (keys from trashKeyOf, or null for all). The list is written first, the trash second, so a failure
   // between them leaves a trip in both places and never in neither.
   function restoreFromTrash(keys) {
+    return refreshMem().then(function () { return restoreFromTrashNow(keys); });
+  }
+  function restoreFromTrashNow(keys) {
     var st = readState();
     if (st.status === "unreadable" || st.status === "blocked") return { ok: false, reason: st.status };
     var tr = readTrash();
@@ -343,23 +562,27 @@
       if (taken.has(e.id)) { var alt = altId(e.id, k), q = 2, id = alt; while (taken.has(id)) id = alt + "-" + q++; e.id = id; }
       taken.add(e.id); back.push(e);
     });
-    if (back.length) {
-      var sv = saveEntries(have.concat(back), st.raw);
-      if (!sv.ok) return { ok: false, reason: sv.reason };
-    }
-    var w = writeList(TRASH_KEY, rest, tr.raw);
+    return (back.length ? saveEntries(have.concat(back), st.raw) : Promise.resolve({ ok: true })).then(function (sv) {
+    if (!sv.ok) return { ok: false, reason: sv.reason };
+    return writeList(TRASH_KEY, rest, tr.raw).then(function (w) {
     if (w) return { ok: true, restored: back.length, stuck: pick.length, why: w };
     return { ok: true, restored: back.length, already: already };
+    });
+    });
   }
   function emptyTrash(expectRaw) {
+    return refreshMem().then(function () { return emptyTrashNow(expectRaw); });
+  }
+  function emptyTrashNow(expectRaw) {
     var tr = readTrash();
     if (tr.status === "unreadable") return { ok: false, reason: "trash" };
     if (tr.status === "blocked") return { ok: false, reason: "blocked" };
     if (!tr.entries.length) return { ok: true, removed: 0 };
     if (expectRaw !== undefined && tr.raw !== expectRaw) return { ok: false, reason: "changed" };   // not what the user was shown
-    var w = writeList(TRASH_KEY, [], tr.raw);
+    return writeList(TRASH_KEY, [], tr.raw).then(function (w) {
     if (w) return { ok: false, reason: w };
     return { ok: true, removed: tr.entries.length };
+    });
   }
 
   // After the trash is emptied: delete the photos that no saved text names any more. "Saved text" is the log, the trash and
@@ -371,7 +594,15 @@
   function savedTexts() {
     var keys = [STORAGE_KEY, TRASH_KEY].concat(copyKeys(COPY_PREFIX), copyKeys(TRASH_COPY_PREFIX)), texts = [];
     for (var i = 0; i < keys.length; i++) { var r = rawOf(keys[i]); if (!r.ok) return null; texts.push(r.raw || ""); }
+    texts.push(keptElsewhere());
     return texts.join("\n");
+  }
+  // photos named by an older version in a trip's history, or by the localStorage copy kept from before the move, stay too
+  function keptElsewhere() {
+    var out = [];
+    try { out.push(JSON.stringify(historyAll())); } catch (e) { return "\u0000"; }
+    if (mem.mode === "idb") { var a = lsRaw(STORAGE_KEY), b = lsRaw(TRASH_KEY); out.push(a || "", b || ""); }
+    return out.join("\n");
   }
   // delete these photos only if no saved text names them (and the store hasn't moved). Used to undo a failed step.
   function removeLoosePhotos(ids) {
@@ -385,6 +616,7 @@
     if (!PH || movedState()) return Promise.resolve(0);
     var keys = [STORAGE_KEY, TRASH_KEY].concat(copyKeys(COPY_PREFIX), copyKeys(TRASH_COPY_PREFIX)), texts = [];
     for (var i = 0; i < keys.length; i++) { var r = rawOf(keys[i]); if (!r.ok) return Promise.resolve(0); texts.push(r.raw || ""); }
+    texts.push(keptElsewhere());
     var all = texts.join("\n");
     return PH.allIds().then(function (ids) {
       var loose = ids.filter(function (id) { return all.indexOf(JSON.stringify(id)) < 0; });
@@ -423,7 +655,8 @@
   function closeAsk(id) { var box = byId(id); if (box) { box.hidden = true; box.textContent = ""; } }
 
   function undoMove(keys) {
-    var r = restoreFromTrash(keys);
+    restoreFromTrash(keys).then(function (r) {
+    if (r.ok && r.restored) noteChanged();
     renderList();
     if (!r.ok) { showSaveStatus(failText(r.reason, "restore")); return; }
     showSaveStatus("");
@@ -431,6 +664,7 @@
       : "Brought them back, but couldn't clear the trash. They're safe in both places.")
       : r.gone ? "Those trips aren't in the trash any more."
       : r.restored ? "Brought back " + plural(r.restored, "trip") + "." : "Those trips were already back.");
+    });
   }
   function removedToast(res, text) {
     var keys = res.moved.map(trashKeyOf);
@@ -495,12 +729,13 @@
         .concat(nPh ? [nPh === 1 ? "Its 1 photo goes too." : "Their " + nPh + " photos go too."] : []), [
         ["Save a backup first", true, function () { doExport(showSaveStatus); }],
         ["Empty the trash", false, function () {
-          var r = emptyTrash(tr.raw);
+          emptyTrash(tr.raw).then(function (r) {
           closeAsk("log-ask-trash");
           renderList();
           if (!r.ok) { showSaveStatus(failText(r.reason, "empty")); return; }
           showSaveStatus(""); showToast("The trash is empty.");
           sweepPhotos();
+          });
         }],
         ["Cancel", true, function () { closeAsk("log-ask-trash"); }]
       ]);
@@ -571,8 +806,13 @@
     var more = entries.length - shownCount;
     if (moreBtn && more > 0) { moreBtn.textContent = "Show " + Math.min(PAGE, more) + " more"; moreBtn.hidden = false; }
     list.innerHTML = entries.slice(0, shownCount).map(function (e) {
-      var delBtn = staleMarkup() ? "" : '<div class="trip-actions"><button type="button" class="btn btn-danger" data-delete="' +
-          escapeAttr(e.id) + '" aria-label="Remove ' + escapeAttr((e.species || "trip") + ", " + dateLabel(e.date)) + '">Remove</button></div>';
+      var nHist = staleMarkup() ? 0 : historyOf(e.id).length;
+      var delBtn = staleMarkup() ? "" : '<div class="trip-actions"><button type="button" class="btn btn-ghost" data-edit="' +
+          escapeAttr(e.id) + '" aria-expanded="false" aria-label="Edit">Edit</button>' +
+          (nHist ? '<button type="button" class="btn btn-ghost" data-history="' + escapeAttr(e.id) + '" aria-expanded="false">History</button>' : "") +
+          '<button type="button" class="btn btn-danger" data-delete="' +
+          escapeAttr(e.id) + '" aria-label="Remove ' + escapeAttr((e.species || "trip") + ", " + dateLabel(e.date)) + '">Remove</button></div>' +
+          '<div class="trip-panel" data-edit-panel hidden></div>' + (nHist ? '<div class="trip-panel trip-history" data-history-panel hidden></div>' : "");
       return (
         // the card: when and where on top, then the fish and its size, then the details and notes, then the photos
         '<article class="paper-card trip-card" data-id="' + escapeAttr(e.id) + '">' +
@@ -596,6 +836,14 @@
         deleteUserEntry(btn.getAttribute("data-delete"));
       });
     });
+    list.querySelectorAll("[data-edit]").forEach(function (btn) {
+      btn.addEventListener("click", function () { openEdit(btn); });
+    });
+    list.querySelectorAll("[data-history]").forEach(function (btn) {
+      btn.addEventListener("click", function () { toggleHistory(btn); });
+    });
+    renderChip();
+    showStoreNote();
     list.querySelectorAll(".trip-photo[data-photo]").forEach(function (btn) {
       btn.addEventListener("click", function () { openViewer(btn.getAttribute("data-trip"), btn.getAttribute("data-photo")); });
     });
@@ -777,6 +1025,9 @@
   // Remove one photo: the trip's list of photos is written first (compare and swap), then the photo is deleted from the
   // store. Undo saves it again from memory and puts it back on the trip, while the trip is still there.
   function removePhoto(tripId, photoId) {
+    return refreshMem().then(function () { return removePhotoNow(tripId, photoId); });
+  }
+  function removePhotoNow(tripId, photoId) {
     var st = readState();
     if (st.status === "unreadable" || st.status === "blocked") { showSaveStatus(failText(st.status, "photo")); return Promise.resolve(); }
     var at = findTrip(st, tripId);
@@ -788,7 +1039,7 @@
       copy.photos = e.photos.filter(function (x) { return x !== photoId; });
       if (!copy.photos.length) delete copy.photos;
       list[at] = copy;
-      var sv = saveEntries(list, st.raw);
+      return saveEntries(list, st.raw, historyWith(e, "photo")).then(function (sv) {
       if (!sv.ok) { showSaveStatus(failText(sv.reason, "photo")); return; }
       if (PH) removeLoosePhotos([photoId]);   // kept if a trash entry or a kept copy still names it
       thumbCache.delete(photoId);
@@ -798,21 +1049,25 @@
       if (viewer.i >= viewer.ids.length) viewer.i = 0;
       if (viewer.trip === tripId && viewer.ids.length) showViewerPhoto(); else closeViewer();
       showToast("Photo removed.", rec ? function () { putPhotoBack(tripId, rec, pos); } : null);
+      });
     });
   }
   function putPhotoBack(tripId, rec, pos) {
     var mv = movedState();
     if (mv) { showSaveStatus(failText(mv, "photoback")); return Promise.resolve(); }
     return PH.put([rec]).then(function () {
+      return refreshMem();
+    }).then(function () {
       var st = readState(), at = findTrip(st, tripId);
       if (st.status !== "ok" || at < 0) { removeLoosePhotos([rec.id]); showSaveStatus("That trip isn't in the log any more, so the photo couldn't go back."); renderList(); return; }
       var e = st.entries[at], copy = {}, list = st.entries.slice(), ids = photoIdsOf(e);
       Object.keys(e).forEach(function (k) { copy[k] = e[k]; });
       if (ids.indexOf(rec.id) < 0) ids.splice(Math.min(pos, ids.length), 0, rec.id);
       copy.photos = ids; list[at] = copy;
-      var sv = saveEntries(list, st.raw);
+      return saveEntries(list, st.raw, historyWith(e, "photo")).then(function (sv) {
       if (!sv.ok) { removeLoosePhotos([rec.id]); showSaveStatus(failText(sv.reason, "photoback")); renderList(); return; }
       showSaveStatus(""); renderList(); showToast("The photo is back.");
+      });
     }, function (err) { showSaveStatus(photoFailText(err && err.reason, "back")); });
   }
   function initViewer() {
@@ -918,16 +1173,20 @@
   // their ids (compare and swap). If the trip can't be written, the photos just saved are deleted again.
   function saveTripWithPhotos(data) {
     var recs = pending.slice();
-    if (!recs.length) return Promise.resolve(addEntry(data));
+    if (!recs.length) return addEntry(data);
+    return refreshMem().then(function () { return saveTripWithPhotosNow(data, recs); });
+  }
+  function saveTripWithPhotosNow(data, recs) {
     var st = readState();
     if (st.status === "unreadable" || st.status === "blocked") return Promise.resolve({ ok: false, reason: st.status });
     var mv = movedState();
     if (mv) return Promise.resolve({ ok: false, reason: mv });
     return PH.put(recs).then(function () {
       data.photos = recs.map(function (r) { return r.id; });
-      var res = addEntry(data);
+      return addEntry(data).then(function (res) {
       if (res.ok) return res;
       return removeLoosePhotos(data.photos).then(function () { return res; });
+      });
     }, function (err) { return { ok: false, photoReason: (err && err.reason) || "failed" }; });
   }
 
@@ -944,22 +1203,24 @@
   }
 
   function deleteUserEntry(id) {
-    var res = moveToTrash([id]);
+    moveToTrash([id]).then(function (res) {
     if (!res.ok) { showSaveStatus(failText(res.both ? "both" : res.reason, "remove")); renderList(); return; }
     showSaveStatus("");
     renderList();
     settle(document.querySelectorAll("#log-list [data-delete]"));   // the next card slides under the finger
-    if (res.moved.length) removedToast(res, "Trip removed. It's in the trash.");
+    if (res.moved.length) { noteChanged(); removedToast(res, "Trip removed. It's in the trash."); }
+    });
   }
 
   // Clear covers every water, not only the one shown. Everything goes to the trash first.
   function clearUserEntries() {
     var st = readState();
-    var res = (st.status === "unreadable" || st.status === "blocked") ? { ok: false, reason: st.status } : moveToTrash(st.entries.map(function (e) { return String(e.id); }));
+    ((st.status === "unreadable" || st.status === "blocked") ? Promise.resolve({ ok: false, reason: st.status }) : moveToTrash(st.entries.map(function (e) { return String(e.id); }))).then(function (res) {
     if (!res.ok) { showSaveStatus(failText(res.both ? "both" : res.reason, "clear")); renderList(); return; }
     showSaveStatus("");
     renderList();
-    if (res.moved.length) removedToast(res, plural(res.moved.length, "trip") + " moved to the trash.");
+    if (res.moved.length) { noteChanged(); removedToast(res, plural(res.moved.length, "trip") + " moved to the trash."); }
+    });
   }
   var askClearRaw = null;   // the saved list the "Clear every trip?" question was asked about
   function askClear() {
@@ -981,6 +1242,9 @@
   }
 
   function addEntry(data) {
+    return refreshMem().then(function () { return addEntryNow(data); });
+  }
+  function addEntryNow(data) {
     var st = readState(), entries = st.entries, taken = idSet(entries), tr = readTrash();
     if (tr.status === "ok") tr.entries.forEach(function (t) { taken.add(t.id); });
     entries.push({
@@ -998,9 +1262,10 @@
     if (data.length) entries[entries.length - 1].length = data.length;
     if (data.weight) entries[entries.length - 1].weight = data.weight;
     if (data.girth) entries[entries.length - 1].girth = data.girth;
-    var res = saveEntries(entries, st.raw);
-    if (res.ok) { renderList(); askPersistOnce(); }   // after a saved trip, inside that tap
+    return saveEntries(entries, st.raw).then(function (res) {
+    if (res.ok) { renderList(); noteChanged(); }
     return res;
+    });
   }
 
   function initForm() {
@@ -1031,6 +1296,7 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (saving) return;
+      askPersistOnce();   // inside the tap, as before
       var fd = new FormData(form);
       var data = {
         date: fd.get("date") || "",
@@ -1043,7 +1309,7 @@
         weight: sizeOf({ v: String(fd.get("weight") || "") }, "v"),
         girth: sizeOf({ v: String(fd.get("girth") || "") }, "v")
       };
-      if (!pending.length && !busy) { done(addEntry(data)); return; }   // no photos: saved right away, as before
+      if (!pending.length && !busy) { addEntry(data).then(done, function () { done({ ok: false, reason: "failed" }); }); return; }   // no photos
       var sub = form.querySelector('button[type="submit"]');
       saving = true; if (sub) sub.disabled = true;
       preparing.then(function () { return saveTripWithPhotos(data); }).then(function (res) {
@@ -1310,7 +1576,10 @@
   // Write a plan that brings photos: the photos go into the store first (all or none, read back), then the trips as before.
   // If the trips can't be written, the photos just saved are deleted again.
   function applyWithPhotos(r) {
-    if (!r.photoRecs || !r.photoRecs.length) return Promise.resolve(applyPlan(r));
+    return refreshMem().then(function () { return applyWithPhotosNow(r); });
+  }
+  function applyWithPhotosNow(r) {
+    if (!r.photoRecs || !r.photoRecs.length) return applyPlan(r);
     var st = readState(), tr = readTrash();
     if (st.status === "unreadable" || st.status === "blocked") return Promise.resolve({ error: importError(st.status) });
     if (tr.status === "unreadable") return Promise.resolve({ error: importError("trash") });
@@ -1319,10 +1588,11 @@
     if (st.raw !== r.listRaw || tr.raw !== r.trashRaw) return Promise.resolve({ error: importError("changed") });
     var ids = r.photoRecs.map(function (x) { return x.id; });
     return PH.put(r.photoRecs).then(function () {
-      var res = applyPlan(r);
+      return applyPlan(r).then(function (res) {
       if (!res.error) { if (!r.changes) res.photosHereAdded = r.photosHere; res.photoRecs = []; return res; }
       // only photos no saved text names (another tab may have written trips that name the same file photos)
       return removeLoosePhotos(ids).then(function () { return res; }, function () { return res; });
+      });
     }, function (err) {
       var why = err && err.reason;
       return { error: why === "full" ? ["There isn't room on this phone for the photos in that file, so nothing was added.", "Free some space, or open a backup saved without photos."]
@@ -1348,6 +1618,9 @@
   // (additions only), then the list is written, then trips that came back out of the trash are cleared from it. A failure
   // in between leaves a trip in two places, never in none.
   function applyPlan(r) {
+    return refreshMem().then(function () { return applyPlanNow(r); });
+  }
+  function applyPlanNow(r) {
     var have = r.have, restore = new Set(r.restoreKeys);
     if (!r.changes) return r;
     var st = readState(), tr = readTrash();
@@ -1357,17 +1630,25 @@
     var mv = movedState();
     if (mv) return { error: importError(mv) };
     if (st.raw !== r.listRaw || tr.raw !== r.trashRaw) return { error: importError("changed") };
-    var newTrash = tr.entries.concat(r.trashEntries), w;
-    if (r.trashEntries.length) { w = writeList(TRASH_KEY, newTrash, tr.raw); if (w) return { error: importError(w) }; }
-    if (r.entries.length) {
-      var sv = saveEntries(have.concat(r.entries), st.raw);
-      if (!sv.ok) { if (r.trashEntries.length) putBack(TRASH_KEY, tr, textOf(newTrash)); return { error: importError(sv.reason) }; }
+    var newTrash = tr.entries.concat(r.trashEntries);
+    return (r.trashEntries.length ? writeList(TRASH_KEY, newTrash, tr.raw) : Promise.resolve("")).then(function (w) {
+    if (w) return { error: importError(w) };
+    return (r.entries.length ? saveEntries(have.concat(r.entries), st.raw) : Promise.resolve({ ok: true })).then(function (sv) {
+    if (!sv.ok) {
+      if (!r.trashEntries.length) return { error: importError(sv.reason) };
+      return putBack(TRASH_KEY, tr, textOf(newTrash)).then(function () { return { error: importError(sv.reason) }; });
     }
-    if (restore.size) {
+    if (!restore.size) return r;
+    return refreshMem().then(function () {
       var cur = readTrash();
-      if (cur.status !== "ok" || writeList(TRASH_KEY, cur.entries.filter(function (t) { return !restore.has(trashKeyOf(t)); }), cur.raw)) r.trashStuck = restore.size;
-    }
-    return r;
+      if (cur.status !== "ok") { r.trashStuck = restore.size; return r; }
+      return writeList(TRASH_KEY, cur.entries.filter(function (t) { return !restore.has(trashKeyOf(t)); }), cur.raw).then(function (w2) {
+        if (w2) r.trashStuck = restore.size;
+        return r;
+      });
+    });
+    });
+    });
   }
   // text of a backup file -> { added, dupes, ... } or { error }; merges, never replaces. Saves only when something is new.
   // Order: the file's trash is added to the trash first (additions only), then the list is written, then trips that came
@@ -1376,27 +1657,32 @@
   function importText(text) {
     var r = plan(text);
     if (r.error) return r;
-    r = applyPlan(r);
+    return applyPlan(r).then(function (r) {
     if (r.error) return r;
     stripPlan(r);
     renderList();
     return r;
+    });
   }
   // take back what one import added: those trips go to the trash, only while they are still as they were added
   function undoImport(ids) {
+    return refreshMem().then(function () { return undoImportNow(ids); });
+  }
+  function undoImportNow(ids) {
     var st = readState();
     if (st.status === "unreadable") return { error: "The saved trips can't be read, so nothing was changed." };
     if (st.status === "blocked") return { error: "This browser won't let the Log save anything, so nothing was changed." };
     var want = new Map(ids.map(function (a) { return [a.id, a.key]; })), mine = [];
     st.entries.forEach(function (e) { if (want.has(e.id) && want.get(e.id) === contentKey(e)) mine.push(e.id); });
     if (!mine.length) return { removed: 0 };
-    var res = moveToTrash(mine);
+    return moveToTrash(mine).then(function (res) {
     if (!res.ok) return { error: res.both ? "The saved trips changed in another tab. A copy of the imported trips may be in the trash, and they may still be in the log." : res.reason === "trash" ? "The trash can't be read, so the import is still here."
       : res.reason === "moved" ? [MOVED_NOTE, "The import is still here."]
       : res.reason === "changed" ? "The saved trips changed in another tab, so the import is still here. Try again."
       : "This browser wouldn't save that change, so the import is still here." };
     renderList();
     return { removed: res.moved.length };
+    });
   }
 
   function plural(n, one) { return n + " " + one + (n === 1 ? "" : "s"); }
@@ -1480,10 +1766,12 @@
     }
     function offerUndo(r) {
       buttons([["Undo this import", true, function () {
-        var u = undoImport(r.ids);
+        undoImport(r.ids).then(function (u) {
+        if (!u.error && u.removed) noteChanged();
         say(u.error || (u.removed ? ["Undid that import.", plural(u.removed, "trip") + (u.removed === 1 ? " is" : " are") + " in the trash."] : ["Nothing to undo. Those trips are already gone from the log."])
           .concat(r.trashAdded ? ["The " + plural(r.trashAdded, "trip") + " from the file's trash " + (r.trashAdded === 1 ? "is" : "are") + " still in your trash."] : []));
         buttons([]);
+        });
       }]]);
     }
     if (out) out.addEventListener("click", function () { buttons([]); doExport(say); });
@@ -1508,7 +1796,7 @@
                 buttons([]);
                 // the plan the dry run showed; refused if the saved trips changed since, in any tab
                 applyWithPhotos(p).then(function (res) {
-                  if (!res.error) { stripPlan(res); renderList(); }
+                  if (!res.error) { stripPlan(res); noteChanged(); renderList(); }
                   say(summary(res));
                   if (res.error || !res.added) buttons([]); else offerUndo(res);
                 });
@@ -1620,6 +1908,7 @@
       line.setAttribute("data-photo-status", "");
       box.insertBefore(line, box.children[1] || null);
     }, function () {});
+    renderChip();
   }
   var statusToken = 0;
   function whenText(iso) {
@@ -1634,6 +1923,7 @@
     var bs = readBackupStatus();
     if (bs.status !== "ok" && bs.status !== "empty") return false;
     var d = bs.data; d.v = 1; d.created = { at: new Date().toISOString(), name: name };
+    try { var cp = currentPairs(); if (cp) d.chip = { at: d.created.at, pairs: Array.prototype.slice.call(cp) }; } catch (e) { /* the chip uses the time */ }
     return writeBackupStatus(d);
   }
   // Read a picked file and say whether every current trip, log and trash, is in it. Saves no trips.
@@ -1778,6 +2068,342 @@
     renderBackupStatus();
   }
 
+
+  /* ---------- edit a trip and its history (Slice 2) ---------- */
+  function field(labelText, input) {
+    var row = document.createElement("div"); row.className = "form-row";
+    var id = "edit-" + input.name + "-" + Math.random().toString(36).slice(2, 7);
+    input.id = id;
+    var l = document.createElement("label"); l.htmlFor = id; l.textContent = labelText;
+    row.appendChild(l); row.appendChild(input);
+    return row;
+  }
+  function opt(sel, value, text) { var o = document.createElement("option"); o.value = value; o.textContent = text; sel.appendChild(o); }
+  function waterIds() {
+    if (!LAKES || !LAKES.all) return [LAKE];
+    var order = Array.isArray(LAKES.order) ? LAKES.order.filter(function (id) { return own(LAKES.all, id); }) : Object.keys(LAKES.all);
+    return order;
+  }
+  function spotsFor(lake) {
+    var c = LAKES && LAKES.all && own(LAKES.all, lake) ? LAKES.all[lake] : null;
+    return c && Array.isArray(c.spots) ? c.spots.slice() : [];
+  }
+  function fillSpots(sel, lake, current) {
+    sel.textContent = "";
+    opt(sel, "", "Choose…");
+    var names = spotsFor(lake), cur = current || "";
+    if (cur && names.indexOf(cur) < 0 && names.indexOf(spotName({ lake: lake, location: cur })) < 0) names.push(cur);
+    names.concat(["Other public area"]).filter(function (n, i, a) { return a.indexOf(n) === i; }).forEach(function (n) { opt(sel, n, n); });
+    var want = cur && names.indexOf(cur) < 0 ? spotName({ lake: lake, location: cur }) : cur;
+    sel.value = want || "";
+    if (sel.value !== (want || "")) sel.value = "";
+  }
+  function speciesNames() {
+    var names = LAKES && LAKES.speciesNames ? LAKES.speciesNames : {};
+    return Object.keys(names).map(function (k) { return names[k]; }).concat(OHIO_EXTRA, ["Other"]).filter(function (n, i, a) { return a.indexOf(n) === i; })
+      .sort(function (a, b) { return a.localeCompare(b, "en"); });
+  }
+  function cardOf(el) { return el.closest(".trip-card"); }
+
+  function openEdit(btn) {
+    var card = cardOf(btn), panel = card && card.querySelector("[data-edit-panel]");
+    if (!panel) return;
+    if (!panel.hidden) { closeEdit(panel); return; }
+    var id = btn.getAttribute("data-edit");
+    refreshMem().then(function () {
+      var st = readState(), at = findTrip(st, id);
+      if (st.status !== "ok" || at < 0) { showSaveStatus("That trip isn't in the log any more."); renderList(); return; }
+      buildEdit(panel, st.entries[at], st.raw);
+      panel.hidden = false;
+      btn.setAttribute("aria-expanded", "true");
+      var f = panel.querySelector("select, input"); if (f) f.focus();
+    });
+  }
+  function closeEdit(panel) {
+    panel.hidden = true; panel.textContent = "";
+    var card = cardOf(panel), b = card && card.querySelector("[data-edit]");
+    if (b) { b.setAttribute("aria-expanded", "false"); b.focus(); }
+  }
+  function buildEdit(panel, e, raw) {
+    panel.textContent = "";
+    var form = document.createElement("form"); form.className = "form-block trip-edit"; form.noValidate = true;
+    var h = document.createElement("h4"); h.textContent = "Edit this trip"; form.appendChild(h);
+
+    var water = document.createElement("select"); water.name = "lake";
+    var ids = waterIds();
+    if (ids.indexOf(e.lake) < 0) ids = [e.lake].concat(ids);
+    ids.forEach(function (id) { opt(water, id, lakeShort(id)); });
+    water.value = e.lake;
+    form.appendChild(field("Water", water));
+
+    var date = document.createElement("input"); date.type = "date"; date.name = "date"; date.value = DAY_RE.test(e.date || "") ? e.date : "";
+    form.appendChild(field("Date", date));
+
+    var spot = document.createElement("select"); spot.name = "location";
+    fillSpots(spot, e.lake, e.location);
+    form.appendChild(field("Ramp or bank", spot));
+    water.addEventListener("change", function () { fillSpots(spot, water.value, ""); });
+
+    var bait = document.createElement("input"); bait.type = "text"; bait.name = "bait"; bait.maxLength = 120; bait.value = e.bait || "";
+    form.appendChild(field("Bait", bait));
+
+    var sp = document.createElement("select"); sp.name = "species";
+    opt(sp, "", "Choose…");
+    var sn = speciesNames();
+    if (e.species && sn.indexOf(e.species) < 0) sn.unshift(e.species);
+    sn.forEach(function (n) { opt(sp, n, n); });
+    sp.value = e.species || "";
+    var spRow = field("Species", sp);
+    var search = document.createElement("input"); search.type = "search"; search.className = "trip-edit-search";
+    search.setAttribute("aria-label", "Search species"); search.placeholder = "Search species";
+    search.autocomplete = "off";
+    search.addEventListener("input", function () {
+      var q = search.value.trim().toLowerCase();
+      [].forEach.call(sp.options, function (o) { o.hidden = !!q && !!o.value && o.value !== sp.value && o.textContent.toLowerCase().indexOf(q) < 0; });
+    });
+    spRow.insertBefore(search, sp);
+    form.appendChild(spRow);
+
+    var pair = document.createElement("div"); pair.className = "form-row form-pair";
+    var pl = document.createElement("span"); pl.className = "form-label"; pl.textContent = "Fish size, if you measured it"; pair.appendChild(pl);
+    var pin = document.createElement("div"); pin.className = "form-pair-in"; pair.appendChild(pin);
+    [["length", "Length, inches", "0.25", "99", "0.25"], ["weight", "Weight, pounds", "0.01", "200", "0.01"], ["girth", "Girth, inches", "0.25", "99", "0.25"]].forEach(function (d) {
+      var w = document.createElement("div");
+      var inp = document.createElement("input"); inp.type = "number"; inp.name = d[0]; inp.inputMode = "decimal"; inp.min = d[2]; inp.max = d[3]; inp.step = d[4];
+      var v = sizeOf(e, d[0]); if (v) inp.value = String(v);
+      var id = "edit-" + d[0] + "-" + Math.random().toString(36).slice(2, 7); inp.id = id;
+      var l = document.createElement("label"); l.htmlFor = id; l.textContent = d[1];
+      w.appendChild(l); w.appendChild(inp); pin.appendChild(w);
+    });
+    form.appendChild(pair);
+
+    var disp = document.createElement("select"); disp.name = "disposition";
+    opt(disp, "", "Choose…");
+    var dn = ["Released", "Kept (1)", "Kept (2)", "Kept (other)", "No fish"];
+    if (e.disposition && dn.indexOf(e.disposition) < 0) dn.push(e.disposition);
+    dn.forEach(function (n) { opt(disp, n, n); });
+    disp.value = e.disposition || "";
+    form.appendChild(field("Keep / release", disp));
+
+    var notes = document.createElement("textarea"); notes.name = "notes"; notes.maxLength = 500; notes.value = e.notes || "";
+    form.appendChild(field("Notes", notes));
+
+    // photos: the ones on the trip, each with Remove, plus new ones
+    var keepPhotos = photoIdsOf(e).slice(), newRecs = [], removedPhotos = [];
+    var prow = document.createElement("div"); prow.className = "form-row log-photo-row";
+    var ph = document.createElement("span"); ph.className = "form-label"; ph.textContent = "Photos"; prow.appendChild(ph);
+    var grid = document.createElement("div"); grid.className = "log-photo-pending trip-edit-photos"; prow.appendChild(grid);
+    var pstat = document.createElement("p"); pstat.className = "meta log-io-status"; pstat.setAttribute("role", "status");
+    var addLab = document.createElement("label"); addLab.className = "btn btn-ghost log-photo-pick"; addLab.textContent = "Add photos";
+    var file = document.createElement("input"); file.type = "file"; file.accept = "image/*"; file.multiple = true; file.className = "log-photo-file"; file.tabIndex = -1;
+    var fid = "edit-photos-" + Math.random().toString(36).slice(2, 7); file.id = fid; addLab.htmlFor = fid; addLab.setAttribute("role", "button"); addLab.tabIndex = 0;
+    addLab.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); file.value = ""; file.click(); } });
+    function drawPhotos() {
+      grid.textContent = "";
+      keepPhotos.forEach(function (pid, i) {
+        var fig = document.createElement("figure"); fig.setAttribute("data-edit-photo", pid);
+        var img = document.createElement("img"); img.alt = "Photo " + (i + 1); img.width = 72; img.height = 72; fig.appendChild(img);
+        if (PH) PH.get([pid]).then(function (m) { var r = m.get(pid); if (r) img.src = PH.dataUrl(r.thumb || r.full, "image/jpeg"); }, function () {});
+        var rm = mkBtn("Remove", true, function () { keepPhotos.splice(keepPhotos.indexOf(pid), 1); removedPhotos.push(pid); drawPhotos(); });
+        rm.setAttribute("aria-label", "Remove photo " + (i + 1));
+        fig.appendChild(rm); grid.appendChild(fig);
+      });
+      newRecs.forEach(function (rec, i) {
+        var fig = document.createElement("figure");
+        var img = document.createElement("img"); img.src = PH.dataUrl(rec.thumb, "image/jpeg"); img.alt = "New photo " + (i + 1); img.width = 72; img.height = 72; fig.appendChild(img);
+        var rm = mkBtn("Remove", true, function () { newRecs.splice(newRecs.indexOf(rec), 1); drawPhotos(); });
+        rm.setAttribute("aria-label", "Remove new photo " + (i + 1));
+        fig.appendChild(rm); grid.appendChild(fig);
+      });
+      grid.hidden = !keepPhotos.length && !newRecs.length;
+    }
+    drawPhotos();
+    if (PH && PH.supported()) { prow.appendChild(addLab); prow.appendChild(file); }
+    prow.appendChild(pstat); pstat.hidden = true;
+    file.addEventListener("change", function () {
+      var files = Array.prototype.slice.call(file.files || []); file.value = "";
+      var over = 0;
+      files.reduce(function (pr, f) {
+        return pr.then(function () {
+          if (keepPhotos.length + newRecs.length >= MAX_PHOTOS) { over++; return; }
+          return PH.prepare(f, new Set(keepPhotos.concat(newRecs.map(function (r) { return r.id; })))).then(function (rec) { newRecs.push(rec); }, function () {
+            pstat.textContent = "1 photo couldn't be read, so it wasn't added."; pstat.hidden = false;
+          });
+        });
+      }, Promise.resolve()).then(function () {
+        if (over) { pstat.textContent = "A trip can have up to 6 photos."; pstat.hidden = false; }
+        drawPhotos();
+      });
+    });
+    form.appendChild(prow);
+
+    var err = document.createElement("p"); err.className = "meta log-io-status"; err.setAttribute("role", "alert"); err.hidden = true;
+    var acts = document.createElement("div"); acts.className = "form-actions";
+    var save = document.createElement("button"); save.type = "submit"; save.className = "btn"; save.textContent = "Save changes";
+    var cancel = mkBtn("Cancel", true, function () { closeEdit(panel); });
+    acts.appendChild(save); acts.appendChild(cancel);
+    form.appendChild(acts); form.appendChild(err);
+    panel.appendChild(form);
+
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (save.disabled) return;
+      function bad(t) { err.textContent = t; err.hidden = false; }
+      if (!date.value) { bad("Choose a date."); return; }
+      if (!sp.value) { bad("Choose a species."); return; }
+      save.disabled = true;
+      var vals = {
+        lake: water.value, date: date.value, location: spot.value, bait: bait.value.trim(), species: sp.value,
+        disposition: disp.value, notes: notes.value.trim()
+      };
+      ["length", "weight", "girth"].forEach(function (k) {
+        var inp = form.querySelector('[name="' + k + '"]');
+        vals[k] = sizeOf({ v: String(inp.value || "") }, "v");
+      });
+      var put = newRecs.length ? PH.put(newRecs) : Promise.resolve();
+      put.then(function () {
+        return saveEdit(String(e.id), vals, keepPhotos.concat(newRecs.map(function (r) { return r.id; })), raw);
+      }, function () { return { ok: false, photo: true }; }).then(function (res) {
+        save.disabled = false;
+        if (!res.ok) {
+          if (newRecs.length) removeLoosePhotos(newRecs.map(function (r) { return r.id; }));
+          if (res.photo) bad("The photos couldn't be saved, so the trip wasn't changed.");
+          else putText(err, failText(res.reason, "edit")), err.hidden = false;
+          return;
+        }
+        if (removedPhotos.length) removeLoosePhotos(removedPhotos);
+        showSaveStatus("");
+        renderList();
+        showToast(res.same ? "Nothing was changed." : "Changes saved.");
+      });
+    });
+  }
+
+  // Save an edited trip: same id and createdAt, updatedAt set, the old state kept in its history.
+  function saveEdit(id, vals, photos, raw) {
+    return refreshMem().then(function () {
+      var st = readState();
+      if (st.status === "unreadable" || st.status === "blocked") return { ok: false, reason: st.status };
+      if (raw !== undefined && st.raw !== raw) return { ok: false, reason: "changed" };
+      var at = findTrip(st, id);
+      if (at < 0) return { ok: false, reason: "changed" };
+      var old = st.entries[at], next = cloneTrip(old);
+      ["lake", "date", "location", "bait", "species", "disposition", "notes"].forEach(function (k) { next[k] = vals[k]; });
+      ["length", "weight", "girth"].forEach(function (k) { if (vals[k]) next[k] = vals[k]; else delete next[k]; });
+      if (photos.length) next.photos = photos.slice(); else delete next.photos;
+      if (JSON.stringify(next) === JSON.stringify(old)) return { ok: true, same: true };
+      next.updatedAt = new Date().toISOString();
+      var list = st.entries.slice(); list[at] = next;
+      return saveEntries(list, st.raw, historyWith(old, "edit")).then(function (r) { if (r.ok) noteChanged(); return r; });
+    });
+  }
+
+  function toggleHistory(btn) {
+    var card = cardOf(btn), panel = card && card.querySelector("[data-history-panel]");
+    if (!panel) return;
+    if (!panel.hidden) { panel.hidden = true; panel.textContent = ""; btn.setAttribute("aria-expanded", "false"); return; }
+    var id = btn.getAttribute("data-history");
+    refreshMem().then(function () {
+      var vs = historyOf(id);
+      panel.textContent = "";
+      var h = document.createElement("h4"); h.textContent = "Earlier versions"; panel.appendChild(h);
+      if (!vs.length) panel.appendChild(mkP("No earlier versions."));
+      vs.forEach(function (v, i) {
+        var row = document.createElement("div"); row.className = "trip-version";
+        var t = v.trip;
+        row.appendChild(mkP(whenText(v.at), "trip-version-when"));
+        var bits = [lakeShort(t.lake), dateLabel(t.date), t.species || "Unknown"];
+        var sz = [sizeOf(t, "length") ? sizeOf(t, "length") + " in" : "", sizeOf(t, "weight") ? sizeOf(t, "weight") + " lb" : ""].filter(Boolean).join(", ");
+        if (sz) bits.push(sz);
+        var nph = photoIdsOf(t).length;
+        var sum = mkP(bits.join(" · "));
+        if (nph) { sum.appendChild(document.createTextNode(" · ")); var ps = document.createElement("span"); ps.textContent = nph === 1 ? "1 photo" : nph + " photos"; sum.appendChild(ps); }
+        row.appendChild(sum);
+        if (t.notes) row.appendChild(mkP(t.notes, "meta"));
+        var rb = mkBtn("Restore", true, function () { restoreVersion(id, i); });
+        rb.setAttribute("aria-label", "Restore");
+        row.appendChild(rb);
+        panel.appendChild(row);
+      });
+      panel.hidden = false;
+      btn.setAttribute("aria-expanded", "true");
+    });
+  }
+  // Roll back to an earlier version. The state before the rollback goes into the history first, so nothing is lost.
+  function restoreVersion(id, i) {
+    return refreshMem().then(function () {
+      var st = readState();
+      if (st.status === "unreadable" || st.status === "blocked") { showSaveStatus(failText(st.status, "edit")); return; }
+      var at = findTrip(st, id), vs = historyOf(id);
+      if (at < 0 || !vs[i]) { showSaveStatus("That version isn't there any more."); renderList(); return; }
+      var cur = st.entries[at], back = cloneTrip(vs[i].trip);
+      back.id = cur.id;
+      if (own(cur, "createdAt")) back.createdAt = cur.createdAt; else delete back.createdAt;
+      back.updatedAt = new Date().toISOString();
+      var list = st.entries.slice(); list[at] = back;
+      return saveEntries(list, st.raw, historyWith(cur, "restore")).then(function (r) {
+        if (!r.ok) { showSaveStatus(failText(r.reason, "edit")); renderList(); return; }
+        noteChanged();
+        showSaveStatus("");
+        renderList();
+        showToast("Earlier version restored.");
+      });
+    });
+  }
+
+  /* ---------- backup and storage status chip (Slice 2) ---------- */
+  var CHANGED_KEY = "nightbite-log-changed-v1";   // when a trip was last edited, removed, brought back or imported
+  function noteChanged() { try { localStorage.setItem(CHANGED_KEY, new Date().toISOString()); } catch (e) { /* the chip falls back to updatedAt */ } }
+  function chipState() {
+    var st = readState(), tr = readTrash();
+    if (storeError || st.status === "blocked") return ["red", "Storage warning"];
+    if (st.status === "unreadable") return ["red", "Storage warning"];
+    var trips = st.entries.concat(tr.status === "ok" ? tr.entries : []);
+    if (!trips.length) return ["none", "No trips saved yet"];
+    var bs = readBackupStatus(), d = bs.status === "ok" || bs.status === "empty" ? bs.data : {};
+    var at = d.created && d.created.at ? Date.parse(d.created.at) : NaN;
+    if (d.checked && d.checked.at && !(at >= Date.parse(d.checked.at))) at = Date.parse(d.checked.at);
+    if (!(at > 0)) return ["red", "Not backed up"];
+    if (Date.now() - at > 30 * 86400000) return ["amber", "Backup needed"];
+    var changed = Date.parse(lsRaw(CHANGED_KEY) || "");
+    trips.forEach(function (e) { var u = Date.parse(e.updatedAt || ""); if (u > changed || !(changed > 0)) changed = u > 0 ? Math.max(u, changed > 0 ? changed : 0) : changed; });
+    if (changed > at) return ["amber", "Backup needed"];
+    // a trip added after the backup has an id with its time: user-<time>-<random>
+    var newer = trips.some(function (e) { var m = /^user-(\d{12,14})-/.exec(String(e.id)); return m && +m[1] > at; });
+    if (newer) return ["amber", "Backup needed"];
+    if (d.chip && Array.isArray(d.chip.pairs)) {
+      var cur = currentPairs();
+      if (cur && (missingCount(cur, d.chip.pairs) || missingCount(d.chip.pairs, cur))) return ["amber", "Backup needed"];
+    }
+    return ["green", "Backed up"];
+  }
+  function renderChip() {
+    var c = byId("log-chip");
+    if (!c) return;
+    var s = chipState();
+    c.setAttribute("data-state", s[0]);
+    c.textContent = s[1];
+  }
+  function showStoreNote() {
+    var n = byId("log-store-note");
+    if (!n) return;
+    if (mem.mode === "idb") { n.hidden = true; n.textContent = ""; return; }
+    n.textContent = mem.stale
+      ? "This browser won't open the larger storage where your trips were moved, so this page shows the older copy saved before the move. Nothing can be changed until the larger storage opens again."
+      : "This browser won't let the Log use its larger storage, so your trips are kept in the smaller storage instead. Everything works, but a very large log can fill it. Save a backup now and then.";
+    n.hidden = false;
+  }
+  function initChip() {
+    var c = byId("log-chip");
+    if (!c) return;
+    c.addEventListener("click", function () {
+      var b = byId("log-backup");
+      if (!b) return;
+      b.open = true;
+      b.scrollIntoView({ block: "start" });
+      var sm = b.querySelector("summary"); if (sm) sm.focus({ preventScroll: true });
+    });
+  }
   // Boot
   // "This lake" and "All lakes" chips: one filter for the community list and your private trips
   function initLakeFilter() {
@@ -1960,7 +2586,7 @@
       [].forEach.call(form.querySelectorAll("button, input[type=submit]"), function (b) { b.disabled = true; });
     }
   }
-  if (document.getElementById("log-list")) {
+  function bootLog() {
     window.NightBiteLogFilter = window.NightBiteLogFilter || "lake";
     lakeSpots();
     speciesPicker();
@@ -1969,15 +2595,20 @@
     initFind();
     renderList();
     if (staleMarkup()) holdOutOfDatePage();
-    else { initForm(); initPhotoPicker(); initViewer(); initBackup(); initBackupStatus(); }
+    else { initForm(); initPhotoPicker(); initViewer(); initBackup(); initBackupStatus(); initChip(); }
   }
-  document.addEventListener("nb-lang", function () { renderList(); });
+  if (document.getElementById("log-list")) storeReady().then(bootLog, bootLog);
+  document.addEventListener("nb-lang", function () { if (document.getElementById("log-list")) renderList(); });
 
   /* ---------- other tabs ---------- */
   // Another tab (or window) changed the log, the trash or the store-moved marker: redraw from the saved text, and close any
   // open question, dry run or undo, because each was tied to the text as it was. Nothing is written here.
   function onOtherTabChange(ev) {
-    if (ev.key !== null && ev.key !== STORAGE_KEY && ev.key !== TRASH_KEY && ev.key !== MOVED_KEY && ev.key !== BACKUP_KEY) return;
+    if (mem.mode === "idb" && !(ev && ev.nightbiteRefreshed)) {
+      refreshMem().then(function () { onOtherTabChange({ key: ev.key === PING_KEY ? STORAGE_KEY : ev.key, oldValue: ev.oldValue, newValue: ev.newValue, nightbiteRefreshed: true }); });
+      return;
+    }
+    if (ev.key !== null && ev.key !== STORAGE_KEY && ev.key !== TRASH_KEY && ev.key !== MOVED_KEY && ev.key !== BACKUP_KEY && ev.key !== PING_KEY && ev.key !== HIST_LS_KEY && ev.key !== CHANGED_KEY) return;
     if (ev.key !== null && ev.oldValue === ev.newValue) return;
     if (ev.key === BACKUP_KEY) { renderBackupStatus(); return; }   // only the backup record changed: no trip changed
     var closed = false;

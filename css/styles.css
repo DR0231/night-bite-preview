@@ -5588,3 +5588,23 @@ html[data-contrast="more"] .night-chip { border-color: var(--amber); background:
 /* Pool readout, Dec 22 2026: the big numbers sit on one baseline even when a label wraps (Below full pool, longer
    translations). Each value drops to the bottom of its row. */
 .pool-readout-value { margin-top: auto; }
+
+/* Log Slice 2: backup and storage status chip, edit a trip, earlier versions */
+.log-chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; margin: 0.25rem 0 0.75rem; }
+.log-chip-row .meta { margin: 0; flex: 1 1 12rem; }
+.log-chip-row #log-store-note { flex-basis: 100%; }
+.log-chip { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.35rem 0.85rem; border-radius: var(--radius-pill); border: 2px solid var(--cream); background: transparent; color: var(--cream); font: inherit; font-size: var(--text-label); cursor: pointer; }
+.log-chip::before { content: ""; width: 0.7rem; height: 0.7rem; border-radius: var(--radius-pill); background: currentColor; flex: none; }
+.log-chip[data-state="green"] { border-color: #9fd3a8; color: #cdeed2; }
+.log-chip[data-state="amber"] { border-color: var(--amber); color: var(--amber); }
+.log-chip[data-state="red"] { border-color: #f2a39a; color: #f7c4bd; }
+.log-chip:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.trip-actions { flex-wrap: wrap; }
+.trip-panel { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--ink); }
+.trip-panel[hidden] { display: none; }
+.trip-panel h4 { margin: 0 0 0.5rem; }
+.trip-edit-search { margin-bottom: 0.35rem; }
+.trip-version { padding: 0.5rem 0; border-top: 1px dashed var(--ink); }
+.trip-version p { margin: 0.15rem 0; }
+.trip-version-when { font-weight: 600; }
+.log-toast .btn[hidden] { display: none; }   /* .btn sets display, which otherwise shows Undo on toasts that have none */

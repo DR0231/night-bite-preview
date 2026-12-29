@@ -32,11 +32,11 @@
   <link rel="preload" href="assets/fonts/pixelify-sans-latin.woff2?v=9c367c6a9e26" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/night-bite-pixel-regular.woff2?v=1458fee0d42d" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2?v=88c3215f1779" as="font" type="font/woff2" crossorigin>
-  <script src="js/clean-url.js?v=v182-2026-12-28"></script>
-  <script src="js/a11y-boot.js?v=v182-2026-12-28"></script>
-  <link rel="stylesheet" href="css/styles.css?v=v182-2026-12-28">
-  <script src="js/lakes-boot.js?v=v182-2026-12-28"></script>
-  <script src="js/lakes.js?v=v182-2026-12-28" defer></script>
+  <script src="js/clean-url.js?v=v183-2026-12-28"></script>
+  <script src="js/a11y-boot.js?v=v183-2026-12-28"></script>
+  <link rel="stylesheet" href="css/styles.css?v=v183-2026-12-28">
+  <script src="js/lakes-boot.js?v=v183-2026-12-28"></script>
+  <script src="js/lakes.js?v=v183-2026-12-28" defer></script>
 </head>
 <body>
   <a class="sr-only" href="#main">Skip to content</a>
@@ -95,6 +95,11 @@
 
     <section class="log-mine" id="my-trips" aria-labelledby="my-trips-h">
       <h2 id="my-trips-h">Your trips</h2>
+      <div class="log-chip-row">
+        <button type="button" class="log-chip" id="log-chip" data-state="none" aria-controls="log-backup">No trips saved yet</button>
+        <p class="meta log-chip-free">Your log is free, private, and yours to export anytime.</p>
+        <p class="meta" id="log-store-note" role="status" hidden></p>
+      </div>
       <p class="meta" id="log-empty" hidden>No trips saved on this phone yet. Add your first one below.</p>
       <div class="log-guard" id="log-guard" role="alert" hidden></div>
       <div class="log-guard" id="log-ask-new-log" role="alert" hidden></div>
@@ -517,17 +522,17 @@
       <p class="disclaimer-short">The Night Bite is unofficial and personal. Not affiliated with ODNR, the City of Columbus, USGS, or the US&nbsp;Army Corps of Engineers.</p>
     </div>
   </footer>
-  <script src="js/refresh.js?v=v182-2026-12-28" defer></script>
-  <script src="js/sw-update.js?v=v182-2026-12-28" defer></script>
-  <script src="js/alerts.js?v=v182-2026-12-28" defer></script>
-  <script src="js/nav.js?v=v182-2026-12-28" defer></script>
-  <script src="js/visits.js?v=v182-2026-12-28" defer></script>
-  <script src="js/lake-picker.js?v=v182-2026-12-28" defer></script>
-  <script src="js/log-photos.js?v=v182-2026-12-28" defer></script>
-  <script src="js/log.js?v=v182-2026-12-28" defer></script>
-  <script src="js/community-log.js?v=v182-2026-12-28" defer></script>
-  <script src="js/tournaments.js?v=v182-2026-12-28" defer></script>
-  <script src="js/fold-anchors.js?v=v182-2026-12-28" defer></script>
-  <script src="js/a11y.js?v=v182-2026-12-28" defer></script>
+  <script src="js/refresh.js?v=v183-2026-12-28" defer></script>
+  <script src="js/sw-update.js?v=v183-2026-12-28" defer></script>
+  <script src="js/alerts.js?v=v183-2026-12-28" defer></script>
+  <script src="js/nav.js?v=v183-2026-12-28" defer></script>
+  <script src="js/visits.js?v=v183-2026-12-28" defer></script>
+  <script src="js/lake-picker.js?v=v183-2026-12-28" defer></script>
+  <script src="js/log-photos.js?v=v183-2026-12-28" defer></script>
+  <script src="js/log.js?v=v183-2026-12-28" defer></script>
+  <script src="js/community-log.js?v=v183-2026-12-28" defer></script>
+  <script src="js/tournaments.js?v=v183-2026-12-28" defer></script>
+  <script src="js/fold-anchors.js?v=v183-2026-12-28" defer></script>
+  <script src="js/a11y.js?v=v183-2026-12-28" defer></script>
 </body>
 </html>
