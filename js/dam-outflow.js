@@ -1,6 +1,7 @@
 /* The Night Bite: dam outflow and at-dam or below-dam water temperature.
  * Separate from the pool line and the snapshot lines. Never passed to the bite rating.
- * One USGS Water Data API call for this lake's extra sites (js/lakes.js usgsLatestMany).
+ * One USGS Water Data API call for this lake's extra sites (js/lakes.js usgsLatestMany),
+ * or one Corps CWMS release series where the dam reading is a Corps outflow.
  * Hidden when the reading is older than 6 hours or the request fails.
  */
 (function () {
@@ -48,12 +49,12 @@
     el.removeAttribute("data-lake");
   }
 
-  function link(site) {
+  function link(site, href, credit) {
     var a = document.createElement("a");
-    a.href = "https://waterdata.usgs.gov/monitoring-location/USGS-" + site + "/";
+    a.href = href || ("https://waterdata.usgs.gov/monitoring-location/USGS-" + site + "/");
     a.target = "_blank";
     a.rel = "noopener";
-    a.textContent = "USGS " + site;
+    a.textContent = credit || ("USGS " + site);
     return a;
   }
 
@@ -67,14 +68,19 @@
     el.classList.add("dam-pending");
     var sites = [];
     var codes = [];
-    if (cfg.flow) { sites.push(cfg.flow.site); codes.push("00060"); }
+    var cwmsFlow = cfg.flow && cfg.flow.cwms;
+    if (cfg.flow && cfg.flow.site) { sites.push(cfg.flow.site); codes.push("00060"); }
     if (cfg.temp && sites.indexOf(cfg.temp.site) < 0) sites.push(cfg.temp.site);
     if (cfg.temp && codes.indexOf("00010") < 0) codes.push("00010");
-    LS.usgsLatestMany(sites, codes).then(function (data) {
+    var usgsP = sites.length ? LS.usgsLatestMany(sites, codes) : Promise.resolve({});
+    var cwmsP = cwmsFlow && LS.cwmsRelease ? LS.cwmsRelease(cwmsFlow.office, cwmsFlow.ts, 6).catch(function () { return null; }) : Promise.resolve(null);
+    Promise.all([usgsP, cwmsP]).then(function (pair) {
+      var data = pair[0];
+      var release = pair[1];
       if (mine !== seq || lakeId() !== id) return;
       el.textContent = "";
       var shown = 0;
-      function add(part, site, text, iso, unit) {
+      function add(part, site, text, iso, unit, href, credit) {
         if (shown) el.appendChild(document.createElement("br"));
         var label = document.createElement("span");
         label.textContent = part + ": " + text;
@@ -87,14 +93,17 @@
         var rest = document.createElement("span");
         rest.textContent = " · " + formatEt(iso) + " · ";
         el.appendChild(rest);
-        el.appendChild(link(site));
+        el.appendChild(link(site, href, credit));
         shown++;
       }
-      if (cfg.flow) {
+      if (cfg.flow && cfg.flow.site) {
         var f = data[cfg.flow.site] && data[cfg.flow.site]["00060"];
         if (f && fresh(f.dateTime) && isFinite(f.value)) {
           add(cfg.flow.label, cfg.flow.site, Math.round(f.value) + " cubic feet per second", f.dateTime);
         }
+      }
+      if (cwmsFlow && release && /^cfs$/i.test(release.units) && fresh(release.dateTime) && isFinite(release.value)) {
+        add(cfg.flow.label, "", Math.round(release.value) + " cubic feet per second", release.dateTime, "", cfg.flow.url, cfg.flow.credit || "USACE");
       }
       if (cfg.temp) {
         var tp = data[cfg.temp.site] && data[cfg.temp.site]["00010"];

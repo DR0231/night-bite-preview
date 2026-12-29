@@ -37,7 +37,7 @@
  * Kill switch: see SERVICE-WORKER.md.
  */
 var PREFIX = "nb-preview-";
-var VERSION = "v202-2026-12-29";
+var VERSION = "v203-2026-12-29";
 var SCOPE = new URL("./", self.location).href;
 var NETWORK_TIMEOUT = 4000;
 var PRECACHE_CACHE = PREFIX + "precache";
@@ -667,7 +667,7 @@ var REVISIONS = {
   "favicon.svg": "a4203bb6ec2d",
   "favicon.ico": "ec8fafebba48",
   "apple-touch-icon.png": "ae1b52f0a95b",
-  "css/styles.css": "473494b2016c",
+  "css/styles.css": "b7c5c090b65b",
   "js/alerts.js": "713acdc6077f",
   "js/astro.js": "b4bc6eaae49d",
   "js/night-rules.js": "2da2ee317b64",
@@ -688,7 +688,7 @@ var REVISIONS = {
   "js/lake-picker.js": "b89008e0dbeb",
   "js/water-picker.js": "b48ce9fb2f0d",
   "js/lake-snapshot.js": "46af7bf711e3",
-  "js/lakes.js": "e5393154a7ee",
+  "js/lakes.js": "6faf9595fe4e",
   "js/lakes-boot.js": "c840160a4328",
   "js/log-zip.js": "b31961cb2b53",
   "js/log-photos.js": "b5cc2364dafb",
@@ -713,7 +713,7 @@ var REVISIONS = {
   "js/tonight-tools.js": "a7a6cf64125b",
   "js/tournaments.js": "61b04a26f274",
   "js/usgs.js": "7f88327dc7e8",
-  "js/dam-outflow.js": "dace4d4219ab",
+  "js/dam-outflow.js": "266e6998690c",
   "js/water.js": "23040b9980b5",
   "js/visits.js": "e0f046529c59",
   "js/fold-anchors.js": "121638322787",

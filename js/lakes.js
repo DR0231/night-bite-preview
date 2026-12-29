@@ -2043,6 +2043,23 @@
   }
   function cwms(hours) { return cwmsFor(id, hours); }
 
+  // Corps release flow for a named CWMS series. Same request pattern as cwmsFor, with English units.
+  // Keeps a zero release. Resolves { value, dateTime, units } or null.
+  function cwmsRelease(office, name, hours) {
+    var begin = new Date(Date.now() - (hours || 6) * 36e5).toISOString().replace(/\.\d+Z$/, "Z");
+    var url = "https://cwms-data.usace.army.mil/cwms-data/timeseries?office=" + encodeURIComponent(office) +
+      "&name=" + encodeURIComponent(name) + "&unit=EN&begin=" + begin + "&page-size=1000";
+    return getJson(url, 8000, { Accept: "application/json;version=2" }).then(function (j) {
+      var last = null;
+      (j.values || []).forEach(function (row) {
+        var v = row && row[1];
+        if (typeof v === "number" && isFinite(v) && v >= 0) last = row;
+      });
+      if (!last) return null;
+      return { value: last[1], dateTime: new Date(last[0]).toISOString(), units: String(j.units || "") };
+    });
+  }
+
   // USACE outflow water temperature (pool.outflow: CWMS office + time series, hourly or 15 minute). Asked for in
   // English units; a series that comes back in C is converted. The newest reading of the last few hours, or null.
   // Labelled "outflow" wherever it shows; js/usgs.js never hands it to the bite rating as lake surface temperature.
@@ -2204,11 +2221,18 @@
     tappan: { flow: { site: "03128500", label: "Dam outflow" } },
     piedmont: { flow: { site: "03126000", label: "Dam outflow" } },
     clendening: { flow: { site: "03126910", label: "Dam outflow" } },
-    atwood: { flow: { site: "03121500", label: "Dam outflow" } }
+    atwood: { flow: { site: "03121500", label: "Dam outflow" } },
+    deercreek: { flow: { cwms: { office: "LRH", ts: "DeerCr-Outflow.Flow.Inst.15Minutes.0.OBS" }, label: "Dam outflow", url: "https://water.usace.army.mil/overview/lrh/locations/deercr", credit: "USACE" } },
+    dillon: { flow: { cwms: { office: "LRH", ts: "Dillon-Outflow.Flow.Inst.15Minutes.0.OBS" }, label: "Dam outflow", url: "https://water.usace.army.mil/overview/lrh/locations/dillon", credit: "USACE" } },
+    burroak: { flow: { cwms: { office: "LRH", ts: "TomJenkins-Outflow.Flow.Inst.15Minutes.0.OBS" }, label: "Dam outflow", url: "https://water.usace.army.mil/overview/lrh/locations/tomjenkins", credit: "USACE" } },
+    paintcreek: { flow: { cwms: { office: "LRH", ts: "PaintCr-Outflow.Flow.Inst.15Minutes.0.OBS" }, label: "Dam outflow", url: "https://water.usace.army.mil/office/lrh/project/paintcr", credit: "USACE" } },
+    charlesmill: { flow: { cwms: { office: "LRH", ts: "CharlesMill-Outflow.Flow.Inst.15Minutes.0.OBS" }, label: "Dam outflow", url: "https://water.usace.army.mil/office/lrh/basin/mus", credit: "USACE" } },
+    pleasanthill: { flow: { cwms: { office: "LRH", ts: "PleasantHill-Outflow.Flow.Inst.15Minutes.0.OBS" }, label: "Dam outflow", url: "https://water.usace.army.mil/office/lrh/basin/mus", credit: "USACE" } },
+    beachcity: { flow: { cwms: { office: "LRH", ts: "BeachCity-Outflow.Flow.Inst.15Minutes.0.OBS" }, label: "Dam outflow", url: "https://water.usace.army.mil/office/lrh/basin/mus", credit: "USACE" } }
   };
 
   window.NightBiteLakes = { all: LAKES, order: ORDER, regions: REGIONS, speciesNames: SPECIES, storageKey: KEY, hrefFor: hrefFor, homeFor: homeFor, base: BASE, cwmsFor: cwmsFor,
-    usgsLatest: usgsLatest, usgsLatestMany: usgsLatestMany, dam: DAM, usgsSeries: usgsSeries, bitingVar: bitingVar, biting: biting, mapFile: mapFile, spotName: spotName };
+    usgsLatest: usgsLatest, usgsLatestMany: usgsLatestMany, dam: DAM, cwmsRelease: cwmsRelease, usgsSeries: usgsSeries, bitingVar: bitingVar, biting: biting, mapFile: mapFile, spotName: spotName };
   window.NightBiteLake = { id: id, cfg: LAKES[id], key: key, cwms: cwms, outflow: function (h) { return outflowTemp(id, h); }, home: homeLake, chosen: chosen, root: atRoot, browsing: browsing };
   if (wantsBiting) biting(id);
 
