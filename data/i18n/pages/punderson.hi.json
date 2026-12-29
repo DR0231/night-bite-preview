@@ -5,8 +5,10 @@
   "review": "draft"
  },
  "strings": {
+  "punderson.03b98bdb": "2012 का USGS Nonindigenous Aquatic Species डेटाबेस रिकॉर्ड Punderson Lake में common carp दिखाता है (NAS 1428037)।",
   "punderson.072dc887": ", तेज़ी से बढ़ रहा",
   "punderson.07f6d49b": "अंक या ज़्यादा Good है,",
+  "punderson.08864816": "2011 का Ohio State University Museum रिकॉर्ड Punderson Lake में warmouth दिखाता है (OSUM 111407)।",
   "punderson.09ca55ca": "शेयर करें",
   "punderson.0b21332c": ", एक लॉन्च रैंप (",
   "punderson.0b748050": ", आज रात सूर्यास्त से रात 2 बजे तक NWS की घंटेवार औसत गति (हर घंटे की रेंज का ऊपरी मान)। इससे कम:",
@@ -37,6 +39,7 @@
   "punderson.3dc63132": "मैप बंद करें",
   "punderson.4024c72d": "· ODNR / City / USGS नहीं",
   "punderson.40354734": "“Install app” या “Add to Home screen” पर टैप करें।",
+  "punderson.4166b7a6": "संग्रहालय रिकॉर्ड",
   "punderson.432ef711": ", 13 से",
   "punderson.4374aaee": "से",
   "punderson.44267471": "नोटबुक खुल रही है…",
@@ -58,6 +61,7 @@
   "punderson.5e1e5460": "केवल इलेक्ट्रिक · राज्यव्यापी सीमाएँ · लाइसेंस आयु 16 ।",
   "punderson.5e770504": "ODNR मछली पकड़ने का नक्शा @ 1144, रैंप और तीन गहरी केतली।",
   "punderson.5f04aae8": "पूर्वोत्तर ओहियो में अधिक पानी",
+  "punderson.6300c517": "USGS कार्प रिकॉर्ड",
   "punderson.673b36ec": "नाइट-डॉक वातावरण के साथ अनौपचारिक ओहियो मछली पकड़ने का केंद्र: Hoover, Alum Creek, Buckeye Lake, ओ'शॉघनेसी, Griggs, Indian Lake, Delaware Lake, Deer Creek Lake, Madison Lake, Knox Lake, Clear Fork Reservoir, Seneca Lake, Dillon Lake झील, Lake Logan, Salt Fork Lake, Burr Oak Lake, Dow Lake, Mosquito Creek Lake, Berlin Lake, West Branch Reservoir, Pymatuning Lake, Lake Milton, Leesville Lake, Grand Lake St. Marys, Caesar Creek Lake, East Fork Lake, CJ Brown Reservoir, Rocky Fork Lake, LaDue Reservoir, Paint Creek Lake, Portage Lakes, Mogadore Reservoir, Lake Loramie, Nimisila Reservoir, Cowan Lake, Acton Lake, Tappan Lake, Piedmont Lake, Clendening Lake, Atwood Lake, Charles Mill Lake, Pleasant Hill Lake, Beach City Lake, Wingfoot Lake, East Branch Reservoir, Guilford Lake, Highlandtown Lake, Punderson Lake, Wellington Upground Reservoir जलाशय, Kiser Lake, Hargus Creek Lake, Stonelick Lake, Grant Lake, Lake White, रूपर्ट झील, Jackson Lake Lake Rupert, Wolf Run Lake, Tycoon Lake झील, Lake Hope, Findlay Reservoirs, Bresler Reservoir और Ferguson and Metzger Reservoirs",
   "punderson.6a133a08": "झील स्तर का कोई सार्वजनिक गेज नहीं।",
   "punderson.6df2b200": "The Bite इस साइट का अपना अंदाज़ा है, न मछली विज्ञान, न पूर्वानुमान। यह इसी पेज पर पहले से मौजूद रीडिंग से अंक जोड़ता है।",

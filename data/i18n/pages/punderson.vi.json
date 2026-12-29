@@ -5,8 +5,10 @@
   "review": "draft"
  },
  "strings": {
+  "punderson.03b98bdb": "Một bản ghi năm 2012 trong cơ sở dữ liệu USGS Nonindigenous Aquatic Species cho thấy common carp ở Punderson Lake (NAS 1428037).",
   "punderson.072dc887": ", tăng nhanh",
   "punderson.07f6d49b": "điểm trở lên là Good,",
+  "punderson.08864816": "Một bản ghi Ohio State University Museum năm 2011 cho thấy warmouth ở Punderson Lake (OSUM 111407).",
   "punderson.09ca55ca": "Chia sẻ",
   "punderson.0b21332c": ", một đoạn đường phóng (",
   "punderson.0b748050": ", tốc độ gió trung bình theo giờ của NWS tối nay từ hoàng hôn đến 2 giờ sáng (mức cao nhất của mỗi giờ). Dưới",
@@ -37,6 +39,7 @@
   "punderson.3dc63132": "Đóng bản đồ",
   "punderson.4024c72d": "· không phải ODNR / Thành phố / USGS",
   "punderson.40354734": "Chạm “Cài đặt ứng dụng” hoặc “Thêm vào màn hình chính”.",
+  "punderson.4166b7a6": "Bản ghi bảo tàng",
   "punderson.432ef711": ", 13 đến",
   "punderson.4374aaee": "đến",
   "punderson.44267471": "Đang mở sổ tay…",
@@ -58,6 +61,7 @@
   "punderson.5e1e5460": "Chỉ dành cho điện · Giới hạn trên toàn tiểu bang · Giấy phép độ tuổi 16 trở lên.",
   "punderson.5e770504": "Bản đồ câu cá ODNR @ 1144, đoạn đường nối và ba chiếc ấm sâu.",
   "punderson.5f04aae8": "Nhiều vùng nước hơn ở Đông Bắc Ohio",
+  "punderson.6300c517": "Bản ghi cá chép của USGS",
   "punderson.673b36ec": "Trung tâm câu cá không chính thức của Ohio với bầu không khí bến tàu về đêm: Hoover, Alum Creek, Buckeye Lake, O'Shaughnessy, Griggs, Indian Lake Delaware Lake Madison Lake, Deer Deer Creek Lake Knox Lake, Madison Seneca Lake, Knox Lake, Clear Fork Reservoir, Dillon Lake, Dillon Lake Logan, Salt Fork Lake, Burr Oak Lake Dow Lake, Mosquito Creek Lake, Berlin Lake, West Branch Reservoir, Pymatuning Lake, Lake Milton, Leesville Lake Grand Lake St. Marys, Caesar Creek Lake East Fork Lake CJ Brown Reservoir, Rocky Fork Lake, LaDue Reservoir, Paint Creek Lake, Portage Lakes, Mogadore Reservoir, Lake Loramie, Hồ Nimisila Reservoir, Cowan Lake, Acton Lake, Tappan Lake, Piedmont Lake, Clendening Lake, Hồ Atwood Lake Charles Mill Lake Pleasant Hill Lake Beach City Lake, Wingfoot Lake East Branch Reservoir, Guilford Lake, Hồ Highlandtown Lake, Punderson Lake, Wellington Upground Reservoir, Kiser Lake, Hargus Creek Lake, Stonelick Lake, Hồ Grant Lake Lake White Lake Rupert Jackson Lake Wolf Run Lake Tycoon Lake Lake Hope, Findlay Reservoirs, Bresler Reservoir và Ferguson and Metzger Reservoirs",
   "punderson.6a133a08": "Không có trạm đo mực nước hồ công khai.",
   "punderson.6df2b200": "The Bite là cách ước lượng riêng của trang này, không phải khoa học câu cá và không phải dự báo. Nó cộng điểm từ các số đo đã có trên trang này.",

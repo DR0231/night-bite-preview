@@ -318,6 +318,98 @@ def chips(items):
     return "".join(f'<li><a class="lake-chip" href="{href}">{t(label)}</a></li>' for href, label in items)
 
 
+
+# Added species notes (D'Angelo: fish people fish for, in the lake, 1990 or later, not on the ODNR list).
+# Pattern follows the Hoover bowfin note. MWCD rows say "MWCD lists".
+def _note(text, href, label):
+    return f'      <p class="meta lake-links-note">{text} <a href="{href}" target="_blank" rel="noopener">{label}</a></p>'
+
+_MWCD = "https://www.mwcd.org/wp-content/uploads/2023/08/2017-Annual-Report-of-Operations.pdf"
+ADDED_SPECIES_NOTES = {
+    "alum": [
+        _note("Brown bullheads aren&rsquo;t listed on ODNR&rsquo;s Alum Creek Lake page, but a 1996 Ohio State University Museum record shows brown bullheads in Alum Creek Lake (OSUM 78560).", "https://www.gbif.org/occurrence/868429146", "Museum record"),
+        _note("Rock bass aren&rsquo;t listed on ODNR&rsquo;s Alum Creek Lake page, but a 1996 Ohio State University Museum record shows rock bass in Alum Creek Lake (OSUM 78537).", "https://www.gbif.org/occurrence/868429177", "Museum record"),
+        _note("Warmouth aren&rsquo;t listed on ODNR&rsquo;s Alum Creek Lake page, but a 1996 Ohio State University Museum record shows warmouth in Alum Creek Lake (OSUM 78535).", "https://www.gbif.org/occurrence/868429145", "Museum record"),
+    ],
+    "buckeye": [
+        _note("Common carp aren&rsquo;t listed on ODNR&rsquo;s Buckeye Lake page, but a 2004 Ohio State University Museum record shows common carp in Buckeye Lake (OSUMU 590137).", "https://www.gbif.org/occurrence/1800553798", "Museum record"),
+        _note("Redear sunfish aren&rsquo;t listed on ODNR&rsquo;s Buckeye Lake page, but a 2004 Ohio State University Museum record shows redear sunfish in Buckeye Lake (OSUM 101876).", "https://www.gbif.org/occurrence/868360440", "Museum record"),
+        _note("Smallmouth bass aren&rsquo;t listed on ODNR&rsquo;s Buckeye Lake page, but a 2004 Ohio State University Museum record shows smallmouth bass in Buckeye Lake (OSUM 101868).", "https://www.gbif.org/occurrence/868360620", "Museum record"),
+    ],
+    "seneca": [
+        _note("Flathead catfish aren&rsquo;t listed on ODNR&rsquo;s Seneca Lake page, but MWCD lists flathead catfish at Seneca Lake in its 2017 annual report.", _MWCD, "MWCD 2017 annual report"),
+        _note("Bullheads aren&rsquo;t listed on ODNR&rsquo;s Seneca Lake page, but MWCD lists bullheads at Seneca Lake in its 2017 annual report.", _MWCD, "MWCD 2017 annual report"),
+        _note("Channel catfish aren&rsquo;t listed on ODNR&rsquo;s Seneca Lake page, but MWCD lists channel catfish at Seneca Lake in its 2017 annual report.", _MWCD, "MWCD 2017 annual report"),
+    ],
+    "dillon": [
+        _note("A 2008 USGS Nonindigenous Aquatic Species record shows common carp in Dillon Lake (NAS 1427834).", "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1427834", "USGS carp record"),
+        _note("A 2008 USGS Nonindigenous Aquatic Species record shows grass carp in Dillon Lake (NAS 1427830).", "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1427830", "USGS grass carp record"),
+    ],
+    "saltfork": [
+        _note("A 2008 USGS Nonindigenous Aquatic Species record shows redear sunfish in Salt Fork Lake (NAS 1427915).", "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1427915", "USGS redear record"),
+    ],
+    "pymatuning": [
+        _note("A 2012 USGS Nonindigenous Aquatic Species record shows common carp in Pymatuning Lake (NAS 554481).", "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=554481", "USGS carp record"),
+    ],
+    "leesville": [
+        _note("MWCD lists northern pike at Leesville Lake in its 2017 annual report.", _MWCD, "MWCD 2017 annual report"),
+        _note("MWCD lists bullheads at Leesville Lake in its 2017 annual report.", _MWCD, "MWCD 2017 annual report"),
+    ],
+    "eastfork": [
+        _note("White perch aren&rsquo;t listed on ODNR&rsquo;s East Fork Lake page, but a 2007 Ohio State University Museum record shows white perch in East Fork Lake (OSUM 109345).", "https://www.gbif.org/occurrence/868368619", "Museum record"),
+    ],
+    "rockyfork": [
+        _note("White perch aren&rsquo;t listed on ODNR&rsquo;s Rocky Fork Lake page, but a 1997 Ohio State University Museum record shows white perch in Rocky Fork Lake (OSUM 78974).", "https://www.gbif.org/occurrence/868429637", "Museum record"),
+        _note("Black bullheads aren&rsquo;t listed on ODNR&rsquo;s Rocky Fork Lake page, but a 1999 Ohio State University Museum record shows black bullheads in Rocky Fork Lake (OSUM 89313).", "https://www.gbif.org/occurrence/868440972", "Museum record"),
+    ],
+    "portagelakes": [
+        _note("A 2012 USGS Nonindigenous Aquatic Species record shows grass carp in North Reservoir, one of the Portage Lakes (NAS 1427817).", "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1427817", "USGS grass carp record"),
+        _note("Redear sunfish aren&rsquo;t listed on ODNR&rsquo;s Portage Lakes page, but a 2012 Ohio State University Museum record shows redear sunfish in Turkeyfoot Lake, one of the Portage Lakes (OSUM 112725).", "https://www.gbif.org/occurrence/868372061", "Museum record"),
+        _note("Warmouth aren&rsquo;t listed on ODNR&rsquo;s Portage Lakes page, but a 1992 Ohio State University Museum record shows warmouth in Turkeyfoot Lake, one of the Portage Lakes (OSUM 91441).", "https://www.gbif.org/occurrence/868443324", "Museum record"),
+    ],
+    "mogadore": [
+        _note("A 2001 USGS Nonindigenous Aquatic Species record shows redear sunfish in Mogadore Reservoir (NAS 1427988).", "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1427988", "USGS redear record"),
+    ],
+    "tappan": [
+        _note("MWCD lists flathead catfish at Tappan Lake in its 2017 annual report.", _MWCD, "MWCD 2017 annual report"),
+        _note("MWCD lists bullheads at Tappan Lake in its 2017 annual report.", _MWCD, "MWCD 2017 annual report"),
+    ],
+    "piedmont": [
+        _note("A 2008 USGS Nonindigenous Aquatic Species record shows common carp in Piedmont Lake (NAS 1427833).", "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1427833", "USGS carp record"),
+        _note("Flathead catfish aren&rsquo;t listed on ODNR&rsquo;s Piedmont Lake page, but MWCD lists flathead catfish at Piedmont Lake in its 2017 annual report.", _MWCD, "MWCD 2017 annual report"),
+        _note("Bullheads aren&rsquo;t listed on ODNR&rsquo;s Piedmont Lake page, but MWCD lists bullheads at Piedmont Lake in its 2017 annual report.", _MWCD, "MWCD 2017 annual report"),
+        _note("Channel catfish aren&rsquo;t listed on ODNR&rsquo;s Piedmont Lake page, but MWCD lists channel catfish at Piedmont Lake in its 2017 annual report.", _MWCD, "MWCD 2017 annual report"),
+        _note("Yellow perch aren&rsquo;t listed on ODNR&rsquo;s Piedmont Lake page, but MWCD lists yellow perch at Piedmont Lake in its 2017 annual report.", _MWCD, "MWCD 2017 annual report"),
+    ],
+    "clendening": [
+        _note("MWCD lists flathead catfish at Clendening Lake in its 2017 annual report.", _MWCD, "MWCD 2017 annual report"),
+        _note("MWCD lists bullheads at Clendening Lake in its 2017 annual report.", _MWCD, "MWCD 2017 annual report"),
+        _note("MWCD lists smallmouth bass at Clendening Lake in its 2017 annual report.", _MWCD, "MWCD 2017 annual report"),
+    ],
+    "atwood": [
+        _note("MWCD lists northern pike at Atwood Lake in its 2017 annual report.", _MWCD, "MWCD 2017 annual report"),
+        _note("MWCD lists bullheads at Atwood Lake in its 2017 annual report.", _MWCD, "MWCD 2017 annual report"),
+    ],
+    "charlesmill": [
+        _note("A 2009 USGS Nonindigenous Aquatic Species record shows common carp in Charles Mill Lake (NAS 1427898).", "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1427898", "USGS carp record"),
+        _note("MWCD lists flathead catfish at Charles Mill Lake in its 2017 annual report.", _MWCD, "MWCD 2017 annual report"),
+        _note("MWCD lists bullheads at Charles Mill Lake in its 2017 annual report.", _MWCD, "MWCD 2017 annual report"),
+    ],
+    "beachcity": [
+        _note("MWCD lists channel catfish at Beach City Lake in its 2017 annual report.", _MWCD, "MWCD 2017 annual report"),
+    ],
+    "punderson": [
+        _note("A 2012 USGS Nonindigenous Aquatic Species record shows common carp in Punderson Lake (NAS 1428037).", "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1428037", "USGS carp record"),
+        _note("A 2011 Ohio State University Museum record shows warmouth in Punderson Lake (OSUM 111407).", "https://www.gbif.org/occurrence/868370474", "Museum record"),
+    ],
+    "hargus": [
+        _note("A 1996 Ohio State University Museum record shows warmouth in Hargus Creek Lake (OSUM 89799).", "https://www.gbif.org/occurrence/868441509", "Museum record"),
+    ],
+    "jackson": [
+        _note("A 2012 USGS Nonindigenous Aquatic Species record shows redear sunfish in Jackson Lake (NAS 1427916).", "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1427916", "USGS redear record"),
+    ],
+}
+
 def lake_links(lake):
     """Lake home block: this water's species pages, the other waters in its picker region, stocking, docks, drawdowns, night access and rule changes."""
     c = REG["lakes"][lake]
@@ -334,6 +426,17 @@ def lake_links(lake):
         # Bowfin note (D'Angelo, Dec 21 2026): not on ODNR's Hoover page, but a 2005 museum specimen is in the USGS NAS database.
         parts += ['      <p class="meta lake-links-note">Bowfin aren&rsquo;t listed on ODNR&rsquo;s Hoover page, but a 2005 museum specimen from Hoover Reservoir&rsquo;s Galena backwaters is in the USGS Nonindigenous Aquatic Species database (Ohio State University Museum OSUM 103663). '
                   '<a href="https://nas.er.usgs.gov/Queries/SpecimenViewer.aspx?SpecimenID=1340417" target="_blank" rel="noopener">USGS bowfin record</a></p>']
+    notes = ADDED_SPECIES_NOTES.get(lake, [])
+    if len(notes) > 3:
+        parts += ['      <details class="how-to-read lake-links-more">',
+                  '        <summary>More fish records</summary>',
+                  '        <div class="how-to-read-body">']
+        parts += ['  ' + n for n in notes]
+        parts += ['        </div>', '      </details>']
+    else:
+        parts += notes
+    if lake == "pleasanthill":
+        parts.append('      <p class="meta lake-links-note">ODNR&rsquo;s Pleasant Hill Reservoir Fishing Area page lists freshwater drum. <a href="https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/pleasant-hill-reservoir-fishing-area" target="_blank" rel="noopener">ODNR, Pleasant Hill Reservoir Fishing Area</a></p>')
     if sibs:
         parts += ['      <details class="how-to-read lake-links-more">',
                   f'        <summary>More waters in {t(REGION_NAME.get(region, region))}</summary>',

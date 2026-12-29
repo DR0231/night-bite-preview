@@ -702,3 +702,34 @@ Separate line on the pool card, not the pool snapshot and not the bite rating. U
 | Atwood Lake | USGS 03121500 | Dam outflow, below the dam |
 
 Gauge pages: https://waterdata.usgs.gov/monitoring-location/USGS-<id>/
+
+## Added species notes (Dec. 29, 2026)
+
+Lake-home notes under Species and more waters, built by `tools/build-lake-pages.py`, for fish people fish for that are in the lake and dated 1990 or later, when ODNR's list for that water does not name them. The Hoover bowfin note stays. Its USGS link opened on Dec. 29, 2026 and shows bowfin, Hoover Reservoir near Galena backwaters, Aug. 21, 2005, so the USGS citation stays.
+
+Museum records were reopened through the GBIF API. USGS records were reopened on the NAS specimen pages. MWCD rows were read from the fish chart on page 124 of the 2017 Annual Report of Operations, and the notes say "MWCD lists".
+
+- Alum Creek Lake: brown bullhead, rock bass, warmouth (Ohio State University Museum, 1996).
+- Buckeye Lake: common carp, redear sunfish, smallmouth bass (Ohio State University Museum, 2004).
+- Seneca Lake: flathead catfish, bullheads, channel catfish (MWCD lists, 2017).
+- Dillon Lake: common carp, grass carp (USGS NAS, 2008).
+- Salt Fork Lake: redear sunfish (USGS NAS, 2008).
+- Pymatuning Lake: common carp (USGS NAS, 2012). The 2009 record was not repeated.
+- Leesville Lake: northern pike, bullheads (MWCD lists, 2017).
+- East Fork Lake: white perch (Ohio State University Museum, 2007).
+- Rocky Fork Lake: white perch (1997), black bullhead (1999), Ohio State University Museum.
+- Portage Lakes: grass carp in North Reservoir (USGS NAS, 2012); redear sunfish (2012) and warmouth (1992) in Turkeyfoot Lake (Ohio State University Museum).
+- Mogadore Reservoir: redear sunfish (USGS NAS, 2001).
+- Tappan Lake: flathead catfish, bullheads (MWCD lists, 2017).
+- Piedmont Lake: common carp (USGS NAS, 2008); flathead catfish, bullheads, channel catfish, yellow perch (MWCD lists, 2017).
+- Clendening Lake: flathead catfish, bullheads, smallmouth bass (MWCD lists, 2017).
+- Atwood Lake: northern pike, bullheads (MWCD lists, 2017).
+- Charles Mill Lake: common carp (USGS NAS, 2009); flathead catfish, bullheads (MWCD lists, 2017).
+- Beach City Lake: channel catfish (MWCD lists, 2017).
+- Punderson Lake: common carp (USGS NAS, 2012); warmouth (Ohio State University Museum, 2011).
+- Hargus Creek Lake: warmouth (Ohio State University Museum, 1996).
+- Jackson Lake: redear sunfish (USGS NAS, 2012).
+
+Pleasant Hill Lake: ODNR's Pleasant Hill Reservoir Fishing Area page lists common carp, flathead catfish and muskellunge, added to the regular species list, and freshwater drum, which has no species page, so the lake home says ODNR lists it.
+
+Left off: tributary records, records before 1990, held-back.csv, the unapproved advisory table, the older Pymatuning carp record, and Seneca striped bass and Lake Rupert grass carp where the only ODNR mention is a stocking file title.

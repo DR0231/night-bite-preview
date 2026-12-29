@@ -5,8 +5,10 @@
   "review": "draft"
  },
  "strings": {
+  "punderson.03b98bdb": "Une fiche de 2012 de la base Nonindigenous Aquatic Species de USGS montre common carp dans Punderson Lake (NAS 1428037).",
   "punderson.072dc887": ", hausse rapide",
   "punderson.07f6d49b": "points ou plus, c’est Bon,",
+  "punderson.08864816": "Une fiche du Ohio State University Museum de 2011 montre warmouth dans Punderson Lake (OSUM 111407).",
   "punderson.09ca55ca": "Partager",
   "punderson.0b21332c": ", une rampe de lancement (",
   "punderson.0b748050": ", la vitesse horaire moyenne NWS de ce soir, du coucher du soleil à 2 h (le haut de la fourchette de chaque heure). Moins de",
@@ -37,6 +39,7 @@
   "punderson.3dc63132": "Fermer la carte",
   "punderson.4024c72d": "· pas ODNR / City / USGS",
   "punderson.40354734": "Touchez « Installer l’app » ou « Ajouter à l’écran d’accueil ».",
+  "punderson.4166b7a6": "Fiche du musée",
   "punderson.432ef711": ", 13 à",
   "punderson.4374aaee": "à",
   "punderson.44267471": "Ouverture du carnet…",
@@ -58,6 +61,7 @@
   "punderson.5e1e5460": "Électrique uniquement · limites à l'échelle de l'État · permis de 16 ans et plus.",
   "punderson.5e770504": "Carte de pêche ODNR @ 1144, la rampe et les trois bouilloires profondes.",
   "punderson.5f04aae8": "Plus d’eaux dans le nord-est de l’Ohio",
+  "punderson.6300c517": "Fiche USGS de la carpe",
   "punderson.673b36ec": "Centre de pêche non officiel de l'Ohio avec une atmosphère de quai de nuit: Hoover, Alum Creek, Buckeye Lake, O'Shaughnessy, Griggs, Indian Lake, Delaware Lake Deer Creek Lake Madison Lake Knox Lake Lake, Clear Fork Reservoir, Seneca Lake Lake, Dillon Lake Lake Logan, Salt Fork Lake Burr Oak Lake Dow Lake Mosquito Creek Lake, Berlin Lake, West Branch Reservoir, Pymatuning Lake, Lake Milton, Leesville Lake, Grand Lake St. Marys, Caesar Creek Lake, East Fork Lake, CJ Brown Reservoir, Rocky Fork Lake, LaDue Reservoir, Paint Creek Lake, Portage Lakes, Mogadore Reservoir, Lake Loramie, Nimisila Reservoir, Cowan Lake, Acton Lake, Tappan Lake, lac Piedmont Lake, Atwood Lake Clendening Lake, Charles Mill Lake, Pleasant Hill Lake, Beach City Lake, Wingfoot Lake, East Branch Reservoir, Guilford Lake, Highlandtown Lake, Punderson Lake, Wellington Upground Reservoir, Kiser Lake, Hargus Creek Lake, Stonelick Lake, Grant Lake, Lake White, Lake Rupert, Jackson Lake, Wolf Run Lake, Tycoon Lake, Lake Hope, Findlay Reservoirs, Bresler Reservoir et Ferguson and Metzger Reservoirs",
   "punderson.6a133a08": "Pas de jauge publique du niveau du lac.",
   "punderson.6df2b200": "La Touche est la règle empirique de ce site, ni science halieutique ni prévision. Elle additionne des points à partir de relevés déjà sur cette page.",

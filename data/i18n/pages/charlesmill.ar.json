@@ -62,6 +62,7 @@
   "charlesmill.5a2507bf": "قواعد ولوائح MWCD ، القاعدة 3.21",
   "charlesmill.5cba4b24": ". انخفاض بطيء",
   "charlesmill.5d3414d0": "سرعة التباطؤ أو عدم إحداث أثر في منطقة الشاطئ (ضمن 300 ft من الشاطئ، أو بين الشاطئ والعوامات) وفي مناطق منع الأثر المحددة بالعوامات، في أي وقت. تم التحقق",
+  "charlesmill.6300c517": "سجل USGS للكارب",
   "charlesmill.673b36ec": "مركز صيد غير رسمي في أوهايو مع أجواء الرصيف الليلي: Hoover ، Alum Creek ، Buckeye Lake ، أوشوغنيسي، Griggs ، Indian Lake ، Delaware Lake ، Deer Creek Lake ، بحيرة Madison Lake ، Knox Lake ، Clear Fork Reservoir ، Seneca Lake ، Dillon Lake Salt Fork Lake Lake Logan Burr Oak Lake ، Dow Lake بور أوك، Mosquito Creek Lake., Berlin Lake, West Branch Reservoir, Pymatuning Lake, بحيرة Lake Milton, بحيرة Leesville Lake, بحيرة Grand Lake St. Marys, East Fork Lake Caesar Creek Lake, بحيرة CJ Brown Reservoir, خزان سي Rocky Fork Lake LaDue Reservoir, Paint Creek Lake, خزان لادو, Portage Lakes Mogadore Reservoir, Nimisila Reservoir Lake Loramie Cowan Lake Acton Lake خزان نيميسيلا, بحيرة كوان, Piedmont Lake Tappan Lake Clendening Lake ، Charles Mill Lake Atwood Lake ، بحيرة Pleasant Hill Lake ، Beach City Lake تشارلز ميل، Wingfoot Lake ، East Branch Reservoir ، Guilford Lake ، خزان إيست Highlandtown Lake ، Punderson Lake ، بحيرة هايلاندتاون، Kiser Lake Hargus Creek Lake Wellington Upground Reservoir ويلينغتون أبغراوند، Stonelick Lake ، Grant Lake ، Lake White ، بحيرة Lake Rupert ، Jackson Lake وايت، بحيرة روبرت، Tycoon Lake Wolf Run Lake وبحيرة تايكون Lake Hope Findlay Reservoirs Bresler Reservoir Ferguson and Metzger Reservoirs",
   "charlesmill.69d51b3f": "MWCD ، Charles Mill Lake Park",
   "charlesmill.6df2b200": "The Bite قاعدة تقريبية خاصة بهذا الموقع، وليست علم صيد ولا توقعًا. تجمع النقاط من القراءات الموجودة في هذه الصفحة.",
@@ -88,6 +89,7 @@
   "charlesmill.97f2142c": "iPhone",
   "charlesmill.98dca068": "قواعد ولوائح MWCD، تعريف منطقة الشاطئ",
   "charlesmill.9b03b878": "يسألك متصفحك قبل إضافته.",
+  "charlesmill.9bcaf9d5": "تدرج MWCD bullheads في Charles Mill Lake في تقريرها السنوي لعام 2017.",
   "charlesmill.9c17a367": "Largemouth bass",
   "charlesmill.9c69f0c5": "السد",
   "charlesmill.a0808f95": "آخر قراءة محفوظة: 996.22 ft في",
@@ -99,6 +101,7 @@
   "charlesmill.a9f3ee46": "الخريطة مع منحدرات القوارب",
   "charlesmill.adb7835f": "من 1 نوفمبر: 5 ft ، 997 ft إلى 992 ft على مدار 35 يومًا تقريبًا، ثم إعادة تعبئة جزئية إلى 995 ft بحلول",
   "charlesmill.aed2422c": "6 mph ومنع السحب من الغروب إلى الشروق (قاعدة MWCD). تُغلق مناطق MWCD من 23:00 إلى 6:00 إلا لمن يصطاد أو يقنص أو يبحر. المصدر:",
+  "charlesmill.afc0345e": "تقرير MWCD السنوي لعام 2017",
   "charlesmill.b2f53719": "inHg أو أكثر.",
   "charlesmill.b39d3468": "Hybrid striped bass",
   "charlesmill.b700736b": "مقياس Corps of Engineers",
@@ -127,11 +130,13 @@
   "charlesmill.e3e9f874": "الليلة عند",
   "charlesmill.e420a3cd": "حد 10 hp",
   "charlesmill.e5f79aa1": "ثبّت التطبيق",
+  "charlesmill.e7d77a25": "سجل من عام 2009 في قاعدة بيانات USGS Nonindigenous Aquatic Species يُظهر common carp في Charles Mill Lake (NAS 1427898).",
   "charlesmill.ed4ec706": "في Chrome، اضغط القائمة",
   "charlesmill.ef095ca1": "، وأي شيء بينهما",
   "charlesmill.f132d7dd": "المنحدرات و",
   "charlesmill.f2eb9a7b": "لا يوجد مقياس عام لحرارة الماء",
   "charlesmill.f82eb2f1": "AM أو PM",
-  "charlesmill.f9bb7357": "إلغاء التذكير"
+  "charlesmill.f9bb7357": "إلغاء التذكير",
+  "charlesmill.fc9bac22": "تدرج MWCD flathead catfish في Charles Mill Lake في تقريرها السنوي لعام 2017."
  }
 }

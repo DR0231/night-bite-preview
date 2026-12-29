@@ -5,8 +5,10 @@
   "review": "draft"
  },
  "strings": {
+  "punderson.03b98bdb": "2012 年の USGS Nonindigenous Aquatic Species データベースの記録は Punderson Lake の common carp を示しています（NAS 1428037）。",
   "punderson.072dc887": "、急上昇",
   "punderson.07f6d49b": "点以上は「良い」、",
+  "punderson.08864816": "2011 年の Ohio State University Museum の記録は Punderson Lake の warmouth を示しています（OSUM 111407）。",
   "punderson.09ca55ca": "共有",
   "punderson.0b21332c": "、1 つの発射ランプ (",
   "punderson.0b748050": "、今夜の日没から 午前2時までの NWS 毎時風速の平均（各時間の上限値）。",
@@ -37,6 +39,7 @@
   "punderson.3dc63132": "地図を閉じる",
   "punderson.4024c72d": "· ODNR / 市 / USGS の公式情報ではありません",
   "punderson.40354734": "「アプリをインストール」または「ホーム画面に追加」をタップ。",
+  "punderson.4166b7a6": "博物館の記録",
   "punderson.432ef711": "、13 から",
   "punderson.4374aaee": "から",
   "punderson.44267471": "ノートを開いています…",
@@ -58,6 +61,7 @@
   "punderson.5e1e5460": "電動のみ、州全体の制限、免許年齢は16以上。",
   "punderson.5e770504": "ODNR釣りマップ @ 1144、ランプと 3 つの深い釜。",
   "punderson.5f04aae8": "オハイオ州北東部のその他の海域",
+  "punderson.6300c517": "USGS のコイの記録",
   "punderson.673b36ec": "ナイトドックの雰囲気のある非公式のオハイオ釣りハブ： Hoover、 Alum Creek、 Buckeye Lake、オショーネシー、 Griggs、 Indian Lake、 Delaware Lake、 Deer Creek Lake、 Madison Lake、 Knox Lake、 Clear Fork Reservoir、 Seneca Lake、 Dillon Lake湖、 Lake Logan、 Salt Fork Lake、 Burr Oak Lake、 Dow Lake、 Mosquito Creek Lake、 Berlin Lake、 West Branch Reservoir、 Pymatuning Lake、 Lake Milton、 Leesville Lake湖、グランドGrand Lake St. Marys、 Caesar Creek Lake、 East Fork Lake、 CJ Brown Reservoir、 Rocky Fork Lake、 LaDue Reservoir、 Paint Creek Lake、 Portage Lakes、 Mogadore Reservoir、 Lake Loramie、 Nimisila Reservoir、 Cowan Lake、 Acton Lake、 Tappan Lake、 Piedmont Lake、 Clendening Lake、 Atwood Lake、 Charles Mill Lake湖、 Pleasant Hill Lake湖、 Beach City Lake、 Wingfoot Lake、 East Branch Reservoir、 Guilford Lake、 Highlandtown Lake、 Punderson Lake、 Wellington Upground Reservoir、 Kiser Lake、 Hargus Creek Lake、 Stonelick Lake、 Grant Lake、 Lake White、 Lake Rupert、 Jackson Lake、 Wolf Run Lake、 Tycoon Lake、ホープLake Hope、 Findlay Reservoirs、ブレスラー貯水池、 Bresler Reservoir Ferguson and Metzger Reservoirs",
   "punderson.6a133a08": "公開の湖水位計はありません。",
   "punderson.6df2b200": "The Bite はこのサイト独自の目安で、釣りの科学でも予報でもありません。このページの数値から点数を足して出します。",

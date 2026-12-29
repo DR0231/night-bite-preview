@@ -5,8 +5,10 @@
   "review": "draft"
  },
  "strings": {
+  "punderson.03b98bdb": "سجل من عام 2012 في قاعدة بيانات USGS Nonindigenous Aquatic Species يُظهر common carp في Punderson Lake (NAS 1428037).",
   "punderson.072dc887": "، ارتفاع سريع",
   "punderson.07f6d49b": "نقاط أو أكثر تعني جيد،",
+  "punderson.08864816": "سجل Ohio State University Museum من عام 2011 يُظهر warmouth في Punderson Lake (OSUM 111407).",
   "punderson.09ca55ca": "مشاركة",
   "punderson.0b21332c": "منحدر إطلاق واحد (",
   "punderson.0b748050": "، متوسط سرعة الرياح الساعية من NWS الليلة من الغروب حتى 2 صباحًا (أعلى نطاق كل ساعة). أقل من",
@@ -37,6 +39,7 @@
   "punderson.3dc63132": "إغلاق الخريطة",
   "punderson.4024c72d": "· ليس ODNR / City / USGS",
   "punderson.40354734": "اضغط «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».",
+  "punderson.4166b7a6": "سجل المتحف",
   "punderson.432ef711": "، من 13 إلى",
   "punderson.4374aaee": "إلى",
   "punderson.44267471": "جارٍ فتح الدفتر…",
@@ -58,6 +61,7 @@
   "punderson.5e1e5460": "كهربائي فقط · حدود الولاية · عمر الترخيص 16 فما فوق.",
   "punderson.5e770504": "خريطة الصيد ODNR @ 1144 ، المنحدر والغلايات الثلاث العميقة.",
   "punderson.5f04aae8": "المزيد من المياه في شمال شرق أوهايو",
+  "punderson.6300c517": "سجل USGS للكارب",
   "punderson.673b36ec": "مركز صيد غير رسمي في أوهايو مع أجواء الرصيف الليلي: Hoover ، Alum Creek ، Buckeye Lake ، أوشوغنيسي، Griggs ، Indian Lake ، Delaware Lake ، Deer Creek Lake ، بحيرة Madison Lake ، Knox Lake ، Clear Fork Reservoir ، Seneca Lake ، Dillon Lake Salt Fork Lake Lake Logan Burr Oak Lake ، Dow Lake بور أوك، Mosquito Creek Lake., Berlin Lake, West Branch Reservoir, Pymatuning Lake, بحيرة Lake Milton, بحيرة Leesville Lake, بحيرة Grand Lake St. Marys, East Fork Lake Caesar Creek Lake, بحيرة CJ Brown Reservoir, خزان سي Rocky Fork Lake LaDue Reservoir, Paint Creek Lake, خزان لادو, Portage Lakes Mogadore Reservoir, Nimisila Reservoir Lake Loramie Cowan Lake Acton Lake خزان نيميسيلا, بحيرة كوان, Piedmont Lake Tappan Lake Clendening Lake ، Charles Mill Lake Atwood Lake ، بحيرة Pleasant Hill Lake ، Beach City Lake تشارلز ميل، Wingfoot Lake ، East Branch Reservoir ، Guilford Lake ، خزان إيست Highlandtown Lake ، Punderson Lake ، بحيرة هايلاندتاون، Kiser Lake Hargus Creek Lake Wellington Upground Reservoir ويلينغتون أبغراوند، Stonelick Lake ، Grant Lake ، Lake White ، بحيرة Lake Rupert ، Jackson Lake وايت، بحيرة روبرت، Tycoon Lake Wolf Run Lake وبحيرة تايكون Lake Hope Findlay Reservoirs Bresler Reservoir Ferguson and Metzger Reservoirs",
   "punderson.6a133a08": "لا يوجد مقياس عام لمنسوب البحيرة.",
   "punderson.6df2b200": "The Bite قاعدة تقريبية خاصة بهذا الموقع، وليست علم صيد ولا توقعًا. تجمع النقاط من القراءات الموجودة في هذه الصفحة.",

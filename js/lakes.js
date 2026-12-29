@@ -1327,7 +1327,7 @@
         "into the north shore", "into the northeast shore", "toward the east end", "toward the southeast end"],
       map: { data: "NightBiteMapDataPleasanthill", chart: "assets/pleasanthill-chart.png?v=28092b8e4ce5" },
       spots: ["Pleasant Hill Marina ramp", "Beach area", "Fishing piers", "Bank (other)", "Kayak launch"],
-      species: ["saugeye", "largemouth-bass", "smallmouth-bass", "white-bass", "white-crappie", "black-crappie", "bluegill", "channel-catfish", "bullhead", "yellow-perch", "northern-pike", "rock-bass"]
+      species: ["saugeye", "largemouth-bass", "smallmouth-bass", "white-bass", "white-crappie", "black-crappie", "bluegill", "channel-catfish", "bullhead", "yellow-perch", "northern-pike", "rock-bass", "common-carp", "flathead-catfish", "muskellunge"]   // carp, flathead and muskellunge: ODNR Pleasant Hill Reservoir Fishing Area page
     },
     beachcity: {
       id: "beachcity",

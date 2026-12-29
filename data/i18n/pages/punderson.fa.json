@@ -5,8 +5,10 @@
   "review": "draft"
  },
  "strings": {
+  "punderson.03b98bdb": "یک سابقه سال 2012 در پایگاه داده USGS Nonindigenous Aquatic Species common carp را در Punderson Lake نشان می‌دهد (NAS 1428037).",
   "punderson.072dc887": "، افزایش سریع",
   "punderson.07f6d49b": "امتیاز یا بیشتر خوب است،",
+  "punderson.08864816": "یک سابقه Ohio State University Museum از سال 2011 warmouth را در Punderson Lake نشان می‌دهد (OSUM 111407).",
   "punderson.09ca55ca": "اشتراک‌گذاری",
   "punderson.0b21332c": "، یک رمپ پرتاب (",
   "punderson.0b748050": "، میانگین سرعت ساعتی NWS امشب از غروب تا 2 بامداد (بالاترین مقدار بازه هر ساعت). کمتر از",
@@ -37,6 +39,7 @@
   "punderson.3dc63132": "بستن نقشه",
   "punderson.4024c72d": "· نه ODNR / شهر / USGS",
   "punderson.40354734": "روی «Install app» یا «Add to Home screen» بزنید.",
+  "punderson.4166b7a6": "سابقه موزه",
   "punderson.432ef711": "، 13 تا",
   "punderson.4374aaee": "تا",
   "punderson.44267471": "در حال باز کردن گزارش…",
@@ -58,6 +61,7 @@
   "punderson.5e1e5460": "فقط برق · محدودیت های سراسری · مجوز سن 16 سال به بالا.",
   "punderson.5e770504": "نقشه ماهیگیری ODNR @ 1144 ، سطح شیب دار و سه کتری عمیق.",
   "punderson.5f04aae8": "آب های بیشتر در شمال شرقی اوهایو",
+  "punderson.6300c517": "سابقه USGS برای کپور",
   "punderson.673b36ec": "مرکز ماهیگیری غیررسمی اوهایو با فضای اسکله شبانه: Hoover ، Alum Creek ، Buckeye Lake ، اوشاگنسی، Griggs ، Indian Lake ، Delaware Lake ، Deer Creek Lake ، Madison Lake ، Knox Lake ، Clear Fork Reservoir ، Seneca Lake لوک، Dillon Lake لوک Salt Fork Lake ، Lake Logan Burr Oak Lake ، Dow Lake ، Mosquito Creek Lake ، Berlin Lake ، West Branch Reservoir ، Pymatuning Lake Lake Milton ، Leesville Lake ، Grand Lake St. Marys ، دریاچه Caesar Creek Lake ، دریاچه East Fork Lake ، CJ Brown Reservoir ، Rocky Fork Lake LaDue Reservoir Paint Creek Lake ، Portage Lakes ، Mogadore Reservoir ، Lake Loramie ، Nimisila Reservoir ، Acton Lake ، دریاچه Cowan Lake ، Piedmont Lake Tappan Lake ، Clendening Lake ، دریاچه Atwood Lake ، Charles Mill Lake ، Beach City Lake Pleasant Hill Lake ، East Branch Reservoir Wingfoot Lake ، Guilford Lake ، ، Highlandtown Lake ، Punderson Lake Kiser Lake Wellington Upground Reservoir ، Stonelick Lake Hargus Creek Lake Lake White Grant Lake ، دریاچه گرانت ، Lake Rupert ، Lake Hope Jackson Lake Tycoon Lake Wolf Run Lake ، دریاچه Findlay Reservoirs Bresler Reservoir و Ferguson and Metzger Reservoirs",
   "punderson.6a133a08": "سنجه عمومی سطح آب دریاچه وجود ندارد.",
   "punderson.6df2b200": "The Bite قاعده سرانگشتی خود این سایت است، نه علم ماهیگیری و نه پیش‌بینی. از خوانش‌هایی که همین حالا در این صفحه هست امتیاز جمع می‌کند.",

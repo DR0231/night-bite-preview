@@ -1,10 +1,10 @@
 {
   "count": 92,
   "format": 1,
-  "generated": "2026-12-29T13:20:21Z",
-  "sw_version": "v197-2026-12-29",
-  "total_bytes": 2906483,
-  "version": 2026122901,
+  "generated": "2026-12-29T13:39:16Z",
+  "sw_version": "v198-2026-12-29",
+  "total_bytes": 2906654,
+  "version": 2026122902,
   "files": {
     "data/advisor-rules.json": {"bytes": 17903, "sha256": "ce7e0e2fc4afbc2ff41ed77e24344daac3bf7ba3421773feb54208ff45a4f9ac"},
     "data/bait-shops.json": {"bytes": 28195, "sha256": "f6f797aeccc321f2f0f9fe9e65980491e57106c0c5b8166400aa19016cc5900e"},
@@ -29,7 +29,7 @@
     "data/i18n/ur.json": {"bytes": 117295, "sha256": "e158f5f45235068e7a93b307780a215f262cf6ada2a3059b6598af5c8474b21a"},
     "data/i18n/vi.json": {"bytes": 101376, "sha256": "3c8eab2d802acf54cd32affd29782ce2f14aac03460c872f86922c0a067a8c5b"},
     "data/i18n/zh.json": {"bytes": 85469, "sha256": "bccb78f9c193f3ee9ec6139b192098465109145dfd70e226d4794c8e9995ef71"},
-    "data/manifest-pages.json": {"bytes": 248786, "sha256": "6eb96f6de4fd958d4258f3a306c966e5ab5c55a58e93eb0378e2760ec758eaae"},
+    "data/manifest-pages.json": {"bytes": 248823, "sha256": "f4052c44f68954911255a62058687689b4336e2666580169ae713656508f7ce0"},
     "data/quick-facts.json": {"bytes": 129599, "sha256": "417e57cdeffd469abb80ae039df5826da0bd4e7a68f8840d2d85f1cd3bc91d9d"},
     "data/tournaments.json": {"bytes": 328, "sha256": "d843f370ad4668a9a1b1f28b3b0fa3bf8787376f01a46dadf9f9a338717f2f72"},
     "data/updates.json": {"bytes": 24741, "sha256": "038f5c44f723aa9076f9ae7ceedd25cbbba0ed1c66c801a629e014f7857c255e"},
@@ -97,6 +97,6 @@
     "js/biting/wingfoot.js": {"bytes": 5460, "sha256": "10388d13a23e8588d3dc35f662107d29d56aac24aced60c6ea72a55ec91c896b"},
     "js/biting/wolfrun.js": {"bytes": 5406, "sha256": "a622222f5cc44aedc331125569631d74d70a5d6e3c1f4b1c7886a0a047784c28"},
     "js/conditions.js": {"bytes": 57239, "sha256": "b6fb9fb35236c7332361330e3360731664c007dd401817652ae96795ceefcc92"},
-    "js/lakes.js": {"bytes": 141539, "sha256": "5a0f649a8400ea83b54d852b39ddadaa9471a8705ae34ac0e2d7b8ee9e79d8da"}
+    "js/lakes.js": {"bytes": 141673, "sha256": "e5393154a7ee4ed5c96fdf882b1a19e822101d2048192bf1d1b1304671ba6c98"}
   }
 }
