@@ -1211,6 +1211,19 @@
   "pg.qf_log_s8_80_f_and_up_7f89": "80°F 及以上",
   "pg.qf_log_s8_more_than_1_ft_below_full_pool_a369": "低于满水位 1 ft 以上",
   "pg.qf_log_s8_0_25_to_1_ft_below_full_pool_6a6e": "低于满水位 0.25 到 1 ft",
-  "pg.qf_log_s8_within_0_25_ft_of_full_pool_dd8d": "与满水位相差 0.25 ft 以内"
+  "pg.qf_log_s8_within_0_25_ft_of_full_pool_dd8d": "与满水位相差 0.25 ft 以内",
+  "pg.log_s9_your_history_here_3998": "你在这里的记录",
+  "pg.log_s9_last_visit_ed5d": "上次前往",
+  "pg.log_s9_best_month_5467": "最佳月份",
+  "pg.log_s9_top_lure_or_bait_80b0": "最常用的拟饵或鱼饵",
+  "pg.log_s9_under_10_catches_here_too_few_to_c_99a1": "这里的渔获少于 10 条，太少，不足以称为规律。",
+  "pg.log_s9_from_your_log_on_this_phone_nothin_628f": "来自这台手机上的日志。不会发送任何内容。",
+  "pg.log_s9_what_will_be_sent_40ee": "将要发送的内容",
+  "pg.qf_log_s9_filled_in_from_your_saved_trip_dat_a89f": "根据你保存的出钓记录填写：日期、鱼种、坡道、时段、饵料以及保留或放流。你的笔记、照片、条件和位置不会被复制。请检查，按需修改，然后用“发送以供审核”自行提交。",
+  "pg.log_s9_not_filled_in_yet_3e68": "尚未填写",
+  "pg.log_s9_this_trip_is_from_b3b1": "这次出钓来自",
+  "pg.log_s9_open_the_log_for_that_water_to_sha_95ec": "要分享它，请打开该水域的日志。",
+  "pg.log_s9_log_a_catch_here_4743": "记录在这里的渔获",
+  "pg.log_s9_trips_d82b": "出钓"
  }
 }

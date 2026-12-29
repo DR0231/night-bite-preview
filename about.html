@@ -32,11 +32,11 @@
   <link rel="preload" href="assets/fonts/pixelify-sans-latin.woff2?v=9c367c6a9e26" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/night-bite-pixel-regular.woff2?v=1458fee0d42d" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2?v=88c3215f1779" as="font" type="font/woff2" crossorigin>
-  <script src="js/clean-url.js?v=v189-2026-12-29"></script>
-  <script src="js/a11y-boot.js?v=v189-2026-12-29"></script>
-  <link rel="stylesheet" href="css/styles.css?v=v189-2026-12-29">
-  <script src="js/lakes-boot.js?v=v189-2026-12-29"></script>
-  <script src="js/lakes.js?v=v189-2026-12-29" defer></script>
+  <script src="js/clean-url.js?v=v190-2026-12-29"></script>
+  <script src="js/a11y-boot.js?v=v190-2026-12-29"></script>
+  <link rel="stylesheet" href="css/styles.css?v=v190-2026-12-29">
+  <script src="js/lakes-boot.js?v=v190-2026-12-29"></script>
+  <script src="js/lakes.js?v=v190-2026-12-29" defer></script>
 </head>
 <body>
   <a class="sr-only" href="#main">Skip to content</a>
@@ -240,7 +240,7 @@
 
     <h2>Privacy on The Log</h2>
     <p>
-      Personal trip entries you add are stored in your browser&rsquo;s <code>localStorage</code>, only on this device.
+      Personal trip entries you add are stored in your browser&rsquo;s IndexedDB storage (the <code>nightbite-log</code> database), only on this device. Trips saved before that move were copied there from <code>localStorage</code>.
       Removed trips wait in a trash on this device until you empty it. If saved text can&rsquo;t be read, the Log keeps a copy of it instead of writing over it.
       The Log also notes when a backup file was made and when one was checked. Backups include the trash.
       &ldquo;Ask the browser to keep my trips&rdquo; is a request to the browser, not a guarantee, so keep a backup file.
@@ -268,7 +268,7 @@
         <ul>
           <li>Community list reads <code>data/community-log.json</code>; submit by mailto or GitHub issue. No account needed to read.</li>
           <li>Shared trips are text only: no photos, likes, Instagram, or logins. Photos on your own trips stay on your device.</li>
-          <li>Private log keys, all in this browser only: <code>nightbite-log-v1</code> (trips), <code>nightbite-log-trash-v1</code> (trash), <code>nightbite-log-unreadable-</code>, <code>nightbite-log-trash-unreadable-</code> (kept copies of unreadable text), <code>nightbite-log-backup-v1</code> (backup status), <code>nightbite-log-store-moved</code> (marker for a later storage move), <code>nightbite-log-view-v1</code> (how you sort and filter your trips). Trip photos: IndexedDB <code>nightbite-log-photos</code>, made only when the first photo is saved.</li>
+          <li>Private log keys, all in this browser only: <code>nightbite-log-v1</code> (trips), <code>nightbite-log-trash-v1</code> (trash), <code>nightbite-log-unreadable-</code>, <code>nightbite-log-trash-unreadable-</code> (kept copies of unreadable text), <code>nightbite-log-backup-v1</code> (backup status), <code>nightbite-log-store-moved</code> (marker that the trips moved to IndexedDB), <code>nightbite-log-view-v1</code> (how you sort and filter your trips), <code>nightbite-log-quick-prefs</code> and <code>nightbite-log-fishing-now</code> (quick catch choices and the open fishing trip), <code>nightbite-log-tackle-v1</code> (your tackle box). Lake pages can read your log to show &ldquo;Your history here&rdquo;, and they never write it. Trip photos: IndexedDB <code>nightbite-log-photos</code>, made only when the first photo is saved.</li>
         </ul>
       </div>
     </details>
@@ -307,13 +307,13 @@
       <p class="disclaimer-short">The Night Bite is unofficial and personal. Not affiliated with ODNR, the City of Columbus, USGS, or the US&nbsp;Army Corps of Engineers.</p>
     </div>
   </footer>
-  <script src="js/refresh.js?v=v189-2026-12-29" defer></script>
-  <script src="js/sw-update.js?v=v189-2026-12-29" defer></script>
-  <script src="js/alerts.js?v=v189-2026-12-29" defer></script>
-  <script src="js/nav.js?v=v189-2026-12-29" defer></script>
-  <script src="js/visits.js?v=v189-2026-12-29" defer></script>
-  <script src="js/lake-picker.js?v=v189-2026-12-29" defer></script>
+  <script src="js/refresh.js?v=v190-2026-12-29" defer></script>
+  <script src="js/sw-update.js?v=v190-2026-12-29" defer></script>
+  <script src="js/alerts.js?v=v190-2026-12-29" defer></script>
+  <script src="js/nav.js?v=v190-2026-12-29" defer></script>
+  <script src="js/visits.js?v=v190-2026-12-29" defer></script>
+  <script src="js/lake-picker.js?v=v190-2026-12-29" defer></script>
 
-  <script src="js/a11y.js?v=v189-2026-12-29" defer></script>
+  <script src="js/a11y.js?v=v190-2026-12-29" defer></script>
 </body>
 </html>

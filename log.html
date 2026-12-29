@@ -32,11 +32,11 @@
   <link rel="preload" href="assets/fonts/pixelify-sans-latin.woff2?v=9c367c6a9e26" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/night-bite-pixel-regular.woff2?v=1458fee0d42d" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2?v=88c3215f1779" as="font" type="font/woff2" crossorigin>
-  <script src="js/clean-url.js?v=v189-2026-12-29"></script>
-  <script src="js/a11y-boot.js?v=v189-2026-12-29"></script>
-  <link rel="stylesheet" href="css/styles.css?v=v189-2026-12-29">
-  <script src="js/lakes-boot.js?v=v189-2026-12-29"></script>
-  <script src="js/lakes.js?v=v189-2026-12-29" defer></script>
+  <script src="js/clean-url.js?v=v190-2026-12-29"></script>
+  <script src="js/a11y-boot.js?v=v190-2026-12-29"></script>
+  <link rel="stylesheet" href="css/styles.css?v=v190-2026-12-29">
+  <script src="js/lakes-boot.js?v=v190-2026-12-29"></script>
+  <script src="js/lakes.js?v=v190-2026-12-29" defer></script>
 </head>
 <body>
   <a class="sr-only" href="#main">Skip to content</a>
@@ -561,6 +561,11 @@
       <summary>Share a trip</summary>
       <div class="how-to-read-body">
         <p class="meta">Public ramp and area names only. No secret GPS, no private property. Text notes only, no photos. Sent trips wait for review and only go up once they&rsquo;re approved.</p>
+        <div class="log-share-preview" id="log-share-preview" hidden>
+          <h3 id="log-share-preview-h" tabindex="-1">What will be sent</h3>
+          <p class="meta">Filled in from your saved trip: date, species, ramp, time window, bait and kept or released. Your notes, photos, conditions and location are not copied. Check it, change anything, and send it yourself with Send for review.</p>
+          <dl class="trip-dl" id="log-share-preview-list"></dl>
+        </div>
         <form class="form-block" id="community-trip-form">
           <div class="form-row">
             <label for="c-date">Date</label>
@@ -742,20 +747,20 @@
       <p class="disclaimer-short">The Night Bite is unofficial and personal. Not affiliated with ODNR, the City of Columbus, USGS, or the US&nbsp;Army Corps of Engineers.</p>
     </div>
   </footer>
-  <script src="js/refresh.js?v=v189-2026-12-29" defer></script>
-  <script src="js/sw-update.js?v=v189-2026-12-29" defer></script>
-  <script src="js/alerts.js?v=v189-2026-12-29" defer></script>
-  <script src="js/nav.js?v=v189-2026-12-29" defer></script>
-  <script src="js/visits.js?v=v189-2026-12-29" defer></script>
-  <script src="js/lake-picker.js?v=v189-2026-12-29" defer></script>
-  <script src="js/log-zip.js?v=v189-2026-12-29" defer></script>
-  <script src="js/log-photos.js?v=v189-2026-12-29" defer></script>
-  <script src="js/astro.js?v=v189-2026-12-29" defer></script>
-  <script src="js/log-conditions.js?v=v189-2026-12-29" defer></script>
-  <script src="js/log.js?v=v189-2026-12-29" defer></script>
-  <script src="js/community-log.js?v=v189-2026-12-29" defer></script>
-  <script src="js/tournaments.js?v=v189-2026-12-29" defer></script>
-  <script src="js/fold-anchors.js?v=v189-2026-12-29" defer></script>
-  <script src="js/a11y.js?v=v189-2026-12-29" defer></script>
+  <script src="js/refresh.js?v=v190-2026-12-29" defer></script>
+  <script src="js/sw-update.js?v=v190-2026-12-29" defer></script>
+  <script src="js/alerts.js?v=v190-2026-12-29" defer></script>
+  <script src="js/nav.js?v=v190-2026-12-29" defer></script>
+  <script src="js/visits.js?v=v190-2026-12-29" defer></script>
+  <script src="js/lake-picker.js?v=v190-2026-12-29" defer></script>
+  <script src="js/log-zip.js?v=v190-2026-12-29" defer></script>
+  <script src="js/log-photos.js?v=v190-2026-12-29" defer></script>
+  <script src="js/astro.js?v=v190-2026-12-29" defer></script>
+  <script src="js/log-conditions.js?v=v190-2026-12-29" defer></script>
+  <script src="js/log.js?v=v190-2026-12-29" defer></script>
+  <script src="js/community-log.js?v=v190-2026-12-29" defer></script>
+  <script src="js/tournaments.js?v=v190-2026-12-29" defer></script>
+  <script src="js/fold-anchors.js?v=v190-2026-12-29" defer></script>
+  <script src="js/a11y.js?v=v190-2026-12-29" defer></script>
 </body>
 </html>

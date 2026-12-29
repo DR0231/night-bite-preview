@@ -1211,6 +1211,19 @@
   "pg.qf_log_s8_80_f_and_up_7f89": "80°F और उससे ऊपर",
   "pg.qf_log_s8_more_than_1_ft_below_full_pool_a369": "पूर्ण स्तर से 1 ft से अधिक नीचे",
   "pg.qf_log_s8_0_25_to_1_ft_below_full_pool_6a6e": "पूर्ण स्तर से 0.25 से 1 ft नीचे",
-  "pg.qf_log_s8_within_0_25_ft_of_full_pool_dd8d": "पूर्ण स्तर से 0.25 ft के भीतर"
+  "pg.qf_log_s8_within_0_25_ft_of_full_pool_dd8d": "पूर्ण स्तर से 0.25 ft के भीतर",
+  "pg.log_s9_your_history_here_3998": "यहाँ आपका इतिहास",
+  "pg.log_s9_last_visit_ed5d": "पिछली बार",
+  "pg.log_s9_best_month_5467": "सबसे अच्छा महीना",
+  "pg.log_s9_top_lure_or_bait_80b0": "सबसे ज़्यादा इस्तेमाल चारा",
+  "pg.log_s9_under_10_catches_here_too_few_to_c_99a1": "यहाँ 10 से कम पकड़, किसी पैटर्न के लिए बहुत कम।",
+  "pg.log_s9_from_your_log_on_this_phone_nothin_628f": "इस फ़ोन पर आपके लॉग से। कुछ नहीं भेजा जाता।",
+  "pg.log_s9_what_will_be_sent_40ee": "क्या भेजा जाएगा",
+  "pg.qf_log_s9_filled_in_from_your_saved_trip_dat_a89f": "आपकी सहेजी गई ट्रिप से भरा गया: तारीख, प्रजाति, रैंप, समय, चारा और रखा या छोड़ा। आपके नोट्स, फ़ोटो, स्थितियाँ और जगह कॉपी नहीं होते। इसे जाँचें, कुछ भी बदलें, और समीक्षा के लिए भेजें से खुद भेजें।",
+  "pg.log_s9_not_filled_in_yet_3e68": "अभी नहीं भरा गया",
+  "pg.log_s9_this_trip_is_from_b3b1": "यह ट्रिप यहाँ की है:",
+  "pg.log_s9_open_the_log_for_that_water_to_sha_95ec": "इसे साझा करने के लिए उस पानी का लॉग खोलें।",
+  "pg.log_s9_log_a_catch_here_4743": "यहाँ की पकड़ दर्ज करें",
+  "pg.log_s9_trips_d82b": "ट्रिप"
  }
 }

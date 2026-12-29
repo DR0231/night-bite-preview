@@ -1211,6 +1211,19 @@
   "pg.qf_log_s8_80_f_and_up_7f89": "80°F et plus",
   "pg.qf_log_s8_more_than_1_ft_below_full_pool_a369": "Plus de 1 ft sous le niveau plein",
   "pg.qf_log_s8_0_25_to_1_ft_below_full_pool_6a6e": "De 0.25 à 1 ft sous le niveau plein",
-  "pg.qf_log_s8_within_0_25_ft_of_full_pool_dd8d": "À moins de 0.25 ft du niveau plein"
+  "pg.qf_log_s8_within_0_25_ft_of_full_pool_dd8d": "À moins de 0.25 ft du niveau plein",
+  "pg.log_s9_your_history_here_3998": "Votre historique ici",
+  "pg.log_s9_last_visit_ed5d": "Dernière visite",
+  "pg.log_s9_best_month_5467": "Meilleur mois",
+  "pg.log_s9_top_lure_or_bait_80b0": "Leurre ou appât le plus utilisé",
+  "pg.log_s9_under_10_catches_here_too_few_to_c_99a1": "Moins de 10 prises ici, trop peu pour parler d’une tendance.",
+  "pg.log_s9_from_your_log_on_this_phone_nothin_628f": "Depuis votre journal sur ce téléphone. Rien n’est envoyé.",
+  "pg.log_s9_what_will_be_sent_40ee": "Ce qui sera envoyé",
+  "pg.qf_log_s9_filled_in_from_your_saved_trip_dat_a89f": "Rempli à partir de votre sortie enregistrée : date, espèce, rampe, plage horaire, appât et gardé ou relâché. Vos notes, photos, conditions et lieu ne sont pas copiés. Vérifiez, modifiez ce que vous voulez, et envoyez-le vous-même avec Envoyer pour vérification.",
+  "pg.log_s9_not_filled_in_yet_3e68": "Pas encore rempli",
+  "pg.log_s9_this_trip_is_from_b3b1": "Cette sortie vient de",
+  "pg.log_s9_open_the_log_for_that_water_to_sha_95ec": "Ouvrez le journal de cette eau pour la partager.",
+  "pg.log_s9_log_a_catch_here_4743": "Noter une prise ici",
+  "pg.log_s9_trips_d82b": "Sorties"
  }
 }

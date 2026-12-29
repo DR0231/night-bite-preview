@@ -1211,6 +1211,19 @@
   "pg.qf_log_s8_80_f_and_up_7f89": "80°F i więcej",
   "pg.qf_log_s8_more_than_1_ft_below_full_pool_a369": "Ponad 1 ft poniżej pełnego poziomu",
   "pg.qf_log_s8_0_25_to_1_ft_below_full_pool_6a6e": "Od 0.25 do 1 ft poniżej pełnego poziomu",
-  "pg.qf_log_s8_within_0_25_ft_of_full_pool_dd8d": "W granicach 0.25 ft od pełnego poziomu"
+  "pg.qf_log_s8_within_0_25_ft_of_full_pool_dd8d": "W granicach 0.25 ft od pełnego poziomu",
+  "pg.log_s9_your_history_here_3998": "Twoja historia tutaj",
+  "pg.log_s9_last_visit_ed5d": "Ostatnia wizyta",
+  "pg.log_s9_best_month_5467": "Najlepszy miesiąc",
+  "pg.log_s9_top_lure_or_bait_80b0": "Najczęstsza przynęta",
+  "pg.log_s9_under_10_catches_here_too_few_to_c_99a1": "Mniej niż 10 złowionych ryb tutaj, za mało, by mówić o prawidłowości.",
+  "pg.log_s9_from_your_log_on_this_phone_nothin_628f": "Z Twojego dziennika na tym telefonie. Nic nie jest wysyłane.",
+  "pg.log_s9_what_will_be_sent_40ee": "Co zostanie wysłane",
+  "pg.qf_log_s9_filled_in_from_your_saved_trip_dat_a89f": "Wypełnione z zapisanej wyprawy: data, gatunek, slip, pora, przynęta oraz zabrana lub wypuszczona. Twoje notatki, zdjęcia, warunki i miejsce nie są kopiowane. Sprawdź, zmień co chcesz i wyślij sam przyciskiem Wyślij do sprawdzenia.",
+  "pg.log_s9_not_filled_in_yet_3e68": "Jeszcze nie wypełniono",
+  "pg.log_s9_this_trip_is_from_b3b1": "Ta wyprawa jest z",
+  "pg.log_s9_open_the_log_for_that_water_to_sha_95ec": "Aby ją udostępnić, otwórz dziennik dla tej wody.",
+  "pg.log_s9_log_a_catch_here_4743": "Zapisz złowioną rybę tutaj",
+  "pg.log_s9_trips_d82b": "Wyprawy"
  }
 }

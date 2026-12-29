@@ -1211,6 +1211,19 @@
   "pg.qf_log_s8_80_f_and_up_7f89": "80°F ou mais",
   "pg.qf_log_s8_more_than_1_ft_below_full_pool_a369": "Mais de 1 ft abaixo do nível cheio",
   "pg.qf_log_s8_0_25_to_1_ft_below_full_pool_6a6e": "De 0.25 a 1 ft abaixo do nível cheio",
-  "pg.qf_log_s8_within_0_25_ft_of_full_pool_dd8d": "A até 0.25 ft do nível cheio"
+  "pg.qf_log_s8_within_0_25_ft_of_full_pool_dd8d": "A até 0.25 ft do nível cheio",
+  "pg.log_s9_your_history_here_3998": "Seu histórico aqui",
+  "pg.log_s9_last_visit_ed5d": "Última visita",
+  "pg.log_s9_best_month_5467": "Melhor mês",
+  "pg.log_s9_top_lure_or_bait_80b0": "Isca mais usada",
+  "pg.log_s9_under_10_catches_here_too_few_to_c_99a1": "Menos de 10 capturas aqui, poucas demais para falar em um padrão.",
+  "pg.log_s9_from_your_log_on_this_phone_nothin_628f": "Do seu diário neste telefone. Nada é enviado.",
+  "pg.log_s9_what_will_be_sent_40ee": "O que será enviado",
+  "pg.qf_log_s9_filled_in_from_your_saved_trip_dat_a89f": "Preenchido a partir da sua saída salva: data, espécie, rampa, período, isca e mantido ou solto. Suas notas, fotos, condições e localização não são copiadas. Confira, mude o que quiser e envie você mesmo com Enviar para revisão.",
+  "pg.log_s9_not_filled_in_yet_3e68": "Ainda não preenchido",
+  "pg.log_s9_this_trip_is_from_b3b1": "Esta saída é de",
+  "pg.log_s9_open_the_log_for_that_water_to_sha_95ec": "Abra o diário daquela água para compartilhá-la.",
+  "pg.log_s9_log_a_catch_here_4743": "Registrar uma captura aqui",
+  "pg.log_s9_trips_d82b": "Pescarias"
  }
 }

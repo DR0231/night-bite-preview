@@ -1211,6 +1211,19 @@
   "pg.qf_log_s8_80_f_and_up_7f89": "80°F ak plis",
   "pg.qf_log_s8_more_than_1_ft_below_full_pool_a369": "Plis pase 1 ft anba nivo plen",
   "pg.qf_log_s8_0_25_to_1_ft_below_full_pool_6a6e": "0.25 rive 1 ft anba nivo plen",
-  "pg.qf_log_s8_within_0_25_ft_of_full_pool_dd8d": "Nan 0.25 ft de nivo plen"
+  "pg.qf_log_s8_within_0_25_ft_of_full_pool_dd8d": "Nan 0.25 ft de nivo plen",
+  "pg.log_s9_your_history_here_3998": "Istwa ou isit la",
+  "pg.log_s9_last_visit_ed5d": "Dènye vizit",
+  "pg.log_s9_best_month_5467": "Pi bon mwa",
+  "pg.log_s9_top_lure_or_bait_80b0": "Le ki pi itilize",
+  "pg.log_s9_under_10_catches_here_too_few_to_c_99a1": "Mwens pase 10 pwason isit la, twò piti pou di se yon modèl.",
+  "pg.log_s9_from_your_log_on_this_phone_nothin_628f": "Soti nan jounal ou sou telefòn sa a. Anyen pa voye.",
+  "pg.log_s9_what_will_be_sent_40ee": "Sa k ap voye",
+  "pg.qf_log_s9_filled_in_from_your_saved_trip_dat_a89f": "Ranpli apati vwayaj ou sere a: dat, espès, ranp, peryòd, le ak kenbe oswa lage. Nòt, foto, kondisyon ak kote ou yo pa kopye. Tcheke l, chanje sa ou vle, epi voye l ou menm ak Voye pou revizyon.",
+  "pg.log_s9_not_filled_in_yet_3e68": "Poko ranpli",
+  "pg.log_s9_this_trip_is_from_b3b1": "Vwayaj sa a soti nan",
+  "pg.log_s9_open_the_log_for_that_water_to_sha_95ec": "Louvri jounal dlo sa a pou pataje l.",
+  "pg.log_s9_log_a_catch_here_4743": "Anrejistre yon pwason ou pran isit",
+  "pg.log_s9_trips_d82b": "Vwayaj"
  }
 }

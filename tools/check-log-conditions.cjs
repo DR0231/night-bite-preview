@@ -187,6 +187,9 @@ const day = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0
 
   // ---- imported pending entries share fetches and are capped per page load ----
   const ib = await open(b);
+  // Fixed clock: the imported catches span about 3 hours, and their +/- 3 hour fetch windows can straddle a
+  // 6 hour block edge depending on the time of day. 05:00 UTC keeps every lake's windows inside one block.
+  await ib.p.clock.setFixedTime(new Date('2026-12-29T05:00:00Z'));
   stub.reqs.length = 0;
   await ib.p.evaluate(async () => {
     const l = JSON.parse((await window.__nbLogStore.raw('nightbite-log-v1')) || '[]'), z = n => String(n).padStart(2, '0');

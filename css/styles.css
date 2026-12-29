@@ -5718,3 +5718,22 @@ html[data-light="red"] .log-species-chip, html[data-light="red"] .log-catch-pane
 .log-stats-gear { margin-top: 1.25rem; }
 .log-linkbtn { border: 0; padding: 0.25rem 0; min-height: 44px; background: transparent; color: var(--amber); font: inherit; text-decoration: underline; cursor: pointer; }
 @media (max-width: 420px) { .log-tab { flex: 1 1 auto; padding: 0.5rem 0.45rem; font-size: 1rem; } }
+.log-share-preview { margin: 0 0 0.75rem; padding: 0.6rem 0.8rem; border: 1px solid var(--amber); border-radius: var(--radius); }
+.log-share-preview[hidden] { display: none; }
+.log-share-preview h3 { margin: 0 0 0.25rem; }
+/* Slice 9: lake page history strip and tonight log link */
+.nb-history { max-width: var(--max); margin: 0 auto var(--space-lg); }
+.nb-history-body { margin: 0 0 0.6rem; padding: 0.75rem 0.9rem; border: 1px solid rgb(var(--amber-rgb) / 0.35); border-radius: var(--radius); }
+.nb-history-body[hidden] { display: none; }
+.nb-history-body .nb-history-h { font-family: var(--font-display); margin: 0 0 0.4rem; color: var(--amber); font-size: 1.15rem; }
+.nb-history-body p { margin: 0.2rem 0; }
+.nb-history-body .nb-history-note { color: var(--cream-dark); font-size: 0.875rem; }
+.nb-history-actions { margin: 0; }
+.nb-history-log { display: inline-flex; align-items: center; min-height: 44px; }
+/* Slice 9 ship: labels and values in the history strip */
+.nb-history-dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 0.9rem; margin: 0.2rem 0 0.4rem; }
+.nb-history-dl dt { font-family: var(--font-display); font-variant-ligatures: none; font-size: var(--text-label); letter-spacing: 0.06em; text-transform: uppercase; color: var(--amber); align-self: baseline; padding-top: 0.15rem; }
+.nb-history-dl dd { margin: 0; color: var(--cream); }
+.nb-history-body .nb-history-actions { margin-top: 0.6rem; }
+@media (max-width: 340px) { .nb-history-dl { grid-template-columns: 1fr; gap: 0.05rem; } .nb-history-dl dd { margin-bottom: 0.3rem; } }
+.log-share-preview .trip-dl dt { color: var(--muted); }

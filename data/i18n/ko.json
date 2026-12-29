@@ -1211,6 +1211,19 @@
   "pg.qf_log_s8_80_f_and_up_7f89": "80°F 이상",
   "pg.qf_log_s8_more_than_1_ft_below_full_pool_a369": "만수위보다 1 ft 넘게 낮음",
   "pg.qf_log_s8_0_25_to_1_ft_below_full_pool_6a6e": "만수위보다 0.25~1 ft 낮음",
-  "pg.qf_log_s8_within_0_25_ft_of_full_pool_dd8d": "만수위에서 0.25 ft 이내"
+  "pg.qf_log_s8_within_0_25_ft_of_full_pool_dd8d": "만수위에서 0.25 ft 이내",
+  "pg.log_s9_your_history_here_3998": "여기에서의 내 기록",
+  "pg.log_s9_last_visit_ed5d": "마지막 방문",
+  "pg.log_s9_best_month_5467": "가장 좋은 달",
+  "pg.log_s9_top_lure_or_bait_80b0": "가장 많이 쓴 루어나 미끼",
+  "pg.log_s9_under_10_catches_here_too_few_to_c_99a1": "여기서 잡은 물고기가 10마리 미만이라 경향이라고 하기에는 너무 적습니다.",
+  "pg.log_s9_from_your_log_on_this_phone_nothin_628f": "이 휴대폰의 로그에서 가져왔습니다. 아무것도 전송되지 않습니다.",
+  "pg.log_s9_what_will_be_sent_40ee": "전송될 내용",
+  "pg.qf_log_s9_filled_in_from_your_saved_trip_dat_a89f": "저장된 출조에서 채웠습니다: 날짜, 어종, 램프, 시간대, 미끼, 보관 또는 방류. 메모, 사진, 조건, 위치는 복사되지 않습니다. 확인하고 원하는 대로 바꾼 뒤 검토 요청 보내기로 직접 보내세요.",
+  "pg.log_s9_not_filled_in_yet_3e68": "아직 입력되지 않음",
+  "pg.log_s9_this_trip_is_from_b3b1": "이 출조의 장소:",
+  "pg.log_s9_open_the_log_for_that_water_to_sha_95ec": "공유하려면 그 물의 로그를 여세요.",
+  "pg.log_s9_log_a_catch_here_4743": "여기서 잡은 물고기 기록",
+  "pg.log_s9_trips_d82b": "출조"
  }
 }

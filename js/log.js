@@ -824,6 +824,8 @@
       var delBtn = staleMarkup() ? "" : '<div class="trip-actions"><button type="button" class="btn btn-ghost" data-edit="' +
           escapeAttr(e.id) + '" aria-expanded="false" aria-label="Edit">Edit</button>' +
           (nHist ? '<button type="button" class="btn btn-ghost" data-history="' + escapeAttr(e.id) + '" aria-expanded="false">History</button>' : "") +
+          '<button type="button" class="btn btn-ghost" data-share-trip="' +
+          escapeAttr(e.id) + '">Share a trip</button>' +
           '<button type="button" class="btn btn-danger" data-delete="' +
           escapeAttr(e.id) + '" aria-label="Remove ' + escapeAttr((e.species || "trip") + ", " + dateLabel(e.date)) + '">Remove</button></div>' +
           '<div class="trip-panel" data-edit-panel hidden></div>' + (nHist ? '<div class="trip-panel trip-history" data-history-panel hidden></div>' : "");
@@ -3254,7 +3256,7 @@
     snapAll().then(function (l) { snapRemember(l); }, function () {}).then(function () { renderSnapshots(); sweepPhotos(); });
     renderList();
     if (staleMarkup()) holdOutOfDatePage();
-    else { initForm(); initPhotoPicker(); initPhotoSettings(); initGallery(); initViewer(); initBackup(); initBackupStatus(); initChip();  initQuick(); initSpots(); initGear(); initStats(); }
+    else { initForm(); initPhotoPicker(); initPhotoSettings(); initGallery(); initViewer(); initBackup(); initBackupStatus(); initChip();  initQuick(); initSpots(); initGear(); initStats(); initShareTrip(); openCatchFromLakePage(); }
     catchUpSoon(1500);
   }
   if (document.getElementById("log-list")) storeReady().then(bootLog, bootLog);
@@ -3374,10 +3376,13 @@
     first.forEach(function (n) { box.appendChild(chip(n, quickSave)); });
     rest.forEach(function (n) { more.appendChild(chip(n, quickSave)); });
   }
+  var quickHereLake = false;   // Slice 9: opened from a lake page's "Log a catch here", so use this page's lake
   function openQuick() {
     var panel = byId("log-catch-panel"), btn = byId("log-catch");
     if (!panel) return;
     var lp = lastPlace(), lakeSel = byId("log-quick-lake"), spotSel = byId("log-quick-spot");
+    if (quickHereLake) lp = { lake: LAKE, spot: lp.lake === LAKE ? lp.spot : "" };
+    quickHereLake = false;
     fillLakeSelect(lakeSel, lp.lake);
     fillSpots(spotSel, lp.lake, lp.spot);
     renderQuickChips();
@@ -4189,6 +4194,130 @@
   }
 
 
+
+  /* ---------- Slice 9: share a private entry through the existing public trip form ----------
+   * "Share a trip" on a saved entry fills the public "Share a trip" form with only the fields that form already has:
+   * date, species, ramp, time window, bait and keep or release. Private notes, photos, conditions and location data are
+   * never copied. A preview lists exactly what the form holds, and updates if the user edits the form. Nothing is sent
+   * until the user taps "Send for review" (or uses Build email or GitHub issue) as before. */
+  var shareFrom = null;
+  function shareTimeWindow(e) {
+    var t = statsTime(e);
+    if (!t) return "";
+    var d = new Date(t); if (isNaN(d.getTime())) return "";
+    var h = d.getHours() + d.getMinutes() / 60;
+    var sun = e.conditions && e.conditions.sun && e.conditions.sun.s === "ok" ? e.conditions.sun : null;
+    function hm(x) { var m = /^(\d{1,2}):(\d{2})/.exec(String(x || "")); return m ? +m[1] + +m[2] / 60 : null; }
+    var rise = sun ? hm(sun.rise) : null, set = sun ? hm(sun.set) : null;
+    if (rise !== null && Math.abs(h - rise) <= 1) return "Dawn / dusk";
+    if (set !== null && Math.abs(h - set) <= 1) return "Dawn / dusk";
+    if (rise === null && h >= 5 && h < 8) return "Dawn / dusk";
+    if (set === null && h >= 18 && h < 21) return "Dawn / dusk";
+    if (h >= 21 || h < 5) return "Night";
+    return "Day";
+  }
+  function shareKeep(e) {
+    var d = String(e.disposition || "");
+    if (isNoFish(e)) return "No fish";
+    if (/^released/i.test(d)) return "Released";
+    if (/^kept \(1\)/i.test(d)) return "Kept (1)";
+    if (/^kept \(2\)/i.test(d)) return "Kept (2)";
+    if (/^kept/i.test(d)) return "Kept (other)";
+    return "";
+  }
+  function shareRamp(e) {
+    var sel = byId("c-ramp"), want = spotName(e) || "";
+    if (!sel) return "";
+    for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === want || sel.options[i].textContent === want) return sel.options[i].value || sel.options[i].textContent;
+    return "";
+  }
+  function shareSpecies(e) {
+    var sel = byId("c-species"), want = String(e.species || "");
+    if (!sel || !want) return "";
+    for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === want) return want;
+    return "Other";
+  }
+  function sharePreview() {
+    var box = byId("log-share-preview");
+    if (!box || box.hidden) return;
+    var form = byId("community-trip-form");
+    if (!form) return;
+    var fd = new FormData(form);
+    var rows = [["Water", lakeShort(LAKE)], ["Date", fd.get("date")], ["Species", fd.get("species")], ["Ramp / area (public)", fd.get("ramp")],
+      ["Time window", fd.get("time_window")], ["Bait / lure", fd.get("bait")], ["Keep / release", fd.get("keep_release")], ["Notes", fd.get("notes")]];
+    var dl = byId("log-share-preview-list"); dl.textContent = "";
+    rows.forEach(function (r) {
+      var dt = document.createElement("dt"); dt.appendChild(span(r[0]));
+      var dd = document.createElement("dd"), v = String(r[1] || "").trim();
+      dd.appendChild(v ? span(v, r[0] !== "Water" && r[0] !== "Time window" && r[0] !== "Keep / release" ? false : false) : span("Not filled in yet"));
+      if (!v) dd.firstChild.removeAttribute("data-nb-keep");
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
+  }
+  function splitShareToast(name) {
+    ["log-toast-text", "log-viewer-toast-text"].forEach(function (id) {
+      var tx = byId(id);
+      if (!tx || tx.textContent.indexOf("This trip is from ") !== 0) return;
+      tx.textContent = "";
+      tx.appendChild(span("This trip is from")); tx.appendChild(document.createTextNode(" "));
+      tx.appendChild(span(name, true)); tx.appendChild(document.createTextNode(". "));
+      tx.appendChild(span("Open the Log for that water to share it."));
+    });
+  }
+  // Option values follow their text, which the language picker translates, so pick by position in the English list.
+  function pickShareOption(id, english) {
+    var sel = byId(id);
+    if (!sel) return;
+    sel.value = english;
+    if (!english || sel.value === english) return;
+    var lists = { "c-keep": ["", "Released", "Kept (1)", "Kept (2)", "Kept (other)", "No fish"], "c-time": ["", "Day", "Night", "Dawn / dusk", "Mixed"] };
+    var i = (lists[id] || []).indexOf(english);
+    if (i > 0 && sel.options.length === lists[id].length) sel.selectedIndex = i;
+  }
+  function openShareTrip(id) {
+    var e = loadEntries().filter(function (x) { return x.id === id; })[0];
+    var fold = byId("add-trip"), form = byId("community-trip-form");
+    if (!e || !fold || !form) return;
+    var lake = e.lake || "hoover";
+    if (lake !== LAKE) {
+      showToast("This trip is from " + lakeShort(lake) + ". Open the Log for that water to share it.");
+      splitShareToast(lakeShort(lake));
+      return;
+    }
+    fold.open = true;
+    form.reset();
+    byId("c-date").value = /^\d{4}-\d{2}-\d{2}$/.test(e.date || "") ? e.date : "";
+    byId("c-species").value = shareSpecies(e);
+    byId("c-ramp").value = shareRamp(e);
+    pickShareOption("c-time", shareTimeWindow(e));
+    byId("c-bait").value = isNoFish(e) ? "" : String(e.bait || "").slice(0, 120);
+    pickShareOption("c-keep", shareKeep(e));
+    byId("c-notes").value = "";
+    shareFrom = id;
+    var box = byId("log-share-preview");
+    if (box) box.hidden = false;
+    sharePreview();
+    fold.scrollIntoView({ block: "start" });
+    var st = byId("log-share-preview-h"); if (st) st.focus({ preventScroll: true });
+  }
+  function initShareTrip() {
+    var list = byId("log-list"), form = byId("community-trip-form");
+    if (!list || !form || !byId("log-share-preview")) return;
+    list.addEventListener("click", function (ev) {
+      var b = ev.target.closest && ev.target.closest("[data-share-trip]");
+      if (b) openShareTrip(b.getAttribute("data-share-trip"));
+    });
+    form.addEventListener("input", sharePreview);
+    form.addEventListener("change", sharePreview);
+    form.addEventListener("reset", function () { setTimeout(sharePreview, 0); });
+  }
+  function openCatchFromLakePage() {
+    if (location.hash !== "#catch" || !byId("log-catch")) return;
+    quickHereLake = true;
+    selectTab("logbook");
+    if (byId("log-catch-panel").hidden) openQuick();
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* hash stays; harmless */ }
+  }
   /* ---------- Slice 8: Stats tab ----------
    * Worked out from the saved entries each time the tab is drawn; nothing is stored and nothing is sent.
    * Samples are dropped when entries load and trashed entries live in the trash, so neither is counted.

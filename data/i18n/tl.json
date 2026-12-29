@@ -1211,6 +1211,19 @@
   "pg.qf_log_s8_80_f_and_up_7f89": "80°F pataas",
   "pg.qf_log_s8_more_than_1_ft_below_full_pool_a369": "Mahigit 1 ft sa ibaba ng punong lebel",
   "pg.qf_log_s8_0_25_to_1_ft_below_full_pool_6a6e": "0.25 hanggang 1 ft sa ibaba ng punong lebel",
-  "pg.qf_log_s8_within_0_25_ft_of_full_pool_dd8d": "Sa loob ng 0.25 ft ng punong lebel"
+  "pg.qf_log_s8_within_0_25_ft_of_full_pool_dd8d": "Sa loob ng 0.25 ft ng punong lebel",
+  "pg.log_s9_your_history_here_3998": "Iyong kasaysayan dito",
+  "pg.log_s9_last_visit_ed5d": "Huling pagbisita",
+  "pg.log_s9_best_month_5467": "Pinakamagandang buwan",
+  "pg.log_s9_top_lure_or_bait_80b0": "Pinakagamit na pain",
+  "pg.log_s9_under_10_catches_here_too_few_to_c_99a1": "Wala pang 10 huli rito, masyadong kaunti para tawaging pattern.",
+  "pg.log_s9_from_your_log_on_this_phone_nothin_628f": "Mula sa iyong log sa teleponong ito. Walang ipinapadala.",
+  "pg.log_s9_what_will_be_sent_40ee": "Ano ang ipapadala",
+  "pg.qf_log_s9_filled_in_from_your_saved_trip_dat_a89f": "Pinunan mula sa iyong naka-save na trip: petsa, species, ramp, oras, pain at itinago o pinakawalan. Hindi kinokopya ang iyong mga tala, larawan, kondisyon at lokasyon. Suriin ito, baguhin ang gusto mo, at ipadala mismo gamit ang Ipadala para sa pagsusuri.",
+  "pg.log_s9_not_filled_in_yet_3e68": "Hindi pa napupunan",
+  "pg.log_s9_this_trip_is_from_b3b1": "Ang trip na ito ay mula sa",
+  "pg.log_s9_open_the_log_for_that_water_to_sha_95ec": "Buksan ang Log para sa tubig na iyon para ibahagi ito.",
+  "pg.log_s9_log_a_catch_here_4743": "Magtala ng huli rito",
+  "pg.log_s9_trips_d82b": "Mga trip"
  }
 }

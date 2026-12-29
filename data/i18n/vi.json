@@ -1211,6 +1211,19 @@
   "pg.qf_log_s8_80_f_and_up_7f89": "Từ 80°F trở lên",
   "pg.qf_log_s8_more_than_1_ft_below_full_pool_a369": "Thấp hơn mực đầy trên 1 ft",
   "pg.qf_log_s8_0_25_to_1_ft_below_full_pool_6a6e": "Thấp hơn mực đầy từ 0.25 đến 1 ft",
-  "pg.qf_log_s8_within_0_25_ft_of_full_pool_dd8d": "Trong khoảng 0.25 ft so với mực đầy"
+  "pg.qf_log_s8_within_0_25_ft_of_full_pool_dd8d": "Trong khoảng 0.25 ft so với mực đầy",
+  "pg.log_s9_your_history_here_3998": "Lịch sử của bạn ở đây",
+  "pg.log_s9_last_visit_ed5d": "Lần đến gần nhất",
+  "pg.log_s9_best_month_5467": "Tháng tốt nhất",
+  "pg.log_s9_top_lure_or_bait_80b0": "Mồi dùng nhiều nhất",
+  "pg.log_s9_under_10_catches_here_too_few_to_c_99a1": "Dưới 10 lần bắt ở đây, quá ít để gọi là một xu hướng.",
+  "pg.log_s9_from_your_log_on_this_phone_nothin_628f": "Từ nhật ký của bạn trên điện thoại này. Không gửi gì đi.",
+  "pg.log_s9_what_will_be_sent_40ee": "Những gì sẽ được gửi",
+  "pg.qf_log_s9_filled_in_from_your_saved_trip_dat_a89f": "Điền từ chuyến đã lưu của bạn: ngày, loài, bến, khung giờ, mồi và giữ lại hay thả. Ghi chú, ảnh, điều kiện và vị trí của bạn không được sao chép. Hãy kiểm tra, sửa nếu muốn, và tự gửi bằng Gửi để duyệt.",
+  "pg.log_s9_not_filled_in_yet_3e68": "Chưa điền",
+  "pg.log_s9_this_trip_is_from_b3b1": "Chuyến này thuộc",
+  "pg.log_s9_open_the_log_for_that_water_to_sha_95ec": "Mở nhật ký của vùng nước đó để chia sẻ.",
+  "pg.log_s9_log_a_catch_here_4743": "Ghi lại cá bắt được ở đây",
+  "pg.log_s9_trips_d82b": "Chuyến đi"
  }
 }

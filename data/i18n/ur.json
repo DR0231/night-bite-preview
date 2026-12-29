@@ -1212,6 +1212,19 @@
   "pg.qf_log_s8_80_f_and_up_7f89": "80°F اور اس سے زیادہ",
   "pg.qf_log_s8_more_than_1_ft_below_full_pool_a369": "مکمل سطح سے 1 ft سے زیادہ نیچے",
   "pg.qf_log_s8_0_25_to_1_ft_below_full_pool_6a6e": "مکمل سطح سے 0.25 سے 1 ft نیچے",
-  "pg.qf_log_s8_within_0_25_ft_of_full_pool_dd8d": "مکمل سطح کے 0.25 ft کے اندر"
+  "pg.qf_log_s8_within_0_25_ft_of_full_pool_dd8d": "مکمل سطح کے 0.25 ft کے اندر",
+  "pg.log_s9_your_history_here_3998": "یہاں آپ کی تاریخ",
+  "pg.log_s9_last_visit_ed5d": "آخری بار جانا",
+  "pg.log_s9_best_month_5467": "بہترین مہینہ",
+  "pg.log_s9_top_lure_or_bait_80b0": "سب سے زیادہ استعمال ہونے والا چارہ",
+  "pg.log_s9_under_10_catches_here_too_few_to_c_99a1": "یہاں 10 سے کم پکڑی گئی مچھلیاں، کسی رجحان کے لیے بہت کم۔",
+  "pg.log_s9_from_your_log_on_this_phone_nothin_628f": "اس فون پر آپ کے لاگ سے۔ کچھ نہیں بھیجا جاتا۔",
+  "pg.log_s9_what_will_be_sent_40ee": "کیا بھیجا جائے گا",
+  "pg.qf_log_s9_filled_in_from_your_saved_trip_dat_a89f": "آپ کے محفوظ دورے سے بھرا گیا: تاریخ، نوع، ریمپ، وقت، چارہ اور رکھی یا چھوڑی گئی۔ آپ کے نوٹس، تصاویر، حالات اور جگہ کاپی نہیں ہوتے۔ اسے جانچیں، جو چاہیں بدلیں، اور جائزے کے لیے بھیجیں سے خود بھیجیں۔",
+  "pg.log_s9_not_filled_in_yet_3e68": "ابھی نہیں بھرا گیا",
+  "pg.log_s9_this_trip_is_from_b3b1": "یہ دورہ یہاں کا ہے:",
+  "pg.log_s9_open_the_log_for_that_water_to_sha_95ec": "اسے شیئر کرنے کے لیے اس پانی کا لاگ کھولیں۔",
+  "pg.log_s9_log_a_catch_here_4743": "یہاں پکڑی گئی مچھلی درج کریں",
+  "pg.log_s9_trips_d82b": "دورے"
  }
 }

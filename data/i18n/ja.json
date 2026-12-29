@@ -1211,6 +1211,19 @@
   "pg.qf_log_s8_80_f_and_up_7f89": "80°F以上",
   "pg.qf_log_s8_more_than_1_ft_below_full_pool_a369": "満水位より1 ft以上低い",
   "pg.qf_log_s8_0_25_to_1_ft_below_full_pool_6a6e": "満水位より0.25から1 ft低い",
-  "pg.qf_log_s8_within_0_25_ft_of_full_pool_dd8d": "満水位から0.25 ft以内"
+  "pg.qf_log_s8_within_0_25_ft_of_full_pool_dd8d": "満水位から0.25 ft以内",
+  "pg.log_s9_your_history_here_3998": "ここでのあなたの記録",
+  "pg.log_s9_last_visit_ed5d": "最後の訪問",
+  "pg.log_s9_best_month_5467": "最も良かった月",
+  "pg.log_s9_top_lure_or_bait_80b0": "最も使ったルアーやエサ",
+  "pg.log_s9_under_10_catches_here_too_few_to_c_99a1": "ここでの釣果は10匹未満で、傾向と呼ぶには少なすぎます。",
+  "pg.log_s9_from_your_log_on_this_phone_nothin_628f": "この端末のログから。何も送信されません。",
+  "pg.log_s9_what_will_be_sent_40ee": "送信される内容",
+  "pg.qf_log_s9_filled_in_from_your_saved_trip_dat_a89f": "保存した釣行から入力しました: 日付、魚種、スロープ、時間帯、エサ、保持またはリリース。メモ、写真、状況、場所はコピーされません。確認して、必要なら変更し、確認のため送信で自分で送ってください。",
+  "pg.log_s9_not_filled_in_yet_3e68": "まだ入力されていません",
+  "pg.log_s9_this_trip_is_from_b3b1": "この釣行の水域:",
+  "pg.log_s9_open_the_log_for_that_water_to_sha_95ec": "共有するには、その水域のログを開いてください。",
+  "pg.log_s9_log_a_catch_here_4743": "ここでの釣果を記録",
+  "pg.log_s9_trips_d82b": "釣行"
  }
 }

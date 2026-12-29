@@ -142,6 +142,10 @@
       <button type="button" class="glance-btn" data-act="remind" aria-haspopup="dialog" aria-controls="tt-remind">Remind me</button>
       <p class="glance-note" id="glance-share-note">Share tonight’s wind, weather, sunset and what’s biting</p>
     </div>
+    <div class="nb-history" id="nb-history">
+      <div class="nb-history-body" hidden></div>
+      <p class="nb-history-actions"><a class="btn btn-ghost nb-history-log" href="log#catch" data-nb-log>Log a catch here</a></p>
+    </div>
     <dialog class="tt-dialog" id="tt-share" aria-labelledby="tt-share-title">
       <h2 id="tt-share-title">Share tonight</h2>
       <img class="tt-share-img" id="tt-share-img" alt="Share card: tonight's lake level and bite rating" width="1200" height="630">
@@ -1423,6 +1427,7 @@
   <script src="js/lake-picker.js" defer></script>
   <script src="js/usgs.js" defer></script>
   <script src="js/home-log.js" defer></script>
+  <script src="js/log-history.js" defer></script>
   <script src="js/astro.js" defer></script>
   <script src="js/night-rules.js" defer></script>
   <script src="js/conditions.js" defer></script>

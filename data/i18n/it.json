@@ -1211,6 +1211,19 @@
   "pg.qf_log_s8_80_f_and_up_7f89": "80°F e oltre",
   "pg.qf_log_s8_more_than_1_ft_below_full_pool_a369": "Più di 1 ft sotto il livello di massimo invaso",
   "pg.qf_log_s8_0_25_to_1_ft_below_full_pool_6a6e": "Da 0.25 a 1 ft sotto il livello di massimo invaso",
-  "pg.qf_log_s8_within_0_25_ft_of_full_pool_dd8d": "Entro 0.25 ft dal livello di massimo invaso"
+  "pg.qf_log_s8_within_0_25_ft_of_full_pool_dd8d": "Entro 0.25 ft dal livello di massimo invaso",
+  "pg.log_s9_your_history_here_3998": "La tua cronologia qui",
+  "pg.log_s9_last_visit_ed5d": "Ultima visita",
+  "pg.log_s9_best_month_5467": "Mese migliore",
+  "pg.log_s9_top_lure_or_bait_80b0": "Esca più usata",
+  "pg.log_s9_under_10_catches_here_too_few_to_c_99a1": "Meno di 10 catture qui, troppo poche per parlare di uno schema.",
+  "pg.log_s9_from_your_log_on_this_phone_nothin_628f": "Dal tuo diario su questo telefono. Non viene inviato nulla.",
+  "pg.log_s9_what_will_be_sent_40ee": "Cosa verrà inviato",
+  "pg.qf_log_s9_filled_in_from_your_saved_trip_dat_a89f": "Compilato dalla tua uscita salvata: data, specie, rampa, fascia oraria, esca e trattenuto o rilasciato. Le tue note, foto, condizioni e posizione non vengono copiate. Controlla, cambia ciò che vuoi e invialo tu con Invia per la revisione.",
+  "pg.log_s9_not_filled_in_yet_3e68": "Non ancora compilato",
+  "pg.log_s9_this_trip_is_from_b3b1": "Questa uscita è di",
+  "pg.log_s9_open_the_log_for_that_water_to_sha_95ec": "Apri il diario di quell’acqua per condividerla.",
+  "pg.log_s9_log_a_catch_here_4743": "Registra una cattura qui",
+  "pg.log_s9_trips_d82b": "Uscite"
  }
 }
