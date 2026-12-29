@@ -1080,6 +1080,19 @@
   "pg.log_s4_pct": "({num}%).",
   "pg.log_s4_full": "فضای ذخیره‌سازی رو به پر شدن است. یک پشتیبان ذخیره کن، بعد عکس‌هایی را که لازم نداری حذف کن.",
   "pg.log_s4_open_paren": "(",
-  "pg.log_s4_photo_1": "1 عکس"
+  "pg.log_s4_photo_1": "1 عکس",
+  "pg.log_s5_saved_on_this_phone": "روی این گوشی ذخیره شد:",
+  "pg.log_s5_at": "در",
+  "pg.log_s5_catch_undone__it_is_in_the_t": "صید واگردانده شد. در زباله‌دان است.",
+  "pg.log_s5_trip_ended": "سفر پایان یافت.",
+  "pg.log_s5_trip_with_no_fish_saved": "سفر بدون ماهی ذخیره شد.",
+  "pg.log_s5_1_fish": "۱ ماهی",
+  "pg.log_s5_fish": "ماهی",
+  "pg.log_s5_ended": "پایان یافت",
+  "pg.log_s5_earlier_entries__grouped_by_": "ورودی‌های قدیمی‌تر، گروه شده بر اساس روز",
+  "pg.log_s5_comma_started": "، شروع شد",
+  "pg.log_s5_started_cap": "شروع شد",
+  "pg.log_s5_fishing_now_colon": "در حال ماهیگیری:",
+  "pg.log_s5_fishing_now_lc": "در حال ماهیگیری"
  }
 }

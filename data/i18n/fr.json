@@ -1079,6 +1079,19 @@
   "pg.log_s4_pct": "({num} %).",
   "pg.log_s4_full": "Le stockage se remplit. Enregistrez une sauvegarde, puis retirez les photos dont vous n’avez pas besoin.",
   "pg.log_s4_open_paren": "(",
-  "pg.log_s4_photo_1": "1 photo"
+  "pg.log_s4_photo_1": "1 photo",
+  "pg.log_s5_saved_on_this_phone": "Enregistré sur ce téléphone :",
+  "pg.log_s5_at": "à",
+  "pg.log_s5_catch_undone__it_is_in_the_t": "Prise annulée. Elle est dans la corbeille.",
+  "pg.log_s5_trip_ended": "Sortie terminée.",
+  "pg.log_s5_trip_with_no_fish_saved": "Sortie sans poisson enregistrée.",
+  "pg.log_s5_1_fish": "1 poisson",
+  "pg.log_s5_fish": "poissons",
+  "pg.log_s5_ended": "terminée",
+  "pg.log_s5_earlier_entries__grouped_by_": "Entrées plus anciennes, groupées par jour",
+  "pg.log_s5_comma_started": ", commencée",
+  "pg.log_s5_started_cap": "Commencée",
+  "pg.log_s5_fishing_now_colon": "En train de pêcher :",
+  "pg.log_s5_fishing_now_lc": "en train de pêcher"
  }
 }

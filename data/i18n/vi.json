@@ -1079,6 +1079,19 @@
   "pg.log_s4_pct": "({num}%).",
   "pg.log_s4_full": "Bộ nhớ sắp đầy. Hãy lưu bản sao lưu, rồi xóa những ảnh bạn không cần.",
   "pg.log_s4_open_paren": "(",
-  "pg.log_s4_photo_1": "1 ảnh"
+  "pg.log_s4_photo_1": "1 ảnh",
+  "pg.log_s5_saved_on_this_phone": "Đã lưu trên điện thoại này:",
+  "pg.log_s5_at": "lúc",
+  "pg.log_s5_catch_undone__it_is_in_the_t": "Đã hoàn tác lần bắt. Nó nằm trong thùng rác.",
+  "pg.log_s5_trip_ended": "Đã kết thúc chuyến đi.",
+  "pg.log_s5_trip_with_no_fish_saved": "Đã lưu chuyến không có cá.",
+  "pg.log_s5_1_fish": "1 con cá",
+  "pg.log_s5_fish": "con cá",
+  "pg.log_s5_ended": "kết thúc",
+  "pg.log_s5_earlier_entries__grouped_by_": "Các mục cũ, nhóm theo ngày",
+  "pg.log_s5_comma_started": ", bắt đầu",
+  "pg.log_s5_started_cap": "Bắt đầu",
+  "pg.log_s5_fishing_now_colon": "Đang câu:",
+  "pg.log_s5_fishing_now_lc": "đang câu"
  }
 }

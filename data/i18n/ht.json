@@ -1079,6 +1079,19 @@
   "pg.log_s4_pct": "({num}%).",
   "pg.log_s4_full": "Espas la ap plen. Sove yon bakap, apre sa retire foto ou pa bezwen yo.",
   "pg.log_s4_open_paren": "(",
-  "pg.log_s4_photo_1": "1 foto"
+  "pg.log_s4_photo_1": "1 foto",
+  "pg.log_s5_saved_on_this_phone": "Anrejistre sou telefòn sa a:",
+  "pg.log_s5_at": "a",
+  "pg.log_s5_catch_undone__it_is_in_the_t": "Sa ou pran an defèt. Li nan fatra a.",
+  "pg.log_s5_trip_ended": "Vwayaj la fini.",
+  "pg.log_s5_trip_with_no_fish_saved": "Vwayaj san pwason an anrejistre.",
+  "pg.log_s5_1_fish": "1 pwason",
+  "pg.log_s5_fish": "pwason",
+  "pg.log_s5_ended": "fini",
+  "pg.log_s5_earlier_entries__grouped_by_": "Ansyen antre, gwoupe selon jou",
+  "pg.log_s5_comma_started": ", kòmanse",
+  "pg.log_s5_started_cap": "Kòmanse",
+  "pg.log_s5_fishing_now_colon": "Ap peche kounye a:",
+  "pg.log_s5_fishing_now_lc": "ap peche kounye a"
  }
 }

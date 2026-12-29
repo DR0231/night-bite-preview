@@ -1079,6 +1079,19 @@
   "pg.log_s4_pct": "（{num}%）。",
   "pg.log_s4_full": "保存容量が少なくなっています。バックアップを保存してから、不要な写真を削除してください。",
   "pg.log_s4_open_paren": "（",
-  "pg.log_s4_photo_1": "写真 1 枚"
+  "pg.log_s4_photo_1": "写真 1 枚",
+  "pg.log_s5_saved_on_this_phone": "この端末に保存しました:",
+  "pg.log_s5_at": "、",
+  "pg.log_s5_catch_undone__it_is_in_the_t": "キャッチを元に戻しました。ゴミ箱にあります。",
+  "pg.log_s5_trip_ended": "釣行を終了しました。",
+  "pg.log_s5_trip_with_no_fish_saved": "釣果なしの釣行を保存しました。",
+  "pg.log_s5_1_fish": "1匹",
+  "pg.log_s5_fish": "匹",
+  "pg.log_s5_ended": "終了",
+  "pg.log_s5_earlier_entries__grouped_by_": "以前の記録、日ごとにまとめて表示",
+  "pg.log_s5_comma_started": "、開始",
+  "pg.log_s5_started_cap": "開始",
+  "pg.log_s5_fishing_now_colon": "釣り中:",
+  "pg.log_s5_fishing_now_lc": "釣り中"
  }
 }

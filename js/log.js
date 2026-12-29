@@ -855,6 +855,7 @@
     fillThumbs(list);
     renderGallery();
     if (byId("log-photo-settings") && byId("log-photo-settings").open) renderSpaceMeter();
+    if (byId("log-trips")) { renderFishing(); if (!byId("log-trips").hidden) renderTrips(); }
   }
 
   /* ---------- sort, filter and search your trips ---------- */
@@ -2860,6 +2861,8 @@
       ["lake", "date", "location", "bait", "species", "disposition", "notes"].forEach(function (k) { next[k] = vals[k]; });
       ["length", "weight", "girth"].forEach(function (k) { if (vals[k]) next[k] = vals[k]; else delete next[k]; });
       if (photos.length) next.photos = photos.slice(); else delete next.photos;
+      if (own(next, "fate")) next.fate = keptOf(next) ? "kept" : "released";
+      if (next.needsDetails && (next.bait || photoIdsOf(next).length || next.notes || next.length || next.weight || next.girth)) delete next.needsDetails;
       if (JSON.stringify(next) === JSON.stringify(old)) return { ok: true, same: true };
       next.updatedAt = new Date().toISOString();
       var list = st.entries.slice(); list[at] = next;
@@ -2968,6 +2971,7 @@
     c.addEventListener("click", function () {
       var b = byId("log-backup");
       if (!b) return;
+      if (byId("my-trips") && byId("my-trips").hidden) selectTab("logbook");
       b.open = true;
       b.scrollIntoView({ block: "start" });
       var sm = b.querySelector("summary"); if (sm) sm.focus({ preventScroll: true });
@@ -3165,10 +3169,438 @@
     snapAll().then(function (l) { snapRemember(l); }, function () {}).then(function () { renderSnapshots(); sweepPhotos(); });
     renderList();
     if (staleMarkup()) holdOutOfDatePage();
-    else { initForm(); initPhotoPicker(); initPhotoSettings(); initGallery(); initViewer(); initBackup(); initBackupStatus(); initChip(); }
+    else { initForm(); initPhotoPicker(); initPhotoSettings(); initGallery(); initViewer(); initBackup(); initBackupStatus(); initChip();  initQuick(); }
   }
   if (document.getElementById("log-list")) storeReady().then(bootLog, bootLog);
   document.addEventListener("nb-lang", function () { if (document.getElementById("log-list")) renderList(); });
+
+  /* ---------- Slice 5: quick catch, fishing trips, Trips tab ---------- */
+  // A quick catch is an ordinary entry (same list, same card) with a few extra fields: quick, caughtAt, count,
+  // tripId, tripStart, needsDetails. A fishing trip is the set of entries with the same tripId; when it is ended, tripEnd
+  // is written on each of them. A trip with no fish is one entry with disposition "No fish", noFish true and its own
+  // tripId. So trips ride along with the entries through edit, history, trash, snapshots and both backups, and older
+  // readers keep the extra fields without showing them. Old entries are never rewritten; the Trips tab groups the ones
+  // without a tripId by water and day for display only.
+  var QUICK_KEY = "nightbite-log-quick-prefs", NOW_KEY = "nightbite-log-fishing-now";
+  var UNDO_MS = 8000, TRIP_GAP_MS = 12 * 60 * 60 * 1000;
+  var quickLast = null, undoTimer = null;
+
+  function quickPrefs() {
+    var p = { fate: "released", recent: [] };
+    try {
+      var v = JSON.parse(localStorage.getItem(QUICK_KEY) || "null");
+      if (v && typeof v === "object") {
+        if (v.fate === "kept" || v.fate === "released") p.fate = v.fate;
+        if (Array.isArray(v.recent)) p.recent = v.recent.filter(function (s) { return typeof s === "string" && s; }).slice(0, 6);
+      }
+    } catch (e) { /* defaults */ }
+    return p;
+  }
+  function saveQuickPrefs(p) {
+    try {
+      var next = JSON.stringify({ fate: p.fate === "kept" ? "kept" : "released", recent: (p.recent || []).slice(0, 6) });
+      if (localStorage.getItem(QUICK_KEY) !== next) localStorage.setItem(QUICK_KEY, next);
+    } catch (e) { /* not remembered; still works on this visit */ }
+  }
+  function nowTrip() {
+    try {
+      var v = JSON.parse(localStorage.getItem(NOW_KEY) || "null");
+      return v && typeof v.id === "string" && v.id ? v : null;
+    } catch (e) { return null; }
+  }
+  function setNowTrip(v) {
+    try {
+      if (v) { var t = JSON.stringify(v); if (localStorage.getItem(NOW_KEY) !== t) localStorage.setItem(NOW_KEY, t); }
+      else if (localStorage.getItem(NOW_KEY) !== null) localStorage.removeItem(NOW_KEY);
+    } catch (e) { /* the trip still groups by tripId on the entries */ }
+  }
+  function localIso(d) {
+    var off = -d.getTimezoneOffset(), a = Math.abs(off);
+    return d.getFullYear() + "-" + z2(d.getMonth() + 1) + "-" + z2(d.getDate()) + "T" + z2(d.getHours()) + ":" + z2(d.getMinutes()) + ":" + z2(d.getSeconds()) +
+      (off >= 0 ? "+" : "-") + z2(Math.floor(a / 60)) + ":" + z2(a % 60);
+  }
+  function timeLabel(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    try { return d.toLocaleTimeString(document.documentElement.lang || "en", { hour: "numeric", minute: "2-digit" }); }
+    catch (e) { return z2(d.getHours()) + ":" + z2(d.getMinutes()); }
+  }
+  function span(text, keep) {
+    var s = document.createElement("span"); s.textContent = text;
+    if (keep) s.setAttribute("data-nb-keep", "");
+    return s;
+  }
+  // a sentence made of pieces, each its own text node so each piece can be translated
+  function putParts(el, parts) {
+    el.textContent = "";
+    parts.forEach(function (p, i) {
+      if (i && p.t !== "." && p.t.charAt(0) !== "," && p.t !== ")") el.appendChild(document.createTextNode(" "));
+      el.appendChild(span(p.t, p.keep));
+    });
+  }
+  function fateText(fate, count) {
+    if (fate === "kept") return count === 1 ? "Kept (1)" : count === 2 ? "Kept (2)" : "Kept (other)";
+    return "Released";
+  }
+  // kept or released lives in disposition, the field every entry, the Edit form and the cards already use
+  function keptOf(e) { return /^kept/i.test(String(e && e.disposition || "")); }
+  function isNoFish(e) { return e && (e.noFish === true || e.disposition === "No fish"); }
+  function countOf(e) { var n = e && e.count; return typeof n === "number" && n >= 1 ? Math.floor(n) : 1; }
+
+  // lake and spot for a new quick catch: what the last entry used, else the water this page is for
+  function lastPlace() {
+    var list = loadEntries(), last = null;
+    list.forEach(function (e) { if (!last || String(e.caughtAt || e.createdAt || e.date || "") >= String(last.caughtAt || last.createdAt || last.date || "")) last = e; });
+    if (!last && list.length) last = list[list.length - 1];
+    var lake = last && typeof last.lake === "string" && knownLake(last.lake) ? last.lake : LAKE;
+    return { lake: lake, spot: last && last.lake === lake && typeof last.location === "string" ? last.location : "" , last: last };
+  }
+  function fillLakeSelect(sel, lake) {
+    sel.textContent = "";
+    var ids = waterIds();
+    if (ids.indexOf(lake) < 0) ids = [lake].concat(ids);
+    ids.forEach(function (id) { opt(sel, id, lakeShort(id)); });
+    sel.value = lake;
+  }
+  function lakeSpecies(lake) {
+    var c = LAKES && LAKES.all && own(LAKES.all, lake) ? LAKES.all[lake] : null;
+    var names = LAKES && LAKES.speciesNames ? LAKES.speciesNames : {};
+    return c && Array.isArray(c.species) ? c.species.map(function (k) { return names[k]; }).filter(Boolean) : [];
+  }
+  function chip(name, onPick) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "log-species-chip"; b.setAttribute("data-species", name);
+    if (name !== "Other") { b.setAttribute("dir", "ltr"); b.lang = "en"; }
+    b.textContent = name;
+    b.addEventListener("click", function () { onPick(name); });
+    return b;
+  }
+  function renderQuickChips() {
+    var box = byId("log-quick-chips"), more = byId("log-quick-chips-more"), lakeSel = byId("log-quick-lake");
+    if (!box || !more) return;
+    var lake = lakeSel.value || LAKE, p = quickPrefs();
+    var mine = lakeSpecies(lake), all = speciesNames();
+    var top = p.recent.filter(function (n) { return all.indexOf(n) >= 0; });
+    var first = top.concat(mine.filter(function (n) { return top.indexOf(n) < 0; }));
+    if (!first.length) first = all.filter(function (n) { return n !== "Other"; }).slice(0, 8);
+    var rest = all.filter(function (n) { return first.indexOf(n) < 0; });
+    box.textContent = ""; more.textContent = "";
+    first.forEach(function (n) { box.appendChild(chip(n, quickSave)); });
+    rest.forEach(function (n) { more.appendChild(chip(n, quickSave)); });
+  }
+  function openQuick() {
+    var panel = byId("log-catch-panel"), btn = byId("log-catch");
+    if (!panel) return;
+    var lp = lastPlace(), lakeSel = byId("log-quick-lake"), spotSel = byId("log-quick-spot");
+    fillLakeSelect(lakeSel, lp.lake);
+    fillSpots(spotSel, lp.lake, lp.spot);
+    renderQuickChips();
+    panel.hidden = false; btn.setAttribute("aria-expanded", "true");
+    var first = byId("log-quick-chips").querySelector("button");
+    if (first) first.focus({ preventScroll: true });
+  }
+  function closeQuick() {
+    var panel = byId("log-catch-panel"), btn = byId("log-catch");
+    if (panel) panel.hidden = true;
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
+
+  // which fishing trip a new catch joins: the open one, if it is on the same water and was started in the last 12 hours
+  function tripForCatch(lake, now) {
+    var t = nowTrip();
+    if (t && t.lake === lake && now.getTime() - Date.parse(t.startAt) < TRIP_GAP_MS && Date.parse(t.startAt) <= now.getTime() + 60000) {
+      var live = loadEntries().some(function (e) { return e.tripId === t.id; });
+      if (live) return { id: t.id, startAt: t.startAt, fresh: false };
+    }
+    var taken = idSet(loadEntries());
+    return { id: "trip-" + newId(taken), startAt: localIso(now), fresh: true };
+  }
+
+  function quickSave(species) {
+    var lakeSel = byId("log-quick-lake"), spotSel = byId("log-quick-spot");
+    var lake = lakeSel.value || LAKE, spot = spotSel.value || "", p = quickPrefs(), now = new Date();
+    closeQuick();
+    return refreshMem().then(function () {
+      var st = readState();
+      if (st.status === "unreadable" || st.status === "blocked") { showSaveStatus(failText(st.status, "save")); return; }
+      var trip = tripForCatch(lake, now);
+      var entries = st.entries, taken = idSet(entries), tr = readTrash();
+      if (tr.status === "ok") tr.entries.forEach(function (t) { taken.add(t.id); });
+      var e = {
+        id: newId(taken), sample: false, lake: lake, date: dayKey(now), location: spot, bait: "", species: species,
+        disposition: fateText(p.fate, 1), notes: "",
+        quick: true, needsDetails: true, caughtAt: localIso(now), count: 1,
+        tripId: trip.id, tripStart: trip.startAt, createdAt: now.toISOString()
+      };
+      // local only: IndexedDB (or localStorage), no network, no GPS, no photo
+      return saveEntries(entries.concat([e]), st.raw).then(function (res) {
+        if (!res.ok) { showSaveStatus(failText(res.reason, "save")); return; }
+        setNowTrip({ id: trip.id, startAt: trip.startAt, lake: lake });
+        p.recent = [species].concat(p.recent.filter(function (s) { return s !== species; }));
+        saveQuickPrefs(p);
+        noteChanged();
+        renderList();
+        quickLast = { id: e.id, freshTrip: trip.fresh };
+        showAfter(e);
+      });
+    });
+  }
+
+  function showAfter(e) {
+    var box = byId("log-catch-after");
+    if (!box) return;
+    renderAfter(e);
+    box.hidden = false;
+    clearTimeout(undoTimer);
+    undoTimer = setTimeout(function () { var u = byId("log-catch-undo"); if (u) u.hidden = true; }, UNDO_MS);
+    renderFishing();
+  }
+  function renderAfter(e) {
+    var saved = byId("log-catch-saved");
+    putParts(saved, [{ t: "Saved on this phone:" }, { t: e.species, keep: e.species !== "Other" }, { t: "at" }, { t: timeLabel(e.caughtAt), keep: true }, { t: "." }]);
+    byId("log-count").textContent = String(countOf(e));
+    byId("log-count-minus").disabled = countOf(e) <= 1;
+    byId("log-fate-released").setAttribute("aria-pressed", keptOf(e) ? "false" : "true");
+    byId("log-fate-kept").setAttribute("aria-pressed", keptOf(e) ? "true" : "false");
+    byId("log-catch-undo").hidden = false;
+  }
+  function hideAfter() { var b = byId("log-catch-after"); if (b) b.hidden = true; clearTimeout(undoTimer); quickLast = null; }
+
+  function adjustLast(change) {
+    if (!quickLast) return Promise.resolve();
+    var id = quickLast.id;
+    return refreshMem().then(function () {
+      var st = readState(), at = findTrip(st, id);
+      if (at < 0) { hideAfter(); return; }
+      var old = st.entries[at], next = cloneTrip(old);
+      var kept = keptOf(next);
+      change(next, function (k) { kept = k; });
+      next.count = Math.max(1, Math.min(999, countOf(next)));
+      next.disposition = fateText(kept ? "kept" : "released", next.count);
+      delete next.fate;
+      if (JSON.stringify(next) === JSON.stringify(old)) return;
+      next.updatedAt = new Date().toISOString();
+      var list = st.entries.slice(); list[at] = next;
+      // a quick adjustment right after saving is part of the same catch, so it doesn't fill the version history
+      return saveEntries(list, st.raw).then(function (r) {
+        if (!r.ok) { showSaveStatus(failText(r.reason, "edit")); return; }
+        noteChanged(); renderList();
+        if (quickLast && quickLast.id === id) renderAfter(next);
+        var p = quickPrefs(); p.fate = keptOf(next) ? "kept" : "released"; saveQuickPrefs(p);
+      });
+    });
+  }
+  function undoQuick() {
+    if (!quickLast) return Promise.resolve();
+    var id = quickLast.id;
+    hideAfter();
+    return moveToTrash([id]).then(function (r) {
+      if (!r || !r.ok) { showSaveStatus(failText(r && r.reason, "remove")); return; }
+      noteChanged(); renderList();
+      var left = loadEntries().some(function (e) { var t = nowTrip(); return t && e.tripId === t.id; });
+      if (!left) setNowTrip(null);
+      renderFishing(); renderTrips();
+      showToast("Catch undone. It is in the trash.");
+    });
+  }
+  function addDetails() {
+    if (!quickLast) return;
+    var id = quickLast.id;
+    selectTab("logbook");
+    var card = document.querySelector('#log-list .trip-card[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
+    if (!card) {
+      // not on this page of the list: show every lake and clear filters
+      var all = document.querySelector('[data-log-filter="all"]'); if (all && !showAll()) all.click();
+      var clr = byId("log-find-clear"); if (clr && !clr.hidden) clr.click();
+      card = document.querySelector('#log-list .trip-card[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
+    }
+    var btn = card && card.querySelector("[data-edit]");
+    if (btn) { openEdit(btn); card.scrollIntoView({ block: "start" }); var f = card.querySelector("[data-edit-panel] input, [data-edit-panel] select"); if (f) f.focus({ preventScroll: true }); }
+  }
+
+  function renderFishing() {
+    var box = byId("log-fishing"), text = byId("log-fishing-text");
+    if (!box) return;
+    var t = nowTrip();
+    var mine = t ? loadEntries().filter(function (e) { return e.tripId === t.id; }) : [];
+    if (!t || !mine.length) { box.hidden = true; return; }
+    var fish = 0;
+    mine.forEach(function (e) { if (!isNoFish(e)) fish += countOf(e); });
+    var parts = [{ t: "Fishing now:" }, { t: lakeShort(t.lake), keep: true }, { t: ", started" }, { t: timeLabel(t.startAt), keep: true }, { t: "." }];
+    if (fish === 1) parts.push({ t: "1 fish" }); else parts.push({ t: String(fish), keep: true }, { t: "fish" });
+    putParts(text, parts);
+    box.hidden = false;
+  }
+  function endTrip() {
+    var t = nowTrip();
+    if (!t) return Promise.resolve();
+    return refreshMem().then(function () {
+      var st = readState(), end = localIso(new Date()), changed = false;
+      var list = st.entries.map(function (e) {
+        if (e.tripId !== t.id || e.tripEnd) return e;
+        var n = cloneTrip(e); n.tripEnd = end; changed = true; return n;
+      });
+      var done = changed ? saveEntries(list, st.raw) : Promise.resolve({ ok: true });
+      return done.then(function (r) {
+        if (!r.ok) { showSaveStatus(failText(r.reason, "edit")); return; }
+        setNowTrip(null);
+        if (changed) noteChanged();
+        hideAfter();
+        renderList();
+        showToast("Trip ended.");
+      });
+    });
+  }
+
+  /* ---------- Trips tab ---------- */
+  function tripGroups() {
+    var groups = {}, order = [];
+    var add = function (key, g, e) { if (!groups[key]) { g.items = []; groups[key] = g; order.push(key); } groups[key].items.push(e); };
+    loadEntries().forEach(function (e) {
+      if (typeof e.tripId === "string" && e.tripId) add("t:" + e.tripId, { kind: "trip", id: e.tripId, lake: e.lake || "hoover" }, e);
+      else add("d:" + (e.lake || "hoover") + ":" + e.date, { kind: "day", lake: e.lake || "hoover", date: e.date }, e);
+    });
+    var out = order.map(function (k) {
+      var g = groups[k];
+      g.items.sort(function (a, b) { return String(a.caughtAt || "").localeCompare(String(b.caughtAt || "")); });
+      var first = g.items[0];
+      g.start = g.kind === "trip" ? (first.tripStart || first.caughtAt || first.date) : first.date;
+      g.date = first.date;
+      g.end = ""; g.items.forEach(function (e) { if (e.tripEnd && String(e.tripEnd) > g.end) g.end = e.tripEnd; });
+      g.fish = 0; g.items.forEach(function (e) { if (!isNoFish(e)) g.fish += countOf(e); });
+      g.noFish = g.fish === 0;
+      return g;
+    });
+    out.sort(function (a, b) { return String(b.start).localeCompare(String(a.start)); });
+    return out;
+  }
+  function renderTrips() {
+    var list = byId("log-trips-list"), empty = byId("log-trips-empty");
+    if (!list) return;
+    var st = readState();
+    list.textContent = "";
+    if (st.status === "unreadable" || st.status === "blocked") { if (empty) empty.hidden = true; return; }
+    var groups = tripGroups(), t = nowTrip();
+    if (empty) empty.hidden = groups.length > 0;
+    groups.forEach(function (g) {
+      var card = document.createElement("article"); card.className = "paper-card trip-card log-trip-card";
+      if (g.kind === "trip") card.setAttribute("data-trip-id", g.id);
+      var top = document.createElement("div"); top.className = "trip-top";
+      top.appendChild(span(dateLabel(g.date), true)); top.appendChild(document.createTextNode(" "));
+      var tag = span(lakeShort(g.lake), true); tag.className = "lake-tag"; top.appendChild(tag);
+      card.appendChild(top);
+      var h = document.createElement("h3"), parts = [];
+      if (g.noFish) parts.push({ t: "No fish" });
+      else if (g.fish === 1) parts.push({ t: "1 fish" });
+      else parts.push({ t: String(g.fish), keep: true }, { t: "fish" });
+      putParts(h, parts); card.appendChild(h);
+      var meta = document.createElement("p"); meta.className = "meta";
+      var mp = [];
+      if (g.kind === "day") mp.push({ t: "Earlier entries, grouped by day" });
+      else {
+        mp.push({ t: "Started" }, { t: timeLabel(g.start), keep: true });
+        if (t && t.id === g.id) mp.push({ t: "," }, { t: "fishing now" });
+        else if (g.end) mp.push({ t: "," }, { t: "ended" }, { t: timeLabel(g.end), keep: true });
+      }
+      putParts(meta, mp); card.appendChild(meta);
+      var ul = document.createElement("ul"); ul.className = "log-trip-catches";
+      g.items.forEach(function (e) {
+        var li = document.createElement("li"), lp = [];
+        if (isNoFish(e)) lp.push({ t: "No fish" });
+        else {
+          if (countOf(e) > 1) lp.push({ t: String(countOf(e)) + " ×", keep: true });
+          lp.push({ t: e.species || "Unknown", keep: !!e.species && e.species !== "Other" });
+          if (e.disposition && e.disposition !== "No fish") lp.push({ t: e.disposition });
+        }
+        if (spotName(e)) lp.push({ t: "·", keep: true }, { t: spotName(e), keep: true });
+        if (e.caughtAt) lp.push({ t: "·", keep: true }, { t: timeLabel(e.caughtAt), keep: true });
+        if (e.needsDetails) lp.push({ t: "·", keep: true }, { t: "Add details" });
+        putParts(li, lp); ul.appendChild(li);
+      });
+      card.appendChild(ul);
+      list.appendChild(card);
+    });
+  }
+
+  function selectTab(which) {
+    var book = byId("log-tab-logbook"), trips = byId("log-tab-trips"), mine = byId("my-trips"), tv = byId("log-trips");
+    if (!book || !trips || !mine || !tv) return;
+    var onTrips = which === "trips";
+    book.setAttribute("aria-selected", onTrips ? "false" : "true"); book.tabIndex = onTrips ? -1 : 0;
+    trips.setAttribute("aria-selected", onTrips ? "true" : "false"); trips.tabIndex = onTrips ? 0 : -1;
+    mine.hidden = onTrips; tv.hidden = !onTrips;
+    if (onTrips) renderTrips();
+  }
+  function initNoFish() {
+    var btn = byId("log-nofish-btn"), form = byId("log-nofish-form");
+    if (!btn || !form) return;
+    btn.addEventListener("click", function () {
+      var open = form.hidden;
+      form.hidden = !open; btn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        var lp = lastPlace();
+        byId("log-nofish-date").value = today();
+        fillLakeSelect(byId("log-nofish-lake"), lp.lake);
+        fillSpots(byId("log-nofish-spot"), lp.lake, lp.spot);
+        byId("log-nofish-date").focus({ preventScroll: true });
+      }
+    });
+    byId("log-nofish-lake").addEventListener("change", function () { fillSpots(byId("log-nofish-spot"), this.value, ""); });
+    byId("log-nofish-cancel").addEventListener("click", function () { form.hidden = true; btn.setAttribute("aria-expanded", "false"); btn.focus(); });
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var date = byId("log-nofish-date").value;
+      if (!DAY_RE.test(date)) { byId("log-nofish-date").focus(); return; }
+      var lake = byId("log-nofish-lake").value || LAKE, spot = byId("log-nofish-spot").value || "", notes = byId("log-nofish-notes").value.trim();
+      refreshMem().then(function () {
+        var st = readState();
+        if (st.status === "unreadable" || st.status === "blocked") { showSaveStatus(failText(st.status, "save")); return; }
+        var taken = idSet(st.entries), tr = readTrash();
+        if (tr.status === "ok") tr.entries.forEach(function (t) { taken.add(t.id); });
+        var now = new Date();
+        var e = { id: newId(taken), sample: false, lake: lake, date: date, location: spot, bait: "", species: "", disposition: "No fish", notes: notes,
+          noFish: true, tripId: "trip-" + newId(taken), tripStart: date === dayKey(now) ? localIso(now) : date + "T12:00:00", tripEnd: "", createdAt: now.toISOString() };
+        e.tripEnd = e.tripStart;
+        return saveEntries(st.entries.concat([e]), st.raw).then(function (r) {
+          if (!r.ok) { showSaveStatus(failText(r.reason, "save")); return; }
+          noteChanged(); renderList(); renderTrips();
+          form.hidden = true; btn.setAttribute("aria-expanded", "false"); form.reset();
+          showToast("Trip with no fish saved.");
+        });
+      });
+    });
+  }
+  function initQuick() {
+    if (!byId("log-quick")) return;
+    byId("log-catch").addEventListener("click", function () { if (byId("log-catch-panel").hidden) { hideAfter(); openQuick(); } else closeQuick(); });
+    byId("log-quick-close").addEventListener("click", function () { closeQuick(); byId("log-catch").focus(); });
+    byId("log-quick-lake").addEventListener("change", function () { fillSpots(byId("log-quick-spot"), this.value, ""); renderQuickChips(); });
+    byId("log-count-minus").addEventListener("click", function () { adjustLast(function (n) { n.count = countOf(n) - 1; }); });
+    byId("log-count-plus").addEventListener("click", function () { adjustLast(function (n) { n.count = countOf(n) + 1; }); });
+    byId("log-fate-released").addEventListener("click", function () { adjustLast(function (n, setKept) { setKept(false); }); });
+    byId("log-fate-kept").addEventListener("click", function () { adjustLast(function (n, setKept) { setKept(true); }); });
+    byId("log-catch-undo").addEventListener("click", function () { undoQuick(); });
+    byId("log-catch-details").addEventListener("click", function () { addDetails(); });
+    byId("log-catch-done").addEventListener("click", function () { hideAfter(); byId("log-catch").focus(); });
+    byId("log-fishing-end").addEventListener("click", function () { endTrip(); });
+    var book = byId("log-tab-logbook"), trips = byId("log-tab-trips");
+    book.addEventListener("click", function () { selectTab("logbook"); });
+    trips.addEventListener("click", function () { selectTab("trips"); });
+    byId("log-tabs").addEventListener("keydown", function (ev) {
+      if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
+      var next = trips.getAttribute("aria-selected") === "true" ? "logbook" : "trips";
+      selectTab(next); byId("log-tab-" + next).focus(); ev.preventDefault();
+    });
+    // a link or another script that opens something inside the logbook brings the logbook back
+    document.addEventListener("click", function (ev) {
+      var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+      if (!a || !byId("my-trips").hidden) return;
+      var t = document.getElementById(a.getAttribute("href").slice(1));
+      if (t && byId("my-trips").contains(t)) selectTab("logbook");
+    }, true);
+    initNoFish();
+    renderFishing();
+  }
 
   /* ---------- other tabs ---------- */
   // Another tab (or window) changed the log, the trash or the store-moved marker: redraw from the saved text, and close any

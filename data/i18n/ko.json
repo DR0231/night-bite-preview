@@ -1079,6 +1079,19 @@
   "pg.log_s4_pct": "({num}%).",
   "pg.log_s4_full": "저장 공간이 거의 찼어요. 백업을 저장한 다음 필요 없는 사진을 지우세요.",
   "pg.log_s4_open_paren": "(",
-  "pg.log_s4_photo_1": "사진 1장"
+  "pg.log_s4_photo_1": "사진 1장",
+  "pg.log_s5_saved_on_this_phone": "이 휴대폰에 저장됨:",
+  "pg.log_s5_at": "·",
+  "pg.log_s5_catch_undone__it_is_in_the_t": "캐치를 취소했습니다. 휴지통에 있습니다.",
+  "pg.log_s5_trip_ended": "출조를 종료했습니다.",
+  "pg.log_s5_trip_with_no_fish_saved": "못 잡은 출조를 저장했습니다.",
+  "pg.log_s5_1_fish": "1마리",
+  "pg.log_s5_fish": "마리",
+  "pg.log_s5_ended": "종료",
+  "pg.log_s5_earlier_entries__grouped_by_": "이전 기록, 날짜별 묶음",
+  "pg.log_s5_comma_started": ", 시작",
+  "pg.log_s5_started_cap": "시작",
+  "pg.log_s5_fishing_now_colon": "낚시 중:",
+  "pg.log_s5_fishing_now_lc": "낚시 중"
  }
 }

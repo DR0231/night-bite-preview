@@ -1079,6 +1079,19 @@
   "pg.log_s4_pct": "({num}%).",
   "pg.log_s4_full": "Lo spazio si sta riempiendo. Salva un backup, poi togli le foto che non ti servono.",
   "pg.log_s4_open_paren": "(",
-  "pg.log_s4_photo_1": "1 foto"
+  "pg.log_s4_photo_1": "1 foto",
+  "pg.log_s5_saved_on_this_phone": "Salvato su questo telefono:",
+  "pg.log_s5_at": "alle",
+  "pg.log_s5_catch_undone__it_is_in_the_t": "Cattura annullata. È nel cestino.",
+  "pg.log_s5_trip_ended": "Uscita chiusa.",
+  "pg.log_s5_trip_with_no_fish_saved": "Uscita senza pesci salvata.",
+  "pg.log_s5_1_fish": "1 pesce",
+  "pg.log_s5_fish": "pesci",
+  "pg.log_s5_ended": "chiusa",
+  "pg.log_s5_earlier_entries__grouped_by_": "Voci precedenti, raggruppate per giorno",
+  "pg.log_s5_comma_started": ", iniziata",
+  "pg.log_s5_started_cap": "Iniziata",
+  "pg.log_s5_fishing_now_colon": "A pesca ora:",
+  "pg.log_s5_fishing_now_lc": "a pesca ora"
  }
 }

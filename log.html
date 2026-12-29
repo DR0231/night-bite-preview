@@ -32,11 +32,11 @@
   <link rel="preload" href="assets/fonts/pixelify-sans-latin.woff2?v=9c367c6a9e26" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/night-bite-pixel-regular.woff2?v=1458fee0d42d" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2?v=88c3215f1779" as="font" type="font/woff2" crossorigin>
-  <script src="js/clean-url.js?v=v185-2026-12-28"></script>
-  <script src="js/a11y-boot.js?v=v185-2026-12-28"></script>
-  <link rel="stylesheet" href="css/styles.css?v=v185-2026-12-28">
-  <script src="js/lakes-boot.js?v=v185-2026-12-28"></script>
-  <script src="js/lakes.js?v=v185-2026-12-28" defer></script>
+  <script src="js/clean-url.js?v=v186-2026-12-28"></script>
+  <script src="js/a11y-boot.js?v=v186-2026-12-28"></script>
+  <link rel="stylesheet" href="css/styles.css?v=v186-2026-12-28">
+  <script src="js/lakes-boot.js?v=v186-2026-12-28"></script>
+  <script src="js/lakes.js?v=v186-2026-12-28" defer></script>
 </head>
 <body>
   <a class="sr-only" href="#main">Skip to content</a>
@@ -93,13 +93,98 @@
       </div>
     </div>
 
+    <section class="log-quick" id="log-quick" aria-label="Quick catch">
+      <button type="button" class="btn log-catch-btn" id="log-catch" aria-expanded="false" aria-controls="log-catch-panel">Catch</button>
+      <div class="log-catch-panel" id="log-catch-panel" hidden>
+        <div class="log-quick-where">
+          <div class="form-row">
+            <label for="log-quick-lake">Water</label>
+            <select id="log-quick-lake"></select>
+          </div>
+          <div class="form-row">
+            <label for="log-quick-spot">Ramp or bank</label>
+            <select id="log-quick-spot"></select>
+          </div>
+        </div>
+        <p class="meta" id="log-quick-help">Tap a fish to save it now. You can change the count and kept or released right after.</p>
+        <div class="log-quick-chips" id="log-quick-chips" role="group" aria-label="Species"></div>
+        <details class="log-quick-more" id="log-quick-more">
+          <summary>More species</summary>
+          <div class="log-quick-chips" id="log-quick-chips-more" role="group" aria-label="More species"></div>
+        </details>
+        <button type="button" class="btn btn-ghost" id="log-quick-close">Close</button>
+      </div>
+      <div class="log-catch-after" id="log-catch-after" role="status" aria-live="polite" hidden>
+        <p class="log-catch-saved" id="log-catch-saved"></p>
+        <div class="log-catch-adjust">
+          <div class="log-stepper" role="group" aria-label="Count">
+            <span class="form-label">Count</span>
+            <button type="button" class="btn btn-ghost log-step" id="log-count-minus" aria-label="One fewer">&minus;</button>
+            <output id="log-count" for="log-count-minus log-count-plus">1</output>
+            <button type="button" class="btn btn-ghost log-step" id="log-count-plus" aria-label="One more">+</button>
+          </div>
+          <div class="log-fate" role="group" aria-label="Kept or released">
+            <button type="button" class="filter-chip" id="log-fate-released" aria-pressed="true">Released</button>
+            <button type="button" class="filter-chip" id="log-fate-kept" aria-pressed="false">Kept</button>
+          </div>
+        </div>
+        <div class="log-catch-actions">
+          <button type="button" class="btn btn-ghost" id="log-catch-undo">Undo</button>
+          <button type="button" class="btn btn-ghost" id="log-catch-details">Add details</button>
+          <button type="button" class="btn btn-ghost" id="log-catch-done">Done</button>
+        </div>
+      </div>
+      <div class="log-fishing" id="log-fishing" hidden>
+        <p class="log-fishing-text" id="log-fishing-text"></p>
+        <button type="button" class="btn btn-ghost" id="log-fishing-end">End trip</button>
+      </div>
+    </section>
+
+    <div class="log-chip-row">
+      <button type="button" class="log-chip" id="log-chip" data-state="none" aria-controls="log-backup">No trips saved yet</button>
+      <p class="meta log-chip-free">Your log is free, private, and yours to export anytime.</p>
+      <p class="meta" id="log-store-note" role="status" hidden></p>
+    </div>
+
+    <div class="log-tabs" id="log-tabs" role="tablist" aria-label="Your log">
+      <button type="button" class="log-tab" role="tab" id="log-tab-logbook" aria-controls="my-trips" aria-selected="true">Logbook</button>
+      <button type="button" class="log-tab" role="tab" id="log-tab-trips" aria-controls="log-trips" aria-selected="false" tabindex="-1">Trips</button>
+    </div>
+
+    <section class="log-trips" id="log-trips" role="tabpanel" aria-labelledby="log-tab-trips" hidden>
+      <h2 id="log-trips-h">Trips</h2>
+      <p class="meta">A trip starts with your first quick catch and gathers the catches that follow until you end it. Older entries are grouped by water and day.</p>
+      <div class="log-nofish">
+        <button type="button" class="btn btn-ghost" id="log-nofish-btn" aria-expanded="false" aria-controls="log-nofish-form">Log a trip with no fish</button>
+        <form class="form-block" id="log-nofish-form" action="#" method="post" hidden>
+          <div class="form-row">
+            <label for="log-nofish-date">Date</label>
+            <input type="date" id="log-nofish-date" required>
+          </div>
+          <div class="form-row">
+            <label for="log-nofish-lake">Water</label>
+            <select id="log-nofish-lake"></select>
+          </div>
+          <div class="form-row">
+            <label for="log-nofish-spot">Ramp or bank</label>
+            <select id="log-nofish-spot"></select>
+          </div>
+          <div class="form-row">
+            <label for="log-nofish-notes">Notes</label>
+            <textarea id="log-nofish-notes" maxlength="500" placeholder="Weather, moon, what you tried…"></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn">Save trip with no fish</button>
+            <button type="button" class="btn btn-ghost" id="log-nofish-cancel">Cancel</button>
+          </div>
+        </form>
+      </div>
+      <p class="meta" id="log-trips-empty" hidden>No trips yet. Tap Catch when you hook a fish, or log a trip with no fish.</p>
+      <div id="log-trips-list"></div>
+    </section>
+
     <section class="log-mine" id="my-trips" aria-labelledby="my-trips-h">
       <h2 id="my-trips-h">Your trips</h2>
-      <div class="log-chip-row">
-        <button type="button" class="log-chip" id="log-chip" data-state="none" aria-controls="log-backup">No trips saved yet</button>
-        <p class="meta log-chip-free">Your log is free, private, and yours to export anytime.</p>
-        <p class="meta" id="log-store-note" role="status" hidden></p>
-      </div>
       <p class="meta" id="log-empty" hidden>No trips saved on this phone yet. Add your first one below.</p>
       <div class="log-guard" id="log-guard" role="alert" hidden></div>
       <div class="log-guard" id="log-ask-new-log" role="alert" hidden></div>
@@ -569,18 +654,18 @@
       <p class="disclaimer-short">The Night Bite is unofficial and personal. Not affiliated with ODNR, the City of Columbus, USGS, or the US&nbsp;Army Corps of Engineers.</p>
     </div>
   </footer>
-  <script src="js/refresh.js?v=v185-2026-12-28" defer></script>
-  <script src="js/sw-update.js?v=v185-2026-12-28" defer></script>
-  <script src="js/alerts.js?v=v185-2026-12-28" defer></script>
-  <script src="js/nav.js?v=v185-2026-12-28" defer></script>
-  <script src="js/visits.js?v=v185-2026-12-28" defer></script>
-  <script src="js/lake-picker.js?v=v185-2026-12-28" defer></script>
-  <script src="js/log-zip.js?v=v185-2026-12-28" defer></script>
-  <script src="js/log-photos.js?v=v185-2026-12-28" defer></script>
-  <script src="js/log.js?v=v185-2026-12-28" defer></script>
-  <script src="js/community-log.js?v=v185-2026-12-28" defer></script>
-  <script src="js/tournaments.js?v=v185-2026-12-28" defer></script>
-  <script src="js/fold-anchors.js?v=v185-2026-12-28" defer></script>
-  <script src="js/a11y.js?v=v185-2026-12-28" defer></script>
+  <script src="js/refresh.js?v=v186-2026-12-28" defer></script>
+  <script src="js/sw-update.js?v=v186-2026-12-28" defer></script>
+  <script src="js/alerts.js?v=v186-2026-12-28" defer></script>
+  <script src="js/nav.js?v=v186-2026-12-28" defer></script>
+  <script src="js/visits.js?v=v186-2026-12-28" defer></script>
+  <script src="js/lake-picker.js?v=v186-2026-12-28" defer></script>
+  <script src="js/log-zip.js?v=v186-2026-12-28" defer></script>
+  <script src="js/log-photos.js?v=v186-2026-12-28" defer></script>
+  <script src="js/log.js?v=v186-2026-12-28" defer></script>
+  <script src="js/community-log.js?v=v186-2026-12-28" defer></script>
+  <script src="js/tournaments.js?v=v186-2026-12-28" defer></script>
+  <script src="js/fold-anchors.js?v=v186-2026-12-28" defer></script>
+  <script src="js/a11y.js?v=v186-2026-12-28" defer></script>
 </body>
 </html>

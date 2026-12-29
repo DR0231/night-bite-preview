@@ -1079,6 +1079,19 @@
   "pg.log_s4_pct": "({num}%).",
   "pg.log_s4_full": "Хранилище заполняется. Сохраните копию, затем удалите ненужные фото.",
   "pg.log_s4_open_paren": "(",
-  "pg.log_s4_photo_1": "1 фото"
+  "pg.log_s4_photo_1": "1 фото",
+  "pg.log_s5_saved_on_this_phone": "Сохранено на этом телефоне:",
+  "pg.log_s5_at": "в",
+  "pg.log_s5_catch_undone__it_is_in_the_t": "Улов отменён. Он в корзине.",
+  "pg.log_s5_trip_ended": "Рыбалка завершена.",
+  "pg.log_s5_trip_with_no_fish_saved": "Рыбалка без рыбы сохранена.",
+  "pg.log_s5_1_fish": "1 рыба",
+  "pg.log_s5_fish": "рыбы",
+  "pg.log_s5_ended": "завершена",
+  "pg.log_s5_earlier_entries__grouped_by_": "Старые записи, сгруппированы по дню",
+  "pg.log_s5_comma_started": ", начало",
+  "pg.log_s5_started_cap": "Начало",
+  "pg.log_s5_fishing_now_colon": "Сейчас на рыбалке:",
+  "pg.log_s5_fishing_now_lc": "сейчас на рыбалке"
  }
 }

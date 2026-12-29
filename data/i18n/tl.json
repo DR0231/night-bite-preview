@@ -1079,6 +1079,19 @@
   "pg.log_s4_pct": "({num}%).",
   "pg.log_s4_full": "Papuno na ang storage. Mag-save ng backup, pagkatapos ay alisin ang mga larawang hindi mo kailangan.",
   "pg.log_s4_open_paren": "(",
-  "pg.log_s4_photo_1": "1 larawan"
+  "pg.log_s4_photo_1": "1 larawan",
+  "pg.log_s5_saved_on_this_phone": "Na-save sa teleponong ito:",
+  "pg.log_s5_at": "nang",
+  "pg.log_s5_catch_undone__it_is_in_the_t": "Na-undo ang huli. Nasa basurahan ito.",
+  "pg.log_s5_trip_ended": "Tapos na ang trip.",
+  "pg.log_s5_trip_with_no_fish_saved": "Na-save ang trip na walang isda.",
+  "pg.log_s5_1_fish": "1 isda",
+  "pg.log_s5_fish": "isda",
+  "pg.log_s5_ended": "tapos",
+  "pg.log_s5_earlier_entries__grouped_by_": "Mga lumang entry, nakapangkat ayon sa araw",
+  "pg.log_s5_comma_started": ", nagsimula",
+  "pg.log_s5_started_cap": "Nagsimula",
+  "pg.log_s5_fishing_now_colon": "Nangingisda ngayon:",
+  "pg.log_s5_fishing_now_lc": "nangingisda ngayon"
  }
 }

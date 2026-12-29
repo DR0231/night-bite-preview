@@ -32,11 +32,11 @@
   <link rel="preload" href="assets/fonts/pixelify-sans-latin.woff2?v=9c367c6a9e26" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/night-bite-pixel-regular.woff2?v=1458fee0d42d" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2?v=88c3215f1779" as="font" type="font/woff2" crossorigin>
-  <script src="js/clean-url.js?v=v185-2026-12-28"></script>
-  <script src="js/a11y-boot.js?v=v185-2026-12-28"></script>
-  <link rel="stylesheet" href="css/styles.css?v=v185-2026-12-28">
-  <script src="js/lakes-boot.js?v=v185-2026-12-28"></script>
-  <script src="js/lakes.js?v=v185-2026-12-28" defer></script>
+  <script src="js/clean-url.js?v=v186-2026-12-28"></script>
+  <script src="js/a11y-boot.js?v=v186-2026-12-28"></script>
+  <link rel="stylesheet" href="css/styles.css?v=v186-2026-12-28">
+  <script src="js/lakes-boot.js?v=v186-2026-12-28"></script>
+  <script src="js/lakes.js?v=v186-2026-12-28" defer></script>
 </head>
 <body>
   <a class="sr-only" href="#main">Skip to content</a>
@@ -100,6 +100,7 @@
           <li>backup status: when a backup file was last made and when a backup was last checked with &ldquo;Test my backup&rdquo; (<code>nightbite-log-backup-v1</code>);</li>
           <li>a marker for a later move of the Log to another kind of storage in your browser (<code>nightbite-log-store-moved</code>). Nothing sets it yet;</li>
           <li>how you last sorted and filtered your trips (<code>nightbite-log-view-v1</code>), saved only when you change it. What you type in the search box is not saved.</li>
+          <li>quick catch choices: your last kept or released choice and the species you used lately (<code>nightbite-log-quick-prefs</code>), and the fishing trip that is open now, so later catches join it (<code>nightbite-log-fishing-now</code>). Quick catches and trips are saved with your entries.</li>
         </ul>
         None of these is sent to The Night Bite. &ldquo;Save a backup&rdquo; writes your trips and the trash to a file on your own phone or computer. &ldquo;Open a backup&rdquo; and &ldquo;Test my backup&rdquo; read a file you pick; testing saves no trips. All of this happens on your device, and nothing is uploaded.</li>
       <li><strong>Trip photos:</strong> photos you add to a trip are kept in your browser&rsquo;s IndexedDB storage (<code>nightbite-log-photos</code>), on this device only, and are never uploaded. Before a photo is saved it is made smaller (at most 1600 pixels on the long side, plus a small thumbnail) and saved again as a new picture, so the camera&rsquo;s details, including where it was taken, are left out. If you turn on &ldquo;Keep the original photos too&rdquo; in Photo settings, the file you picked is kept as well, on this device only. A kept original keeps the camera&rsquo;s details, including where it was taken if the photo has that, unless you also turn on &ldquo;Remove location when I save&rdquo;. That switch takes the location out of originals added while it is on, and keeps the date. When you add a photo, its date and location are read on this device to suggest the trip&rsquo;s date and nearest named spot; the location is not saved with the trip. Kept originals are included in a backup file along with the other photos. The storage is only made when you save your first photo. Removing a trip puts its photos in the trash with it; emptying the trash deletes them. &ldquo;Save a backup&rdquo; puts the photos in the file unless you leave them out.</li>
@@ -272,13 +273,13 @@
       <p class="disclaimer-short">The Night Bite is unofficial and personal. Not affiliated with ODNR, the City of Columbus, USGS, or the US&nbsp;Army Corps of Engineers.</p>
     </div>
   </footer>
-  <script src="js/refresh.js?v=v185-2026-12-28" defer></script>
-  <script src="js/sw-update.js?v=v185-2026-12-28" defer></script>
-  <script src="js/alerts.js?v=v185-2026-12-28" defer></script>
-  <script src="js/nav.js?v=v185-2026-12-28" defer></script>
-  <script src="js/visits.js?v=v185-2026-12-28" defer></script>
-  <script src="js/lake-picker.js?v=v185-2026-12-28" defer></script>
+  <script src="js/refresh.js?v=v186-2026-12-28" defer></script>
+  <script src="js/sw-update.js?v=v186-2026-12-28" defer></script>
+  <script src="js/alerts.js?v=v186-2026-12-28" defer></script>
+  <script src="js/nav.js?v=v186-2026-12-28" defer></script>
+  <script src="js/visits.js?v=v186-2026-12-28" defer></script>
+  <script src="js/lake-picker.js?v=v186-2026-12-28" defer></script>
 
-  <script src="js/a11y.js?v=v185-2026-12-28" defer></script>
+  <script src="js/a11y.js?v=v186-2026-12-28" defer></script>
 </body>
 </html>

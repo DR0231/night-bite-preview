@@ -5636,3 +5636,37 @@ html[data-contrast="more"] .night-chip { border-color: var(--amber); background:
 @media (min-width: 640px) { .log-gallery-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .log-photo-space.is-warn { color: var(--amber); font-weight: 600; }
 .log-photo-space[hidden] { display: none; }
+
+/* Log Slice 5: quick catch, fishing trip line, Logbook and Trips tabs */
+.log-quick { position: sticky; top: var(--header-h, 0px); z-index: 20; margin: 0 0 1rem; padding: 0.4rem 0; background: var(--navy); }
+.log-quick:has(.log-catch-panel:not([hidden])), .log-quick:has(.log-catch-after:not([hidden])) { position: static; }
+.log-catch-btn { display: block; width: 100%; min-height: 64px; font-size: 1.5rem; letter-spacing: 0.02em; }
+.log-catch-panel, .log-catch-after, .log-fishing { margin-top: 0.75rem; padding: 0.75rem; border: 2px solid var(--cream); border-radius: var(--radius); }
+.log-catch-panel[hidden], .log-catch-after[hidden], .log-fishing[hidden], .log-trips[hidden], .log-nofish-form[hidden], #log-nofish-form[hidden] { display: none; }
+.log-quick-where { display: grid; grid-template-columns: 1fr; gap: 0.5rem; }
+@media (min-width: 640px) { .log-quick-where { grid-template-columns: 1fr 1fr; } }
+.log-quick-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin: 0.5rem 0; }
+@media (min-width: 640px) { .log-quick-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.log-species-chip { min-height: 56px; padding: 0.5rem 0.75rem; border: 2px solid var(--cream); border-radius: var(--radius); background: var(--navy-light); color: var(--cream); font: inherit; font-size: 1.05rem; cursor: pointer; }
+.log-species-chip:hover, .log-species-chip:focus-visible { border-color: var(--amber); color: var(--amber); }
+.log-quick-more { margin: 0.25rem 0 0.75rem; }
+.log-quick-more > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.log-catch-saved { margin: 0 0 0.5rem; font-weight: 600; }
+.log-catch-adjust { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; }
+.log-stepper { display: flex; align-items: center; gap: 0.5rem; }
+.log-step { min-width: 56px; min-height: 56px; font-size: 1.5rem; }
+.log-stepper output { min-width: 2.5rem; text-align: center; font-size: 1.4rem; }
+.log-fate { display: flex; gap: 0.5rem; }
+.log-fate .filter-chip { min-height: 48px; min-width: 6rem; }
+.log-catch-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.log-catch-actions .btn, #log-quick-close, #log-fishing-end { min-height: 48px; }
+.log-fishing { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.log-fishing-text { margin: 0; flex: 1 1 12rem; }
+.log-tabs { display: flex; gap: 0.25rem; margin: 0.5rem 0 0.75rem; border-bottom: 2px solid var(--cream); }
+.log-tab { min-height: 48px; padding: 0.5rem 1.1rem; border: 0; border-bottom: 4px solid transparent; background: transparent; color: var(--cream); font: inherit; font-size: 1.05rem; cursor: pointer; }
+.log-tab[aria-selected="true"] { border-bottom-color: var(--amber); color: var(--amber); }
+.log-trips { margin-bottom: 1.5rem; }
+.log-nofish { margin: 0.5rem 0 1rem; }
+.log-trip-catches { margin: 0.5rem 0 0; padding-inline-start: 1.2rem; }
+.log-trip-catches li { margin: 0.2rem 0; }
+html[data-light="red"] .log-species-chip, html[data-light="red"] .log-catch-panel, html[data-light="red"] .log-catch-after, html[data-light="red"] .log-fishing { border-color: var(--cream); }

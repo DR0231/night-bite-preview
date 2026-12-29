@@ -1080,6 +1080,19 @@
   "pg.log_s4_pct": "({num}%)۔",
   "pg.log_s4_full": "اسٹوریج بھر رہی ہے۔ بیک اپ محفوظ کریں، پھر وہ تصویریں ہٹائیں جن کی آپ کو ضرورت نہیں۔",
   "pg.log_s4_open_paren": "(",
-  "pg.log_s4_photo_1": "1 تصویر"
+  "pg.log_s4_photo_1": "1 تصویر",
+  "pg.log_s5_saved_on_this_phone": "اس فون پر محفوظ ہوا:",
+  "pg.log_s5_at": "بجے",
+  "pg.log_s5_catch_undone__it_is_in_the_t": "شکار واپس کر دیا گیا۔ یہ ردی میں ہے۔",
+  "pg.log_s5_trip_ended": "دورہ ختم ہوا۔",
+  "pg.log_s5_trip_with_no_fish_saved": "بغیر مچھلی کا دورہ محفوظ ہوا۔",
+  "pg.log_s5_1_fish": "1 مچھلی",
+  "pg.log_s5_fish": "مچھلیاں",
+  "pg.log_s5_ended": "ختم",
+  "pg.log_s5_earlier_entries__grouped_by_": "پرانی اندراجات، دن کے حساب سے گروپ",
+  "pg.log_s5_comma_started": "، شروع",
+  "pg.log_s5_started_cap": "شروع",
+  "pg.log_s5_fishing_now_colon": "ابھی مچھلی پکڑ رہے ہیں:",
+  "pg.log_s5_fishing_now_lc": "ابھی مچھلی پکڑ رہے ہیں"
  }
 }

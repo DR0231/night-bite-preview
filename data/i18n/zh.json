@@ -1079,6 +1079,19 @@
   "pg.log_s4_pct": "（{num}%）。",
   "pg.log_s4_full": "存储空间快满了。请先保存备份，再删除不需要的照片。",
   "pg.log_s4_open_paren": "（",
-  "pg.log_s4_photo_1": "1 张照片"
+  "pg.log_s4_photo_1": "1 张照片",
+  "pg.log_s5_saved_on_this_phone": "已保存在这部手机上：",
+  "pg.log_s5_at": "于",
+  "pg.log_s5_catch_undone__it_is_in_the_t": "已撤销这次渔获。它在回收站里。",
+  "pg.log_s5_trip_ended": "出钓已结束。",
+  "pg.log_s5_trip_with_no_fish_saved": "已保存没钓到鱼的出钓。",
+  "pg.log_s5_1_fish": "1 条鱼",
+  "pg.log_s5_fish": "条鱼",
+  "pg.log_s5_ended": "结束于",
+  "pg.log_s5_earlier_entries__grouped_by_": "较早的记录，按日期分组",
+  "pg.log_s5_comma_started": "，开始于",
+  "pg.log_s5_started_cap": "开始于",
+  "pg.log_s5_fishing_now_colon": "正在钓鱼：",
+  "pg.log_s5_fishing_now_lc": "正在钓鱼"
  }
 }

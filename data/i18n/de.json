@@ -1079,6 +1079,19 @@
   "pg.log_s4_pct": "({num} %).",
   "pg.log_s4_full": "Der Speicher wird knapp. Speichere eine Sicherung und entferne dann Fotos, die du nicht brauchst.",
   "pg.log_s4_open_paren": "(",
-  "pg.log_s4_photo_1": "1 Foto"
+  "pg.log_s4_photo_1": "1 Foto",
+  "pg.log_s5_saved_on_this_phone": "Auf diesem Handy gespeichert:",
+  "pg.log_s5_at": "um",
+  "pg.log_s5_catch_undone__it_is_in_the_t": "Fang rückgängig gemacht. Er liegt im Papierkorb.",
+  "pg.log_s5_trip_ended": "Tour beendet.",
+  "pg.log_s5_trip_with_no_fish_saved": "Tour ohne Fisch gespeichert.",
+  "pg.log_s5_1_fish": "1 Fisch",
+  "pg.log_s5_fish": "Fische",
+  "pg.log_s5_ended": "beendet",
+  "pg.log_s5_earlier_entries__grouped_by_": "Frühere Einträge, nach Tag gruppiert",
+  "pg.log_s5_comma_started": "، begonnen",
+  "pg.log_s5_started_cap": "Begonnen",
+  "pg.log_s5_fishing_now_colon": "Gerade am Angeln:",
+  "pg.log_s5_fishing_now_lc": "gerade am Angeln"
  }
 }

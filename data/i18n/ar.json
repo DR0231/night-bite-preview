@@ -1080,6 +1080,19 @@
   "pg.log_s4_pct": "({num}%).",
   "pg.log_s4_full": "مساحة التخزين تقترب من الامتلاء. احفظ نسخة احتياطية، ثم أزل الصور التي لا تحتاجها.",
   "pg.log_s4_open_paren": "(",
-  "pg.log_s4_photo_1": "صورة واحدة"
+  "pg.log_s4_photo_1": "صورة واحدة",
+  "pg.log_s5_saved_on_this_phone": "حُفظ على هذا الهاتف:",
+  "pg.log_s5_at": "في",
+  "pg.log_s5_catch_undone__it_is_in_the_t": "تم التراجع عن الصيد. إنه في المهملات.",
+  "pg.log_s5_trip_ended": "انتهت الرحلة.",
+  "pg.log_s5_trip_with_no_fish_saved": "حُفظت رحلة بلا سمك.",
+  "pg.log_s5_1_fish": "سمكة واحدة",
+  "pg.log_s5_fish": "سمكات",
+  "pg.log_s5_ended": "انتهت",
+  "pg.log_s5_earlier_entries__grouped_by_": "إدخالات أقدم، مجمّعة حسب اليوم",
+  "pg.log_s5_comma_started": "، بدأت",
+  "pg.log_s5_started_cap": "بدأت",
+  "pg.log_s5_fishing_now_colon": "تصطاد الآن:",
+  "pg.log_s5_fishing_now_lc": "تصطاد الآن"
  }
 }

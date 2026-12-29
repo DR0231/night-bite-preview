@@ -977,6 +977,19 @@
   "pg.log_s4_pct": "({num}%).",
   "pg.log_s4_full": "Storage is getting full. Save a backup, then remove photos you don't need.",
   "pg.log_s4_open_paren": "(",
-  "pg.log_s4_photo_1": "1 photo"
+  "pg.log_s4_photo_1": "1 photo",
+  "pg.log_s5_saved_on_this_phone": "Saved on this phone:",
+  "pg.log_s5_at": "at",
+  "pg.log_s5_catch_undone__it_is_in_the_t": "Catch undone. It is in the trash.",
+  "pg.log_s5_trip_ended": "Trip ended.",
+  "pg.log_s5_trip_with_no_fish_saved": "Trip with no fish saved.",
+  "pg.log_s5_1_fish": "1 fish",
+  "pg.log_s5_fish": "fish",
+  "pg.log_s5_ended": "ended",
+  "pg.log_s5_earlier_entries__grouped_by_": "Earlier entries, grouped by day",
+  "pg.log_s5_comma_started": ", started",
+  "pg.log_s5_started_cap": "Started",
+  "pg.log_s5_fishing_now_colon": "Fishing now:",
+  "pg.log_s5_fishing_now_lc": "fishing now"
  }
 }

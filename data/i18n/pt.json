@@ -1079,6 +1079,19 @@
   "pg.log_s4_pct": "({num}%).",
   "pg.log_s4_full": "O armazenamento está ficando cheio. Salve um backup e depois remova as fotos de que não precisa.",
   "pg.log_s4_open_paren": "(",
-  "pg.log_s4_photo_1": "1 foto"
+  "pg.log_s4_photo_1": "1 foto",
+  "pg.log_s5_saved_on_this_phone": "Salvo neste celular:",
+  "pg.log_s5_at": "às",
+  "pg.log_s5_catch_undone__it_is_in_the_t": "Captura desfeita. Ela está na lixeira.",
+  "pg.log_s5_trip_ended": "Pescaria encerrada.",
+  "pg.log_s5_trip_with_no_fish_saved": "Pescaria sem peixe salva.",
+  "pg.log_s5_1_fish": "1 peixe",
+  "pg.log_s5_fish": "peixes",
+  "pg.log_s5_ended": "encerrou",
+  "pg.log_s5_earlier_entries__grouped_by_": "Entradas antigas, agrupadas por dia",
+  "pg.log_s5_comma_started": ", começou",
+  "pg.log_s5_started_cap": "Começou",
+  "pg.log_s5_fishing_now_colon": "Pescando agora:",
+  "pg.log_s5_fishing_now_lc": "pescando agora"
  }
 }
