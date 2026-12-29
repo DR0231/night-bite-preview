@@ -145,7 +145,13 @@ def quick_facts(lake):
     src, gauge, site = pool_cfg(lake)
     rows = []
     if F.get("motors"):
-        rows.append(("Motors and speed", t(F["motors"])))
+        motors = t(F["motors"])
+        W = F.get("wake")   # optional dated no wake line under Motors and speed, from an official rule or park map
+        if W:
+            links = "; ".join(f'<a href="{u}" target="_blank" rel="noopener">{t(n)}</a>' for n, u in W["sources"])
+            motors += (f'<br><span class="qf-wake">{t(W["text"])} Checked <time datetime="{W["checked"]}">{nice_date(W["checked"])}</time>. '
+                       f'Source: {links}.</span>')
+        rows.append(("Motors and speed", motors))
     if F.get("ramps"):
         ramps = t(F["ramps"])
         D = F.get("docks")   # optional dated end of season dock line; official source, or a dated site-owner report

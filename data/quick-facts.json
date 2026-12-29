@@ -120,6 +120,16 @@
           "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/buckeye-lake-state-park"
         ],
         "checked": "2026-11-03"
+      },
+      "wake": {
+        "text": "Buckeye Lake has two timed activity zones. Inside them, boats may only do the activity set for that time: 9 a.m. to 8 p.m. from Memorial Day to Labor Day, and 9 a.m. to sunset the rest of the year (state rule).",
+        "sources": [
+          [
+            "OAC 1501:47-3-32, watercraft operation in activity zone",
+            "https://codes.ohio.gov/ohio-administrative-code/rule-1501:47-3-32"
+          ]
+        ],
+        "checked": "2026-12-29"
       }
     },
     "oshaughnessy": {
@@ -206,7 +216,17 @@
           "ODNR, Griggs Reservoir Fishing Area",
           "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/griggs-reservoir-fishing-area"
         ]
-      ]
+      ],
+      "wake": {
+        "text": "Idle speed from the dam safety cables to buoy 1, on the eastern half from buoy 1 to buoy 2, from buoy 2 to buoy 3, from buoy 5 to buoy 6, and from buoy 7 north to 200 ft south of Rt. 161 (City code).",
+        "sources": [
+          [
+            "Columbus City Code Chapter 921, ordinance 0698-2024 (PDF)",
+            "https://mcclibraryfunctions.azurewebsites.us/api/ordinanceDownload/16219/1286124/pdf"
+          ]
+        ],
+        "checked": "2026-12-29"
+      }
     },
     "indian": {
       "checked": "2026-10-29",
@@ -300,7 +320,17 @@
           "OAC 1501:47-3-08, Ten-mile per hour speed limit; exceptions",
           "https://codes.ohio.gov/ohio-administrative-code/rule-1501:47-3-08"
         ]
-      ]
+      ],
+      "wake": {
+        "text": "ODNR's park map marks a no wake area on the upper lake near Camp Area B. Follow the posted buoys.",
+        "sources": [
+          [
+            "ODNR, Delaware park map (PDF)",
+            "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/parks/parkmaps/delawareparkmap.pdf"
+          ]
+        ],
+        "checked": "2026-12-29"
+      }
     },
     "deercreek": {
       "checked": "2026-10-31",
@@ -339,7 +369,17 @@
           "OAC 1501:47-3-08, Ten-mile per hour speed limit; exceptions",
           "https://codes.ohio.gov/ohio-administrative-code/rule-1501:47-3-08"
         ]
-      ]
+      ],
+      "wake": {
+        "text": "ODNR's park map marks part of the lake as no wake. Follow the posted buoys.",
+        "sources": [
+          [
+            "ODNR, Deer Creek park map (PDF)",
+            "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/parks/parkmaps/deercreekparkmap.pdf"
+          ]
+        ],
+        "checked": "2026-12-29"
+      }
     },
     "madison": {
       "checked": "2026-10-31",
@@ -859,7 +899,17 @@
           "OAC 1501:47-3-08, Ten-mile per hour speed limit; exceptions",
           "https://codes.ohio.gov/ohio-administrative-code/rule-1501:47-3-08"
         ]
-      ]
+      ],
+      "wake": {
+        "text": "ODNR's park map marks no wake areas in the middle of the lake near Miller's Landing and in the south arm near the Pointview ramp. Follow the posted buoys.",
+        "sources": [
+          [
+            "ODNR, Lake Milton park map (PDF)",
+            "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/parks/parkmaps/lakemiltonparkmap.pdf"
+          ]
+        ],
+        "checked": "2026-12-29"
+      }
     },
     "leesville": {
       "checked": "2026-11-03",
@@ -906,6 +956,20 @@
           "https://www.mwcd.org/wp-content/uploads/2023/11/rules_and_regulations_for_web.pdf"
         ],
         "checked": "2026-11-03"
+      },
+      "wake": {
+        "text": "Idle or no wake speed in the shore zone (within 300 ft of shore, or between shore and the buoys) and in buoyed no wake zones, at any time.",
+        "sources": [
+          [
+            "OAC 1501:47-9-02, speed limitations on MWCD waters",
+            "https://codes.ohio.gov/ohio-administrative-code/rule-1501:47-9-02"
+          ],
+          [
+            "MWCD Rules and Regulations, shore zone definition",
+            "https://www.mwcd.org/wp-content/uploads/2023/11/rules_and_regulations_for_web.pdf"
+          ]
+        ],
+        "checked": "2026-12-29"
       }
     },
     "grandlakestmarys": {
@@ -1062,7 +1126,17 @@
           "OAC 1501:47-3-08, Ten-mile per hour speed limit; exceptions",
           "https://codes.ohio.gov/ohio-administrative-code/rule-1501:47-3-08"
         ]
-      ]
+      ],
+      "wake": {
+        "text": "ODNR's park map marks a no wake area on the upper lake near the campground. Follow the posted buoys.",
+        "sources": [
+          [
+            "ODNR, Buck Creek park map (PDF)",
+            "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/parks/parkmaps/buckcreekparkmap.pdf"
+          ]
+        ],
+        "checked": "2026-12-29"
+      }
     },
     "rockyfork": {
       "checked": "2026-11-09",
@@ -1101,7 +1175,17 @@
           "OAC 1501:47-3-08, Ten-mile per hour speed limit; exceptions",
           "https://codes.ohio.gov/ohio-administrative-code/rule-1501:47-3-08"
         ]
-      ]
+      ],
+      "wake": {
+        "text": "ODNR's park map marks no wake areas at the west end and at the east end near the East Shore Drive ramp, and marks a no boats zone at the dam. Follow the posted buoys.",
+        "sources": [
+          [
+            "ODNR, Rocky Fork park map (PDF)",
+            "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/parks/parkmaps/rockyforkparkmap.pdf"
+          ]
+        ],
+        "checked": "2026-12-29"
+      }
     },
     "ladue": {
       "checked": "2026-11-11",
@@ -1172,7 +1256,17 @@
           "OAC 1501:47-3-08, Ten-mile per hour speed limit; exceptions",
           "https://codes.ohio.gov/ohio-administrative-code/rule-1501:47-3-08"
         ]
-      ]
+      ],
+      "wake": {
+        "text": "ODNR's park map marks no wake areas on the Rattlesnake arm, the Paint Creek arm near the Taylor Road ramp, the cove by the equestrian camp, the south cove and the water by the Deer Park ramp and marina, and marks a no boats area at the dam. Follow the posted buoys.",
+        "sources": [
+          [
+            "ODNR, Paint Creek park map (PDF)",
+            "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/parks/parkmaps/paintcreekparkmap.pdf"
+          ]
+        ],
+        "checked": "2026-12-29"
+      }
     },
     "portagelakes": {
       "checked": "2026-11-09",
@@ -1312,7 +1406,17 @@
           "ODNR fishing map",
           "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/nimisilalake2.pdf"
         ]
-      ]
+      ],
+      "wake": {
+        "text": "Electric motors must be operated at no wake speed (state rule).",
+        "sources": [
+          [
+            "OAC 1501:47-3-17, lakes permitting electric motors only",
+            "https://codes.ohio.gov/ohio-administrative-code/rule-1501:47-3-17"
+          ]
+        ],
+        "checked": "2026-12-29"
+      }
     },
     "cowan": {
       "checked": "2026-11-09",
@@ -1449,7 +1553,21 @@
           "MWCD Rules and Regulations, rule 3.21",
           "https://www.mwcd.org/wp-content/uploads/2023/11/rules_and_regulations_for_web.pdf"
         ]
-      ]
+      ],
+      "wake": {
+        "text": "Idle or no wake speed in the shore zone (within 300 ft of shore, or between shore and the buoys) and in buoyed no wake zones, at any time.",
+        "sources": [
+          [
+            "OAC 1501:47-9-02, speed limitations on MWCD waters",
+            "https://codes.ohio.gov/ohio-administrative-code/rule-1501:47-9-02"
+          ],
+          [
+            "MWCD Rules and Regulations, shore zone definition",
+            "https://www.mwcd.org/wp-content/uploads/2023/11/rules_and_regulations_for_web.pdf"
+          ]
+        ],
+        "checked": "2026-12-29"
+      }
     },
     "piedmont": {
       "checked": "2026-11-09",
@@ -1500,7 +1618,21 @@
           "MWCD Rules and Regulations, rule 3.21",
           "https://www.mwcd.org/wp-content/uploads/2023/11/rules_and_regulations_for_web.pdf"
         ]
-      ]
+      ],
+      "wake": {
+        "text": "Idle or no wake speed in the shore zone (within 300 ft of shore, or between shore and the buoys) and in buoyed no wake zones, at any time.",
+        "sources": [
+          [
+            "OAC 1501:47-9-02, speed limitations on MWCD waters",
+            "https://codes.ohio.gov/ohio-administrative-code/rule-1501:47-9-02"
+          ],
+          [
+            "MWCD Rules and Regulations, shore zone definition",
+            "https://www.mwcd.org/wp-content/uploads/2023/11/rules_and_regulations_for_web.pdf"
+          ]
+        ],
+        "checked": "2026-12-29"
+      }
     },
     "clendening": {
       "checked": "2026-11-09",
@@ -1551,7 +1683,21 @@
           "MWCD Rules and Regulations, rule 3.21",
           "https://www.mwcd.org/wp-content/uploads/2023/11/rules_and_regulations_for_web.pdf"
         ]
-      ]
+      ],
+      "wake": {
+        "text": "Idle or no wake speed in the shore zone (within 300 ft of shore, or between shore and the buoys) and in buoyed no wake zones, at any time.",
+        "sources": [
+          [
+            "OAC 1501:47-9-02, speed limitations on MWCD waters",
+            "https://codes.ohio.gov/ohio-administrative-code/rule-1501:47-9-02"
+          ],
+          [
+            "MWCD Rules and Regulations, shore zone definition",
+            "https://www.mwcd.org/wp-content/uploads/2023/11/rules_and_regulations_for_web.pdf"
+          ]
+        ],
+        "checked": "2026-12-29"
+      }
     },
     "atwood": {
       "checked": "2026-11-09",
@@ -1602,7 +1748,21 @@
           "MWCD Rules and Regulations, rule 3.21",
           "https://www.mwcd.org/wp-content/uploads/2023/11/rules_and_regulations_for_web.pdf"
         ]
-      ]
+      ],
+      "wake": {
+        "text": "Idle or no wake speed in the shore zone (within 300 ft of shore, or between shore and the buoys) and in buoyed no wake zones, at any time.",
+        "sources": [
+          [
+            "OAC 1501:47-9-02, speed limitations on MWCD waters",
+            "https://codes.ohio.gov/ohio-administrative-code/rule-1501:47-9-02"
+          ],
+          [
+            "MWCD Rules and Regulations, shore zone definition",
+            "https://www.mwcd.org/wp-content/uploads/2023/11/rules_and_regulations_for_web.pdf"
+          ]
+        ],
+        "checked": "2026-12-29"
+      }
     },
     "charlesmill": {
       "checked": "2026-11-09",
@@ -1653,7 +1813,21 @@
           "MWCD Rules and Regulations, rule 3.21",
           "https://www.mwcd.org/wp-content/uploads/2023/11/rules_and_regulations_for_web.pdf"
         ]
-      ]
+      ],
+      "wake": {
+        "text": "Idle or no wake speed in the shore zone (within 300 ft of shore, or between shore and the buoys) and in buoyed no wake zones, at any time.",
+        "sources": [
+          [
+            "OAC 1501:47-9-02, speed limitations on MWCD waters",
+            "https://codes.ohio.gov/ohio-administrative-code/rule-1501:47-9-02"
+          ],
+          [
+            "MWCD Rules and Regulations, shore zone definition",
+            "https://www.mwcd.org/wp-content/uploads/2023/11/rules_and_regulations_for_web.pdf"
+          ]
+        ],
+        "checked": "2026-12-29"
+      }
     },
     "pleasanthill": {
       "checked": "2026-11-09",
@@ -1700,7 +1874,21 @@
           "MWCD Rules and Regulations, rule 3.21",
           "https://www.mwcd.org/wp-content/uploads/2023/11/rules_and_regulations_for_web.pdf"
         ]
-      ]
+      ],
+      "wake": {
+        "text": "Idle or no wake speed in the shore zone (within 300 ft of shore, or between shore and the buoys) and in buoyed no wake zones, at any time.",
+        "sources": [
+          [
+            "OAC 1501:47-9-02, speed limitations on MWCD waters",
+            "https://codes.ohio.gov/ohio-administrative-code/rule-1501:47-9-02"
+          ],
+          [
+            "MWCD Rules and Regulations, shore zone definition",
+            "https://www.mwcd.org/wp-content/uploads/2023/11/rules_and_regulations_for_web.pdf"
+          ]
+        ],
+        "checked": "2026-12-29"
+      }
     },
     "beachcity": {
       "checked": "2026-11-09",
@@ -1751,7 +1939,21 @@
           "MWCD Rules and Regulations, rule 3.21",
           "https://www.mwcd.org/wp-content/uploads/2023/11/rules_and_regulations_for_web.pdf"
         ]
-      ]
+      ],
+      "wake": {
+        "text": "Idle or no wake speed in the shore zone (within 300 ft of shore, or between shore and the buoys) and in buoyed no wake zones, at any time.",
+        "sources": [
+          [
+            "OAC 1501:47-9-02, speed limitations on MWCD waters",
+            "https://codes.ohio.gov/ohio-administrative-code/rule-1501:47-9-02"
+          ],
+          [
+            "MWCD Rules and Regulations, shore zone definition",
+            "https://www.mwcd.org/wp-content/uploads/2023/11/rules_and_regulations_for_web.pdf"
+          ]
+        ],
+        "checked": "2026-12-29"
+      }
     },
     "wingfoot": {
       "checked": "2026-11-10",
@@ -1832,7 +2034,17 @@
           "Geauga Park District rules",
           "http://www.geaugaparkdistrict.org/wp-content/uploads/2018/02/gpd-rules.pdf"
         ]
-      ]
+      ],
+      "wake": {
+        "text": "No wake. No gas motor may be attached, even if not used, and no gasoline on board (Geauga Park District).",
+        "sources": [
+          [
+            "Geauga Park District, canoeing, kayaking and boating",
+            "https://geaugaparkdistrict.org/activity/canoeing-kayaking-boating/"
+          ]
+        ],
+        "checked": "2026-12-29"
+      }
     },
     "guilford": {
       "checked": "2026-11-10",
@@ -1942,7 +2154,17 @@
           "ODNR fishing map",
           "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/pundersonlake2.pdf"
         ]
-      ]
+      ],
+      "wake": {
+        "text": "Electric motors must be operated at no wake speed (state rule).",
+        "sources": [
+          [
+            "OAC 1501:47-3-17, lakes permitting electric motors only",
+            "https://codes.ohio.gov/ohio-administrative-code/rule-1501:47-3-17"
+          ]
+        ],
+        "checked": "2026-12-29"
+      }
     },
     "wellington": {
       "checked": "2026-11-10",
@@ -2055,7 +2277,17 @@
           "ODNR fishing map",
           "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/harguscreeklake2.pdf"
         ]
-      ]
+      ],
+      "wake": {
+        "text": "Electric motors must be operated at no wake speed (state rule).",
+        "sources": [
+          [
+            "OAC 1501:47-3-17, lakes permitting electric motors only",
+            "https://codes.ohio.gov/ohio-administrative-code/rule-1501:47-3-17"
+          ]
+        ],
+        "checked": "2026-12-29"
+      }
     },
     "stonelick": {
       "checked": "2026-11-16",
@@ -2090,7 +2322,17 @@
           "ODNR fishing map",
           "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/stonelicklake2.pdf"
         ]
-      ]
+      ],
+      "wake": {
+        "text": "Electric motors must be operated at no wake speed (state rule).",
+        "sources": [
+          [
+            "OAC 1501:47-3-17, lakes permitting electric motors only",
+            "https://codes.ohio.gov/ohio-administrative-code/rule-1501:47-3-17"
+          ]
+        ],
+        "checked": "2026-12-29"
+      }
     },
     "grant": {
       "checked": "2026-11-16",
@@ -2332,7 +2574,17 @@
           "ODNR fishing map",
           "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/lakehope1.pdf"
         ]
-      ]
+      ],
+      "wake": {
+        "text": "Electric motors must be operated at no wake speed (state rule).",
+        "sources": [
+          [
+            "OAC 1501:47-3-17, lakes permitting electric motors only",
+            "https://codes.ohio.gov/ohio-administrative-code/rule-1501:47-3-17"
+          ]
+        ],
+        "checked": "2026-12-29"
+      }
     },
     "findlayreservoirs": {
       "checked": "2026-11-16",

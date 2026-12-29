@@ -6,6 +6,7 @@
  },
  "strings": {
   "rockyfork.00d9b594": "Więcej wód w południowo-zachodnim Ohio",
+  "rockyfork.0363be04": "Mapa parku ODNR oznacza strefy bez fali na zachodnim krańcu i na wschodnim krańcu koło rampy East Shore Drive, a także oznacza strefę zakazu dla łodzi przy zaporze. Stosuj się do ustawionych boi. Sprawdzono",
   "rockyfork.05ff0923": "Park stanowy Rocky Fork czynny jest 6 am do 11 pm; ODNR umożliwia legalną rekreację, np. wędkowanie, poza tymi godzinami. Nieograniczona moc. Sześć ramp w parku stanowym jest przypiętych; Marina North Beach zajmuje się sprzedażą paliwa. Linia brzegowa śledzona z OpenStreetMap, nie do celów nawigacji.",
   "rockyfork.072dc887": ", szybko rośnie",
   "rockyfork.07f6d49b": "punktów lub więcej to Dobrze,",
@@ -112,6 +113,7 @@
   "rockyfork.d0d91e80": "i dostęp dla wędkarzy",
   "rockyfork.d7be4f63": ", w innym razie",
   "rockyfork.df406055": "inHg; szybko oznacza",
+  "rockyfork.df65c208": "ODNR, mapa parku Rocky Fork (PDF)",
   "rockyfork.e13f20bc": "oświetlenia)",
   "rockyfork.e211ba05": "Rekordy pończoch",
   "rockyfork.e37b9081": "(ODNR). Crappie 30 dziennie, minimum 9″ (2026, 27 zasad).",
