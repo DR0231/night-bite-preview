@@ -1332,6 +1332,8 @@
   "pg.dam_feeder_gate": "Vanne d’alimentation de Long Lake : {num} pieds cubes par seconde",
   "pg.dam_temp_at": "Température de l’eau au barrage : {num}",
   "pg.dam_temp_below": "Température de l’eau en aval du barrage : {num}",
-  "pg.dam_when": "· {time} ·"
+  "pg.dam_when": "· {time} ·",
+  "pg.live_pool_surface": "Mise à jour en direct {src} : niveau (provisoire). Pas de sonde publique de température de surface du lac sur ce lac.",
+  "pg.snap_prov_surface": "Relevé provisoire ; votre navigateur peut l’actualiser depuis {src}. Pas de sonde publique de température de surface du lac sur ce lac. Jamais inventé."
  }
 }

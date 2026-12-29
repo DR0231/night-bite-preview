@@ -1332,6 +1332,8 @@
   "pg.dam_feeder_gate": "Comporta de alimentação de Long Lake: {num} pés cúbicos por segundo",
   "pg.dam_temp_at": "Temperatura da água na barragem: {num}",
   "pg.dam_temp_below": "Temperatura da água abaixo da barragem: {num}",
-  "pg.dam_when": "· {time} ·"
+  "pg.dam_when": "· {time} ·",
+  "pg.live_pool_surface": "Atualização ao vivo {src}: nível (provisório). Não há medidor público de temperatura da superfície do lago neste lago.",
+  "pg.snap_prov_surface": "Dados provisórios; seu navegador pode atualizá-los em {src}. Este lago não tem medidor público de temperatura da superfície do lago. Nunca inventados."
  }
 }

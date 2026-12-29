@@ -1332,6 +1332,8 @@
   "pg.dam_feeder_gate": "Zulaufschütz von Long Lake: {num} Kubikfuß pro Sekunde",
   "pg.dam_temp_at": "Wassertemperatur an der Talsperre: {num}",
   "pg.dam_temp_below": "Wassertemperatur unterhalb der Talsperre: {num}",
-  "pg.dam_when": "· {time} ·"
+  "pg.dam_when": "· {time} ·",
+  "pg.live_pool_surface": "{src} live aktualisiert: Pegel (vorläufig). Kein öffentlicher Pegel für die Oberflächentemperatur des Sees an diesem See.",
+  "pg.snap_prov_surface": "Vorläufige Momentaufnahme; dein Browser kann sie von {src} aktualisieren. An diesem See gibt es keinen öffentlichen Pegel für die Oberflächentemperatur des Sees. Nie erfunden."
  }
 }

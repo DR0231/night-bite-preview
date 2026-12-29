@@ -1332,6 +1332,8 @@
   "pg.dam_feeder_gate": "Zasuwa zasilająca Long Lake: {num} stóp sześciennych na sekundę",
   "pg.dam_temp_at": "Temperatura wody przy zaporze: {num}",
   "pg.dam_temp_below": "Temperatura wody poniżej zapory: {num}",
-  "pg.dam_when": "· {time} ·"
+  "pg.dam_when": "· {time} ·",
+  "pg.live_pool_surface": "Aktualizacja {src} na żywo: poziom (wstępny). Na tym jeziorze nie ma publicznego pomiaru temperatury powierzchni jeziora.",
+  "pg.snap_prov_surface": "Dane wstępne; przeglądarka może je odświeżyć z {src}. Na tym jeziorze nie ma publicznego pomiaru temperatury powierzchni jeziora. Nigdy niezmyślane."
  }
 }

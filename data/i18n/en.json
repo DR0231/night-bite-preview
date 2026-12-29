@@ -1230,6 +1230,8 @@
   "pg.dam_feeder_gate": "Long Lake feeder gate: {num} cubic feet per second",
   "pg.dam_temp_at": "Water temperature at the dam: {num}",
   "pg.dam_temp_below": "Water temperature below the dam: {num}",
-  "pg.dam_when": "· {time} ·"
+  "pg.dam_when": "· {time} ·",
+  "pg.live_pool_surface": "Live {src} refresh updated pool (provisional). No public lake surface temperature gauge on this lake.",
+  "pg.snap_prov_surface": "Provisional snapshot; your browser may refresh it from {src}. No public lake surface temperature gauge on this lake. Never invented."
  }
 }

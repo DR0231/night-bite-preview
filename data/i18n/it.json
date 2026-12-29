@@ -1332,6 +1332,8 @@
   "pg.dam_feeder_gate": "Paratoia di alimentazione di Long Lake: {num} piedi cubi al secondo",
   "pg.dam_temp_at": "Temperatura dell’acqua alla diga: {num}",
   "pg.dam_temp_below": "Temperatura dell’acqua a valle della diga: {num}",
-  "pg.dam_when": "· {time} ·"
+  "pg.dam_when": "· {time} ·",
+  "pg.live_pool_surface": "Aggiornamento {src} in diretta: livello (provvisorio). Nessuna sonda pubblica della temperatura di superficie del lago su questo lago.",
+  "pg.snap_prov_surface": "Dati provvisori; il browser può aggiornarli da {src}. Nessuna sonda pubblica della temperatura di superficie del lago su questo lago. Mai inventati."
  }
 }

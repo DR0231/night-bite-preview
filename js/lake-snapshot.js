@@ -80,9 +80,11 @@
     checked.appendChild(a(P.gaugeUrl, "Live " + P.srcName + " gauge"));
     checked.appendChild(document.createTextNode("."));
   }
+  var DAMTEMP = !!(window.NightBiteLakes && window.NightBiteLakes.dam && window.NightBiteLakes.dam[LK.id] && window.NightBiteLakes.dam[LK.id].temp);
   var note = P.temp ? "" : P.outflow ? " USACE outflow temp; it is not lake surface temperature." :
+    DAMTEMP ? " No public lake surface temperature gauge on this lake." :
     P.profile ? " No live water temp; the Corps posts a temperature profile." : " No public water temp gauge on this lake.";
-  if (temp && !P.temp) temp.textContent = P.outflow ? "USACE outflow temp, not lake surface" : P.profile ? "No live water temp" : "No public water temp gauge";
+  if (temp && !P.temp) temp.textContent = P.outflow ? "USACE outflow temp, not lake surface" : DAMTEMP ? "No public lake surface temperature gauge" : P.profile ? "No live water temp" : "No public water temp gauge";
   // a lake with its own temp gauge (Griggs, Indian Lake): its own snapshot temp with its time, never the page's baked
   // Hoover reading (water.html shows this line)
   if (temp && P.temp) {

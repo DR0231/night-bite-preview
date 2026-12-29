@@ -93,9 +93,13 @@ def pool_card(page, pool):
             # the saved temp is as old as the saved level, so it is not baked as the current temp
             temp = "No water temp in the last check"
         else:
+            dam_temp = bool(re.search(r'(?:data-lake|nb-home" content)="(?:oshaughnessy|mosquito|berlin|westbranch|milton|caesarcreek|cjbrown)"', page))
             temp = ("USACE outflow temp, not lake surface" if pool.get("outflow")
+                    else "No public lake surface temperature gauge" if dam_temp
                     else "No live water temp" if pool.get("profile") else "No public water temp gauge")
+        dam_temp = bool(re.search(r'(?:data-lake|nb-home" content)="(?:oshaughnessy|mosquito|berlin|westbranch|milton|caesarcreek|cjbrown)"', page))
         note = ("" if pool.get("temp") else " USACE outflow temp; it is not lake surface temperature." if pool.get("outflow")
+                else " No public lake surface temperature gauge on this lake." if dam_temp
                 else " No live water temp; the Corps posts a temperature profile." if pool.get("profile") else " No public water temp gauge on this lake.")
         status = f'Provisional snapshot; your browser may refresh it from {t(pool["srcName"])}.' + note + " Never invented."
     else:

@@ -1332,6 +1332,8 @@
   "pg.dam_feeder_gate": "Long Lake の導水ゲート: {num} 立方フィート毎秒",
   "pg.dam_temp_at": "ダムの水温: {num}",
   "pg.dam_temp_below": "ダム下流の水温: {num}",
-  "pg.dam_when": "· {time} ·"
+  "pg.dam_when": "· {time} ·",
+  "pg.live_pool_surface": "{src} ライブ更新：水位（暫定値）。この湖には公開の湖面水温計がありません。",
+  "pg.snap_prov_surface": "暫定スナップショットです。ブラウザが{src}から更新する場合があります。この湖には公開の湖面水温計がありません。データは創作しません。"
  }
 }

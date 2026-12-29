@@ -1332,6 +1332,8 @@
   "pg.dam_feeder_gate": "Cửa cấp nước Long Lake: {num} feet khối mỗi giây",
   "pg.dam_temp_at": "Nhiệt độ nước tại đập: {num}",
   "pg.dam_temp_below": "Nhiệt độ nước phía dưới đập: {num}",
-  "pg.dam_when": "· {time} ·"
+  "pg.dam_when": "· {time} ·",
+  "pg.live_pool_surface": "Cập nhật trực tiếp {src}: mực nước (tạm thời). Hồ này không có trạm đo nhiệt độ mặt hồ công khai.",
+  "pg.snap_prov_surface": "Dữ liệu tạm thời; trình duyệt có thể làm mới từ {src}. Hồ này không có trạm đo nhiệt độ mặt hồ công khai. Không bao giờ bịa."
  }
 }

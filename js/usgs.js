@@ -56,6 +56,10 @@
   var CWMS = !!(LP && LP.src === "cwms");
   var OUTFLOW = (LP && LP.outflow) || null;   // Corps outflow water temperature, labelled outflow
   var PROFILE = (LP && LP.profile) || null;   // Corps temperature profile only (dated, not live)
+  function damTemp() {
+    var d = LS && LS.dam && LS.dam[pageLake()];
+    return !!(d && d.temp);
+  }
   var GAUGE_URL = (LP && LP.gaugeUrl) ||
     "https://waterdata.usgs.gov/monitoring-location/USGS-03228400/";
   var LS = window.NightBiteLakes;
@@ -368,6 +372,8 @@
           }
           if (!PARAM_TEMP && OUTFLOW && out && statusEl) {
             statusEl.textContent += " USACE outflow temp updated; it is not lake surface temperature.";   // pg.live_pool_out, one node
+          } else if (!PARAM_TEMP && damTemp() && statusEl) {
+            statusEl.textContent += " No public lake surface temperature gauge on this lake.";   // pg.live_pool_surface, one node
           } else if (!PARAM_TEMP && PROFILE && statusEl) {
             statusEl.textContent += " No live water temp; the Corps posts a temperature profile.";   // pg.live_pool_prof, one node
           } else if (!PARAM_TEMP && !OUTFLOW && statusEl) {
