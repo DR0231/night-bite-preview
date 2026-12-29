@@ -1,10 +1,10 @@
 {
   "count": 1807,
   "format": 1,
-  "generated": "2026-12-29T14:02:44Z",
-  "sw_version": "v199-2026-12-29",
+  "generated": "2026-12-29T14:16:30Z",
+  "sw_version": "v200-2026-12-29",
   "total_bytes": 40758789,
-  "version": 2026122903,
+  "version": 2026122904,
   "files": {
     "data/i18n/pages/404.ar.json": {"bytes": 280, "sha256": "194525be7a4b78f76c15a5c23f093bac759b831ab6a6436fe6a163d4bcddc2f4"},
     "data/i18n/pages/404.de.json": {"bytes": 255, "sha256": "1831c4737b7f1f1f2886374a41b1adbe7023bbf53e1409bbf98b427ff281e773"},

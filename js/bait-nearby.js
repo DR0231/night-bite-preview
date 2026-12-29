@@ -55,6 +55,12 @@
     time.textContent = "about " + min + " min" + (you ? " from you" : "");
     info.appendChild(name);
     info.appendChild(time);
+    if (s.season) {
+      var season = document.createElement("span");
+      season.className = "bait-season";
+      season.textContent = s.season;
+      info.appendChild(season);
+    }
     var a = document.createElement("a");
     a.className = "btn btn-ghost bait-go";
     // q: an exact search for a shop whose name and address open a different listing (another business at the same address)

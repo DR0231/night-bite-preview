@@ -1334,6 +1334,9 @@
   "pg.dam_temp_below": "大坝下游水温：{num}",
   "pg.dam_when": "· {time} ·",
   "pg.live_pool_surface": "{src} 实时更新：水位（临时数据）。此湖没有公共湖面水温监测站。",
-  "pg.snap_prov_surface": "临时快照；浏览器可能会从 {src} 刷新。此湖没有公共湖面水温监测站。绝不编造。"
+  "pg.snap_prov_surface": "临时快照；浏览器可能会从 {src} 刷新。此湖没有公共湖面水温监测站。绝不编造。",
+  "pg.bait_season": "季节性",
+  "pg.bait_season_apr_oct": "季节性，4月至10月",
+  "pg.bait_season_mid_apr_oct": "季节性，4月中旬至10月"
  }
 }

@@ -37,7 +37,7 @@
  * Kill switch: see SERVICE-WORKER.md.
  */
 var PREFIX = "nb-preview-";
-var VERSION = "v199-2026-12-29";
+var VERSION = "v200-2026-12-29";
 var SCOPE = new URL("./", self.location).href;
 var NETWORK_TIMEOUT = 4000;
 var PRECACHE_CACHE = PREFIX + "precache";
@@ -667,12 +667,12 @@ var REVISIONS = {
   "favicon.svg": "a4203bb6ec2d",
   "favicon.ico": "ec8fafebba48",
   "apple-touch-icon.png": "ae1b52f0a95b",
-  "css/styles.css": "01cccc6f3eff",
+  "css/styles.css": "473494b2016c",
   "js/alerts.js": "713acdc6077f",
   "js/astro.js": "b4bc6eaae49d",
   "js/night-rules.js": "2da2ee317b64",
   "js/i18n.js": "fce8859403a1",
-  "js/bait-nearby.js": "b75e87af32d4",
+  "js/bait-nearby.js": "dfc6749c2869",
   "js/biting-boot.js": "15b082788035",
   "js/biting.js": "862502eac8b4",
   "js/community-log.js": "abd30ab54364",
@@ -722,7 +722,7 @@ var REVISIONS = {
   "js/local-notes.js": "d68fc177c5f1",
   "js/docks.js": "a1a7f6febfb1",
   "data/quick-facts.json": "417e57cdeffd",
-  "data/bait-shops.json": "f6f797aeccc3",
+  "data/bait-shops.json": "aab627e94d63",
   "data/community-log.json": "11d7942a8e63",
   "data/tournaments.json": "d843f370ad46",
   "assets/fonts/night-bite-pixel-bold.woff2": "3e683f59654f",

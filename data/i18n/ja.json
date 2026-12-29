@@ -1334,6 +1334,9 @@
   "pg.dam_temp_below": "ダム下流の水温: {num}",
   "pg.dam_when": "· {time} ·",
   "pg.live_pool_surface": "{src} ライブ更新：水位（暫定値）。この湖には公開の湖面水温計がありません。",
-  "pg.snap_prov_surface": "暫定スナップショットです。ブラウザが{src}から更新する場合があります。この湖には公開の湖面水温計がありません。データは創作しません。"
+  "pg.snap_prov_surface": "暫定スナップショットです。ブラウザが{src}から更新する場合があります。この湖には公開の湖面水温計がありません。データは創作しません。",
+  "pg.bait_season": "季節限定",
+  "pg.bait_season_apr_oct": "季節限定、4月から10月",
+  "pg.bait_season_mid_apr_oct": "季節限定、4月中旬から10月"
  }
 }

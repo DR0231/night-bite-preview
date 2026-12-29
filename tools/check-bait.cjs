@@ -19,7 +19,7 @@ let pass=0,fail=0;const out=[];function ok(n,c,i){c?pass++:fail++; if(!c||proces
    await p.goto(BASE+id+'/'+(process.env.V2?'?v='+Date.now():''),{waitUntil:'load'});
    await p.waitForFunction(()=>document.getElementById('bait-nearby').dataset.state!=='loading',null,{timeout:15000}).catch(()=>{});
    const r=await p.evaluate(()=>{const c=document.getElementById('bait-nearby');const cs=getComputedStyle(c);
-     const rows=[...c.querySelectorAll('.bait-row')].map(li=>({n:li.querySelector('.bait-name').textContent,t:li.querySelector('.bait-time').textContent,h:li.querySelector('a').href}));
+     const rows=[...c.querySelectorAll('.bait-row')].map(li=>({n:li.querySelector('.bait-name').textContent,t:li.querySelector('.bait-time').textContent,h:li.querySelector('a').href,season:(li.querySelector('.bait-season')||{}).textContent||''}));
      const cond=document.getElementById('conditions').getBoundingClientRect(),bb=c.getBoundingClientRect();
      // Bait sits under Tonight in the same column (or under it in the phone stack). Wrappers
      // for the even two-column layout mean it may not be the next section sibling in the DOM.
@@ -34,6 +34,7 @@ let pass=0,fail=0;const out=[];function ok(n,c,i){c?pass++:fail++; if(!c||proces
    ok(W+'placed after conditions',r.afterCond&&r.below);
    ok(W+'names match data',JSON.stringify(r.rows.map(x=>x.n))===JSON.stringify(exp.map(x=>x.name)),r.rows.map(x=>x.n));
    ok(W+'times',r.rows.every((x,i)=>x.t==='about '+exp[i].min+' min'));
+   ok(W+'season notes',r.rows.every((x,i)=>x.season===(exp[i].season||'')),r.rows.map(x=>x.season));
    ok(W+'3 visible max',r.vis3===Math.min(3,exp.length));
    ok(W+'more shown iff >3',r.moreHidden===(exp.length<=3));
    ok(W+'directions urls',r.rows.every((x,i)=>{const u=new URL(x.h);return u.origin==='https://www.google.com'&&u.pathname==='/maps/search/'&&u.searchParams.get('api')==='1'&&u.searchParams.get('query')===(exp[i].q||exp[i].name+' '+exp[i].address)}));

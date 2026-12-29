@@ -1334,6 +1334,9 @@
   "pg.dam_temp_below": "Temperatura wody poniżej zapory: {num}",
   "pg.dam_when": "· {time} ·",
   "pg.live_pool_surface": "Aktualizacja {src} na żywo: poziom (wstępny). Na tym jeziorze nie ma publicznego pomiaru temperatury powierzchni jeziora.",
-  "pg.snap_prov_surface": "Dane wstępne; przeglądarka może je odświeżyć z {src}. Na tym jeziorze nie ma publicznego pomiaru temperatury powierzchni jeziora. Nigdy niezmyślane."
+  "pg.snap_prov_surface": "Dane wstępne; przeglądarka może je odświeżyć z {src}. Na tym jeziorze nie ma publicznego pomiaru temperatury powierzchni jeziora. Nigdy niezmyślane.",
+  "pg.bait_season": "Sezonowo",
+  "pg.bait_season_apr_oct": "Sezonowo, od kwietnia do października",
+  "pg.bait_season_mid_apr_oct": "Sezonowo, od połowy kwietnia do października"
  }
 }

@@ -1334,6 +1334,9 @@
   "pg.dam_temp_below": "Temperatura ng tubig sa ibaba ng dam: {num}",
   "pg.dam_when": "· {time} ·",
   "pg.live_pool_surface": "Live na update ng {src}: lebel (pansamantala). Walang pampublikong gauge ng temperatura sa ibabaw ng lawa sa lawang ito.",
-  "pg.snap_prov_surface": "Pansamantalang snapshot; maaaring i-refresh ito ng browser mo mula sa {src}. Walang pampublikong gauge ng temperatura sa ibabaw ng lawa sa lawang ito. Hindi kailanman inimbento."
+  "pg.snap_prov_surface": "Pansamantalang snapshot; maaaring i-refresh ito ng browser mo mula sa {src}. Walang pampublikong gauge ng temperatura sa ibabaw ng lawa sa lawang ito. Hindi kailanman inimbento.",
+  "pg.bait_season": "Seasonal",
+  "pg.bait_season_apr_oct": "Seasonal, Abril hanggang Oktubre",
+  "pg.bait_season_mid_apr_oct": "Seasonal, kalagitnaan ng Abril hanggang Oktubre"
  }
 }

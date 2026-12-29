@@ -1334,6 +1334,9 @@
   "pg.dam_temp_below": "댐 아래쪽 수온: {num}",
   "pg.dam_when": "· {time} ·",
   "pg.live_pool_surface": "{src} 실시간 업데이트: 수위(잠정). 이 호수에는 공공 호수 표면 수온 측정기가 없습니다.",
-  "pg.snap_prov_surface": "잠정 스냅샷입니다. 브라우저가 {src}에서 새로 고칠 수 있습니다. 이 호수에는 공공 호수 표면 수온 측정기가 없습니다. 절대 지어내지 않습니다."
+  "pg.snap_prov_surface": "잠정 스냅샷입니다. 브라우저가 {src}에서 새로 고칠 수 있습니다. 이 호수에는 공공 호수 표면 수온 측정기가 없습니다. 절대 지어내지 않습니다.",
+  "pg.bait_season": "계절 운영",
+  "pg.bait_season_apr_oct": "계절 운영, 4월부터 10월까지",
+  "pg.bait_season_mid_apr_oct": "계절 운영, 4월 중순부터 10월까지"
  }
 }

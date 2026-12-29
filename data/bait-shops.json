@@ -264,6 +264,15 @@
     "min": 5,
     "lat": 39.5413961,
     "lng": -82.4506962
+   },
+   {
+    "name": "Lake Logan Marina",
+    "address": "30443 Lake Logan Rd, Logan, OH 43138",
+    "min": 5,
+    "lat": 39.538546,
+    "lng": -82.452146,
+    "q": "Lake Logan Marina 30443 Lake Logan Rd, Logan, OH 43138",
+    "season": "Seasonal, mid-April through October"
    }
   ],
   "saltfork": [
@@ -439,6 +448,15 @@
     "lat": 40.4657046,
     "lng": -81.1846971,
     "q": "Leesville Lake South Fork Marina 4131 Deer Rd SW, Bowerston, OH 44695"
+   },
+   {
+    "name": "Leesville North Fork Marina & Campground",
+    "address": "2126 Azalea Rd SW, Carrollton, OH 44615",
+    "min": 35,
+    "lat": 40.5113953,
+    "lng": -81.1433101,
+    "q": "Leesville North Fork Marina & Campground 2126 Azalea Rd SW, Carrollton, OH 44615",
+    "season": "Seasonal"
    },
    {
     "name": "Last Stop Tackle Shop",
@@ -814,6 +832,15 @@
    }
   ],
   "pleasanthill": [
+   {
+    "name": "Pleasant Hill Marina",
+    "address": "3431 OH-95, Perrysville, OH 44864",
+    "min": 15,
+    "lat": 40.6442376,
+    "lng": -82.3440165,
+    "q": "Pleasant Hill Marina 3431 OH-95, Perrysville, OH 44864",
+    "season": "Seasonal, April through October"
+   },
    {
     "name": "Big Fish General Store & Bait",
     "address": "3911 OH-95, Perrysville, OH",

@@ -1334,6 +1334,9 @@
   "pg.dam_temp_below": "Température de l’eau en aval du barrage : {num}",
   "pg.dam_when": "· {time} ·",
   "pg.live_pool_surface": "Mise à jour en direct {src} : niveau (provisoire). Pas de sonde publique de température de surface du lac sur ce lac.",
-  "pg.snap_prov_surface": "Relevé provisoire ; votre navigateur peut l’actualiser depuis {src}. Pas de sonde publique de température de surface du lac sur ce lac. Jamais inventé."
+  "pg.snap_prov_surface": "Relevé provisoire ; votre navigateur peut l’actualiser depuis {src}. Pas de sonde publique de température de surface du lac sur ce lac. Jamais inventé.",
+  "pg.bait_season": "Saisonnier",
+  "pg.bait_season_apr_oct": "Saisonnier, d’avril à octobre",
+  "pg.bait_season_mid_apr_oct": "Saisonnier, de la mi-avril à octobre"
  }
 }

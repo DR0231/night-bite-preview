@@ -1334,6 +1334,9 @@
   "pg.dam_temp_below": "Tanperati dlo anba baraj la: {num}",
   "pg.dam_when": "· {time} ·",
   "pg.live_pool_surface": "Mizajou an dirèk {src}: nivo (pwovizwa). Pa gen jòj piblik pou tanperati sifas lak la sou lak sa a.",
-  "pg.snap_prov_surface": "Done pwovizwa; navigatè w ka mete l ajou nan {src}. Pa gen jòj piblik pou tanperati sifas lak la sou lak sa a. Nou pa janm envante."
+  "pg.snap_prov_surface": "Done pwovizwa; navigatè w ka mete l ajou nan {src}. Pa gen jòj piblik pou tanperati sifas lak la sou lak sa a. Nou pa janm envante.",
+  "pg.bait_season": "Pou sezon an",
+  "pg.bait_season_apr_oct": "Pou sezon an, avril rive oktòb",
+  "pg.bait_season_mid_apr_oct": "Pou sezon an, mitan avril rive oktòb"
  }
 }

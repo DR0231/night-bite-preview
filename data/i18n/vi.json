@@ -1334,6 +1334,9 @@
   "pg.dam_temp_below": "Nhiệt độ nước phía dưới đập: {num}",
   "pg.dam_when": "· {time} ·",
   "pg.live_pool_surface": "Cập nhật trực tiếp {src}: mực nước (tạm thời). Hồ này không có trạm đo nhiệt độ mặt hồ công khai.",
-  "pg.snap_prov_surface": "Dữ liệu tạm thời; trình duyệt có thể làm mới từ {src}. Hồ này không có trạm đo nhiệt độ mặt hồ công khai. Không bao giờ bịa."
+  "pg.snap_prov_surface": "Dữ liệu tạm thời; trình duyệt có thể làm mới từ {src}. Hồ này không có trạm đo nhiệt độ mặt hồ công khai. Không bao giờ bịa.",
+  "pg.bait_season": "Theo mùa",
+  "pg.bait_season_apr_oct": "Theo mùa, từ tháng 4 đến tháng 10",
+  "pg.bait_season_mid_apr_oct": "Theo mùa, từ giữa tháng 4 đến tháng 10"
  }
 }

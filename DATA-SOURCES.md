@@ -775,3 +775,13 @@ Skipped, 5 rows, because that fish is already noted on the lake home:
 - Piedmont Lake: common carp, already a 2008 USGS note.
 
 No lake went over 3 notes, so none of these were folded under More fish records.
+
+## Seasonal marina bait shops (Dec. 29, 2026)
+
+Added to `data/bait-shops.json`, with a short seasonal note on the bait card. No dated closed-until note.
+
+- Pleasant Hill Marina, 3431 OH-95, Perrysville, OH 44864. Destination Mansfield says it is open seasonally from April to October and sells live bait. Note: Seasonal, April through October. Drive time about 15 minutes, OSRM from the lake point, which matches Mohican Hardware and Outdoors at about 25 minutes. https://destinationmansfield.com/partner/pleasant-hill-marina/
+- Lake Logan Marina, 30443 Lake Logan Rd, Logan, OH 43138. The marina site says Closed for season. Its FAQ says operations start on weekends in mid-April, daily from Memorial Day weekend through Sep 30, and April, May and October hours are weather permitting. It sells nightcrawlers and wax worms. Note: Seasonal, mid-April through October. Drive time about 5 minutes, OSRM. https://www.lakeloganmarina.com/ and https://www.lakeloganmarina.com/faq
+- Leesville North Fork Marina & Campground, 2126 Azalea Rd SW, Carrollton, OH 44615. The official camping page says the North Fork marina / camp store is stocked with bait and tackle. The contact page says North Fork is closed for the winter, with no dates. Note: Seasonal. Drive time about 35 minutes, OSRM from the South Fork Marina ramp, the origin that gives Leesville Lake South Fork Marina its listed 5 minutes. https://www.leesvillelake.com/camping and https://www.leesvillelake.com/contact
+
+Left unchanged: Caesar Creek State Park Marina. The official marina page gives docks from Apr 1 to Oct 15 and lists live bait, but it does not say the bait shop itself is seasonal. Long Lake Bait & Tackle stays as it was; its listing says temporarily closed, not seasonal.

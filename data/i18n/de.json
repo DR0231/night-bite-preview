@@ -1334,6 +1334,9 @@
   "pg.dam_temp_below": "Wassertemperatur unterhalb der Talsperre: {num}",
   "pg.dam_when": "· {time} ·",
   "pg.live_pool_surface": "{src} live aktualisiert: Pegel (vorläufig). Kein öffentlicher Pegel für die Oberflächentemperatur des Sees an diesem See.",
-  "pg.snap_prov_surface": "Vorläufige Momentaufnahme; dein Browser kann sie von {src} aktualisieren. An diesem See gibt es keinen öffentlichen Pegel für die Oberflächentemperatur des Sees. Nie erfunden."
+  "pg.snap_prov_surface": "Vorläufige Momentaufnahme; dein Browser kann sie von {src} aktualisieren. An diesem See gibt es keinen öffentlichen Pegel für die Oberflächentemperatur des Sees. Nie erfunden.",
+  "pg.bait_season": "Saisonal",
+  "pg.bait_season_apr_oct": "Saisonal, April bis Oktober",
+  "pg.bait_season_mid_apr_oct": "Saisonal, Mitte April bis Oktober"
  }
 }

@@ -1334,6 +1334,9 @@
   "pg.dam_temp_below": "Temperatura da água abaixo da barragem: {num}",
   "pg.dam_when": "· {time} ·",
   "pg.live_pool_surface": "Atualização ao vivo {src}: nível (provisório). Não há medidor público de temperatura da superfície do lago neste lago.",
-  "pg.snap_prov_surface": "Dados provisórios; seu navegador pode atualizá-los em {src}. Este lago não tem medidor público de temperatura da superfície do lago. Nunca inventados."
+  "pg.snap_prov_surface": "Dados provisórios; seu navegador pode atualizá-los em {src}. Este lago não tem medidor público de temperatura da superfície do lago. Nunca inventados.",
+  "pg.bait_season": "Sazonal",
+  "pg.bait_season_apr_oct": "Sazonal, de abril a outubro",
+  "pg.bait_season_mid_apr_oct": "Sazonal, de meados de abril a outubro"
  }
 }
