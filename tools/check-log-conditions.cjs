@@ -36,8 +36,9 @@ function usgsBody(url) {
     feats.push({ properties: { monitoring_location_id: 'USGS-' + site, parameter_code: '00010', time: iso(t), value: '5.0' } });
     // another gauge's reading in the same answer must never be used
     feats.push({ properties: { monitoring_location_id: 'USGS-99999999', parameter_code: '62614', time: iso(t), value: '111.11' } });
+    feats.push({ properties: { monitoring_location_id: 'USGS-' + site, parameter_code: '62615', time: iso(t), value: (890 + (hrs % 100) / 10).toFixed(2) } });
   }
-  return { type: 'FeatureCollection', features: feats };
+  return { type: 'FeatureCollection', features: stub.cut ? stub.cut(feats) : feats };
 }
 function levelAt(t) { const h = Math.round(t / H) * H; const hrs = (h - Date.UTC(2026, 0, 1)) / H; return (890 + (hrs % 100) / 10).toFixed(2); }
 function nwsBody(url, station) {
@@ -63,7 +64,7 @@ async function routeAll(ctx, live) {
     else if (/waterdata\.usgs\.gov/.test(url)) body = usgsBody(url);
     else if (/waterservices/.test(url)) body = { value: { timeSeries: [] } };
     else if (/weather\.gov\/stations\/(\w+)\/observations/.test(url)) body = nwsBody(url, /stations\/(\w+)\/observations/.exec(url)[1]);
-    else if (/cwms/.test(url)) body = { units: 'ft', values: [] };
+    else if (/cwms/.test(url)) { const u = new URL(url), a = Date.parse(u.searchParams.get('begin')), b = Date.parse(u.searchParams.get('end')), vals = []; for (let t = Math.ceil(a / H) * H; t <= b; t += H) vals.push([t, 880]); body = { units: 'ft', values: vals }; }
     return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body), headers: { 'access-control-allow-origin': '*' } });
   });
 }
@@ -294,11 +295,76 @@ const day = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0
     release();
     list = await waitFor(async () => { const l = await trips(p); const e = l.find(x => x.id === cc.id); return e && e.conditions.status !== 'pending' ? l : null; }, 15000) || await trips(p);
     const ce = list.find(e => e.id === cc.id);
-    ok('concurrent: fill landed', ce.conditions.status !== 'pending', ce.conditions.status);
+    ok('concurrent: fill landed', ce.conditions.level.s === 'ok' && ce.conditions.airTemp.s === 'ok', ce.conditions);
     ok('concurrent: the other tab edit is kept', ce.notes === 'edited in another tab', ce.notes);
     const h3 = await hist(p);
     ok('concurrent: fill added no history version', !h3[cc.id] || h3[cc.id].length === 0, h3[cc.id]);
     await a.ctx.unroute(u => /continuous\/items/.test(u.href));
+  }
+
+  // ---- the source lags: Hoover level is hourly and can be more than 90 min behind a catch saved minutes ago ----
+  {
+    const L = await open(b);
+    const seed = async (id, stamp) => L.p.evaluate(async ([id, stamp]) => {
+      const l = JSON.parse((await window.__nbLogStore.raw('nightbite-log-v1')) || '[]');
+      const d = new Date(), z = n => String(n).padStart(2, '0');
+      const dk = d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
+      const c = window.NightBiteLogConditions.fresh('hoover', dk, d.toISOString(), ''); c.stamp = stamp;
+      l.push({ id, sample: false, lake: 'hoover', date: dk, location: '', bait: '', species: 'Walleye', disposition: 'Released', notes: '', conditions: c });
+      await window.__nbLogStore.write('nightbite-log-v1', JSON.stringify(l));
+    }, [id, stamp]);
+    const get = async id => (await trips(L.p)).find(e => e.id === id);
+    // level readings stop 100 minutes before now; water temp keeps reporting every 15 minutes
+    stub.cut = feats => feats.filter(f => f.properties.parameter_code !== '62614' || Date.parse(f.properties.time) <= Date.now() - 100 * 60000);
+    stub.mode = 'ok';
+    await seed('user-lag-1', 'seed-lag');
+    await L.p.reload({ waitUntil: 'networkidle' }); await L.p.waitForTimeout(4000);
+    let e = await get('user-lag-1');
+    ok('lagging level: stays pending, not "not recorded", and no stale reading is used', e && e.conditions.level.s === 'pending' && e.conditions.level.v === undefined && e.conditions.vsFull && e.conditions.vsFull.s === 'pending', e && e.conditions);
+    ok('lagging level: the next try waits the normal backoff', e && e.conditions.nextTry && Date.parse(e.conditions.nextTry) > Date.now() + 20 * 60000, e && { tries: e.conditions.tries, nextTry: e.conditions.nextTry });
+    const lagTxt = await L.p.locator('.trip-card[data-id="user-lag-1"] .trip-cond').textContent().catch(() => '');
+    ok('lagging level: the card says pending for the level', /Water level\s*Pending/i.test(lagTxt.replace(/\s+/g, ' ')), lagTxt.slice(0, 400));
+    // later the source publishes the hourly reading near the catch time
+    stub.cut = null;
+    await L.p.evaluate(async () => { const l = JSON.parse(await window.__nbLogStore.raw('nightbite-log-v1')); const c = l.find(x => x.id === 'user-lag-1').conditions; c.nextTry = new Date(Date.now() - 60000).toISOString(); await window.__nbLogStore.write('nightbite-log-v1', JSON.stringify(l)); });
+    await L.p.reload({ waitUntil: 'networkidle' });
+    e = await waitFor(async () => { const x = await get('user-lag-1'); return x && x.conditions.level.s !== 'pending' ? x : null; }, 15000) || await get('user-lag-1');
+    ok('lagging level: once the source reports a reading near the catch time, it fills', e.conditions.level.s === 'ok' && Math.abs(Date.parse(e.conditions.level.at) - Date.parse(e.conditions.at)) <= 90 * 60000, e.conditions.level);
+
+    // the source has readings past the window, but none within 90 minutes of the catch: not recorded
+    // a catch 3 hours ago, so the source has had time to publish readings past the window; level readings within 95 min of it are missing
+    stub.cut = feats => feats.filter(f => f.properties.parameter_code !== '62614' || Math.abs(Date.parse(f.properties.time) - (Date.now() - 3 * H)) > 95 * 60000);
+    await L.p.evaluate(async () => {
+      const l = JSON.parse(await window.__nbLogStore.raw('nightbite-log-v1'));
+      const d = new Date(Date.now() - 3 * 36e5), z = n => String(n).padStart(2, '0');
+      const dk = d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
+      const c = window.NightBiteLogConditions.fresh('hoover', dk, d.toISOString(), ''); c.stamp = 'seed-gap';
+      l.push({ id: 'user-gap-1', sample: false, lake: 'hoover', date: dk, location: '', bait: '', species: 'Walleye', disposition: 'Released', notes: '', conditions: c });
+      await window.__nbLogStore.write('nightbite-log-v1', JSON.stringify(l));
+    });
+    await L.p.reload({ waitUntil: 'networkidle' }); await L.p.waitForTimeout(4000);
+    e = await get('user-gap-1');
+    ok('gap in the level record past the window: not recorded, and no stale reading is used', e && e.conditions.level.s === 'none' && e.conditions.level.v === undefined, e && e.conditions.level);
+    stub.cut = null;
+
+    // the source keeps lagging until the tries run out: then not recorded
+    stub.cut = feats => feats.filter(f => f.properties.parameter_code !== '62614' || Date.parse(f.properties.time) <= Date.now() - 100 * 60000);
+    await L.p.evaluate(async () => {
+      const l = JSON.parse(await window.__nbLogStore.raw('nightbite-log-v1'));
+      const d = new Date(), z = n => String(n).padStart(2, '0');
+      const dk = d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
+      const c = window.NightBiteLogConditions.fresh('hoover', dk, d.toISOString(), ''); c.stamp = 'seed-lag-out'; c.tries = 4;
+      l.push({ id: 'user-lag-out', sample: false, lake: 'hoover', date: dk, location: '', bait: '', species: 'Walleye', disposition: 'Released', notes: '', conditions: c });
+      await window.__nbLogStore.write('nightbite-log-v1', JSON.stringify(l));
+    });
+    await L.p.reload({ waitUntil: 'networkidle' }); await L.p.waitForTimeout(4000);
+    e = await get('user-lag-out');
+    ok('lagging level after the last try: not recorded', e && e.conditions.level.s === 'none', e && e.conditions.level);
+    stub.cut = null;
+    const sunTxt = await L.p.locator('.trip-card .trip-cond').allTextContents();
+    const sun = sunTxt.map(x => x.replace(/\s+/g, ' ')).filter(x => /Sunrise, sunset/.test(x)).join(' | ');
+    ok('sunrise and sunset are separated by a middle dot, not a comma', sun.length > 0 && /Sunrise, sunset[^·]{0,40}\d (AM|PM) · [A-Z][a-z]{2} \d+, \d+:\d\d (AM|PM)/.test(sun) && !/(AM|PM), \w{3} \d/.test(sun), sun.slice(0, 300));
+    await L.ctx.close();
   }
 
   // ---- tries are bounded ----

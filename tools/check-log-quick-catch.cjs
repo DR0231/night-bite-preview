@@ -83,7 +83,7 @@ setTimeout(() => { console.log('FAIL timed out after 120 s'); process.exit(1); }
   });
   const cb = await box(p, '#log-catch');
   ok('Catch button is at the top of the Log, before Your trips, and tall enough for a thumb', lay.has && lay.before && cb && cb.height >= 56, { lay, cb });
-  ok('tabs are Logbook and Trips, Logbook shows first, existing ids still there', lay.tabs.join('|') === 'Logbook|Trips' && lay.tripsHidden && !lay.mineHidden && lay.ids, lay);
+  ok('tabs are Logbook, Trips and Gear, Logbook shows first, existing ids still there', lay.tabs.join('|') === 'Logbook|Trips|Gear' && lay.tripsHidden && !lay.mineHidden && lay.ids, lay);
 
   // an older entry from the form, with a spot, so the quick catch takes its water and spot
   await formTrip(p, { spot: 'Twin Bridges ramp', species: 'Walleye' });

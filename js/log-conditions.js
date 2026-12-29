@@ -36,6 +36,9 @@
   function r2(n) { return Math.round(n * 100) / 100; }
   function r1(n) { return Math.round(n * 10) / 10; }
 
+  // the source has readings after the catch window (catch time + 90 min): a missing value is then really missing.
+  // Otherwise the source may still publish a reading near the catch time, so the value stays pending.
+  function missOrPending(times, t) { return times.some(function (x) { return x > t + NEAR_MS; }) ? { s: "none" } : { s: "pending" }; }
   // the reading nearest to t, only if within 90 minutes
   function nearest(list, t) {
     var best = null;
@@ -216,11 +219,15 @@
     if (navigator.onLine === false) return Promise.resolve(settle(c, lake, now));   // offline: no try counted
     var jobs = [], cappedBefore = capped;
     capped = false;
-    var from = t - 3 * 36e5, to = Math.min(t + 3 * 36e5, now + 60000);
+    // the end reaches at least 15 min past the catch window (catch time + 90 min), so a source that has reported past
+    // the window can show it even while the catch is recent; a reading past the window is never used as the value
+    var from = t - 3 * 36e5, to = Math.max(Math.min(t + 3 * 36e5, now + 60000), t + NEAR_MS + 15 * 60000);
 
+    var levelTimes = [];
     function setLevel(p, src) {
       if (!(c.level && c.level.s === "pending")) return;
-      c.level = p ? { s: "ok", v: r2(p.v), src: src.name, gauge: src.kind === "usgs" ? src.site : src.ts.split(".")[0], at: new Date(p.t).toISOString(), url: src.url } : { s: "none" };
+      levelTimes = (src.times || []);
+      c.level = p ? { s: "ok", v: r2(p.v), src: src.name, gauge: src.kind === "usgs" ? src.site : src.ts.split(".")[0], at: new Date(p.t).toISOString(), url: src.url } : missOrPending(levelTimes, t);
     }
     var waterOpen = now - t <= WATER_WINDOW_MS;
     var lvlPend = !!(s.level && c.level && c.level.s === "pending"), tmpPend = !!(s.temp && c.waterTemp && c.waterTemp.s === "pending");
@@ -230,23 +237,24 @@
         if (lvlPend) codes.push(s.level.code);
         if (tmpPend) codes.push(s.temp.code);
         jobs.push(usgsRange(s.level.site, codes, from, to).then(function (o) {
-          if (lvlPend) setLevel(nearest(o[s.level.code] || [], t), s.level);
+          if (lvlPend) setLevel(nearest(o[s.level.code] || [], t), Object.assign({ times: (o[s.level.code] || []).map(function (x) { return x.t; }) }, s.level));
           if (s.temp && c.waterTemp && c.waterTemp.s === "pending") {
             var p = nearest(o[s.temp.code] || [], t);
             var f = p ? p.v * 9 / 5 + 32 : null;
-            c.waterTemp = p && f >= 28 && f <= 100 ? { s: "ok", v: r1(f), src: "USGS", gauge: s.temp.site, at: new Date(p.t).toISOString(), url: s.temp.url } : { s: "none" };
+            c.waterTemp = p && f >= 28 && f <= 100 ? { s: "ok", v: r1(f), src: "USGS", gauge: s.temp.site, at: new Date(p.t).toISOString(), url: s.temp.url } : missOrPending((o[s.temp.code] || []).map(function (x) { return x.t; }), t);
           }
         }, function () { /* failed: stays pending */ }));
       } else {
         jobs.push(cwmsRange(s.level.office, s.level.ts, from, to).then(function (list) {
-          setLevel(nearest(list.filter(function (p) { return p.v > 0; }), t), s.level);
+          var lv = list.filter(function (p) { return p.v > 0; });
+          setLevel(nearest(lv, t), Object.assign({ times: lv.map(function (x) { return x.t; }) }, s.level));
         }, function () {}));
       }
     }
     if (waterOpen && s.outflow && c.outflowTemp && c.outflowTemp.s === "pending") {
       jobs.push(cwmsRange(s.outflow.office, s.outflow.ts, from, to, true).then(function (list) {
         var p = nearest(list, t), f = p ? (p.c ? p.v * 9 / 5 + 32 : p.v) : null;
-        c.outflowTemp = p && f >= 28 && f <= 100 ? { s: "ok", v: r1(f), src: "USACE", gauge: s.outflow.ts.split(".")[0], at: new Date(p.t).toISOString(), url: s.outflow.url } : { s: "none" };
+        c.outflowTemp = p && f >= 28 && f <= 100 ? { s: "ok", v: r1(f), src: "USACE", gauge: s.outflow.ts.split(".")[0], at: new Date(p.t).toISOString(), url: s.outflow.url } : missOrPending(list.map(function (x) { return x.t; }), t);
       }, function () {}));
     }
     var wxOpen = now - t <= WX_WINDOW_MS;
@@ -262,7 +270,7 @@
         var base = { src: "NWS", station: s.station, stationName: s.stationName };
         function put(k, hit, extra) {
           if (!(c[k] && c[k].s === "pending")) return;
-          if (!hit) { c[k] = { s: "none" }; return; }
+          if (!hit) { c[k] = missOrPending(list.map(function (x) { return x.t; }), t); return; }
           var o = { s: "ok", src: base.src, station: base.station, stationName: base.stationName, at: new Date(hit.t).toISOString() };
           Object.keys(extra).forEach(function (x) { o[x] = extra[x]; });
           c[k] = o;

@@ -159,6 +159,8 @@
     mem.trash = r && r.text !== undefined ? r.text : null;
     mem.history = all.history && typeof all.history === "object" && !Array.isArray(all.history) ? all.history : {};
     mem.rev = all.meta && all.meta.rev || 0;
+    var tk = all["nightbite-log-tackle-v1"];   // Slice 7: the tackle box
+    mem.tackle = tk && tk.text !== undefined ? tk.text : null;
   }
   // Open the store and bring memory up to date. Never rejects.
   function storeReady() {
@@ -766,8 +768,15 @@
   }
 
 
+  var pbNow = {};
+  function pbLine(e) {
+    var m = pbNow && pbNow[e.id];
+    return m && m.length ? '<p class="trip-pb">' + m.map(escapeHtml).join(" · ") + "</p>" : "";
+  }
   function renderList() {
     scheduleSnapshotSoon();
+    try { pbNow = pbMarks(); } catch (e) { pbNow = {}; }
+    try { if (byId("log-gear")) renderGear(); } catch (e) { /* gear tab is a convenience */ }
     var list = document.getElementById("log-list");
     if (!list) return;
     dropDryRun();
@@ -824,6 +833,7 @@
         '<div class="trip-top"><span class="trip-when">' + dateTag(e.date) + '</span> <span class="lake-tag">' + escapeHtml(lakeShort(e.lake)) + "</span></div>" +
         "<h3>" + escapeHtml(e.species || "Unknown") + "</h3>" +
         sizeLine(e) +
+        pbLine(e) +
         '<dl class="trip-dl">' +
         "<dt>Spot</dt><dd>" + (spotName(e) ? escapeHtml(spotName(e)) : "Not<!-- --> listed") + "</dd>" +
         "<dt>Bait</dt><dd>" + (e.bait ? escapeHtml(e.bait) : "Not<!-- --> listed") + "</dd>" +
@@ -1496,6 +1506,7 @@
     if (data.length) entries[entries.length - 1].length = data.length;
     if (data.weight) entries[entries.length - 1].weight = data.weight;
     if (data.girth) entries[entries.length - 1].girth = data.girth;
+    if (data.lureId) entries[entries.length - 1].lureId = data.lureId;
     formPhotoTaken = data.photoTaken || "";
     var stamped = stampNew(entries[entries.length - 1], new Date());
     formPhotoTaken = "";
@@ -1550,6 +1561,9 @@
         weight: sizeOf({ v: String(fd.get("weight") || "") }, "v"),
         girth: sizeOf({ v: String(fd.get("girth") || "") }, "v")
       };
+      var fpick = formTackle && tackleById(formTackle);
+      if (fpick && String(data.bait).trim() === tackleLabel(fpick)) { data.lureId = fpick.id; markTackleUsed(fpick.id); }
+      formTackle = null;
       if (!pending.length && !busy) { addEntry(data).then(done, function () { done({ ok: false, reason: "failed" }); }); return; }   // no photos
       var sub = form.querySelector('button[type="submit"]');
       saving = true; if (sub) sub.disabled = true;
@@ -1591,6 +1605,8 @@
     var d = { app: "the-night-bite", kind: "trip-log", version: FILE_VERSION, exported: new Date().toISOString(), entries: loadEntries() };
     var tr = readTrash();
     if (tr.status === "ok" && tr.entries.length) d.trash = tr.entries;
+    var tk = tackleForBackup();   // Slice 7: optional, older readers ignore it
+    if (tk && (tk.items.length || Object.keys(tk.gone).length)) d.tackle = tk;
     return d;
   }
   function exportText() { return JSON.stringify(exportData(), null, 2); }
@@ -1746,6 +1762,7 @@
     r.have = have;
     r.listRaw = st.raw; r.trashRaw = tr.raw;   // the saved texts this plan was worked out from
     r.changes = r.added + r.trashAdded;
+    if (!Array.isArray(data)) r.fileTackleJson = data && data.tackle;
     return r;
   }
   // The photos the new trips name, from the file's "photos" (ctx.filePhotos) checked against the store (ctx.have: id -> sum
@@ -1826,6 +1843,15 @@
   function withZipDamage(r, zip) {
     if (zip && !r.error && zip.damaged && zip.damaged.length) { r.photosBad = (r.photosBad || 0) + zip.damaged.length; r.photosMissing = Math.max(0, (r.photosMissing || 0) - zip.damaged.length); }
     if (zip && !r.error) r.zipHistory = zip.history;
+    if (!r.error) {
+      var ftk = zip ? fileTackle(zip.tackle) : fileTackle(r.fileTackleJson);
+      if (ftk) {
+        var ts0 = tackleState(), have0 = {};
+        ts0.items.forEach(function (x) { have0[x.id] = true; });
+        r.fileTackle = ftk; 
+        r.tackleNew = ts0.status === "unreadable" ? 0 : ftk.items.filter(function (it) { var id = it.id || "lure-" + hash(JSON.stringify([it.name, it.type, it.color, it.size, it.rod])); return !have0[id] && !own(ts0.gone, id); }).length;
+      }
+    }
     return r;
   }
   // Write a plan that brings photos: the photos go into the store first (all or none, read back), then the trips as before.
@@ -1914,9 +1940,12 @@
     if (r.error) return r;
     return applyPlan(r).then(function (r) {
     if (r.error) return r;
+    return mergeFileTackle(fileTackle(r.fileTackleJson)).then(function (n) {
+    if (n) r.tackleAdded = n;
     stripPlan(r);
     renderList();
     return r;
+    });
     });
   }
   // take back what one import added: those trips go to the trash, only while they are still as they were added
@@ -1978,7 +2007,7 @@
     if (st.status === "unreadable") { say("The saved trips can't be read. Use Save the unreadable text in the note at the top of Your trips."); return; }
     if (st.status === "blocked") { say("This browser won't let the Log read what's saved, so there's nothing to back up from here."); return; }
     if (movedState() === "moved") { say([MOVED_NOTE]); return; }   // the trips live somewhere else now: a file from this page would be out of date
-    if (!n && !nt) { say("No trips saved on this phone yet, so there's nothing to back up."); return; }
+    if (!n && !nt && !tackleForBackup()) { say("No trips saved on this phone yet, so there's nothing to back up."); return; }
     var d = exportData(), ids = photoIdsIn([d.entries, d.trash]), box = byId("log-export-photos");
     var withPhotos = !box || box.checked;   // photos go in unless the user leaves them out
     if (!ids.length || !PH) { writeBackup(say, d, { left: 0, count: 0, missing: 0 }); return; }
@@ -2040,13 +2069,13 @@
     if (st.status === "unreadable") { say("The saved trips can't be read. Use Save the unreadable text in the note at the top of Your trips."); return Promise.resolve(null); }
     if (st.status === "blocked") { say("This browser won't let the Log read what's saved, so there's nothing to back up from here."); return Promise.resolve(null); }
     if (movedState() === "moved") { say([MOVED_NOTE]); return Promise.resolve(null); }
-    if (!n && !nt) { say("No trips saved on this phone yet, so there's nothing to back up."); return Promise.resolve(null); }
+    if (!n && !nt && !tackleForBackup()) { say("No trips saved on this phone yet, so there's nothing to back up."); return Promise.resolve(null); }
     if (n + nt > MAX_TRIPS) { say("This log is too big for one backup file that this page can open again."); return Promise.resolve(null); }
     var d = exportData(), ids = photoIdsIn([d.entries, d.trash]), box = byId("log-export-photos");
     var withPhotos = !box || box.checked;
     var hist = {};
     try { hist = cloneTrip(historyAll()); } catch (e) { hist = {}; }
-    return ZF.build({ data: d, history: hist, photos: ids.length && PH && withPhotos ? PH : null }).then(function (ready) {
+    return ZF.build({ data: d, history: hist, photos: ids.length && PH && withPhotos ? PH : null, tackle: tackleForBackup() }).then(function (ready) {
       var count = ready.counts.photos;
       return { ready: ready, ph: { count: count, left: ids.length && !withPhotos ? ids.length : 0, missing: ids.length && PH && withPhotos ? ready.missing.length : 0 } };
     }, function () { say(["The Night Bite Log File couldn't be made.", "Try again, or use Save a JSON backup."]); return null; });
@@ -2140,10 +2169,11 @@
     var hist = {}; try { hist = cloneTrip(historyAll()); } catch (e) { hist = {}; }
     var photos = photoIdsIn([st.entries, tr.status === "ok" ? tr.entries : []]);
     Object.keys(hist).forEach(function (id) { (Array.isArray(hist[id]) ? hist[id] : []).forEach(function (v) { if (v && v.trip) photoIdsOf(v.trip).forEach(function (pid) { if (photos.indexOf(pid) < 0) photos.push(pid); }); }); });
-    return { trips: trips, trash: trash, history: hist, photos: photos, n: st.entries.length, nt: tr.status === "ok" ? tr.entries.length : 0,
-      sig: JSON.stringify([trips, trash, hist]) };
+    var tk = tackleRaw();
+    return { trips: trips, trash: trash, history: hist, photos: photos, n: st.entries.length, nt: tr.status === "ok" ? tr.entries.length : 0, tackle: tk,
+      sig: JSON.stringify([trips, trash, hist, tk]) };
   }
-  function snapSig(sn) { return JSON.stringify([sn.trips, sn.trash, sn.history]); }
+  function snapSig(sn) { return JSON.stringify([sn.trips, sn.trash, sn.history, sn.tackle === undefined ? null : sn.tackle]); }
   // which snapshots to keep
   function snapKeep(list, now) {
     var keep = new Set(), days = {}, weeks = {};
@@ -2182,7 +2212,7 @@
         if (!force && !newest && !cur.n && !cur.nt) { snapRemember(list); return false; }
         var sameDay = !force && newest && newest.day === today ? newest : null;
         var key = sameDay ? sameDay.key : SNAP_PREFIX + now.toISOString() + (force ? "-before" : "");
-        var rec = { at: now.toISOString(), day: today, week: isoWeek(now), trips: cur.trips, trash: cur.trash, history: cur.history, photos: cur.photos, n: cur.n, nt: cur.nt, before: !!force };
+        var rec = { at: now.toISOString(), day: today, week: isoWeek(now), trips: cur.trips, trash: cur.trash, history: cur.history, photos: cur.photos, n: cur.n, nt: cur.nt, before: !!force, tackle: cur.tackle };
         var after = list.filter(function (sn) { return sn.key !== key; }).concat([Object.assign({ key: key }, rec)]);
         var keep = snapKeep(after, now);
         var drop = after.filter(function (sn) { return !keep.has(sn.key); }).map(function (sn) { return sn.key; });
@@ -2264,7 +2294,14 @@
           if (w1) { say("Nothing was restored. Try again."); return; }
           return saveEntries(trips.entries, undefined, hist).then(function (sv) {
             if (!sv.ok) { say(failText(sv.reason, "restore")); return; }
-            noteChanged(); renderList(); renderTrash();
+            // Slice 7: a snapshot taken by this version carries the tackle box; an older one leaves it as it is
+            var tkBack = sn.tackle === undefined ? Promise.resolve("") : refreshMem().then(function () {
+              var cur = tackleRaw();
+              if (cur === sn.tackle) return "";
+              return writeTackle(sn.tackle === null ? tackleText([], {}) : sn.tackle, cur);
+            });
+            return tkBack.then(function () {
+            noteChanged(); renderList(); renderTrash(); renderGear(); renderQuickTackle(); renderFormTackle();
             var so = byId("log-snap-status");
             if (so) {
               so.textContent = "";
@@ -2276,6 +2313,7 @@
               so.hidden = false;
             }
             return takeSnapshot(false).then(function () { renderSnapshots(); });
+            });
           });
         });
       });
@@ -2348,18 +2386,23 @@
           planWithPhotos(text, got.zip || null).then(function (p) {
             text = null;
             var photosOnly = !p.changes && p.photosHere > 0;   // no new trips, but photos for trips already here
-            if (p.error || (!p.changes && !photosOnly)) { say(summary(p)); return; }
-            say(photosOnly ? notes(p).concat(["Nothing is saved until you tap Add."]) : previewText(p));
+            var tackleOnly = !p.changes && !photosOnly && p.tackleNew > 0;   // no new trips, but tackle not here yet
+            if (p.error || (!p.changes && !photosOnly && !tackleOnly)) { say(summary(p)); return; }
+            say(tackleOnly ? [p.tackleNew === 1 ? "That file has 1 tackle item that isn't in your tackle box." : "That file has " + p.tackleNew + " tackle items that aren't in your tackle box.", "Nothing is saved until you tap Add."] : photosOnly ? notes(p).concat(["Nothing is saved until you tap Add."]) : previewText(p));
             buttons([
-              [photosOnly ? "Add " + plural(p.photosHere, "photo") : p.added ? "Add " + plural(p.added, "trip") : "Add " + plural(p.trashAdded, "trashed trip"), false, function () {
+              [tackleOnly ? "Add tackle" : photosOnly ? "Add " + plural(p.photosHere, "photo") : p.added ? "Add " + plural(p.added, "trip") : "Add " + plural(p.trashAdded, "trashed trip"), false, function () {
                 buttons([]);
                 // the plan the dry run showed; refused if the saved trips changed since, in any tab
                 var zh = p.zipHistory;
                 applyWithPhotos(p).then(function (res) {
                   if (!res.error) { stripPlan(res); noteChanged(); renderList(); if (zh) mergeZipHistory(zh).then(renderList); }
-                  say(summary(res));
+                  return (res.error ? Promise.resolve(0) : mergeFileTackle(p.fileTackle)).then(function (n) {
+                  var msg = [].concat(summary(res));
+                  if (!res.error && n) msg.push(tackleAddedText(n));
+                  say(msg);
                   if (res.error || !res.added) buttons([]); else offerUndo(res);
                 });
+});
               }],
               ["Cancel", true, function () { say("Nothing was added."); buttons([]); p = null; }]
             ]);
@@ -2718,6 +2761,8 @@
 
     var bait = document.createElement("input"); bait.type = "text"; bait.name = "bait"; bait.maxLength = 120; bait.value = e.bait || "";
     form.appendChild(field("Bait", bait));
+    var tacklePick = editTacklePicker(bait, e);
+    if (tacklePick) form.appendChild(tacklePick);
 
     var sp = document.createElement("select"); sp.name = "species";
     opt(sp, "", "Choose…");
@@ -2831,6 +2876,8 @@
         lake: water.value, date: date.value, location: spot.value, bait: bait.value.trim(), species: sp.value,
         disposition: disp.value, notes: notes.value.trim()
       };
+      vals.lureId = tacklePick ? tacklePick.picked() : (e.lureId && vals.bait === (e.bait || "") ? e.lureId : null);
+      if (vals.lureId && vals.lureId !== e.lureId) markTackleUsed(vals.lureId);
       ["length", "weight", "girth"].forEach(function (k) {
         var inp = form.querySelector('[name="' + k + '"]');
         vals[k] = sizeOf({ v: String(inp.value || "") }, "v");
@@ -2866,6 +2913,7 @@
       ["lake", "date", "location", "bait", "species", "disposition", "notes"].forEach(function (k) { next[k] = vals[k]; });
       ["length", "weight", "girth"].forEach(function (k) { if (vals[k]) next[k] = vals[k]; else delete next[k]; });
       if (photos.length) next.photos = photos.slice(); else delete next.photos;
+      if (own(vals, "lureId")) { if (vals.lureId) next.lureId = vals.lureId; else delete next.lureId; }
       if (own(next, "fate")) next.fate = keptOf(next) ? "kept" : "released";
       if (next.needsDetails && (next.bait || photoIdsOf(next).length || next.notes || next.length || next.weight || next.girth)) delete next.needsDetails;
       var restamp = false;
@@ -3184,7 +3232,7 @@
     snapAll().then(function (l) { snapRemember(l); }, function () {}).then(function () { renderSnapshots(); sweepPhotos(); });
     renderList();
     if (staleMarkup()) holdOutOfDatePage();
-    else { initForm(); initPhotoPicker(); initPhotoSettings(); initGallery(); initViewer(); initBackup(); initBackupStatus(); initChip();  initQuick(); initSpots(); }
+    else { initForm(); initPhotoPicker(); initPhotoSettings(); initGallery(); initViewer(); initBackup(); initBackupStatus(); initChip();  initQuick(); initSpots(); initGear(); }
     catchUpSoon(1500);
   }
   if (document.getElementById("log-list")) storeReady().then(bootLog, bootLog);
@@ -3311,6 +3359,7 @@
     fillLakeSelect(lakeSel, lp.lake);
     fillSpots(spotSel, lp.lake, lp.spot);
     renderQuickChips();
+    quickTackle = null; renderQuickTackle();
     panel.hidden = false; btn.setAttribute("aria-expanded", "true");
     var first = byId("log-quick-chips").querySelector("button");
     if (first) first.focus({ preventScroll: true });
@@ -3348,6 +3397,9 @@
         quick: true, needsDetails: true, caughtAt: localIso(now), count: 1,
         tripId: trip.id, tripStart: trip.startAt, createdAt: now.toISOString()
       };
+      var qpick = quickTackle && tackleById(quickTackle);
+      if (qpick) { e.bait = tackleLabel(qpick); e.lureId = qpick.id; markTackleUsed(qpick.id); }
+      quickTackle = null;
       // local only: IndexedDB (or localStorage), no network, no GPS, no photo
       var stamped = stampNew(e, now);
       return saveEntries(entries.concat([e]), st.raw).then(function (res) {
@@ -3543,11 +3595,15 @@
   function selectTab(which) {
     var book = byId("log-tab-logbook"), trips = byId("log-tab-trips"), mine = byId("my-trips"), tv = byId("log-trips");
     if (!book || !trips || !mine || !tv) return;
-    var onTrips = which === "trips";
-    book.setAttribute("aria-selected", onTrips ? "false" : "true"); book.tabIndex = onTrips ? -1 : 0;
+    var gearTab = byId("log-tab-gear"), gv = byId("log-gear");
+    var onTrips = which === "trips", onGear = which === "gear" && !!gearTab && !!gv, onBook = !onTrips && !onGear;
+    book.setAttribute("aria-selected", onBook ? "true" : "false"); book.tabIndex = onBook ? 0 : -1;
     trips.setAttribute("aria-selected", onTrips ? "true" : "false"); trips.tabIndex = onTrips ? 0 : -1;
-    mine.hidden = onTrips; tv.hidden = !onTrips;
+    if (gearTab) { gearTab.setAttribute("aria-selected", onGear ? "true" : "false"); gearTab.tabIndex = onGear ? 0 : -1; }
+    mine.hidden = !onBook; tv.hidden = !onTrips;
+    if (gv) gv.hidden = !onGear;
     if (onTrips) renderTrips();
+    if (onGear) renderGear();
   }
   function initNoFish() {
     var btn = byId("log-nofish-btn"), form = byId("log-nofish-form");
@@ -3603,12 +3659,15 @@
     byId("log-catch-details").addEventListener("click", function () { addDetails(); });
     byId("log-catch-done").addEventListener("click", function () { hideAfter(); byId("log-catch").focus(); });
     byId("log-fishing-end").addEventListener("click", function () { endTrip(); });
-    var book = byId("log-tab-logbook"), trips = byId("log-tab-trips");
+    var book = byId("log-tab-logbook"), trips = byId("log-tab-trips"), gearTab = byId("log-tab-gear");
     book.addEventListener("click", function () { selectTab("logbook"); });
     trips.addEventListener("click", function () { selectTab("trips"); });
+    if (gearTab) gearTab.addEventListener("click", function () { selectTab("gear"); });
     byId("log-tabs").addEventListener("keydown", function (ev) {
       if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
-      var next = trips.getAttribute("aria-selected") === "true" ? "logbook" : "trips";
+      var order = gearTab ? ["logbook", "trips", "gear"] : ["logbook", "trips"];
+      var cur = order.filter(function (n) { return byId("log-tab-" + n).getAttribute("aria-selected") === "true"; })[0] || "logbook";
+      var next = order[(order.indexOf(cur) + (ev.key === "ArrowRight" ? 1 : order.length - 1)) % order.length];
       selectTab(next); byId("log-tab-" + next).focus(); ev.preventDefault();
     });
     // a link or another script that opens something inside the logbook brings the logbook back
@@ -3821,7 +3880,7 @@
     row("Pressure", c.pressure, function (f) { return [[f.v.toFixed(2) + " inHg"]]; });
     row("Moon", c.moon, function (f) { return [MOON_WORDS[f.name] || f.name, [f.lit + "%"], "lit", "(calculated)"]; });
     row("Sunrise, sunset", c.sun, function (f) {
-      return [f.rise ? { t: f.rise } : "none", [","], f.set ? { t: f.set } : "none", "(calculated)"];
+      return [f.rise ? { t: f.rise } : "none", [" · "], f.set ? { t: f.set } : "none", "(calculated)"];
     });
     var spot = c.spot ? '<span data-nb-keep="">' + escapeHtml(spotName({ lake: e.lake, location: c.spot })) + "</span>" + (c.spotFrom === "gps" ? ' <span>(nearest spot to my location)</span>' : "") : "<span>Not listed</span>";
     rows.push('<dt><span>Spot</span></dt><dd>' + spot + "</dd>");
@@ -3876,5 +3935,330 @@
     if (qm) qm.addEventListener("click", function () { spotGps.saved = spotGps["log-quick-spot"] && byId("log-quick-spot").value === spotGps["log-quick-spot"] ? spotGps["log-quick-spot"] : null; }, true);
     var f = byId("trip-form");
     if (f) f.addEventListener("submit", function () { var s = byId("location"); spotGps.saved = s && spotGps.location && s.value === spotGps.location ? s.value : null; }, true);
+  }
+
+  /* ---------- Slice 7: tackle box, personal bests, life list (Gear tab) ----------
+   * The tackle box is its own record, { v: 1, items: [{ id, name, type, color, size, rod, addedAt, usedAt }], gone: { id: at } },
+   * kept as JSON text in IndexedDB (key nightbite-log-tackle-v1) or, when the page has to use localStorage, under that key.
+   * gone remembers removed items, so an older backup does not bring them back on import. A snapshot keeps the record as it was.
+   * Backups: the JSON backup gets an optional top-level "tackle"; the .zip gets tackle.json named in manifest.tackle.
+   * Older readers ignore both. Import adds tackle items that are not here and never replaces or removes one that is.
+   * A picked tackle item fills the entry's bait text and notes its id in entry.lureId. Removing the item leaves bait as it was.
+   * Personal bests and the life list are worked out from the saved entries each time; nothing extra is stored. */
+  var TACKLE_KEY = "nightbite-log-tackle-v1";
+  var TACKLE_LIMITS = { name: 60, type: 40, color: 40, size: 30, rod: 60 };
+  var tackleEditId = null, quickTackle = null, formTackle = null;
+
+  function tackleRaw() {
+    if (mem.mode === "idb") return mem.tackle === undefined ? null : mem.tackle;
+    var r = rawOf(TACKLE_KEY); return r.ok ? r.raw : null;
+  }
+  function tackleState() {
+    var raw = tackleRaw();
+    if (raw === null || raw === undefined || raw === "") return { status: "empty", raw: raw === undefined ? null : raw, items: [], gone: {} };
+    try {
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== "object" || Array.isArray(o) || !Array.isArray(o.items)) return { status: "unreadable", raw: raw, items: [], gone: {} };
+      var gone = o.gone && typeof o.gone === "object" && !Array.isArray(o.gone) ? o.gone : {};
+      return { status: "ok", raw: raw, items: o.items.filter(function (x) { return x && typeof x === "object" && typeof x.id === "string"; }), gone: gone };
+    } catch (e) { return { status: "unreadable", raw: raw, items: [], gone: {} }; }
+  }
+  function tackleText(items, gone) { return JSON.stringify({ v: 1, items: items, gone: gone || {} }); }
+  function cleanTackleItem(x) {
+    if (!x || typeof x !== "object" || Array.isArray(x)) return null;
+    var out = { id: typeof x.id === "string" && /^[\w-]{1,100}$/.test(x.id) ? x.id : "" };
+    for (var k in TACKLE_LIMITS) out[k] = typeof x[k] === "string" ? x[k].trim().slice(0, TACKLE_LIMITS[k]) : "";
+    if (!out.name) return null;
+    if (typeof x.addedAt === "string") out.addedAt = x.addedAt.slice(0, 40);
+    if (typeof x.usedAt === "string") out.usedAt = x.usedAt.slice(0, 40);
+    return out;
+  }
+  // write the record if it is still prevRaw. Resolves "" or "changed" / "failed" / "moved".
+  function writeTackle(text, prevRaw) {
+    if (movedState() === "moved" && mem.mode !== "idb") return Promise.resolve("moved");
+    if (mem.mode !== "idb") {
+      try { localStorage.setItem(TACKLE_KEY, text); if (localStorage.getItem(TACKLE_KEY) !== text) throw new Error("readback"); return Promise.resolve(""); }
+      catch (e) { return Promise.resolve("failed"); }
+    }
+    var why = "";
+    return idbRun("readwrite", function (st) {
+      var q = st.get(TACKLE_KEY);
+      q.onsuccess = function () {
+        var cur = q.result && q.result.text !== undefined ? q.result.text : null;
+        if (prevRaw !== undefined && cur !== prevRaw) { why = "changed"; return; }
+        st.put({ text: text }, TACKLE_KEY);
+      };
+    }).then(function () {
+      if (why) return refreshMem().then(function () { return why; });
+      mem.tackle = text; ping(); scheduleSnapshotSoon();
+      return "";
+    }, function () { storeError = true; return "failed"; });
+  }
+  function tackleSay(t) { var o = byId("log-gear-status"); if (!o) return; if (t) { o.textContent = t; o.hidden = false; } else { o.textContent = ""; o.hidden = true; } }
+  function tackleFail(why) {
+    return why === "changed" ? "The tackle box changed in another tab, so nothing was saved here. This page shows the latest. Try again."
+      : why === "moved" ? "The saved log moved to another kind of storage, so nothing was saved. Reload this page."
+      : "This browser wouldn't save the tackle box. Try again.";
+  }
+  function tackleLabel(it) { return [it.name, it.color, it.size].filter(Boolean).join(", ").slice(0, 80); }
+  function tackleSorted(items) {
+    return items.slice().sort(function (a, b) {
+      var ua = String(a.usedAt || ""), ub = String(b.usedAt || "");
+      if (ua !== ub) return ua < ub ? 1 : -1;
+      return String(a.name).localeCompare(String(b.name));
+    });
+  }
+  function tackleById(id) { return tackleState().items.filter(function (x) { return x.id === id; })[0] || null; }
+  function markTackleUsed(id) {
+    var ts = tackleState(); if (ts.status === "unreadable") return Promise.resolve();
+    var hit = false, items = ts.items.map(function (x) { if (x.id === id) { hit = true; var c = cloneTrip(x); c.usedAt = new Date().toISOString(); return c; } return x; });
+    return hit ? writeTackle(tackleText(items, ts.gone), ts.raw) : Promise.resolve();
+  }
+
+  // one tap chips that fill a bait field
+  function renderTackleChips(boxId, wrapId, picked, onPick) {
+    var box = byId(boxId), wrap = wrapId ? byId(wrapId) : box;
+    if (!box) return;
+    var items = tackleSorted(tackleState().items);
+    box.textContent = "";
+    if (wrap) wrap.hidden = !items.length;
+    items.forEach(function (it) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "log-tackle-chip"; b.setAttribute("data-lure", it.id);
+      b.setAttribute("aria-pressed", picked === it.id ? "true" : "false");
+      b.textContent = tackleLabel(it);
+      b.addEventListener("click", function () { onPick(it, b); });
+      box.appendChild(b);
+    });
+  }
+  function renderQuickTackle() { renderTackleChips("log-quick-tackle-chips", "log-quick-tackle", quickTackle, function (it) { quickTackle = quickTackle === it.id ? null : it.id; renderQuickTackle(); }); }
+  function renderFormTackle() {
+    var bait = byId("bait");
+    renderTackleChips("log-tackle-pick-chips", "log-tackle-pick", formTackle, function (it) {
+      if (formTackle === it.id) { formTackle = null; }
+      else { formTackle = it.id; if (bait) { bait.value = tackleLabel(it); bait.dispatchEvent(new Event("input", { bubbles: true })); } }
+      renderFormTackle();
+    });
+  }
+  function editTacklePicker(bait, e) {
+    var items = tackleSorted(tackleState().items);
+    if (!items.length) return null;
+    var wrap = document.createElement("div"); wrap.className = "log-tackle-pick";
+    var h = document.createElement("p"); h.className = "form-label"; h.textContent = "From your tackle box"; wrap.appendChild(h);
+    var box = document.createElement("div"); box.className = "log-tackle-chips"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "From your tackle box"); wrap.appendChild(box);
+    var picked = e && typeof e.lureId === "string" ? e.lureId : null;
+    function draw() {
+      box.textContent = "";
+      items.forEach(function (it) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "log-tackle-chip"; b.setAttribute("data-lure", it.id);
+        b.setAttribute("aria-pressed", picked === it.id ? "true" : "false"); b.textContent = tackleLabel(it);
+        b.addEventListener("click", function () { if (picked === it.id) picked = null; else { picked = it.id; bait.value = tackleLabel(it); } draw(); });
+        box.appendChild(b);
+      });
+    }
+    draw();
+    wrap.picked = function () { var it = picked && items.filter(function (x) { return x.id === picked; })[0]; return it && bait.value.trim() === tackleLabel(it) ? it.id : (picked && e && e.lureId === picked && bait.value.trim() === (e.bait || "") ? picked : null); };
+    return wrap;
+  }
+
+  /* Gear tab: tackle list and form */
+  function tackleDetail(it) { return [["Type", it.type], ["Color", it.color], ["Size", it.size], ["Rod setup", it.rod]].filter(function (p) { return p[1]; }); }
+  function renderTackleList() {
+    var ul = byId("log-tackle-list"), empty = byId("log-tackle-empty"); if (!ul) return;
+    var ts = tackleState();
+    ul.textContent = "";
+    if (ts.status === "unreadable") { if (empty) { empty.hidden = false; empty.textContent = "The saved tackle box can't be read, so it isn't shown. It hasn't been changed."; } return; }
+    if (empty) { empty.hidden = ts.items.length > 0; empty.textContent = "No tackle saved yet. Add a lure below, and it shows up as a one tap pick on the Catch button and the trip form."; }
+    tackleSorted(ts.items).forEach(function (it) {
+      var li = document.createElement("li"); li.className = "log-tackle-item"; li.setAttribute("data-lure", it.id);
+      var n = document.createElement("p"); n.className = "log-tackle-name"; n.textContent = it.name; li.appendChild(n);
+      tackleDetail(it).forEach(function (p) { var d = document.createElement("p"); d.className = "log-tackle-detail"; d.textContent = p[0] + ": " + p[1]; li.appendChild(d); });
+      var acts = document.createElement("div"); acts.className = "log-tackle-actions";
+      acts.appendChild(mkBtn("Edit", true, function () { startTackleEdit(it.id); }));
+      acts.appendChild(mkBtn("Remove", true, function () { askTackleRemove(li, it.id); }));
+      li.appendChild(acts);
+      ul.appendChild(li);
+    });
+  }
+  function askTackleRemove(li, id) {
+    if (li.querySelector(".log-tackle-ask")) return;
+    var it = tackleById(id); if (!it) return;
+    var ask = document.createElement("div"); ask.className = "log-tackle-ask";
+    var p = document.createElement("p"); p.textContent = "Remove " + it.name + " from your tackle box? Catches that already name it keep what they recorded."; ask.appendChild(p);
+    var row = document.createElement("div"); row.className = "log-tackle-actions";
+    row.appendChild(mkBtn("Remove it", false, function () { removeTackle(id); }));
+    row.appendChild(mkBtn("Keep it", true, function () { ask.remove(); }));
+    ask.appendChild(row); li.appendChild(ask);
+  }
+  function removeTackle(id) {
+    return refreshMem().then(function () {
+      var ts = tackleState();
+      if (ts.status === "unreadable") { tackleSay("The saved tackle box can't be read, so nothing was removed."); return; }
+      var gone = cloneTrip(ts.gone); gone[id] = new Date().toISOString();
+      return writeTackle(tackleText(ts.items.filter(function (x) { return x.id !== id; }), gone), ts.raw).then(function (w) {
+        if (w) { tackleSay(tackleFail(w)); renderGear(); return; }
+        if (tackleEditId === id) resetTackleForm();
+        if (quickTackle === id) quickTackle = null;
+        if (formTackle === id) formTackle = null;
+        tackleSay("Removed from your tackle box. Catches that already name it keep what they recorded.");
+        renderGear(); renderQuickTackle(); renderFormTackle();
+      });
+    });
+  }
+  function resetTackleForm() {
+    tackleEditId = null;
+    var f = byId("log-tackle-form"); if (f) f.reset();
+    var h = byId("log-tackle-form-h"); if (h) h.textContent = "Add tackle";
+    var s = byId("log-tackle-save"); if (s) s.textContent = "Save tackle";
+    var c = byId("log-tackle-cancel"); if (c) c.hidden = true;
+    var er = byId("log-tackle-err"); if (er) er.hidden = true;
+  }
+  function startTackleEdit(id) {
+    var it = tackleById(id); if (!it) return;
+    tackleEditId = id;
+    ["name", "type", "color", "size", "rod"].forEach(function (k) { byId("log-tackle-" + k).value = it[k] || ""; });
+    byId("log-tackle-form-h").textContent = "Edit tackle";
+    byId("log-tackle-save").textContent = "Save changes";
+    byId("log-tackle-cancel").hidden = false;
+    byId("log-tackle-name").focus({ preventScroll: true });
+  }
+  function submitTackle(ev) {
+    ev.preventDefault();
+    var err = byId("log-tackle-err");
+    var vals = {};
+    ["name", "type", "color", "size", "rod"].forEach(function (k) { vals[k] = String(byId("log-tackle-" + k).value || "").trim().slice(0, TACKLE_LIMITS[k]); });
+    if (!vals.name) { err.textContent = "Give the lure a name."; err.hidden = false; return; }
+    err.hidden = true;
+    var editId = tackleEditId;
+    return refreshMem().then(function () {
+      var ts = tackleState();
+      if (ts.status === "unreadable") { err.textContent = "The saved tackle box can't be read, so nothing was saved."; err.hidden = false; return; }
+      var items = ts.items.map(cloneTrip), gone = cloneTrip(ts.gone);
+      if (editId) {
+        var at = -1; items.forEach(function (x, i) { if (x.id === editId) at = i; });
+        if (at < 0) { err.textContent = "That tackle isn't in the box any more."; err.hidden = false; resetTackleForm(); renderGear(); return; }
+        ["name", "type", "color", "size", "rod"].forEach(function (k) { items[at][k] = vals[k]; });
+      } else {
+        var taken = new Set(items.map(function (x) { return x.id; }));
+        var id; do { id = "lure-" + Date.now().toString(36) + "-" + randomTail(); } while (taken.has(id));
+        items.push({ id: id, name: vals.name, type: vals.type, color: vals.color, size: vals.size, rod: vals.rod, addedAt: new Date().toISOString() });
+        // adding the same lure again by hand after removing it is fine; it gets a new id
+      }
+      return writeTackle(tackleText(items, gone), ts.raw).then(function (w) {
+        if (w) { err.textContent = tackleFail(w); err.hidden = false; renderGear(); return; }
+        resetTackleForm();
+        tackleSay(editId ? "Tackle changes saved." : "Saved to your tackle box.");
+        renderGear(); renderQuickTackle(); renderFormTackle();
+      });
+    });
+  }
+
+  /* Personal bests and life list, from saved non-sample entries */
+  function gearEntries() { return loadEntries().filter(function (e) { return e && !e.sample && !e.noFish && typeof e.species === "string" && e.species.trim() && e.species.trim() !== "Other"; }); }
+  function bestsBySpecies() {
+    var by = {};
+    gearEntries().forEach(function (e) {
+      var k = norm(e.species);
+      var g = by[k] || (by[k] = { species: e.species.trim(), length: 0, weight: 0, lenIds: [], wtIds: [] });
+      var len = sizeOf(e, "length"), wt = sizeOf(e, "weight");
+      if (len > g.length) { g.length = len; g.lenIds = [e.id]; } else if (len && len === g.length) g.lenIds.push(e.id);
+      if (wt > g.weight) { g.weight = wt; g.wtIds = [e.id]; } else if (wt && wt === g.weight) g.wtIds.push(e.id);
+    });
+    return by;
+  }
+  function pbMarks(entries) {
+    var by = bestsBySpecies(), marks = {};
+    Object.keys(by).forEach(function (k) {
+      by[k].lenIds.forEach(function (id) { (marks[id] = marks[id] || []).push(by[k].lenIds.length > 1 ? "Tied personal best length" : "Personal best length"); });
+      by[k].wtIds.forEach(function (id) { (marks[id] = marks[id] || []).push(by[k].wtIds.length > 1 ? "Tied personal best weight" : "Personal best weight"); });
+    });
+    return marks;
+  }
+  function entryById(id) { return loadEntries().filter(function (e) { return e.id === id; })[0] || null; }
+  function bestLine(label, ids, value, unit) {
+    var li = document.createElement("li");
+    var dates = ids.map(function (id) { var e = entryById(id); return e ? formatDate(e.date) : ""; }).filter(Boolean);
+    li.textContent = label + ": " + value + " " + unit + (ids.length > 1 ? ", tied by " + ids.length + " trips" : "") + (dates.length ? " (" + dates.join(", ") + ")" : "");
+    return li;
+  }
+  function renderBests() {
+    var ul = byId("log-bests"), empty = byId("log-bests-empty"); if (!ul) return;
+    var by = bestsBySpecies(), keys = Object.keys(by).filter(function (k) { return by[k].length || by[k].weight; }).sort(function (a, b) { return by[a].species.localeCompare(by[b].species); });
+    ul.textContent = "";
+    if (empty) empty.hidden = keys.length > 0;
+    keys.forEach(function (k) {
+      var g = by[k], li = document.createElement("li"); li.setAttribute("data-species", g.species);
+      var n = document.createElement("p"); n.className = "log-best-species"; n.textContent = g.species; li.appendChild(n);
+      var sub = document.createElement("ul"); sub.className = "log-best-lines";
+      if (g.length) sub.appendChild(bestLine("Longest", g.lenIds, g.length, "in"));
+      if (g.weight) sub.appendChild(bestLine("Heaviest", g.wtIds, g.weight, "lb"));
+      li.appendChild(sub); ul.appendChild(li);
+    });
+  }
+  function renderLife() {
+    var ul = byId("log-life"), empty = byId("log-life-empty"); if (!ul) return;
+    var by = {};
+    gearEntries().forEach(function (e) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date || "")) return;
+      var k = norm(e.species);
+      if (!by[k] || e.date < by[k].date) by[k] = { species: e.species.trim(), date: e.date };
+    });
+    var keys = Object.keys(by).sort(function (a, b) { return by[a].date === by[b].date ? by[a].species.localeCompare(by[b].species) : (by[a].date < by[b].date ? -1 : 1); });
+    ul.textContent = "";
+    if (empty) empty.hidden = keys.length > 0;
+    keys.forEach(function (k) {
+      var li = document.createElement("li"); li.setAttribute("data-species", by[k].species);
+      var n = document.createElement("span"); n.className = "log-life-species"; n.textContent = by[k].species;
+      li.appendChild(n); li.appendChild(document.createTextNode(", first logged "));
+      var t = document.createElement("time"); t.dateTime = by[k].date; t.textContent = formatDate(by[k].date); li.appendChild(t);
+      ul.appendChild(li);
+    });
+  }
+  function renderGear() { renderTackleList(); renderBests(); renderLife(); }
+
+  /* backups */
+  function tackleForBackup() {
+    var ts = tackleState();
+    if (ts.status !== "ok" || (!ts.items.length && !Object.keys(ts.gone).length)) return null;
+    return { v: 1, items: ts.items, gone: ts.gone };
+  }
+  function fileTackle(x) {
+    if (!x || typeof x !== "object" || Array.isArray(x) || !Array.isArray(x.items)) return null;
+    var items = x.items.map(cleanTackleItem).filter(Boolean);
+    var gone = {};
+    if (x.gone && typeof x.gone === "object" && !Array.isArray(x.gone)) Object.keys(x.gone).forEach(function (k) { if (/^[\w-]{1,100}$/.test(k)) gone[k] = typeof x.gone[k] === "string" ? x.gone[k] : ""; });
+    return { items: items, gone: gone };
+  }
+  // add the file's tackle items that are not here and were not removed here. Resolves the number added.
+  function mergeFileTackle(ft) {
+    if (!ft) return Promise.resolve(0);
+    return refreshMem().then(function () {
+      var ts = tackleState();
+      if (ts.status === "unreadable") return 0;
+      var have = {}; ts.items.forEach(function (x) { have[x.id] = true; });
+      var add = [], seen = {};
+      ft.items.forEach(function (it) {
+        if (!it.id) it.id = "lure-" + hash(JSON.stringify([it.name, it.type, it.color, it.size, it.rod]));
+        if (have[it.id] || seen[it.id] || own(ts.gone, it.id)) return;
+        seen[it.id] = true; add.push(it);
+      });
+      var gone = cloneTrip(ts.gone), goneChanged = false;
+      Object.keys(ft.gone).forEach(function (k) { if (!have[k] && !own(gone, k)) { gone[k] = ft.gone[k]; goneChanged = true; } });
+      if (!add.length && !goneChanged) return 0;
+      return writeTackle(tackleText(ts.items.concat(add), gone), ts.raw).then(function (w) { if (!w) { renderGear(); renderQuickTackle(); renderFormTackle(); } return w ? 0 : add.length; });
+    });
+  }
+  function tackleAddedText(n) { return n === 1 ? "1 tackle item from the file was added to your tackle box." : n + " tackle items from the file were added to your tackle box."; }
+
+  function initGear() {
+    if (!byId("log-gear")) return;
+    var f = byId("log-tackle-form");
+    if (f) f.addEventListener("submit", submitTackle);
+    var c = byId("log-tackle-cancel"); if (c) c.addEventListener("click", function () { resetTackleForm(); });
+    var bait = byId("bait");
+    if (bait) bait.addEventListener("input", function () { var it = formTackle && tackleById(formTackle); if (it && bait.value.trim() !== tackleLabel(it)) { formTackle = null; renderFormTackle(); } });
+    var tf = byId("trip-form");
+    if (tf) tf.addEventListener("reset", function () { formTackle = null; setTimeout(renderFormTackle, 0); });
+    renderGear(); renderQuickTackle(); renderFormTackle();
   }
 })();

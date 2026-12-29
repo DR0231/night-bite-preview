@@ -386,12 +386,13 @@
     var entriesSha = await sha256(entriesBytes);
 
     var queue = [{ name: "entries.ndjson", data: entriesBytes, mtime: now }];
-    var listed = [], missing = [], next = 0, manifest = null;
+    var listed = [], missing = [], next = 0, manifest = null, tackleDone = false, tackleInfo = null;
     function makeManifest() {
       manifest = { app: APP, kind: KIND, version: VERSION, created: now.toISOString(),
         counts: { entries: trips.length, trash: trash.length, history: histCount, photos: listed.length, photosMissing: missing.length },
         entries: { file: "entries.ndjson", bytes: entriesBytes.length, sha256: entriesSha },
         photos: listed, missing: missing, checksum: "SHA-256" };
+      if (tackleInfo) manifest.tackle = tackleInfo;
       return JSON.stringify(manifest, null, 1);
     }
     var files = { next: async function () {
@@ -418,6 +419,15 @@
         }
         listed.push(p);
         return { done: false, value: queue.shift() };
+      }
+      // Slice 7: the tackle box goes in its own file, named in an optional manifest field older versions ignore
+      if (!tackleDone) {
+        tackleDone = true;
+        if (opts.tackle !== undefined && opts.tackle !== null) {
+          var tb = new TextEncoder().encode(JSON.stringify(opts.tackle));
+          tackleInfo = { file: "tackle.json", bytes: tb.length, sha256: await sha256(tb) };
+          return { done: false, value: { name: "tackle.json", data: tb, mtime: now } };
+        }
       }
       if (!manifest) return { done: false, value: { name: "manifest.json", data: makeManifest(), mtime: now } };
       return { done: true, value: undefined };
@@ -498,7 +508,13 @@
         damaged.push(p.id);
       }
     }
-    return { data: data, history: history, photos: photos, photoIds: ids, damaged: damaged, manifest: m };
+    // Slice 7: the tackle box, when the file has one. A missing or damaged tackle file is left out; the trips still come in.
+    var tackle;
+    if (isObject(m.tackle) && typeof m.tackle.file === "string" && zip.get(m.tackle.file)) {
+      try { tackle = parseJson(new TextDecoder().decode(await checked(zip, m.tackle.file, m.tackle.sha256, "The tackle box")), "The tackle box"); }
+      catch (e5) { if (e5 && e5.reason === "nosha") throw e5; tackle = undefined; }
+    }
+    return { data: data, history: history, photos: photos, photoIds: ids, damaged: damaged, manifest: m, tackle: tackle };
   }
 
   root.NightBiteLogFile = { build: build, read: read, looksLikeZip: looksLikeZip, sha256: sha256, fileName: fileName, VERSION: VERSION };

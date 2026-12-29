@@ -107,6 +107,10 @@
           </div>
         </div>
         <p class="meta" id="log-quick-help">Tap a fish to save it now. You can change the count and kept or released right after.</p>
+        <div class="log-quick-tackle" id="log-quick-tackle" hidden>
+          <p class="form-label" id="log-quick-tackle-h">Tackle, if you want it on the catch</p>
+          <div class="log-tackle-chips" id="log-quick-tackle-chips" role="group" aria-labelledby="log-quick-tackle-h"></div>
+        </div>
         <div class="log-quick-chips" id="log-quick-chips" role="group" aria-label="Species"></div>
         <details class="log-quick-more" id="log-quick-more">
           <summary>More species</summary>
@@ -149,6 +153,7 @@
     <div class="log-tabs" id="log-tabs" role="tablist" aria-label="Your log">
       <button type="button" class="log-tab" role="tab" id="log-tab-logbook" aria-controls="my-trips" aria-selected="true">Logbook</button>
       <button type="button" class="log-tab" role="tab" id="log-tab-trips" aria-controls="log-trips" aria-selected="false" tabindex="-1">Trips</button>
+      <button type="button" class="log-tab" role="tab" id="log-tab-gear" aria-controls="log-gear" aria-selected="false" tabindex="-1">Gear</button>
     </div>
 
     <section class="log-trips" id="log-trips" role="tabpanel" aria-labelledby="log-tab-trips" hidden>
@@ -181,6 +186,51 @@
       </div>
       <p class="meta" id="log-trips-empty" hidden>No trips yet. Tap Catch when you hook a fish, or log a trip with no fish.</p>
       <div id="log-trips-list"></div>
+    </section>
+
+    <section class="log-gear" id="log-gear" role="tabpanel" aria-labelledby="log-tab-gear" hidden>
+      <h2 id="log-gear-h">Gear</h2>
+      <p class="meta">Your tackle box stays on this phone, like your trips. Save a lure once, then pick it in one tap when you log a catch.</p>
+      <p class="meta" id="log-gear-status" role="status" hidden></p>
+      <h3 id="log-tackle-h">Tackle box</h3>
+      <ul class="log-tackle-list" id="log-tackle-list"></ul>
+      <p class="meta" id="log-tackle-empty">No tackle saved yet. Add a lure below, and it shows up as a one tap pick on the Catch button and the trip form.</p>
+      <form class="form-block" id="log-tackle-form" action="#" method="post">
+        <h4 id="log-tackle-form-h">Add tackle</h4>
+        <div class="form-row">
+          <label for="log-tackle-name">Lure</label>
+          <input type="text" id="log-tackle-name" name="name" maxlength="60" required placeholder="e.g. Whopper Plopper">
+        </div>
+        <div class="form-row">
+          <label for="log-tackle-type">Type</label>
+          <input type="text" id="log-tackle-type" name="type" maxlength="40" placeholder="e.g. topwater, jig, crankbait">
+        </div>
+        <div class="form-row">
+          <label for="log-tackle-color">Color</label>
+          <input type="text" id="log-tackle-color" name="color" maxlength="40" placeholder="e.g. bone">
+        </div>
+        <div class="form-row">
+          <label for="log-tackle-size">Size</label>
+          <input type="text" id="log-tackle-size" name="size" maxlength="30" placeholder="e.g. 1/2 oz">
+        </div>
+        <div class="form-row">
+          <label for="log-tackle-rod">Rod setup</label>
+          <input type="text" id="log-tackle-rod" name="rod" maxlength="60" placeholder="e.g. 7 ft medium heavy, 15 lb braid">
+        </div>
+        <p class="meta log-tackle-err" id="log-tackle-err" role="alert" hidden></p>
+        <div class="log-tackle-form-actions">
+          <button type="submit" class="btn" id="log-tackle-save">Save tackle</button>
+          <button type="button" class="btn btn-ghost" id="log-tackle-cancel" hidden>Cancel edit</button>
+        </div>
+      </form>
+      <h3 id="log-bests-h">Personal bests</h3>
+      <p class="meta">The longest and heaviest of each species in your saved trips, in inches and pounds. When two trips tie, both are marked.</p>
+      <ul class="log-bests" id="log-bests"></ul>
+      <p class="meta" id="log-bests-empty">No lengths or weights saved yet. Add them when you edit a catch.</p>
+      <h3 id="log-life-h">Life list</h3>
+      <p class="meta">Every species in your saved trips, with the first date you logged it.</p>
+      <ul class="log-life" id="log-life"></ul>
+      <p class="meta" id="log-life-empty">No species logged yet.</p>
     </section>
 
     <section class="log-mine" id="my-trips" aria-labelledby="my-trips-h">
@@ -294,6 +344,10 @@
               <div class="form-row">
                 <label for="bait">Bait</label>
                 <input type="text" id="bait" name="bait" placeholder="e.g. cut bait, nightcrawlers" required maxlength="80">
+                <div class="log-tackle-pick" id="log-tackle-pick" hidden>
+                  <p class="form-label" id="log-tackle-pick-h">From your tackle box</p>
+                  <div class="log-tackle-chips" id="log-tackle-pick-chips" role="group" aria-labelledby="log-tackle-pick-h"></div>
+                </div>
               </div>
               <div class="form-row">
                 <label for="species">Species</label>

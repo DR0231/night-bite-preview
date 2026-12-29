@@ -5680,3 +5680,21 @@ html[data-light="red"] .log-species-chip, html[data-light="red"] .log-catch-pane
 .trip-cond-src { display: block; font-size: 0.82rem; opacity: 0.85; }
 .log-spot-gps { margin-top: 0.35rem; }
 .log-spot-note { margin: 0.25rem 0 0; }
+
+/* Log Slice 7: Gear tab, tackle box, personal bests, life list */
+.log-gear { margin-bottom: 1.5rem; }
+.log-gear h3 { margin: 1.25rem 0 0.5rem; }
+.log-tackle-list, .log-bests, .log-life { list-style: none; margin: 0 0 0.75rem; padding: 0; }
+.log-tackle-item { border: 1px solid var(--cream); border-radius: var(--radius); padding: 0.6rem 0.75rem; margin: 0 0 0.5rem; }
+.log-tackle-name { font-weight: 600; margin: 0; }
+.log-tackle-detail { margin: 0.15rem 0 0; font-size: 0.92rem; }
+.log-tackle-actions, .log-tackle-form-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.log-tackle-actions .btn, .log-tackle-form-actions .btn { min-height: 48px; }
+.log-tackle-ask { margin-top: 0.5rem; }
+.log-tackle-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.35rem 0 0.5rem; }
+.log-tackle-chip { min-height: 48px; padding: 0.4rem 0.75rem; border: 2px solid var(--cream); border-radius: var(--radius-pill); background: var(--navy-light); color: var(--cream); font: inherit; cursor: pointer; }
+.log-tackle-chip[aria-pressed="true"] { border-color: var(--amber); color: var(--amber); }
+.log-quick-tackle, .log-tackle-pick { margin: 0.25rem 0 0.5rem; }
+.log-bests li, .log-life li { padding: 0.35rem 0; border-bottom: 1px solid var(--line, rgba(128,128,128,0.3)); }
+.log-best-species, .log-life-species { font-weight: 600; }
+.trip-pb { display: inline-block; margin: 0 0 0.35rem; padding: 0.1rem 0.5rem; border: 1px solid var(--amber); border-radius: var(--radius-pill); color: var(--amber); font-size: 0.85rem; font-weight: 600; }
