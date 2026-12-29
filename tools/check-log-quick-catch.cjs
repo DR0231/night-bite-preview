@@ -157,7 +157,8 @@ setTimeout(() => { console.log('FAIL timed out after 120 s'); process.exit(1); }
   const tv = await p.evaluate(() => ({ mine: document.getElementById('my-trips').hidden, trips: document.getElementById('log-trips').hidden, cards: [...document.querySelectorAll('#log-trips-list .log-trip-card')].map(c => c.textContent.replace(/\s+/g, ' ').trim()), sel: document.getElementById('log-tab-trips').getAttribute('aria-selected') }));
   ok('Trips tab shows the fishing trip and the older entry grouped by day, older entry not rewritten', tv.mine && !tv.trips && tv.sel === 'true' && tv.cards.length === 2 && tv.cards.some(t => /Earlier entries, grouped by day/.test(t)) && tv.cards.some(t => /fishing now/.test(t)), tv);
   const oldNow = (await trips(p)).find(e => !e.quick);
-  ok('older entry unchanged', JSON.stringify(oldNow) === JSON.stringify(old0[0]), { oldNow, was: old0[0] });
+  const noCond = e => { const c = Object.assign({}, e); delete c.conditions; return JSON.stringify(c); };   // Slice 6 fills conditions on entries saved from now on
+  ok('older entry unchanged', oldNow && noCond(oldNow) === noCond(old0[0]), { oldNow, was: old0[0] });
 
   // no fish trip
   await p.click('#log-nofish-btn'); await p.waitForTimeout(300);

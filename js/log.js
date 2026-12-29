@@ -831,6 +831,7 @@
         "</dl>" +
         (e.notes ? '<p class="trip-notes">' + escapeHtml(e.notes) + "</p>" : "") +
         photoStrip(e) +
+        condBlock(e) +
         delBtn +
         "</article>"
       );
@@ -1415,6 +1416,7 @@
     if (mv) return Promise.resolve({ ok: false, reason: mv });
     return PH.put(recs).then(function () {
       data.photos = recs.map(function (r) { return r.id; });
+      data.photoTaken = photoTakenOf(recs);
       return addEntry(data).then(function (res) {
       if (res.ok) return res;
       return removeLoosePhotos(data.photos).then(function () { return res; });
@@ -1494,8 +1496,11 @@
     if (data.length) entries[entries.length - 1].length = data.length;
     if (data.weight) entries[entries.length - 1].weight = data.weight;
     if (data.girth) entries[entries.length - 1].girth = data.girth;
+    formPhotoTaken = data.photoTaken || "";
+    var stamped = stampNew(entries[entries.length - 1], new Date());
+    formPhotoTaken = "";
     return saveEntries(entries, st.raw).then(function (res) {
-    if (res.ok) { renderList(); noteChanged(); }
+    if (res.ok) { renderList(); noteChanged(); if (stamped) fillLater(stamped); }
     return res;
     });
   }
@@ -2863,10 +2868,20 @@
       if (photos.length) next.photos = photos.slice(); else delete next.photos;
       if (own(next, "fate")) next.fate = keptOf(next) ? "kept" : "released";
       if (next.needsDetails && (next.bait || photoIdsOf(next).length || next.notes || next.length || next.weight || next.girth)) delete next.needsDetails;
+      var restamp = false;
+      if (COND && (next.lake !== old.lake || next.date !== old.date)) {
+        // the date or water changed: the old conditions belong to the old date and water, so work them out again
+        next.conditions = COND.fresh(next.lake, next.date, timeForEdit(next, old), next.location || "", next.spotFrom === "gps" && next.lake === old.lake ? "gps" : null);
+        next.conditions.stamp = newId(null);
+        restamp = true;
+      } else if (next.conditions && typeof next.conditions === "object" && next.location !== old.location) {
+        next.conditions = cloneTrip(next.conditions); next.conditions.spot = next.location || "";
+        if (next.spotFrom === "gps" && next.location !== old.location) { delete next.conditions.spotFrom; delete next.spotFrom; }
+      }
       if (JSON.stringify(next) === JSON.stringify(old)) return { ok: true, same: true };
       next.updatedAt = new Date().toISOString();
       var list = st.entries.slice(); list[at] = next;
-      return saveEntries(list, st.raw, historyWith(old, "edit")).then(function (r) { if (r.ok) noteChanged(); return r; });
+      return saveEntries(list, st.raw, historyWith(old, "edit")).then(function (r) { if (r.ok) { noteChanged(); if (restamp) fillLater(id); } return r; });
     });
   }
 
@@ -3169,7 +3184,8 @@
     snapAll().then(function (l) { snapRemember(l); }, function () {}).then(function () { renderSnapshots(); sweepPhotos(); });
     renderList();
     if (staleMarkup()) holdOutOfDatePage();
-    else { initForm(); initPhotoPicker(); initPhotoSettings(); initGallery(); initViewer(); initBackup(); initBackupStatus(); initChip();  initQuick(); }
+    else { initForm(); initPhotoPicker(); initPhotoSettings(); initGallery(); initViewer(); initBackup(); initBackupStatus(); initChip();  initQuick(); initSpots(); }
+    catchUpSoon(1500);
   }
   if (document.getElementById("log-list")) storeReady().then(bootLog, bootLog);
   document.addEventListener("nb-lang", function () { if (document.getElementById("log-list")) renderList(); });
@@ -3333,7 +3349,9 @@
         tripId: trip.id, tripStart: trip.startAt, createdAt: now.toISOString()
       };
       // local only: IndexedDB (or localStorage), no network, no GPS, no photo
+      var stamped = stampNew(e, now);
       return saveEntries(entries.concat([e]), st.raw).then(function (res) {
+        if (res.ok && stamped) fillLater(stamped);
         if (!res.ok) { showSaveStatus(failText(res.reason, "save")); return; }
         setNowTrip({ id: trip.id, startAt: trip.startAt, lake: lake });
         p.recent = [species].concat(p.recent.filter(function (s) { return s !== species; }));
@@ -3561,7 +3579,9 @@
         var e = { id: newId(taken), sample: false, lake: lake, date: date, location: spot, bait: "", species: "", disposition: "No fish", notes: notes,
           noFish: true, tripId: "trip-" + newId(taken), tripStart: date === dayKey(now) ? localIso(now) : date + "T12:00:00", tripEnd: "", createdAt: now.toISOString() };
         e.tripEnd = e.tripStart;
+        var stamped = stampNew(e, now);
         return saveEntries(st.entries.concat([e]), st.raw).then(function (r) {
+          if (r.ok && stamped) fillLater(stamped);
           if (!r.ok) { showSaveStatus(failText(r.reason, "save")); return; }
           noteChanged(); renderList(); renderTrips();
           form.hidden = true; btn.setAttribute("aria-expanded", "false"); form.reset();
@@ -3643,4 +3663,218 @@
   }
   // a page brought back from the back/forward cache may have missed storage events: treat it like a change in another tab
   window.addEventListener("pageshow", function (ev) { if (ev.persisted) onOtherTabChange({ key: null, oldValue: undefined, newValue: 1 }); });
+
+  /* ---------- Slice 6: official conditions on a saved catch or trip ---------- */
+  // The stamp lives on the entry as entry.conditions, so edit, history, trash, snapshots and both backups carry it.
+  // Saving never waits on the network: the entry is saved with moon and sun worked out on the device and the readings
+  // marked pending, then the readings are asked for afterwards and written in a separate save that adds no history
+  // version. Entries saved before Slice 6 have no conditions and are never stamped unless their date or water is edited.
+  var COND = window.NightBiteLogConditions || null;
+  var spotGps = {};   // select id -> spot name picked by the "Use my location" button
+  function localDayOf(iso) {
+    var ms = Date.parse(iso);
+    return isFinite(ms) ? dayKey(new Date(ms)) : "";
+  }
+  // the catch time: caughtAt when it falls on the entry's date; otherwise the save time when the entry is for today;
+  // otherwise only the date is known
+  // the photo's own time (EXIF, local clock, no zone) when a photo set or matches the entry date
+  var formPhotoTaken = "";
+  function photoTakenOf(recs) {
+    var v = "";
+    (recs || []).forEach(function (r) { if (!v && r && r.exif && r.exif.takenAt && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(r.exif.takenAt)) v = r.exif.takenAt.slice(0, 16); });
+    return v;
+  }
+  function timeForNew(e, now) {
+    if (e.caughtAt && localDayOf(e.caughtAt) === e.date) return e.caughtAt;
+    if (formPhotoTaken && formPhotoTaken.slice(0, 10) === e.date) {
+      var pm = Date.parse(formPhotoTaken);
+      if (isFinite(pm) && pm <= now.getTime() + 60000) return localIso(new Date(pm));
+    }
+    if (e.date === dayKey(now)) return localIso(now);
+    return null;
+  }
+  function timeForEdit(next, old) {
+    if (next.date === old.date) {
+      if (old.conditions && old.conditions.at && localDayOf(old.conditions.at) === next.date) return old.conditions.at;
+      return timeForNew(next, new Date());
+    }
+    if (next.caughtAt && localDayOf(next.caughtAt) === next.date) return next.caughtAt;
+    return null;   // moved to another day: the time of day on that day is not known
+  }
+  function stampNew(e, now) {
+    if (!COND) return null;
+    var from = e.location && spotGps.saved === e.location ? "gps" : null;
+    e.conditions = COND.fresh(e.lake || "hoover", e.date, timeForNew(e, now), e.location || "", from);
+    e.conditions.stamp = newId(null);
+    if (from) e.spotFrom = "gps";
+    spotGps.saved = null;
+    return e.id;
+  }
+  // write conditions on one entry only if it is still the same catch (same water and date). Starts from the latest
+  // saved list, so a change made in another tab is kept. No history version. Retries a few times if another write lands.
+  function writeConditions(id, cond, expect, tries) {
+    tries = tries || 0;
+    return refreshMem().then(function () {
+      var st = readState();
+      if (st.status !== "ok" && st.status !== "empty") return false;
+      var at = findTrip(st, id);
+      if (at < 0) return false;
+      var cur = st.entries[at];
+      if ((cur.lake || "hoover") !== expect.lake || cur.date !== expect.date) return false;
+      if (!cur.conditions || cur.conditions.stamp !== expect.stamp) return false;   // stamped again since (edited): leave it
+      var list = st.entries.slice(), next = cloneTrip(cur);
+      next.conditions = cond;
+      list[at] = next;
+      return saveEntries(list, st.raw).then(function (r) {
+        if (r.ok) { renderList(); return true; }
+        if (r.reason === "changed" && tries < 4) return writeConditions(id, cond, expect, tries + 1);
+        return false;
+      });
+    });
+  }
+  var filling = {};
+  function fillLater(id, force) {
+    if (!COND || filling[id]) return Promise.resolve();
+    filling[id] = true;
+    return refreshMem().then(function () {
+      var st = readState(), at = findTrip(st, id);
+      if (at < 0) return;
+      var e = st.entries[at], c = e.conditions;
+      if (!c || !COND.hasPending(c)) return;
+      if (!force && COND.due && !COND.due(c)) return;   // waiting out the backoff between tries
+      var expect = { lake: c.lake, date: c.date, stamp: c.stamp };
+      var before = JSON.stringify(c);
+      return COND.fill(c, e.lake || "hoover").then(function (out) {
+        if (JSON.stringify(out) === before) return;
+        return writeConditions(id, out, expect);
+      });
+    }).then(function () { delete filling[id]; }, function () { delete filling[id]; });
+  }
+  var catchUpTimer = null, catchUpBusy = false;
+  function catchUp() {
+    if (!COND || catchUpBusy || navigator.onLine === false) return Promise.resolve();
+    catchUpBusy = true;
+    return refreshMem().then(function () {
+      var st = readState();
+      if (st.status !== "ok") return;
+      // only stamps whose backoff has passed; entries of the same lake close in time share one fetch (js/log-conditions.js)
+      var ids = st.entries.filter(function (e) { return e && e.conditions && (COND.due ? COND.due(e.conditions) : COND.hasPending(e.conditions)); })
+        .sort(function (a, b) { return String(a.lake).localeCompare(String(b.lake)) || String(a.conditions.at).localeCompare(String(b.conditions.at)); })
+        .slice(0, 20).map(function (e) { return e.id; });
+      var chain = Promise.resolve();
+      ids.forEach(function (id) { chain = chain.then(function () { return fillLater(id); }); });
+      return chain;
+    }).then(function () { catchUpBusy = false; }, function () { catchUpBusy = false; });
+  }
+  function catchUpSoon(ms) { clearTimeout(catchUpTimer); catchUpTimer = setTimeout(catchUp, ms || 500); }
+  window.addEventListener("online", function () { catchUpSoon(800); });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) catchUpSoon(800); });
+
+  function condTime(iso) {
+    var ms = Date.parse(iso);
+    if (!isFinite(ms)) return "";
+    try { return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(new Date(ms)); }
+    catch (e) { return new Date(ms).toLocaleString(); }
+  }
+  function compass(d) {
+    if (typeof d !== "number") return "";
+    return ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(d / 45) % 8];
+  }
+  function srcText(f) {
+    var who = f.src === "NWS" ? "NWS " + (f.stationName || f.station) : (f.src === "USACE" ? "US Army Corps " : "USGS ") + f.gauge;
+    return who + ", " + condTime(f.at);
+  }
+  // pieces: a string is a translatable English phrase, [text] is a value kept as written, {t: iso} is a time
+  function condParts(parts) {
+    return parts.map(function (x) {
+      if (Array.isArray(x)) return '<span data-nb-keep="">' + escapeHtml(x[0]) + "</span>";
+      if (x && typeof x === "object") return '<time datetime="' + escapeAttr(x.t) + '">' + escapeHtml(condTime(x.t)) + "</time>";
+      return "<span>" + escapeHtml(x) + "</span>";
+    }).join(" ");
+  }
+  var MOON_WORDS = { "New": "New moon", "Full": "Full moon", "First quarter": "First quarter", "Last quarter": "Last quarter" };
+  function condBlock(e) {
+    var c = e && e.conditions;
+    if (!c || typeof c !== "object") return "";
+    var rows = [];
+    function row(label, f, parts) {
+      if (!f) return;
+      var v = f.s === "ok" ? condParts(parts(f)) : "<span>" + (f.s === "pending" ? "Pending" : "Not recorded") + "</span>";
+      var src = "";
+      if (f.s === "ok" && f.src) {
+        var who = f.src === "NWS" ? ["NWS", f.stationName || f.station] : [f.src === "USACE" ? "US Army Corps" : "USGS", f.gauge];
+        src = ' <span class="trip-cond-src">' + condParts([[who[0] + " " + who[1]], [","], { t: f.at }]) + "</span>";
+      }
+      rows.push("<dt><span>" + label + "</span></dt><dd>" + v + src + "</dd>");
+    }
+    row("Water level", c.level, function (f) { return [[f.v.toFixed(2) + " ft"]]; });
+    row("Level vs full pool", c.vsFull, function (f) {
+      var a = Math.abs(f.v).toFixed(2);
+      if (f.v === 0) return ["At full pool", "(calculated from the official level)"];
+      return [[a + " ft"], f.v < 0 ? "below full pool" : "above full pool", "(calculated from the official level)"];
+    });
+    row("Water temp", c.waterTemp, function (f) { return [[f.v.toFixed(1) + "\u00b0F"]]; });
+    row("Outflow water temp", c.outflowTemp, function (f) { return [[f.v.toFixed(1) + "\u00b0F"], "outflow"]; });
+    row("Air temp", c.airTemp, function (f) { return [[f.v + "\u00b0F"]]; });
+    row("Wind", c.wind, function (f) { return f.mph === 0 ? ["Calm"] : [[f.mph + " mph"], [compass(f.dir)]].filter(function (x) { return x[0]; }); });
+    row("Sky", c.sky, function (f) { return [[f.text]]; });
+    row("Pressure", c.pressure, function (f) { return [[f.v.toFixed(2) + " inHg"]]; });
+    row("Moon", c.moon, function (f) { return [MOON_WORDS[f.name] || f.name, [f.lit + "%"], "lit", "(calculated)"]; });
+    row("Sunrise, sunset", c.sun, function (f) {
+      return [f.rise ? { t: f.rise } : "none", [","], f.set ? { t: f.set } : "none", "(calculated)"];
+    });
+    var spot = c.spot ? '<span data-nb-keep="">' + escapeHtml(spotName({ lake: e.lake, location: c.spot })) + "</span>" + (c.spotFrom === "gps" ? ' <span>(nearest spot to my location)</span>' : "") : "<span>Not listed</span>";
+    rows.push('<dt><span>Spot</span></dt><dd>' + spot + "</dd>");
+    var when = c.timeKnown && c.at ? condParts(["Readings for", { t: c.at }]) : "<span>No time of day saved, so readings are not recorded</span>";
+    return '<details class="trip-cond"><summary>Conditions</summary><p class="trip-cond-when">' + when + '</p><dl class="trip-dl trip-cond-dl">' + rows.join("") + "</dl></details>";
+  }
+
+  // Optional: snap the device location to a named spot of the chosen water. Only runs when the button is tapped.
+  // The location stays on the device; only the spot name is saved.
+  function putNote(note, parts) {
+    note.textContent = "";
+    parts.forEach(function (x, i) {
+      if (i && !(Array.isArray(x) && /^[.,]/.test(x[0])) && x !== ",") note.appendChild(document.createTextNode(" "));
+      var s = document.createElement("span");
+      if (Array.isArray(x)) s.setAttribute("data-nb-keep", "");
+      s.textContent = Array.isArray(x) ? x[0] : x;
+      note.appendChild(s);
+    });
+  }
+  function spotButton(selId, lakeOf) {
+    var sel = byId(selId);
+    if (!sel || !navigator.geolocation || byId(selId + "-gps")) return;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "btn btn-ghost log-spot-gps"; b.id = selId + "-gps";
+    b.textContent = "Use my location for the spot";
+    var note = document.createElement("p"); note.className = "meta log-spot-note"; note.id = selId + "-gps-note"; note.setAttribute("role", "status"); note.hidden = true;
+    sel.parentNode.appendChild(b); sel.parentNode.appendChild(note);
+    b.addEventListener("click", function () {
+      note.hidden = false; putNote(note, ["Finding the nearest spot\u2026"]);
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        var lake = lakeOf();
+        nearestSpot(lake, pos.coords.latitude, pos.coords.longitude).then(function (best) {
+          if (!best) { putNote(note, ["No named spot of this water is within about 0.6 miles. Pick the spot yourself."]); return; }
+          if (best.close) { putNote(note, ["Two spots are close by:", [best.name], "and", [best.other + "."], "Pick the spot yourself."]); return; }
+          fillSpots(sel, lake, best.name);
+          spotGps[selId] = best.name;
+          putNote(note, ["Spot set to", [best.name], ", the nearest named spot. Change it if that's wrong."]);
+        });
+      }, function () { putNote(note, ["Location isn't available. Pick the spot yourself."]); }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 });
+    });
+  }
+  function initSpots() {
+    spotButton("log-quick-spot", function () { var s = byId("log-quick-lake"); return (s && s.value) || LAKE; });
+    spotButton("location", function () { return LAKE; });
+    ["log-quick-spot", "location"].forEach(function (id) {
+      var s = byId(id);
+      if (s) s.addEventListener("change", function (ev) { if (ev.isTrusted && spotGps[id] !== s.value) delete spotGps[id]; });
+    });
+    var q = byId("log-quick-chips");
+    if (q) q.addEventListener("click", function () { spotGps.saved = spotGps["log-quick-spot"] && byId("log-quick-spot").value === spotGps["log-quick-spot"] ? spotGps["log-quick-spot"] : null; }, true);
+    var qm = byId("log-quick-chips-more");
+    if (qm) qm.addEventListener("click", function () { spotGps.saved = spotGps["log-quick-spot"] && byId("log-quick-spot").value === spotGps["log-quick-spot"] ? spotGps["log-quick-spot"] : null; }, true);
+    var f = byId("trip-form");
+    if (f) f.addEventListener("submit", function () { var s = byId("location"); spotGps.saved = s && spotGps.location && s.value === spotGps.location ? s.value : null; }, true);
+  }
 })();

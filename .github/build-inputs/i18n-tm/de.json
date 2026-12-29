@@ -8845,6 +8845,9 @@
   "86b9a928": "Schnellfang-Auswahl: deine letzte Wahl behalten oder freigelassen und die zuletzt genutzten Arten (",
   "eb2bcc07": "), und die gerade offene Angeltour, damit spätere Fänge dazugehören (",
   "1d2b80d5": "nightbite-log-fishing-now",
-  "9e74bf04": "nightbite-log-quick-prefs"
+  "9e74bf04": "nightbite-log-quick-prefs",
+  "2a70b6a7": "Wenn du im Log einen Fang oder eine Tour speicherst oder deren Datum oder Gewässer änderst, fragt das Log dieselben Dienste nach den Messwerten dieses Gewässers zur Zeit des Fangs: den Pegelstand von USGS oder dem Corps und die Beobachtungen der Wetterstation des National Weather Service für dieses Gewässer. Warst du offline, fragt es später erneut, für dieselbe Zeit. Jede Anfrage nennt nur den Pegel oder die Station des Gewässers und einen Zeitraum. Deine Notizen, Fotos und dein Standort werden nie gesendet. Mond, Sonnenaufgang und Sonnenuntergang werden auf deinem Gerät berechnet. Die Messwerte werden mit der Tour auf diesem Gerät gespeichert und kommen in Sicherungen, die du selbst erstellst.",
+  "36da011c": "Meinen Standort für die Stelle nutzen",
+  "cb8825c4": "fragt nur nach deinem Standort, wenn du darauf tippst, wählt die nächste benannte Stelle auf deinem Gerät und sendet oder speichert deinen Standort nie."
  }
 }

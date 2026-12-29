@@ -8842,6 +8842,9 @@
   "86b9a928": "wybory szybkiego połowu: ostatni wybór zatrzymana czy wypuszczona i ostatnio używane gatunki (",
   "eb2bcc07": " ), oraz trwająca teraz wyprawa wędkarska, aby kolejne połowy do niej dołączały (",
   "1d2b80d5": "nightbite-log-fishing-now",
-  "9e74bf04": "nightbite-log-quick-prefs"
+  "9e74bf04": "nightbite-log-quick-prefs",
+  "2a70b6a7": "Gdy zapisujesz połów lub wyprawę w Dzienniku albo zmieniasz ich datę lub wody, Dziennik pyta te same służby o odczyty tych wód z czasu połowu: odczyt wodowskazu z USGS lub Korpusu oraz obserwacje stacji Narodowej Służby Pogodowej dla tych wód. Jeśli byłeś offline, zapyta ponownie później, o ten sam czas. Każde zapytanie podaje tylko wodowskaz lub stację tych wód i zakres czasu. Twoje notatki, zdjęcia i lokalizacja nigdy nie są wysyłane. Księżyc, wschód i zachód słońca są obliczane na twoim urządzeniu. Odczyty są zapisywane z wyprawą na tym urządzeniu i trafiają do kopii zapasowych, które sam tworzysz.",
+  "36da011c": "Użyj mojej lokalizacji do wyboru miejsca",
+  "cb8825c4": "pyta o twoją lokalizację tylko wtedy, gdy go dotkniesz, wybiera najbliższe nazwane miejsce na twoim urządzeniu i nigdy nie wysyła ani nie zapisuje twojej lokalizacji."
  }
 }

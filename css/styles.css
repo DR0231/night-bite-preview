@@ -5670,3 +5670,13 @@ html[data-contrast="more"] .night-chip { border-color: var(--amber); background:
 .log-trip-catches { margin: 0.5rem 0 0; padding-inline-start: 1.2rem; }
 .log-trip-catches li { margin: 0.2rem 0; }
 html[data-light="red"] .log-species-chip, html[data-light="red"] .log-catch-panel, html[data-light="red"] .log-catch-after, html[data-light="red"] .log-fishing { border-color: var(--cream); }
+
+/* Log Slice 6: conditions on a trip card */
+.trip-cond { margin: 0.5rem 0; border-top: 1px solid var(--line, rgba(128,128,128,0.3)); padding-top: 0.35rem; }
+.trip-cond summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.trip-cond summary::marker, .trip-cond summary::-webkit-details-marker { color: var(--amber, #d99a2b); }
+.trip-cond-when { margin: 0.25rem 0; font-size: 0.9rem; }
+.trip-cond-dl { font-size: 0.92rem; }
+.trip-cond-src { display: block; font-size: 0.82rem; opacity: 0.85; }
+.log-spot-gps { margin-top: 0.35rem; }
+.log-spot-note { margin: 0.25rem 0 0; }

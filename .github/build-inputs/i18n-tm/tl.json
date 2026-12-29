@@ -8842,6 +8842,9 @@
   "86b9a928": "mga pinili sa mabilis na huli: ang huli mong piniling itinabi o pinakawalan at ang mga uring ginamit mo kamakailan (",
   "eb2bcc07": "), at ang trip sa pangingisda na bukas ngayon, para sumali rito ang mga susunod na huli (",
   "1d2b80d5": "nightbite-log-fishing-now",
-  "9e74bf04": "nightbite-log-quick-prefs"
+  "9e74bf04": "nightbite-log-quick-prefs",
+  "2a70b6a7": "Kapag nag-save ka ng huli o trip sa Log, o binago ang petsa o tubig nito, hinihingi ng Log sa parehong mga serbisyo ang mga basa ng tubig na iyon sa oras ng huli: ang basa ng gauge mula sa USGS o sa Corps, at ang mga obserbasyon mula sa istasyon ng National Weather Service ng tubig na iyon. Kung offline ka, hihingin niya ulit ito mamaya, para sa parehong oras. Bawat kahilingan ay nagpapangalan lang ng gauge o istasyon ng tubig at isang saklaw ng oras. Hindi kailanman ipinapadala ang iyong mga tala, larawan at lokasyon. Ang buwan, pagsikat at paglubog ng araw ay kinukuwenta sa iyong device. Ang mga basa ay sine-save kasama ng trip sa device na ito at kasama sa mga backup na ikaw mismo ang gumagawa.",
+  "36da011c": "Gamitin ang aking lokasyon para sa pwesto",
+  "cb8825c4": "humihingi ng iyong lokasyon kapag pinindot mo lang ito, pinipili ang pinakamalapit na pinangalanang pwesto sa iyong device, at hindi kailanman ipinapadala o sine-save ang iyong lokasyon."
  }
 }

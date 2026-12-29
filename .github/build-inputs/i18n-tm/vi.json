@@ -8842,6 +8842,9 @@
   "86b9a928": "lựa chọn bắt nhanh: lựa chọn giữ lại hay thả gần nhất và các loài bạn dùng gần đây (",
   "eb2bcc07": "), và chuyến câu đang mở, để các lần bắt sau được gom vào đó (",
   "1d2b80d5": "nightbite-log-fishing-now",
-  "9e74bf04": "nightbite-log-quick-prefs"
+  "9e74bf04": "nightbite-log-quick-prefs",
+  "2a70b6a7": "Khi bạn lưu một lần bắt cá hoặc chuyến đi trong Nhật ký, hoặc đổi ngày hay vùng nước của nó, Nhật ký hỏi cùng các dịch vụ về số đo của vùng nước đó vào lúc bắt cá: số đo trạm đo của USGS hoặc Công binh, và quan trắc từ trạm của Cơ quan Thời tiết Quốc gia cho vùng nước đó. Nếu bạn đang ngoại tuyến, nó sẽ hỏi lại sau, cho cùng thời điểm đó. Mỗi yêu cầu chỉ nêu trạm đo hoặc trạm quan trắc của vùng nước và một khoảng thời gian. Ghi chú, ảnh và vị trí của bạn không bao giờ được gửi. Mặt trăng, bình minh và hoàng hôn được tính trên thiết bị của bạn. Các số đo được lưu cùng chuyến đi trên thiết bị này và nằm trong các bản sao lưu do chính bạn tạo.",
+  "36da011c": "Dùng vị trí của tôi để chọn điểm",
+  "cb8825c4": "chỉ hỏi vị trí của bạn khi bạn chạm vào, chọn điểm có tên gần nhất trên thiết bị của bạn và không bao giờ gửi hay lưu vị trí của bạn."
  }
 }

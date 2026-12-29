@@ -8909,6 +8909,9 @@
   "86b9a928": "opciones de captura rápida: tu última elección de conservado o soltado y las especies que usaste hace poco (",
   "eb2bcc07": "), y la salida de pesca abierta ahora, para que las capturas siguientes se unan a ella (",
   "1d2b80d5": "nightbite-log-fishing-now",
-  "9e74bf04": "nightbite-log-quick-prefs"
+  "9e74bf04": "nightbite-log-quick-prefs",
+  "2a70b6a7": "Cuando guardas una captura o salida en el Registro, o cambias su fecha o agua, el Registro pide a los mismos servicios las lecturas de esa agua a la hora de la captura: la lectura del medidor de USGS o del Cuerpo de Ingenieros, y las observaciones de la estación del Servicio Meteorológico Nacional de esa agua. Si estabas sin conexión, lo pide otra vez más tarde, para esa misma hora. Cada solicitud nombra solo el medidor o la estación del agua y un rango de tiempo. Tus notas, fotos y ubicación nunca se envían. La luna, el amanecer y el atardecer se calculan en tu dispositivo. Las lecturas se guardan con la salida en este dispositivo y van en los respaldos que haces tú mismo.",
+  "36da011c": "Usar mi ubicación para el lugar",
+  "cb8825c4": "pide tu ubicación solo cuando lo tocas, elige el lugar con nombre más cercano en tu dispositivo y nunca envía ni guarda tu ubicación."
  }
 }

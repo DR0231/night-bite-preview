@@ -8845,6 +8845,9 @@
   "86b9a928": "escolhas da captura rápida: sua última escolha de mantido ou solto e as espécies usadas recentemente (",
   "eb2bcc07": "), e a pescaria aberta agora, para que as capturas seguintes entrem nela (",
   "1d2b80d5": "nightbite-log-fishing-now",
-  "9e74bf04": "nightbite-log-quick-prefs"
+  "9e74bf04": "nightbite-log-quick-prefs",
+  "2a70b6a7": "Quando você salva uma captura ou pescaria no Registro, ou muda a data ou a água dela, o Registro pede aos mesmos serviços as leituras daquela água na hora da captura: a leitura da régua do USGS ou do Corpo de Engenheiros, e as observações da estação do Serviço Meteorológico Nacional daquela água. Se você estava offline, ele pede de novo mais tarde, para essa mesma hora. Cada pedido informa só a régua ou a estação da água e um intervalo de tempo. Suas notas, fotos e localização nunca são enviadas. A lua, o nascer e o pôr do sol são calculados no seu dispositivo. As leituras são salvas com a pescaria neste dispositivo e vão nos backups que você mesmo faz.",
+  "36da011c": "Usar minha localização para o local",
+  "cb8825c4": "pede sua localização só quando você toca nele, escolhe o local com nome mais próximo no seu dispositivo e nunca envia nem salva sua localização."
  }
 }

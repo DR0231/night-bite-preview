@@ -8845,6 +8845,9 @@
   "86b9a928": "scelte della cattura rapida: la tua ultima scelta tenuto o rilasciato e le specie usate di recente (",
   "eb2bcc07": "), e l'uscita di pesca aperta ora, così le catture successive si uniscono a essa (",
   "1d2b80d5": "nightbite-log-fishing-now",
-  "9e74bf04": "nightbite-log-quick-prefs"
+  "9e74bf04": "nightbite-log-quick-prefs",
+  "2a70b6a7": "Quando salvi una cattura o un'uscita nel Diario, o ne cambi la data o le acque, il Diario chiede agli stessi servizi le letture di quelle acque all'ora della cattura: la lettura dell'idrometro di USGS o del Genio, e le osservazioni della stazione del Servizio Meteorologico Nazionale di quelle acque. Se eri offline, lo richiede di nuovo più tardi, per la stessa ora. Ogni richiesta indica solo l'idrometro o la stazione delle acque e un intervallo di tempo. Le tue note, foto e posizione non vengono mai inviate. Luna, alba e tramonto sono calcolati sul tuo dispositivo. Le letture sono salvate con l'uscita su questo dispositivo e finiscono nei backup che fai tu stesso.",
+  "36da011c": "Usa la mia posizione per il punto",
+  "cb8825c4": "chiede la tua posizione solo quando lo tocchi, sceglie il punto con nome più vicino sul tuo dispositivo e non invia né salva mai la tua posizione."
  }
 }
