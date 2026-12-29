@@ -32,11 +32,11 @@
   <link rel="preload" href="assets/fonts/pixelify-sans-latin.woff2?v=9c367c6a9e26" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/night-bite-pixel-regular.woff2?v=1458fee0d42d" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2?v=88c3215f1779" as="font" type="font/woff2" crossorigin>
-  <script src="js/clean-url.js?v=v190-2026-12-29"></script>
-  <script src="js/a11y-boot.js?v=v190-2026-12-29"></script>
-  <link rel="stylesheet" href="css/styles.css?v=v190-2026-12-29">
-  <script src="js/lakes-boot.js?v=v190-2026-12-29"></script>
-  <script src="js/lakes.js?v=v190-2026-12-29" defer></script>
+  <script src="js/clean-url.js?v=v191-2026-12-29"></script>
+  <script src="js/a11y-boot.js?v=v191-2026-12-29"></script>
+  <link rel="stylesheet" href="css/styles.css?v=v191-2026-12-29">
+  <script src="js/lakes-boot.js?v=v191-2026-12-29"></script>
+  <script src="js/lakes.js?v=v191-2026-12-29" defer></script>
 </head>
 <body>
   <a class="sr-only" href="#main">Skip to content</a>
@@ -102,6 +102,8 @@
           <li>how you last sorted and filtered your trips (<code>nightbite-log-view-v1</code>), saved only when you change it. What you type in the search box is not saved.</li>
           <li>quick catch choices: your last kept or released choice and the species you used lately (<code>nightbite-log-quick-prefs</code>), and the fishing trip that is open now, so later catches join it (<code>nightbite-log-fishing-now</code>). Quick catches and trips are saved with your entries.</li>
           <li>your tackle box: the lures you save on the Gear tab, with their type, color, size and rod setup (<code>nightbite-log-tackle-v1</code>). It is kept in the same storage as your trips and goes into your backups.</li>
+          <li>folder auto-backup, if you turn it on: the folder you picked is remembered in the same IndexedDB storage (<code>folder-backup-v1</code>), with the names of the backup files it saved there and when the last one was saved. The Log writes Night Bite Log Files into that folder on your own device and removes only its own older ones. Nothing is uploaded by The Night Bite; if the folder is synced by your Drive, Dropbox or iCloud app, that app does the syncing.</li>
+          <li>a CSV you import is read on this device only. Coordinates in it are used only to find a named spot within 1 km and are not saved, and photo links in it are not downloaded.</li>
           <li>lake pages read your log on this device to show &ldquo;Your history here&rdquo; (trips, last visit, best month and top lure for that water). They only read it, never change it, and nothing is sent. &ldquo;Share a trip&rdquo; on a saved trip only fills in the public form on the Log page; nothing is sent until you send it yourself.</li>
         </ul>
         None of these is sent to The Night Bite. &ldquo;Save a backup&rdquo; writes your trips and the trash to a file on your own phone or computer. &ldquo;Open a backup&rdquo; and &ldquo;Test my backup&rdquo; read a file you pick; testing saves no trips. All of this happens on your device, and nothing is uploaded.</li>
@@ -284,13 +286,13 @@
       <p class="disclaimer-short">The Night Bite is unofficial and personal. Not affiliated with ODNR, the City of Columbus, USGS, or the US&nbsp;Army Corps of Engineers.</p>
     </div>
   </footer>
-  <script src="js/refresh.js?v=v190-2026-12-29" defer></script>
-  <script src="js/sw-update.js?v=v190-2026-12-29" defer></script>
-  <script src="js/alerts.js?v=v190-2026-12-29" defer></script>
-  <script src="js/nav.js?v=v190-2026-12-29" defer></script>
-  <script src="js/visits.js?v=v190-2026-12-29" defer></script>
-  <script src="js/lake-picker.js?v=v190-2026-12-29" defer></script>
+  <script src="js/refresh.js?v=v191-2026-12-29" defer></script>
+  <script src="js/sw-update.js?v=v191-2026-12-29" defer></script>
+  <script src="js/alerts.js?v=v191-2026-12-29" defer></script>
+  <script src="js/nav.js?v=v191-2026-12-29" defer></script>
+  <script src="js/visits.js?v=v191-2026-12-29" defer></script>
+  <script src="js/lake-picker.js?v=v191-2026-12-29" defer></script>
 
-  <script src="js/a11y.js?v=v190-2026-12-29" defer></script>
+  <script src="js/a11y.js?v=v191-2026-12-29" defer></script>
 </body>
 </html>

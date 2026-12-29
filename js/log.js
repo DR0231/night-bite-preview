@@ -228,6 +228,7 @@
   function ping() {
     mem.rev++;
     try { localStorage.setItem(PING_KEY, String(Date.now()) + "-" + mem.rev); } catch (e) { /* other tabs refresh on their next load */ }
+    try { document.dispatchEvent(new CustomEvent("nb-log-saved")); } catch (e) { /* folder auto-backup listens for this */ }
   }
   // Write one list in IndexedDB if the stored text is still prevRaw. Resolves "" or a reason.
   function idbWrite(key, text, prevRaw, hist) {
@@ -2436,6 +2437,19 @@
       });
     }
   }
+  // Slice 10: folder auto-backup and CSV import (js/log-more.js) use these. Nothing here sends anything.
+  window.NightBiteLogHooks = {
+    buildZip: buildZip, readZip: function (f) { return ZF ? ZF.read(f) : Promise.reject(new Error("nozip")); },
+    noteBackup: function (name) { var ok = noteCreated(name); renderBackupStatus(); return ok; },
+    snapshotBefore: function () { return takeSnapshot(true); },
+    plan: function (text) { return planWithPhotos(text, null); },
+    apply: function (r) { return applyWithPhotos(r); },
+    summary: summary,
+    changed: function () { noteChanged(); renderList(); renderBackupStatus(); },
+    waters: waterIds, spots: spotsFor, nearestSpot: nearestSpot,
+    lakeName: function (id) { var c = LAKES && LAKES.all && own(LAKES.all, id) ? LAKES.all[id] : null; return c ? { name: c.name || id, short: c.short || "", aliases: Array.isArray(c.aliases) ? c.aliases : [] } : null; },
+    pageLake: LAKE, spotName: spotName, entries: function () { return loadEntries(); }
+  };
   window.NightBiteLogIO = { exportData: exportData, exportText: exportText, importText: importText, previewImport: previewImport, undoImport: undoImport,
     fileName: fileName, summary: summary, limits: { chars: MAX_CHARS, trips: MAX_TRIPS } };
 

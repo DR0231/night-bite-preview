@@ -5737,3 +5737,11 @@ html[data-light="red"] .log-species-chip, html[data-light="red"] .log-catch-pane
 .nb-history-body .nb-history-actions { margin-top: 0.6rem; }
 @media (max-width: 340px) { .nb-history-dl { grid-template-columns: 1fr; gap: 0.05rem; } .nb-history-dl dd { margin-bottom: 0.3rem; } }
 .log-share-preview .trip-dl dt { color: var(--muted); }
+
+/* Slice 10: CSV import preview */
+.log-csv-box { margin-top: 0.75rem; }
+.log-csv-box h3 { margin: 0.5rem 0; color: var(--cream); font-size: 1.05rem; }
+.log-csv-scroll { overflow-x: auto; margin: 0.5rem 0; }
+.log-csv-preview { border-collapse: collapse; width: 100%; font-size: 0.95rem; color: var(--cream); }
+.log-csv-preview th, .log-csv-preview td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--cream); white-space: nowrap; }
+.log-csv-preview th { color: var(--amber); font-weight: 600; }

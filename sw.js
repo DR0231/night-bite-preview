@@ -37,7 +37,7 @@
  * Kill switch: see SERVICE-WORKER.md.
  */
 var PREFIX = "nb-preview-";
-var VERSION = "v190-2026-12-29";
+var VERSION = "v191-2026-12-29";
 var SCOPE = new URL("./", self.location).href;
 var NETWORK_TIMEOUT = 4000;
 var PRECACHE_CACHE = PREFIX + "precache";
@@ -81,6 +81,8 @@ var PRECACHE = [
   "js/log-photos.js",
   "js/log-conditions.js",
   "js/log.js",
+  "js/log-csv.js",
+  "js/log-more.js",
   "js/mode-toggle.js",
   "js/nav.js",
   "js/clean-url.js",
@@ -663,7 +665,7 @@ var REVISIONS = {
   "favicon.svg": "a4203bb6ec2d",
   "favicon.ico": "ec8fafebba48",
   "apple-touch-icon.png": "ae1b52f0a95b",
-  "css/styles.css": "c768e51d8204",
+  "css/styles.css": "4b403c15674c",
   "js/alerts.js": "713acdc6077f",
   "js/astro.js": "b4bc6eaae49d",
   "js/night-rules.js": "2da2ee317b64",
@@ -688,7 +690,9 @@ var REVISIONS = {
   "js/log-zip.js": "b31961cb2b53",
   "js/log-photos.js": "b5cc2364dafb",
   "js/log-conditions.js": "e4d03e00af37",
-  "js/log.js": "bbb94d80d58a",
+  "js/log.js": "6e84c70f991e",
+  "js/log-csv.js": "f071d257ef43",
+  "js/log-more.js": "711b2637da52",
   "js/mode-toggle.js": "842ee5852866",
   "js/nav.js": "85c14199105b",
   "js/clean-url.js": "7617fbcc7fd0",
