@@ -800,3 +800,39 @@ Slug `walborn`. Not pushed.
 - Bait: verified shops already on the site near Walborn: Tall Tales Bait & Tackle, Les's Bait & Marina, Mogadore Bait, Tackle & Marine Repair, Dan's West Branch Bait & Tackle. Drive minutes are the site estimate, rounded to 5.
 - Hours: Stark Parks lists Open 24 Hours. No hours chip. The chip needs authority city, odnr or mwcd, and starkparks.com is not on the hours source list. The Night rules row stays.
 - Bass: 5 per day, 15 inch minimum, 2026-27 regulations.
+
+## Deer Creek Reservoir near Alliance (local build, Dec. 29, 2026)
+
+Slug `deercreekalliance`. Not pushed. Not Deer Creek Lake (`/deercreek/`).
+
+- Shoreline: ODNR Division of Wildlife Lake Fishing map service, Lake Background layer, DEER CREEK RESERVOIR. Pixel map and refined pool-card chart are drawn from that polygon.
+- Size: 314 acres (ODNR page); 334 acres of fishing water on the fishing map. Stark Parks also says 334 acres.
+- Shoreline length: 8 miles (ODNR page); 10.7 miles on the fishing map.
+- Depth: maximum depth 20 ft (ODNR page). Map contours run to 18 ft.
+- Normal summer pool: 1,037 ft on the ODNR fishing map, surveyed 2006. No live gauge.
+- Ramp: Deer Creek Reservoir-Stark Co. Parks, Price Street NE, 40.97449, -81.12375, electric only, from the ODNR Watercraft boating facilities layer. Address 14514 Price Street NE (Stark Parks).
+- Motors: electric motors only (ODNR). Stark Parks also says electric motors only. The Stark Parks phrase "10 hp limit" is not used as a gas allowance.
+- Night: Open 24 Hours (Stark Parks). No hours chip.
+- Shore rule: left off. The Alliance ordinance was not reopened.
+- Species: ODNR Where to Fish export lists DEER CREEK RESERVOIR: black crappie (2021), channel catfish (2016), largemouth bass (2021), white crappie (2021).
+- Stocking: DEER CREEK RESERVOIR, 2019, 1,686 channel catfish yearlings. No 2025 or 2026 record. Deer Creek Lake rows are not used.
+- Bass: statewide 5 per day, 12 in minimum. Not on the special bass lists.
+- Bait: Tall Tales Bait & Tackle and Les's Bait & Marina, already verified shops on the site.
+
+## Belmont Lake (local build, Dec. 29, 2026)
+
+Slug `belmontlake`. Not pushed.
+
+- Shoreline: ODNR Division of Wildlife Lake Fishing map service, Lake Background layer, BELMONT LAKE. Pixel map and refined pool-card chart are drawn from that polygon.
+- Size: 117 acres (ODNR Barkcamp State Park page); 109 acres of water on the fishing map.
+- Shoreline length: 5.8 miles on the fishing map.
+- Depth: maximum depth not published. Deepest contour label on the fishing map is 39 ft. Not called a published maximum.
+- Normal summer pool: 1,085 ft on the ODNR fishing map, surveyed 1999, revised 2008. No live gauge.
+- Ramp: Barkcamp State Park, 40.0488, -81.02396, electric only, from the ODNR Watercraft boating facilities layer. Park page: one-lane concrete ramp with a wooden dock, west end. Street address left off.
+- Motors: electric motors only (ODNR park page and OAC 1501:47-3-17).
+- Night: fishing allowed at any time under the state park rule (OAC 1501:46-7-01). Night speed 10 mph sunset to sunrise (OAC 1501:47-3-09).
+- Species: the earlier Where to Fish export was the ZIP 44601 list and does not include Belmont Lake. The unfiltered ODNR Where to Fish export, saved as /workspace/nb-newwaters/wtf/Where to Fish-Export-all-locations.csv on Dec. 29, 2026, lists BELMONT LAKE: black crappie (2024), bluegill (2024), channel catfish (2016), largemouth bass (2022), redear sunfish (2024), saugeye (2024), white bass (2007), white crappie (2024), yellow perch (2024). Site species: largemouth bass, bluegill, channel catfish, white crappie, black crappie, saugeye, yellow perch, white bass. Redear sunfish is left off because the site has no redear page.
+- Stocking: 2025, 12,981 saugeye and 27,427 yellow perch; 2026, 13,637 saugeye and 20,491 yellow perch.
+- Bass: 3 per day, no more than 2 under 14 in, no more than 1 at 20 in or longer.
+- Drawdown: ODNR lists a 3 ft winter drawdown. Shown on the dock season notes, linked to ODNR winter drawdowns. The refill date is left off because the saved table prints it as 02/01/26 - 02/28/27.
+- Bait: Old Barn Bait, already a verified shop on the site.

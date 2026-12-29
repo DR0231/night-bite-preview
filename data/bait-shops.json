@@ -1130,6 +1130,34 @@
     "lng": -81.1968988,
     "q": "Dan's West Branch Bait & Tackle 5353 OH-14, Ravenna, OH 44266"
    }
+  ],
+  "deercreekalliance": [
+   {
+    "name": "Tall Tales Bait & Tackle",
+    "address": "12016 Union Ave NE, Alliance, OH 44601",
+    "min": 10,
+    "lat": 40.9445239,
+    "lng": -81.1003632,
+    "q": "Tall Tales Bait & Tackle 12016 Union Ave NE, Alliance, OH 44601"
+   },
+   {
+    "name": "Les's Bait & Marina",
+    "address": "10583 Cobb Rd, Deerfield, OH 44411",
+    "min": 15,
+    "lat": 41.02509,
+    "lng": -81.009434,
+    "q": "Les's Bait & Marina 10583 Cobb Rd, Deerfield, OH 44411"
+   }
+  ],
+  "belmontlake": [
+   {
+    "name": "Old Barn Bait",
+    "address": "66527 Hendrysburg Freeport Rd, Barnesville, OH",
+    "min": 20,
+    "lat": 40.0610248,
+    "lng": -81.1863703,
+    "q": "Old Barn Bait 66527 Hendrysburg Freeport Rd, Barnesville, OH"
+   }
   ]
  }
 }

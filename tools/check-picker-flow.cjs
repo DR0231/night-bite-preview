@@ -52,7 +52,7 @@ const isolation = p => p.evaluate(() => {
     await p.fill('#wp-search', 'zzz'); ok('empty state shows', await p.isVisible('.wp-empty'));
     await p.click('.wp-empty-clear'); ok('empty state clear shows every water', (await vis(p)).length >= 20);
     await p.click('.wp-chip[data-chip="northeast"]');
-    const ne = await vis(p); ok('region chip filters', ne.length > 0 && ne.length < 20, ne);
+    const ne = await vis(p); ok('region chip filters', ne.length > 0 && ne.length < 40, ne);
     await p.click('.wp-chip[data-chip="all"]');
     await p.fill('#wp-search', 'salt'); await p.press('#wp-search', 'Enter'); await p.waitForURL(/saltfork\//);
     ok('Enter opens the match and saves it', (await saved(p)) === 'saltfork', await saved(p));

@@ -1968,9 +1968,69 @@
       map: { data: "NightBiteMapDataWalborn", chart: "assets/walborn-chart.png?v=68a6cdd98471" },
       spots: ["Walborn Marina ramp"],
       species: ["hybrid-striped-bass", "channel-catfish", "white-crappie", "black-crappie", "largemouth-bass", "yellow-perch"]
+    },
+    deercreekalliance: {
+      id: "deercreekalliance",
+      name: "Deer Creek Reservoir near Alliance",
+      short: "Deer Creek near Alliance",
+      area: "Northeast Ohio",
+      lat: 40.97635, lng: -81.13087,
+      region: "northeast", owner: null,
+      aliases: ["Deer Creek Reservoir near Alliance", "Deer Creek Reservoir Alliance"],
+      pool: {
+        // no public gauge: the site says so and fetches nothing (tools/new-lake.py)
+        src: null,
+        srcName: null,
+        temp: null,
+        fullPool: 1037,
+        gaugeUrl: null
+      },
+      nws: {
+        hourly: "https://api.weather.gov/gridpoints/CLE/105,43/forecast/hourly",
+        point: "https://api.weather.gov/points/40.97635,-81.13087",
+        grid: "https://api.weather.gov/gridpoints/CLE/105,43",
+        station: "KCAK",
+        stationName: "Akron Canton Regional Airport (KCAK)",
+        page: "https://forecast.weather.gov/MapClick.php?lat=40.97635&lon=-81.13087"
+      },
+      alerts: { zones: "OHC151,OHZ032", counties: "the Deer Creek near Alliance area" },
+      push: null,
+      map: { data: "NightBiteMapDataDeercreekalliance", chart: "assets/deercreekalliance-chart.png?v=8798f0bd2f1b" },
+      spots: ["Deer Creek Reservoir boat launch"],
+      species: ["largemouth-bass", "black-crappie", "white-crappie", "channel-catfish"]
+    },
+    belmontlake: {
+      id: "belmontlake",
+      name: "Belmont Lake",
+      short: "Belmont Lake",
+      area: "East and Southeast Ohio",
+      lat: 40.04257, lng: -81.0193,
+      region: "southeast", owner: null,
+      aliases: ["Belmont Lake", "Barkcamp State Park"],
+      pool: {
+        // no public gauge: the site says so and fetches nothing (tools/new-lake.py)
+        src: null,
+        srcName: null,
+        temp: null,
+        fullPool: 1085,
+        gaugeUrl: null
+      },
+      nws: {
+        hourly: "https://api.weather.gov/gridpoints/PBZ/44,44/forecast/hourly",
+        point: "https://api.weather.gov/points/40.04257,-81.0193",
+        grid: "https://api.weather.gov/gridpoints/PBZ/44,44",
+        station: "KHLG",
+        stationName: "Wheeling airport (KHLG)",
+        page: "https://forecast.weather.gov/MapClick.php?lat=40.04257&lon=-81.0193"
+      },
+      alerts: { zones: "OHC013,OHZ059", counties: "the Belmont Lake area" },
+      push: null,
+      map: { data: "NightBiteMapDataBelmontlake", chart: "assets/belmontlake-chart.png?v=0674f840f385" },
+      spots: ["Belmont Lake boat ramp"],
+      species: ["largemouth-bass", "bluegill", "channel-catfish", "white-crappie", "black-crappie", "saugeye", "yellow-perch", "white-bass"]
     }
   };
-  var ORDER = ["hoover", "alum", "buckeye", "oshaughnessy", "griggs", "indian", "delaware", "deercreek", "madison", "knox", "clearfork", "seneca", "dillon", "logan", "saltfork", "burroak", "dow", "mosquito", "berlin", "westbranch", "pymatuning", "milton", "leesville", "grandlakestmarys", "caesarcreek", "eastfork", "cjbrown", "rockyfork", "ladue", "paintcreek", "portagelakes", "mogadore", "loramie", "nimisila", "cowan", "acton", "tappan", "piedmont", "clendening", "atwood", "charlesmill", "pleasanthill", "beachcity", "wingfoot", "eastbranch", "guilford", "highlandtown", "punderson", "wellington", "kiser", "hargus", "stonelick", "grant", "lakewhite", "lakerupert", "jackson", "wolfrun", "tycoon", "lakehope", "findlayreservoirs", "bresler", "fergusonmetzger", "walborn"];
+  var ORDER = ["hoover", "alum", "buckeye", "oshaughnessy", "griggs", "indian", "delaware", "deercreek", "madison", "knox", "clearfork", "seneca", "dillon", "logan", "saltfork", "burroak", "dow", "mosquito", "berlin", "westbranch", "pymatuning", "milton", "leesville", "grandlakestmarys", "caesarcreek", "eastfork", "cjbrown", "rockyfork", "ladue", "paintcreek", "portagelakes", "mogadore", "loramie", "nimisila", "cowan", "acton", "tappan", "piedmont", "clendening", "atwood", "charlesmill", "pleasanthill", "beachcity", "wingfoot", "eastbranch", "guilford", "highlandtown", "punderson", "wellington", "kiser", "hargus", "stonelick", "grant", "lakewhite", "lakerupert", "jackson", "wolfrun", "tycoon", "lakehope", "findlayreservoirs", "bresler", "fergusonmetzger", "walborn", "deercreekalliance", "belmontlake"];
   // picker regions, in this order (js/lake-picker.js). A region with no lakes yet is hidden. Every lake above sets
   // region to one of these ids; lat and lng above (the lake's NWS forecast point, on the water) give Near me distances.
   var REGIONS = [

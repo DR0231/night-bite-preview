@@ -72,7 +72,9 @@
     "findlayreservoirs": "Findlay",
     "bresler": "Bresler",
     "fergusonmetzger": "Ferguson & Metzger",
-    "walborn": "Walborn"
+    "walborn": "Walborn",
+    "deercreekalliance": "Deer Creek near Alliance",
+    "belmontlake": "Belmont Lake"
   };
   /* /nb:lakes-boot-data */
 

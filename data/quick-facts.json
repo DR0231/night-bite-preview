@@ -2689,6 +2689,62 @@
           "https://starkparks.com/parks/walborn-reservoir"
         ]
       ]
+    },
+    "deercreekalliance": {
+      "checked": "2026-12-29",
+      "title": "Deer Creek Reservoir near Alliance Fishing: Map, Ramp, Rules",
+      "description": "Deer Creek Reservoir near Alliance fishing: electric motors only, boat launch off Price St. NE, no live gauge. Not Deer Creek Lake. Unofficial.",
+      "motors": "Electric motors only (ODNR).",
+      "ramps": "Boat launch at 14514 Price St. NE (Stark Parks).",
+      "pool": "Normal summer pool is 1,037 ft, the level the ODNR fishing map is drawn at.",
+      "night": "Open 24 hours (Stark Parks).",
+      "hours": {
+        "none": true,
+        "note": "Stark Parks lists Open 24 Hours. That page is not on the hours-chip source list, so no hours chip is shown. The Night rules row says open 24 hours (Stark Parks).",
+        "checked": "2026-12-29"
+      },
+      "sources": [
+        [
+          "ODNR, Deer Creek Reservoir Fishing Area",
+          "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/deer-creek-reservoir-fishing-area"
+        ],
+        [
+          "ODNR Deer Creek Reservoir fishing map",
+          "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/deercreekreservoir1.pdf"
+        ],
+        [
+          "Stark Parks, Deer Creek Reservoir",
+          "https://starkparks.com/parks_and_trails/deer_creek_reservoir.php"
+        ]
+      ]
+    },
+    "belmontlake": {
+      "checked": "2026-12-29",
+      "title": "Belmont Lake Fishing: Map, Ramp, Rules",
+      "description": "Belmont Lake fishing at Barkcamp State Park: electric motors only, boat ramp at the west end, saugeye stocked, no live gauge. Unofficial.",
+      "motors": "Electric motors only (ODNR).",
+      "ramps": "One-lane concrete ramp with a wooden dock at the west end (ODNR).",
+      "pool": "Normal summer pool is 1,085 ft, the level the ODNR fishing map is drawn at.",
+      "night": "Fishing is allowed at any time under the state park rule (ODNR).",
+      "hours": {
+        "none": true,
+        "note": "State park hours close overnight, but people actually engaged in fishing may be there at any time (ODNR). No hours chip is shown.",
+        "checked": "2026-12-29"
+      },
+      "sources": [
+        [
+          "ODNR, Barkcamp State Park",
+          "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/barkcamp-state-park"
+        ],
+        [
+          "ODNR Belmont Lake fishing map",
+          "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/belmontlake2.pdf"
+        ],
+        [
+          "Ohio Administrative Code 1501:46-7-01",
+          "https://codes.ohio.gov/ohio-administrative-code/rule-1501:46-7-01"
+        ]
+      ]
     }
   }
 }

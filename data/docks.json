@@ -2436,6 +2436,52 @@
    "sources": [
     "odnr-walborn"
    ]
+  },
+  "deercreekalliance": {
+   "name": "Deer Creek Reservoir near Alliance",
+   "checked": "2026-12-29",
+   "items": [
+    {
+     "name": "Boat launch",
+     "status": "unannounced",
+     "label": "No closure posted",
+     "note": "The boat launch is at 14514 Price Street NE (Stark Parks). Electric motors only (ODNR).",
+     "source": "odnr-deercreekalliance"
+    }
+   ],
+   "history": "",
+   "history_url": "",
+   "calls": [],
+   "sources": [
+    "odnr-deercreekalliance"
+   ]
+  },
+  "belmontlake": {
+   "name": "Belmont Lake",
+   "checked": "2026-12-29",
+   "items": [
+    {
+     "name": "West end ramp",
+     "status": "unannounced",
+     "label": "No closure posted",
+     "note": "One-lane concrete ramp with a wooden dock at the west end (ODNR). Electric motors only.",
+     "source": "odnr-belmontlake"
+    },
+    {
+     "name": "Winter drawdown",
+     "status": "unannounced",
+     "label": "Seasonal",
+     "note": "ODNR lists a 3 ft winter drawdown.",
+     "source": "odnr-drawdowns"
+    }
+   ],
+   "history": "",
+   "history_url": "",
+   "calls": [],
+   "sources": [
+    "odnr-belmontlake",
+    "odnr-drawdowns"
+   ]
   }
  },
  "watch": [
@@ -3885,6 +3931,44 @@
    "url": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/dale-walborn-reservoir-fishing-area",
    "lakes": [
     "walborn"
+   ],
+   "keywords": [
+    "dock",
+    "ramp",
+    "launch",
+    "drawdown",
+    "closed",
+    "closure",
+    "remov",
+    "alert",
+    "marina"
+   ]
+  },
+  {
+   "id": "odnr-deercreekalliance",
+   "label": "ODNR, Deer Creek Reservoir Fishing Area",
+   "url": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/deer-creek-reservoir-fishing-area",
+   "lakes": [
+    "deercreekalliance"
+   ],
+   "keywords": [
+    "dock",
+    "ramp",
+    "launch",
+    "drawdown",
+    "closed",
+    "closure",
+    "remov",
+    "alert",
+    "marina"
+   ]
+  },
+  {
+   "id": "odnr-belmontlake",
+   "label": "ODNR, Barkcamp State Park",
+   "url": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/barkcamp-state-park",
+   "lakes": [
+    "belmontlake"
    ],
    "keywords": [
     "dock",
