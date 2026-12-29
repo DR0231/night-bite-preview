@@ -56,7 +56,7 @@ def when_et(iso):
 def page_snapshot(page):
     """(line text, checked ISO) from a page's pool card, or (None, None)."""
     m = re.search(r'<p class="pool-lead" id="correction-line">(.*?)</p>', page, re.S)
-    c = re.search(r'id="correction-checked">\s*Checked: <time datetime="([^"]+)">', page)
+    c = re.search(r'id="correction-checked">\s*(?:Checked:\s*|Last saved reading:[^<]*)<time datetime="([^"]+)">', page)
     return (html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip() if m else None, c.group(1) if c else None)
 
 
@@ -79,19 +79,19 @@ def pool_card(page, pool):
                    "water temp, so there is no live reading to show.").replace("\u2019", "'")
         temp, status = "No public water temp gauge", "No public lake level or water temp gauge on this lake. Never invented."
     elif S:
-        line = S["line"]
-        checked = (f'Checked: <time datetime="{a(S["at"])}">{t(S["when"])}</time>. '
+        # Saved snapshots on lakes other than Hoover are not refreshed by the weekly routine, so they go stale.
+        # The static card never shows one as the current level: words on #correction-line, the old reading only as a
+        # dated sentence (js/lake-snapshot.js writes the same text, or the reading itself while it is under 72 hours old).
+        ft = re.match(r"\s*([\d.]+)\s*ft", S["line"])
+        line = "Check the live gauge"
+        checked = (f'Last saved reading: {t(ft.group(1)) if ft else ""} ft on <time datetime="{a(S["at"])}">{when_et(S["at"])}</time>. '
                    f'<a href="{a(pool["gaugeUrl"])}" target="_blank" rel="noopener">Live {t(pool["srcName"])} gauge</a>.')
         # a Corps outflow temp is labelled outflow (never lake surface); a Corps profile only says so (js/lake-snapshot.js)
         # a lake with its own temp gauge (Griggs, Indian Lake): bake that lake's snapshot °F and time into
         # #water-temp (same text js/lake-snapshot.js writes). Leaving temp=None used to keep Hoover's number.
         if pool.get("temp"):
-            tm = re.search(r"·\s*(-?\d+(?:\.\d+)?)\s*°F\s*·", S["line"])
-            if tm:
-                temp = (f'<strong>{t(tm.group(1))} °F</strong> · '
-                        f'<time datetime="{a(S["at"])}">{t(S["when"])}</time>')
-            else:
-                temp = "No water temp in the last check"
+            # the saved temp is as old as the saved level, so it is not baked as the current temp
+            temp = "No water temp in the last check"
         else:
             temp = ("USACE outflow temp, not lake surface" if pool.get("outflow")
                     else "No live water temp" if pool.get("profile") else "No public water temp gauge")
@@ -159,6 +159,15 @@ def glance(page, pool, nws_page, prefix="", sun=None):
         what = "Level and temp" if has_temp else "Level"
         stamp = f'{what} last checked <time datetime="{a(at)}">{when_et(at)}</time>, {t(src_name)} gauge.'
         kind = "snapshot"
+    elif line == "Check the live gauge" and at:   # a saved reading too old to show as current: words, and the old reading only as a dated sentence
+        gauge = pool.get("gaugeUrl") or card
+        pc = cell("pool", "Lake level", "Check gauge", f"{src_name} gauge", gauge, state=True, ext=gauge != card, empty=True)
+        tc = (cell("temp", "Water temp", "Check gauge", f"{src_name} gauge", gauge, state=True, ext=gauge != card, empty=True) if has_temp
+              else cell("temp", "Outflow temp", "Check gauge", "USACE outflow", out["url"], state=True, ext=True, empty=True) if out
+              else cell("temp", "Water temp", "Profile only", f'Corps, {prof["short"]}', prof["url"], state=True, ext=True, empty=True) if prof
+              else cell("temp", "Water temp", "No gauge", "No public gauge", card, state=True, empty=True))
+        stamp = f'Last saved <time datetime="{a(at)}">{when_et(at)}</time>, too old to show as current. Tap Lake level for the live {t(src_name)} gauge.'
+        kind = "nosnap"
     else:   # a gauge lake with no saved reading yet (a brand new water): point at the gauge, show no number
         gauge = pool.get("gaugeUrl") or card
         pc = cell("pool", "Lake level", "Check gauge", f"{src_name} gauge", gauge, state=True, ext=gauge != card, empty=True)

@@ -953,6 +953,8 @@
   "log.how_measure": "測り方",
   "log.measure_length": "長さ：ODNRのやり方で全長を測ります。口を閉じた状態の吻の先端から尾びれの端までを直線で測り、尾びれは上下の葉が触れるか重なるように閉じます。",
   "log.measure_girth": "胴回り：ODNRは胴回りの測り方を示していません。必要であれば、どう測ったかをメモに書いておいてください。",
-  "log.measure_src": "ODNR、魚の測り方"
+  "log.measure_src": "ODNR、魚の測り方",
+  "pg.p_nw_end": "北西端へ",
+  "pg.p_se_end": "南東端へ"
  }
 }

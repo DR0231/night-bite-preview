@@ -953,6 +953,8 @@
   "log.how_measure": "재는 방법",
   "log.measure_length": "길이: ODNR가 하는 방식으로 전체 길이를 재세요. 입을 다문 상태에서 주둥이 끝부터 꼬리지느러미 끝까지 직선으로 재며, 꼬리지느러미는 위아래 잎이 닿거나 겹치도록 모읍니다.",
   "log.measure_girth": "둘레: ODNR는 둘레를 재는 방법을 제시하지 않으므로, 필요하다면 어떻게 쟀는지 메모에 적어 두세요.",
-  "log.measure_src": "ODNR, 물고기 재는 방법"
+  "log.measure_src": "ODNR, 물고기 재는 방법",
+  "pg.p_nw_end": "북서쪽 끝",
+  "pg.p_se_end": "남동쪽 끝"
  }
 }

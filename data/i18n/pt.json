@@ -953,6 +953,8 @@
   "log.how_measure": "Como medir",
   "log.measure_length": "Comprimento: meça o comprimento total como a ODNR faz, em linha reta da ponta do focinho com a boca fechada até a extremidade da nadadeira caudal, com a nadadeira caudal comprimida de modo que os lobos superior e inferior se toquem ou se sobreponham.",
   "log.measure_girth": "Circunferência: a ODNR não indica como medir a circunferência, então anote nas suas notas como você a mediu, se isso for importante para você.",
-  "log.measure_src": "ODNR, Como medir um peixe"
+  "log.measure_src": "ODNR, Como medir um peixe",
+  "pg.p_nw_end": "para a ponta noroeste",
+  "pg.p_se_end": "para a ponta sudeste"
  }
 }

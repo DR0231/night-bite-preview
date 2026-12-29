@@ -953,6 +953,8 @@
   "log.how_measure": "Kijan pou mezire",
   "log.measure_length": "Longè: mezire longè total la jan ODNR fè li, sou yon liy dwat depi pwent djòl la ak bouch la fèmen rive nan pwent najwa ke a, ak najwa ke a sere pou pati anwo ak pati anba yo touche oswa kouvri youn lòt.",
   "log.measure_girth": "Wonn kò a: ODNR pa bay yon fason pou mezire wonn kò a, kidonk ekri nan nòt ou yo kijan ou te mezire l si sa enpòtan pou ou.",
-  "log.measure_src": "ODNR, Kijan pou mezire yon pwason"
+  "log.measure_src": "ODNR, Kijan pou mezire yon pwason",
+  "pg.p_nw_end": "nan direksyon pwent nòdwès la",
+  "pg.p_se_end": "nan direksyon pwent sidès la"
  }
 }

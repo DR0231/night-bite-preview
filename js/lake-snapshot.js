@@ -11,6 +11,10 @@
 (function () {
   var LK = window.NightBiteLake;
   if (!LK || LK.id === "hoover") return;
+  /* /water ships Hoover's reading in this card. css/styles.css keeps it hidden on any other water until this
+     script has put that water's own text in, so Hoover's level and temp never show under another water's name. */
+  var box = document.getElementById("pool-correction");
+  if (box) box.removeAttribute("data-baked-lake");
   var P = LK.cfg.pool, S = P.snapshot;
   var NOGAUGE = !P.src;   // Madison Lake, Knox Lake, Clear Fork: no public lake level or temp gauge
   var line = document.getElementById("correction-line");
@@ -41,13 +45,37 @@
     if (status) status.textContent = "No public lake level or water temp gauge on this lake. Never invented.";
     return;
   }
-  if (line && S) line.textContent = S.line;
-  if (checked && S) {
+  /* A saved reading older than 72 hours is never shown as the current level: the line stays words and the old
+     reading appears only as a dated sentence, the same text tools/glance_bake.py bakes into the lake pages. */
+  var OLD = !S || !(Date.now() - new Date(S.at).valueOf() <= 72 * 36e5);
+  var MON = ["Jan.", "Feb.", "Mar.", "Apr.", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
+  function whenEt(iso) {
+    try {
+      var p = {}, d = new Date(iso);
+      new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit", hour12: true })
+        .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+      return MON[+p.month - 1] + " " + p.day + ", " + p.hour + (p.minute === "00" ? "" : ":" + p.minute) + " " + String(p.dayPeriod || "").toUpperCase() + " ET";
+    } catch (e) { return ""; }
+  }
+  if (line && S && !OLD) line.textContent = S.line;
+  if (line && S && OLD) line.textContent = "Check the live gauge";
+  if (checked && S && !OLD) {
     checked.textContent = "Checked: ";
     var t = document.createElement("time");
     t.setAttribute("datetime", S.at);
     t.textContent = S.when;
     checked.appendChild(t);
+    checked.appendChild(document.createTextNode(". "));
+    checked.appendChild(a(P.gaugeUrl, "Live " + P.srcName + " gauge"));
+    checked.appendChild(document.createTextNode("."));
+  }
+  if (checked && S && OLD) {
+    var ft = /^\s*([\d.]+)\s*ft/.exec(S.line);
+    checked.textContent = "Last saved reading: " + (ft ? ft[1] : "") + " ft on ";
+    var t2 = document.createElement("time");
+    t2.setAttribute("datetime", S.at);
+    t2.textContent = whenEt(S.at);
+    checked.appendChild(t2);
     checked.appendChild(document.createTextNode(". "));
     checked.appendChild(a(P.gaugeUrl, "Live " + P.srcName + " gauge"));
     checked.appendChild(document.createTextNode("."));
@@ -59,7 +87,7 @@
   // Hoover reading (water.html shows this line)
   if (temp && P.temp) {
     var tm = S && /·\s*(-?\d+(?:\.\d+)?)\s*°F\s*·/.exec(S.line);
-    if (tm) {
+    if (tm && !OLD) {
       temp.textContent = "";
       var b = document.createElement("strong");
       b.textContent = tm[1] + " °F";

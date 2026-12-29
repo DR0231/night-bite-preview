@@ -47,7 +47,7 @@ function read(page) {
       bite: b && b.innerText.trim(), biteClip: clip(b),
       stamp: st ? st.innerText.trim() : '', stampVis: vis(st), time: tm ? { dt: tm.getAttribute('datetime'), txt: tm.innerText.trim(), vis: vis(tm) } : null,
       stampClip: st ? st.scrollWidth > st.clientWidth + 1 || st.scrollHeight > st.clientHeight + 1 : false,
-      card: line ? line.innerText.trim() : '', sideways: document.documentElement.scrollWidth > innerWidth + 1 };
+      card: line ? line.innerText.trim() : '', checked: (document.getElementById('correction-checked') || {}).innerText || '', sideways: document.documentElement.scrollWidth > innerWidth + 1 };
   });
 }
 
@@ -88,6 +88,13 @@ function read(page) {
         } else if (NOGAUGE.includes(lake)) {
           check(t + ' no gauge: intentional state linked to the pool card note', r.pool.state && r.pool.v === 'No reading' && /#pool-snapshot$/.test(r.pool.href) && /#pool-snapshot$/.test(r.temp.href), JSON.stringify([r.pool.v, r.pool.s, r.pool.href]));
           check(t + ' no gauge: the stamp says so', r.stampVis && /last reported/.test(r.stamp), r.stamp);
+        } else if (lake !== 'hoover') {
+          // lakes other than Hoover: the saved snapshot is not refreshed weekly, so it is never shown as the current level;
+          // the strip says "Check gauge" and the card gives the old reading only as a dated "Last saved reading" sentence
+          check(t + ' old saved reading not shown as the level: "Check gauge"', r.pool.state && r.pool.v === 'Check gauge', JSON.stringify([r.pool.v, r.pool.s]));
+          check(t + ' timestamp visible', r.stampVis && !!r.time && r.time.vis && !!r.time.txt && !isNaN(Date.parse(r.time.dt)), JSON.stringify([r.stamp, r.time]));
+          check(t + ' stamp dates the last saved reading and says it is too old', /Last saved/.test(r.stamp) && /too old to show as current/.test(r.stamp), r.stamp);
+          check(t + ' pool card: words, old reading only as a dated last saved reading', !/unavailable/i.test(r.card) && /^Check the live gauge/.test(r.card.trim()) && /Last saved reading: \d+\.\d+ ft on/.test(r.checked), r.card);
         } else {
           check(t + ' level is the stamped reading in ft', /^\d+\.\d+\s*ft$/.test(r.pool.v) && !r.pool.state, JSON.stringify([r.pool.v, r.pool.s]));
           check(t + ' timestamp visible', r.stampVis && !!r.time && r.time.vis && !!r.time.txt && !isNaN(Date.parse(r.time.dt)), JSON.stringify([r.stamp, r.time]));

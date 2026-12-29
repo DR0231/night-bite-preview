@@ -5,6 +5,7 @@
   "review": "draft"
  },
  "strings": {
+  "atwood.00e0a28e": "Ostatni zapisany odczyt: 927.56 ft z",
   "atwood.072dc887": ", szybko rośnie",
   "atwood.07f6d49b": "punktów lub więcej to Dobrze,",
   "atwood.09ca55ca": "Udostępnij",
@@ -108,6 +109,7 @@
   "atwood.b2f53719": "inHg lub więcej.",
   "atwood.b737ef19": "MWCD, harmonogram zimowego obniżania poziomu (październik 2026)",
   "atwood.b83bf8c4": "Przeglądaj gatunki",
+  "atwood.b866bec5": "Sprawdź aktualny wodowskaz",
   "atwood.bfa17ff0": "Strony gatunków z przypomnieniami o limitach według przepisów ODNR 2026–27",
   "atwood.c0908888": "Jeden przykładowy wpis w dzienniku, oznaczony",
   "atwood.c1266ad5": ", zimniej niż",

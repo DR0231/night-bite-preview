@@ -5,6 +5,7 @@
   "review": "draft"
  },
  "strings": {
+  "atwood.00e0a28e": "Letzte gespeicherte Messung: 927.56 ft am",
   "atwood.072dc887": ", steigt schnell",
   "atwood.07f6d49b": "Punkte oder mehr sind Gut,",
   "atwood.09ca55ca": "Teilen",
@@ -108,6 +109,7 @@
   "atwood.b2f53719": "inHg oder mehr.",
   "atwood.b737ef19": "MWCD, Winter Drawdown Schedule (Okt. 2026)",
   "atwood.b83bf8c4": "Arten ansehen",
+  "atwood.b866bec5": "Live Pegel prüfen",
   "atwood.bfa17ff0": "Artenseiten mit Hinweisen zu Fanglimits aus den ODNR-Regeln 2026–27",
   "atwood.c0908888": "Ein Beispieleintrag im Logbuch, markiert",
   "atwood.c1266ad5": ", kälter als",

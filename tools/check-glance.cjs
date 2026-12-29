@@ -64,7 +64,7 @@ async function read(page) {
       } else if (NOGAUGE.includes(lake)) {
         check(t + ' level: "No reading" state, linked to the pool card note', r.pool.v === 'No reading' && r.pool.s === 'Gauge not reporting' && /#pool-snapshot$/.test(r.pool.href || ''), JSON.stringify([r.pool.v, r.pool.s, r.pool.href]));
       } else {
-        check(t + ' level from gauge, links to gauge', /^\d+\.\d+ ft$/.test(r.pool.v) && /waterdata\.usgs\.gov|water\.usace\.army\.mil/.test(r.pool.href || '') && r.pool.target === '_blank', JSON.stringify([r.pool.v, r.pool.s, r.pool.href]));
+        check(t + ' level from gauge, links to gauge', (/^\d+\.\d+ ft$/.test(r.pool.v) || (lake !== 'hoover' && r.pool.v === 'Check gauge')) && /waterdata\.usgs\.gov|water\.usace\.army\.mil/.test(r.pool.href || '') && r.pool.target === '_blank', JSON.stringify([r.pool.v, r.pool.s, r.pool.href]));
       }
       if (noSrc) { /* temp merged into the level cell */ }
       else if (!PL.temp && PL.outflow) check(t + ' outflow temp from USACE, labelled outflow, links to the Corps feed', (/^-?\d+ °F$/.test(r.temp.v) || r.temp.v === 'No reading' || r.temp.v === 'Check gauge') && r.temp.l === 'Outflow temp' && r.temp.href === PL.outflow.url, JSON.stringify([r.temp.l, r.temp.v, r.temp.s, r.temp.href]));

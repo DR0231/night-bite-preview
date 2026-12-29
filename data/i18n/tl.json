@@ -953,6 +953,8 @@
   "log.how_measure": "Paano sukatin",
   "log.measure_length": "Haba: sukatin ang kabuuang haba gaya ng ginagawa ng ODNR, sa tuwid na linya mula sa dulo ng nguso nang nakasara ang bibig hanggang sa dulo ng palikpik sa buntot, habang nakatiklop ang palikpik sa buntot upang magdikit o magsanib ang itaas at ibabang bahagi nito.",
   "log.measure_girth": "Palibot ng katawan: Walang ibinibigay na paraan ang ODNR sa pagsukat ng palibot ng katawan, kaya isulat sa iyong mga tala kung paano mo ito sinukat kung mahalaga ito sa iyo.",
-  "log.measure_src": "ODNR, Paano sukatin ang isda"
+  "log.measure_src": "ODNR, Paano sukatin ang isda",
+  "pg.p_nw_end": "papunta sa dulong hilagang-kanluran",
+  "pg.p_se_end": "papunta sa dulong timog-silangan"
  }
 }

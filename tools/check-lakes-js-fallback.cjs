@@ -162,7 +162,7 @@ function borrowedWx(r) {
   checkPool('alum', alum, {
     lake: 'alum',
     lineLabel: 'baked Alum snapshot kept (not Hoover saved reading)',
-    line: r => r.line.includes('ft') && !r.line.includes(MARK_FT),
+    line: r => (r.line.includes('ft') || r.line.startsWith('Check the live gauge')) && !r.line.includes(MARK_FT),   // old saved reading: words, never Hoover's
     noBorrow: true
   });
   checkWxUnavailable('alum', alum);

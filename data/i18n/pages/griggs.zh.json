@@ -5,6 +5,7 @@
   "review": "draft"
  },
  "strings": {
+  "griggs.04da4bbd": "上次保存的读数：755.64 ft，日期",
   "griggs.072dc887": "，快速上升",
   "griggs.07f6d49b": "分或以上为“好”，",
   "griggs.09ca55ca": "分享",
@@ -99,6 +100,7 @@
   "griggs.b2f53719": "inHg 或以上。",
   "griggs.b39d3468": "Hybrid striped bass",
   "griggs.b83bf8c4": "浏览鱼种",
+  "griggs.b866bec5": "查看实时水位计",
   "griggs.bcb46c37": "ODNR 钓鱼地图 @ 757、市政坡道、USGS 水文站、水位修正。",
   "griggs.bfa17ff0": "鱼种页面，附 ODNR 2026–27 规定中的限额提醒",
   "griggs.c0908888": "一条示例日志，标记为",

@@ -5,6 +5,7 @@
   "review": "draft"
  },
  "strings": {
+  "griggs.04da4bbd": "最後に保存された測定値: 755.64 ft、",
   "griggs.072dc887": "、急上昇",
   "griggs.07f6d49b": "点以上は「良い」、",
   "griggs.09ca55ca": "共有",
@@ -99,6 +100,7 @@
   "griggs.b2f53719": "inHg 以上です。",
   "griggs.b39d3468": "Hybrid striped bass",
   "griggs.b83bf8c4": "魚種を見る",
+  "griggs.b866bec5": "ライブの水位計を確認",
   "griggs.bcb46c37": "ODNR 釣り地図 @ 757、市のスロープ、USGS 水位計、水位補正。",
   "griggs.bfa17ff0": "ODNR 2026–27 規則に基づく制限の目安つき魚種ページ",
   "griggs.c0908888": "釣行記録の例を1件、次の表示つきで：",

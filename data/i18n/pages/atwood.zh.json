@@ -5,6 +5,7 @@
   "review": "draft"
  },
  "strings": {
+  "atwood.00e0a28e": "上次保存的读数：927.56 ft，日期",
   "atwood.072dc887": "，快速上升",
   "atwood.07f6d49b": "分或以上为“好”，",
   "atwood.09ca55ca": "分享",
@@ -108,6 +109,7 @@
   "atwood.b2f53719": "inHg 或以上。",
   "atwood.b737ef19": "MWCD，冬季降水位时间表（2026 年 10 月）",
   "atwood.b83bf8c4": "浏览鱼种",
+  "atwood.b866bec5": "查看实时水位计",
   "atwood.bfa17ff0": "鱼种页面，附 ODNR 2026–27 规定中的限额提醒",
   "atwood.c0908888": "一条示例日志，标记为",
   "atwood.c1266ad5": "，低于",

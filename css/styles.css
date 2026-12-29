@@ -2731,6 +2731,8 @@ html.map-open { overflow: hidden; }
    js/lakes-boot.js adds the hide rule for the current lake before first paint, from its SHORTS entry. No data-lake (no JS): Hoover. */
 html:not([data-lake]) [data-for]:not([data-for~="hoover"]),
 html:not([data-lake]) [data-lakes]:not([data-lakes~="hoover"]) { display: none !important; }
+/* /water: the pool card ships Hoover's reading; hide it on any other water until js/lake-snapshot.js swaps in that water's own */
+html[data-lake]:not([data-lake="hoover"]) [data-baked-lake="hoover"] { visibility: hidden; }
 
 /* ---- header lake picker: under the wordmark, a "Choose a lake" label over the pill; one button ---- */
 :root { --header-h: 4rem; }

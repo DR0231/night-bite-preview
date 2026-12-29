@@ -5,6 +5,7 @@
   "review": "draft"
  },
  "strings": {
+  "atwood.00e0a28e": "Dernière lecture enregistrée : 927.56 ft le",
   "atwood.072dc887": ", hausse rapide",
   "atwood.07f6d49b": "points ou plus, c’est Bon,",
   "atwood.09ca55ca": "Partager",
@@ -108,6 +109,7 @@
   "atwood.b2f53719": "inHg ou plus.",
   "atwood.b737ef19": "MWCD, calendrier d’abaissement d’hiver (oct. 2026)",
   "atwood.b83bf8c4": "Voir les espèces",
+  "atwood.b866bec5": "Voir la jauge en direct",
   "atwood.bfa17ff0": "Pages espèces avec rappels de limites des règles ODNR 2026–27",
   "atwood.c0908888": "Un exemple d’entrée du carnet, marqué",
   "atwood.c1266ad5": ", plus froide que",

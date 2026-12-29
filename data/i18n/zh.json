@@ -953,6 +953,8 @@
   "log.how_measure": "如何测量",
   "log.measure_length": "长度：按 ODNR 的方法测量全长，即从闭合的嘴部吻端到尾鳍末端的直线距离，尾鳍并拢使上下叶相触或重叠。",
   "log.measure_girth": "体围：ODNR 没有给出测量体围的方法，如果这对你重要，请在笔记里记下你是怎么量的。",
-  "log.measure_src": "ODNR，如何测量鱼"
+  "log.measure_src": "ODNR，如何测量鱼",
+  "pg.p_nw_end": "西北端",
+  "pg.p_se_end": "东南端"
  }
 }

@@ -207,13 +207,25 @@
   }
 
   /* The instant of 00:00 America/New_York on the ET calendar day of `date`. */
-  function etMidnight(date) {
+  var ET_PARTS = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  function etParts(ms) {
     var p = {};
-    new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", hourCycle: "h23" })
-      .formatToParts(date).forEach(function (x) { p[x.type] = x.value; });
-    var asUtc = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute);
-    var offset = asUtc - Math.floor(date.valueOf() / 6e4) * 6e4;   // ET minus UTC, in ms
-    return new Date(Date.UTC(+p.year, +p.month - 1, +p.day) - offset);
+    ET_PARTS.formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = x.value; });
+    return p;
+  }
+  /* Ohio's UTC offset (ms, negative) in force at the instant `ms`. */
+  function etOffset(ms) {
+    var p = etParts(ms);
+    return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute) - Math.floor(ms / 6e4) * 6e4;
+  }
+  function etMidnight(date) {
+    var p = etParts(date.valueOf());   // the Ohio calendar date of `date`
+    var wall = Date.UTC(+p.year, +p.month - 1, +p.day);   // 00:00 that date, read as if it were UTC
+    /* The offset at `date` can differ from the offset at midnight on a clock change day, so use the offset
+       in force at midnight itself: guess with the offset at 00:00 UTC, then correct with the offset at the guess. */
+    var guess = wall - etOffset(wall);
+    return new Date(wall - etOffset(guess));
   }
 
   window.NightBiteAstro = { sunset: sunset, sunrise: sunrise, lastLight: lastLight, moonrise: moonrise, moonset: moonset, moonTimes: moonTimes, etMidnight: etMidnight,

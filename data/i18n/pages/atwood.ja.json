@@ -5,6 +5,7 @@
   "review": "draft"
  },
  "strings": {
+  "atwood.00e0a28e": "最後に保存された測定値: 927.56 ft、",
   "atwood.072dc887": "、急上昇",
   "atwood.07f6d49b": "点以上は「良い」、",
   "atwood.09ca55ca": "共有",
@@ -108,6 +109,7 @@
   "atwood.b2f53719": "inHg 以上です。",
   "atwood.b737ef19": "MWCD、冬の水位低下の予定（2026年10月）",
   "atwood.b83bf8c4": "魚種を見る",
+  "atwood.b866bec5": "ライブの水位計を確認",
   "atwood.bfa17ff0": "ODNR 2026–27 規則に基づく制限の目安つき魚種ページ",
   "atwood.c0908888": "釣行記録の例を1件、次の表示つきで：",
   "atwood.c1266ad5": "、次より低い場合：",

@@ -953,6 +953,8 @@
   "log.how_measure": "Come misurare",
   "log.measure_length": "Lunghezza: misura la lunghezza totale come fa ODNR, in linea retta dalla punta del muso con la bocca chiusa fino all’estremità della pinna caudale, con la pinna caudale compressa in modo che i lobi superiore e inferiore si tocchino o si sovrappongano.",
   "log.measure_girth": "Circonferenza: ODNR non indica come misurare la circonferenza, quindi annota nelle tue note come l’hai presa se per te è importante.",
-  "log.measure_src": "ODNR, Come misurare un pesce"
+  "log.measure_src": "ODNR, Come misurare un pesce",
+  "pg.p_nw_end": "verso l’estremità nord-ovest",
+  "pg.p_se_end": "verso l’estremità sud-est"
  }
 }

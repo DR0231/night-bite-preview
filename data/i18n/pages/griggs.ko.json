@@ -5,6 +5,7 @@
   "review": "draft"
  },
  "strings": {
+  "griggs.04da4bbd": "마지막으로 저장된 측정값: 755.64 ft,",
   "griggs.072dc887": ", 빠르게 상승",
   "griggs.07f6d49b": "점 이상은 Good,",
   "griggs.09ca55ca": "공유",
@@ -99,6 +100,7 @@
   "griggs.b2f53719": "inHg 이상.",
   "griggs.b39d3468": "Hybrid striped bass",
   "griggs.b83bf8c4": "어종 둘러보기",
+  "griggs.b866bec5": "실시간 수위계 확인",
   "griggs.bcb46c37": "ODNR 낚시 지도 @ 757, 시 선착장, USGS 수위계, 수위 보정.",
   "griggs.bfa17ff0": "ODNR 2026–27 규정의 한도 안내가 담긴 어종 페이지",
   "griggs.c0908888": "예시 기록 하나, 표시:",

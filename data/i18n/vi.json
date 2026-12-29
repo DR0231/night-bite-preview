@@ -953,6 +953,8 @@
   "log.how_measure": "Cách đo",
   "log.measure_length": "Chiều dài: đo chiều dài toàn bộ theo cách ODNR làm, theo đường thẳng từ đầu mõm khi miệng khép đến đầu vây đuôi, với vây đuôi ép lại sao cho thùy trên và thùy dưới chạm nhau hoặc chồng lên nhau.",
   "log.measure_girth": "Vòng thân: ODNR không nêu cách đo vòng thân, nên nếu điều đó quan trọng với bạn, hãy ghi vào phần ghi chú cách bạn đã đo.",
-  "log.measure_src": "ODNR, Cách đo một con cá"
+  "log.measure_src": "ODNR, Cách đo một con cá",
+  "pg.p_nw_end": "về đầu tây bắc",
+  "pg.p_se_end": "về đầu đông nam"
  }
 }

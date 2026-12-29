@@ -953,6 +953,8 @@
   "log.how_measure": "So wird gemessen",
   "log.measure_length": "Länge: Miss die Gesamtlänge so, wie ODNR es tut, in gerader Linie von der Spitze der Schnauze bei geschlossenem Maul bis zum Ende der Schwanzflosse, wobei die Schwanzflosse so zusammengedrückt wird, dass sich der obere und der untere Lappen berühren oder überlappen.",
   "log.measure_girth": "Umfang: ODNR gibt keine Methode zum Messen des Umfangs an. Notiere dir also in deinen Notizen, wie du ihn gemessen hast, falls dir das wichtig ist.",
-  "log.measure_src": "ODNR, So misst man einen Fisch"
+  "log.measure_src": "ODNR, So misst man einen Fisch",
+  "pg.p_nw_end": "zum Nordwestende",
+  "pg.p_se_end": "zum Südostende"
  }
 }

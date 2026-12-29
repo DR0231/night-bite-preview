@@ -5,6 +5,7 @@
   "review": "draft"
  },
  "strings": {
+  "atwood.00e0a28e": "마지막으로 저장된 측정값: 927.56 ft,",
   "atwood.072dc887": ", 빠르게 상승",
   "atwood.07f6d49b": "점 이상은 Good,",
   "atwood.09ca55ca": "공유",
@@ -108,6 +109,7 @@
   "atwood.b2f53719": "inHg 이상.",
   "atwood.b737ef19": "MWCD, Winter Drawdown Schedule(2026년 10월)",
   "atwood.b83bf8c4": "어종 둘러보기",
+  "atwood.b866bec5": "실시간 수위계 확인",
   "atwood.bfa17ff0": "ODNR 2026–27 규정의 한도 안내가 담긴 어종 페이지",
   "atwood.c0908888": "예시 기록 하나, 표시:",
   "atwood.c1266ad5": ", 다음보다 차가움:",

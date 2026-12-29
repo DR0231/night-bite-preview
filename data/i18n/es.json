@@ -953,6 +953,8 @@
   "log.how_measure": "Cómo medir",
   "log.measure_length": "Largo: mide el largo total como lo hace ODNR, en línea recta desde la punta del hocico con la boca cerrada hasta el extremo de la aleta caudal, con la aleta caudal comprimida de modo que los lóbulos superior e inferior se toquen o se superpongan.",
   "log.measure_girth": "Contorno: ODNR no indica cómo medir el contorno, así que anota en tus notas cómo lo tomaste si te importa.",
-  "log.measure_src": "ODNR, Cómo medir un pez"
+  "log.measure_src": "ODNR, Cómo medir un pez",
+  "pg.p_nw_end": "hacia el extremo noroeste",
+  "pg.p_se_end": "hacia el extremo sureste"
  }
 }

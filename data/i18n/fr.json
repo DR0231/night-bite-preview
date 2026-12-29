@@ -953,6 +953,8 @@
   "log.how_measure": "Comment mesurer",
   "log.measure_length": "Longueur : mesurez la longueur totale comme le fait ODNR, en ligne droite de la pointe du museau, bouche fermée, jusqu’à l’extrémité de la nageoire caudale, la nageoire caudale étant comprimée de sorte que les lobes supérieur et inférieur se touchent ou se chevauchent.",
   "log.measure_girth": "Circonférence : ODNR n’indique pas comment mesurer la circonférence. Notez donc dans vos notes comment vous l’avez prise si cela compte pour vous.",
-  "log.measure_src": "ODNR, Comment mesurer un poisson"
+  "log.measure_src": "ODNR, Comment mesurer un poisson",
+  "pg.p_nw_end": "vers l’extrémité nord-ouest",
+  "pg.p_se_end": "vers l’extrémité sud-est"
  }
 }

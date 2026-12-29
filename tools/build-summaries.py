@@ -25,6 +25,10 @@ import datetime, html, json, os, pathlib, re, sys
 root = pathlib.Path(os.environ.get("NB_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import registry  # noqa: E402
+import importlib.util  # noqa: E402
+_spec = importlib.util.spec_from_file_location("wrap_dates", pathlib.Path(__file__).resolve().parent / "wrap-dates.py")
+_wrap_dates = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_wrap_dates)
 
 REG = registry.load(root)
 MON = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."]
@@ -119,7 +123,7 @@ def night():
                 if h.get("checked"):
                     bits.append("checked " + ap(h["checked"]))
                 tail = f'<span class="summary-src">{"; ".join(bits)}</span>' if bits else ""
-                body = f'<span class="summary-note">{line}</span>{tail}'
+                body = f'<span class="summary-note">{_wrap_dates.wrap(line)[0]}</span>{tail}'
             else:
                 body = '<span class="summary-note">No night rule sourced yet. Check posted signs, and the lake page for who runs the water.</span>'
             chip = f'<span class="summary-chip">{html.escape(h["chip"])}</span>' if h.get("chip") else ""

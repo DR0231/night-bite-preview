@@ -786,7 +786,7 @@
       "motors": "20 hp limit.",
       "ramps": "Five Ohio state park ramps: Padanaram, Birches Landing, Cabin Beach, New Bowers and the campground ramp inside the state park campground. The road from Cabin Beach to Birches Marina is closed for good.",
       "pool": "Summer pool is 1,008 ft, the level the ODNR fishing map is drawn at.",
-      "night": "10 mph from sunset to sunrise (state rule). State park hours are 6 a.m. to 11 p.m.; ODNR allows legitimate recreation, like fishing, outside those hours.",
+      "night": "10 mph from sunset to sunrise (state rule). State park hours are 6 a.m. to 11 p.m.; ODNR allows legitimate recreation, like fishing, outside those hours. Pennsylvania side, November 1 to April 30: wear a U.S. Coast Guard approved life jacket while under way or at anchor in a boat under 16 ft, or in any kayak, canoe or paddleboard. Pennsylvania rule checked Dec. 28, 2026.",
       "hours": {
         "authority": "odnr",
         "open": "06:00",
@@ -815,6 +815,10 @@
         [
           "OAC 1501:47-3-08, Ten-mile per hour speed limit; exceptions",
           "https://codes.ohio.gov/ohio-administrative-code/rule-1501:47-3-08"
+        ],
+        [
+          "Pennsylvania Fish and Boat Commission, cold weather life jacket requirement",
+          "https://www.pa.gov/agencies/fishandboat/newsroom/pennsylvania-annual-cold-weather-life-jacket-requirement-oct2026"
         ]
       ]
     },
