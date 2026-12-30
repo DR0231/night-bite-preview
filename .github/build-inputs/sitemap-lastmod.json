@@ -1,7 +1,7 @@
 {
   "about.html": {
     "date": "2026-12-29",
-    "hash": "496e8dad71dd8ff2"
+    "hash": "3d6cadabd21de53f"
   },
   "acton/index.html": {
     "date": "2026-12-29",
@@ -13,19 +13,19 @@
   },
   "atwood/index.html": {
     "date": "2026-12-29",
-    "hash": "f5c106e074675d01"
+    "hash": "fb9f4fa3fddece79"
   },
   "beachcity/index.html": {
     "date": "2026-12-29",
-    "hash": "eb55806cbabf3a17"
+    "hash": "c7d9e4c8f4a6be0d"
   },
   "belmontlake/index.html": {
     "date": "2026-12-29",
-    "hash": "c6803674457e735d"
+    "hash": "71c99a0fb943d09b"
   },
   "berlin/index.html": {
     "date": "2026-12-29",
-    "hash": "72106cf3ce607a16"
+    "hash": "cb7f085ea8da244b"
   },
   "bresler/index.html": {
     "date": "2026-12-29",
@@ -37,7 +37,7 @@
   },
   "burroak/index.html": {
     "date": "2026-12-29",
-    "hash": "e9a80767103b8ee1"
+    "hash": "b324b35bb4c72693"
   },
   "caesarcreek/index.html": {
     "date": "2026-12-29",
@@ -49,7 +49,7 @@
   },
   "chippewalake/index.html": {
     "date": "2026-12-29",
-    "hash": "3001c7c4bbc6391e"
+    "hash": "de69dae4ddb56647"
   },
   "cjbrown/index.html": {
     "date": "2026-12-29",
@@ -61,7 +61,7 @@
   },
   "clendening/index.html": {
     "date": "2026-12-29",
-    "hash": "c7b1df33d22028d3"
+    "hash": "8fe9f4cb805007de"
   },
   "cowan/index.html": {
     "date": "2026-12-29",
@@ -73,7 +73,7 @@
   },
   "deercreekalliance/index.html": {
     "date": "2026-12-29",
-    "hash": "cb693045bc9689ba"
+    "hash": "7b483f239a13210a"
   },
   "delaware/index.html": {
     "date": "2026-12-29",
@@ -81,11 +81,11 @@
   },
   "dillon/index.html": {
     "date": "2026-12-29",
-    "hash": "2a3c96fc75059591"
+    "hash": "8627fa48f4d61503"
   },
   "dow/index.html": {
     "date": "2026-12-29",
-    "hash": "3dbf11e4918d5bfc"
+    "hash": "998991191098d212"
   },
   "drawdown.html": {
     "date": "2026-12-03",
@@ -93,7 +93,7 @@
   },
   "eastbranch/index.html": {
     "date": "2026-12-29",
-    "hash": "2a5e38a6b712f245"
+    "hash": "2563f8ec72e5076d"
   },
   "eastfork/index.html": {
     "date": "2026-12-29",
@@ -109,11 +109,15 @@
   },
   "findleylake/index.html": {
     "date": "2026-12-29",
-    "hash": "453b970812b672ef"
+    "hash": "2398408a282edbad"
+  },
+  "forkedrun/index.html": {
+    "date": "2026-12-29",
+    "hash": "bf1c3aa0a5d9956d"
   },
   "gear.html": {
     "date": "2026-12-29",
-    "hash": "cf367d1071685d6c"
+    "hash": "ecde0e9506cf77fc"
   },
   "grandlakestmarys/index.html": {
     "date": "2026-12-29",
@@ -129,7 +133,7 @@
   },
   "guilford/index.html": {
     "date": "2026-12-29",
-    "hash": "fdea340cca068deb"
+    "hash": "db88c126593e2337"
   },
   "hargus/index.html": {
     "date": "2026-12-29",
@@ -137,7 +141,7 @@
   },
   "highlandtown/index.html": {
     "date": "2026-12-29",
-    "hash": "878509b7e47a1fe1"
+    "hash": "2708492b1b0bbb51"
   },
   "hoover/index.html": {
     "date": "2026-12-29",
@@ -145,11 +149,11 @@
   },
   "ice.html": {
     "date": "2026-12-29",
-    "hash": "e7c1818bc4815a11"
+    "hash": "d914e2961d313886"
   },
   "index.html": {
     "date": "2026-12-29",
-    "hash": "67094a06c7cc8f2c"
+    "hash": "60c5f60fad6dff6e"
   },
   "indian/index.html": {
     "date": "2026-12-29",
@@ -157,7 +161,7 @@
   },
   "jackson/index.html": {
     "date": "2026-12-29",
-    "hash": "458eafcf7f5da11b"
+    "hash": "6cbc3110db3d998f"
   },
   "kiser/index.html": {
     "date": "2026-12-29",
@@ -169,23 +173,27 @@
   },
   "ladue/index.html": {
     "date": "2026-12-29",
-    "hash": "0d0fcf7a919be098"
+    "hash": "393e201066624d57"
   },
   "lakehope/index.html": {
     "date": "2026-12-29",
-    "hash": "5443386e595d365f"
+    "hash": "b48218dbdf61ab2d"
   },
   "lakerupert/index.html": {
     "date": "2026-12-29",
-    "hash": "d169e88b1de98612"
+    "hash": "d4bdca11e9f009ad"
+  },
+  "lakesnowden/index.html": {
+    "date": "2026-12-29",
+    "hash": "9b7929745cd73225"
   },
   "lakewhite/index.html": {
     "date": "2026-12-29",
-    "hash": "a1edaac6e1f57306"
+    "hash": "858858f1b4bebe05"
   },
   "leesville/index.html": {
     "date": "2026-12-29",
-    "hash": "64b3957e5f419432"
+    "hash": "7f491a29e157c206"
   },
   "log.html": {
     "date": "2026-12-29",
@@ -193,7 +201,7 @@
   },
   "logan/index.html": {
     "date": "2026-12-29",
-    "hash": "792a7ed1213f35b6"
+    "hash": "8382e85887b81843"
   },
   "loramie/index.html": {
     "date": "2026-12-29",
@@ -205,23 +213,23 @@
   },
   "milton/index.html": {
     "date": "2026-12-29",
-    "hash": "3c29a3b68c942022"
+    "hash": "845d987c9c644fb3"
   },
   "mogadore/index.html": {
     "date": "2026-12-29",
-    "hash": "cbd303541ff60a6e"
+    "hash": "1221e3e3209db804"
   },
   "mosquito/index.html": {
     "date": "2026-12-29",
-    "hash": "d3f2033437686761"
+    "hash": "3311739c70b5a071"
   },
   "night.html": {
     "date": "2026-12-29",
-    "hash": "18333812a5913af5"
+    "hash": "32787adfdedc5acf"
   },
   "nimisila/index.html": {
     "date": "2026-12-29",
-    "hash": "e198322a7644d1aa"
+    "hash": "8adb1f9731ba2a7b"
   },
   "oshaughnessy/index.html": {
     "date": "2026-12-29",
@@ -233,7 +241,7 @@
   },
   "piedmont/index.html": {
     "date": "2026-12-29",
-    "hash": "9f0faa137084b8d4"
+    "hash": "3fdf56fd19f20ef7"
   },
   "pleasanthill/index.html": {
     "date": "2026-12-29",
@@ -241,7 +249,7 @@
   },
   "portagelakes/index.html": {
     "date": "2026-12-29",
-    "hash": "2df4c3988cba211d"
+    "hash": "7d090d120dc277da"
   },
   "privacy.html": {
     "date": "2026-12-29",
@@ -249,11 +257,11 @@
   },
   "punderson/index.html": {
     "date": "2026-12-29",
-    "hash": "cb21deabe4848d1f"
+    "hash": "66a14a4e9967be44"
   },
   "pymatuning/index.html": {
     "date": "2026-12-29",
-    "hash": "157236650bf814c9"
+    "hash": "24d80305109d34cd"
   },
   "rockyfork/index.html": {
     "date": "2026-12-29",
@@ -263,17 +271,21 @@
     "date": "2026-11-18",
     "hash": "43eb59b2c4cf16f2"
   },
+  "rushcreek/index.html": {
+    "date": "2026-12-29",
+    "hash": "7c6fe62f808d5a6f"
+  },
   "saltfork/index.html": {
     "date": "2026-12-29",
-    "hash": "2e2ff3aab93f5808"
+    "hash": "3d86267279751c40"
   },
   "seneca/index.html": {
     "date": "2026-12-29",
-    "hash": "f940494c068e82d5"
+    "hash": "bd48129b632629b9"
   },
   "species/black-crappie.html": {
     "date": "2026-12-29",
-    "hash": "d1bfd2ad9a181def"
+    "hash": "915f1bd774a23c60"
   },
   "species/blue-catfish.html": {
     "date": "2026-12-29",
@@ -281,7 +293,7 @@
   },
   "species/bluegill.html": {
     "date": "2026-12-29",
-    "hash": "c489b39fc1b4e171"
+    "hash": "d073a6ab33bf9d13"
   },
   "species/bullhead.html": {
     "date": "2026-11-18",
@@ -289,7 +301,7 @@
   },
   "species/channel-catfish.html": {
     "date": "2026-12-29",
-    "hash": "022346fd047a47bb"
+    "hash": "e6abbf8b71102140"
   },
   "species/common-carp.html": {
     "date": "2026-12-29",
@@ -309,7 +321,7 @@
   },
   "species/largemouth-bass.html": {
     "date": "2026-12-29",
-    "hash": "2df59970098bfac9"
+    "hash": "9a2ce591bb37383a"
   },
   "species/longnose-gar.html": {
     "date": "2026-11-20",
@@ -329,11 +341,11 @@
   },
   "species/saugeye.html": {
     "date": "2026-12-29",
-    "hash": "fe3bdc31d230c152"
+    "hash": "3b3c978ba105c2c1"
   },
   "species/smallmouth-bass.html": {
     "date": "2026-12-29",
-    "hash": "a1eb1b5db79d209b"
+    "hash": "80a52b6bf08fd7db"
   },
   "species/trout.html": {
     "date": "2026-11-18",
@@ -341,7 +353,7 @@
   },
   "species/walleye.html": {
     "date": "2026-12-29",
-    "hash": "e38bbf8baa91fea6"
+    "hash": "0916722fb2ed7f4e"
   },
   "species/white-bass.html": {
     "date": "2026-12-29",
@@ -349,15 +361,19 @@
   },
   "species/white-crappie.html": {
     "date": "2026-12-29",
-    "hash": "2506e5fb636363ef"
+    "hash": "08b9411e528e2f95"
   },
   "species/yellow-perch.html": {
     "date": "2026-12-29",
     "hash": "1995312a4531d66f"
   },
+  "springfieldlake/index.html": {
+    "date": "2026-12-29",
+    "hash": "f812f6b611a5ef9d"
+  },
   "stocking.html": {
     "date": "2026-12-29",
-    "hash": "28a017aa754acf76"
+    "hash": "c54af883a9e0ac08"
   },
   "stonelick/index.html": {
     "date": "2026-12-29",
@@ -365,11 +381,11 @@
   },
   "tappan/index.html": {
     "date": "2026-12-29",
-    "hash": "c488588951d31c48"
+    "hash": "c821662bdcdb0d6f"
   },
   "tycoon/index.html": {
     "date": "2026-12-29",
-    "hash": "44a2df14ba444d7c"
+    "hash": "4956ae49ad4d8ff3"
   },
   "updates.html": {
     "date": "2026-11-24",
@@ -377,19 +393,19 @@
   },
   "walborn/index.html": {
     "date": "2026-12-29",
-    "hash": "29def0dce6b8f0ed"
+    "hash": "c818a8b62d921330"
   },
   "water.html": {
     "date": "2026-12-29",
-    "hash": "7f6b913f55ea9259"
+    "hash": "8dbae21574d2c4cb"
   },
   "wellington/index.html": {
     "date": "2026-12-29",
-    "hash": "76c0007cafbb37e9"
+    "hash": "6c36814730382b7f"
   },
   "westbranch/index.html": {
     "date": "2026-12-29",
-    "hash": "6192e67f830cc737"
+    "hash": "965ba0aa63b73d6e"
   },
   "whisperwood.html": {
     "date": "2026-10-22",
@@ -397,14 +413,14 @@
   },
   "willscreek/index.html": {
     "date": "2026-12-29",
-    "hash": "1747ca061f539fd7"
+    "hash": "7cf9c9c6bf18a80c"
   },
   "wingfoot/index.html": {
     "date": "2026-12-29",
-    "hash": "d53604630004a433"
+    "hash": "b6db88d9377f8bbb"
   },
   "wolfrun/index.html": {
     "date": "2026-12-29",
-    "hash": "9cd36e0580968b92"
+    "hash": "486472ea56cccadc"
   }
 }

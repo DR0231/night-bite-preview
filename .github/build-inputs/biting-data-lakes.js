@@ -3627,3 +3627,1035 @@ window.NightBiteBitingFindleylake = {
       { id: "largemouth-bass", where: "Deep drop offs. Slow jigs and blade baits.", when: "Midday", night: false } ] }
   ]
 };
+
+window.NightBiteBitingLakesnowden = {
+  "species": {
+    "channel-catfish": "Channel catfish",
+    "largemouth-bass": "Largemouth bass",
+    "saugeye": "Saugeye",
+    "white-crappie": "Crappie"
+  },
+  "months": [
+    {
+      "note": "Check ice and cold water safety before any winter trip.",
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Drop offs and deeper edges. Minnows or light jigs, very slow.",
+          "when": "Midday",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Deep drop offs. Slow jigs and blade baits.",
+          "when": "Midday",
+          "night": false
+        }
+      ]
+    },
+    {
+      "note": "Check ice and cold water safety before any winter trip.",
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Drop offs near the deepest water. Small jigs and waxworms.",
+          "when": "Midday",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Deep drop offs. Slow jigs and blade baits.",
+          "when": "Midday",
+          "night": false
+        }
+      ]
+    },
+    {
+      "note": "Cold water. Wear a life jacket on every early season trip.",
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Moving from deeper edges toward the shallows. Minnows under a float.",
+          "when": "Afternoon into dusk",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Banks warming in the sun. Jerkbaits and soft plastics.",
+          "when": "Afternoon",
+          "night": false
+        }
+      ]
+    },
+    {
+      "note": "Cold water. Wear a life jacket on every early season trip.",
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Moving from deeper edges toward the shallows. Minnows under a float.",
+          "when": "Afternoon into dusk",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Banks warming in the sun. Jerkbaits and soft plastics.",
+          "when": "Afternoon",
+          "night": false
+        },
+        {
+          "id": "channel-catfish",
+          "where": "Shallow flats after the first warm days. Cut bait or crawlers.",
+          "when": "After dark",
+          "night": true
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Shallow flats and banks on the spawn. Minnows under a float.",
+          "when": "Morning and dusk",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Banks warming in the sun. Jerkbaits and soft plastics.",
+          "when": "Afternoon",
+          "night": false
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "id": "channel-catfish",
+          "where": "Flats next to deeper water. Chicken liver, shrimp or crawlers.",
+          "when": "After dark",
+          "night": true
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Points and shallow flats. Topwater early, plastics later.",
+          "when": "Dawn and dusk",
+          "night": false
+        },
+        {
+          "id": "white-crappie",
+          "where": "Shallow flats. Small jigs or worms under a bobber.",
+          "when": "Morning",
+          "night": false
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "id": "channel-catfish",
+          "where": "Flats next to deeper water. Chicken liver, shrimp or crawlers.",
+          "when": "After dark",
+          "night": true
+        },
+        {
+          "id": "white-crappie",
+          "where": "Shallow flats. Small jigs or worms under a bobber.",
+          "when": "Morning",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Rocky banks warming in the sun. Tubes and jerkbaits.",
+          "when": "Afternoon",
+          "night": false
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "id": "channel-catfish",
+          "where": "Flats next to deeper water. Chicken liver, shrimp or crawlers.",
+          "when": "After dark",
+          "night": true
+        },
+        {
+          "id": "white-crappie",
+          "where": "Shallow flats. Small jigs or worms under a bobber.",
+          "when": "Morning",
+          "night": false
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "id": "channel-catfish",
+          "where": "Flats near deeper water. Cut bait or crawlers.",
+          "when": "After dark",
+          "night": true
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Points and shallow flats chasing baitfish. Spinnerbaits and crankbaits.",
+          "when": "Afternoon",
+          "night": false
+        },
+        {
+          "id": "white-crappie",
+          "where": "Drop offs and deeper edges and baitfish schools. Jigs and minnows.",
+          "when": "Afternoon",
+          "night": false
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Drop offs and deeper edges and baitfish schools. Jigs and minnows.",
+          "when": "Afternoon",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Points and shallow flats chasing baitfish. Spinnerbaits and crankbaits.",
+          "when": "Afternoon",
+          "night": false
+        },
+        {
+          "id": "channel-catfish",
+          "where": "Flats near deeper water. Cut bait or crawlers.",
+          "when": "After dark",
+          "night": true
+        }
+      ]
+    },
+    {
+      "note": "Cold water and long nights. Wear a life jacket and tell someone your plan.",
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Drop offs and deeper edges and baitfish schools. Jigs and minnows.",
+          "when": "Afternoon",
+          "night": false
+        },
+        {
+          "id": "channel-catfish",
+          "where": "Flats near deeper water. Cut bait or crawlers.",
+          "when": "After dark",
+          "night": true
+        }
+      ]
+    },
+    {
+      "note": "Check ice and cold water safety before any winter trip.",
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Drop offs and deeper edges. Minnows or light jigs, very slow.",
+          "when": "Midday",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Deep drop offs. Slow jigs and blade baits.",
+          "when": "Midday",
+          "night": false
+        }
+      ]
+    }
+  ]
+};
+
+window.NightBiteBitingForkedrun = {
+  "species": {
+    "black-crappie": "Crappie",
+    "channel-catfish": "Channel catfish",
+    "largemouth-bass": "Largemouth bass",
+    "white-crappie": "Crappie"
+  },
+  "months": [
+    {
+      "note": "Check ice and cold water safety before any winter trip.",
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Drop offs and deeper edges. Minnows or light jigs, very slow.",
+          "when": "Midday",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Deep drop offs. Slow jigs and blade baits.",
+          "when": "Midday",
+          "night": false
+        }
+      ]
+    },
+    {
+      "note": "Check ice and cold water safety before any winter trip.",
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Drop offs near the deepest water. Small jigs and waxworms.",
+          "when": "Midday",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Deep drop offs. Slow jigs and blade baits.",
+          "when": "Midday",
+          "night": false
+        }
+      ]
+    },
+    {
+      "note": "Cold water. Wear a life jacket on every early season trip.",
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Moving from deeper edges toward the shallows. Minnows under a float.",
+          "when": "Afternoon into dusk",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Banks warming in the sun. Jerkbaits and soft plastics.",
+          "when": "Afternoon",
+          "night": false
+        }
+      ]
+    },
+    {
+      "note": "Cold water. Wear a life jacket on every early season trip.",
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Moving from deeper edges toward the shallows. Minnows under a float.",
+          "when": "Afternoon into dusk",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Banks warming in the sun. Jerkbaits and soft plastics.",
+          "when": "Afternoon",
+          "night": false
+        },
+        {
+          "id": "channel-catfish",
+          "where": "Shallow flats after the first warm days. Cut bait or crawlers.",
+          "when": "After dark",
+          "night": true
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Shallow flats and banks on the spawn. Minnows under a float.",
+          "when": "Morning and dusk",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Banks warming in the sun. Jerkbaits and soft plastics.",
+          "when": "Afternoon",
+          "night": false
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "id": "channel-catfish",
+          "where": "Flats next to deeper water. Chicken liver, shrimp or crawlers.",
+          "when": "After dark",
+          "night": true
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Points and shallow flats. Topwater early, plastics later.",
+          "when": "Dawn and dusk",
+          "night": false
+        },
+        {
+          "id": "white-crappie",
+          "where": "Shallow flats. Small jigs or worms under a bobber.",
+          "when": "Morning",
+          "night": false
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "id": "channel-catfish",
+          "where": "Flats next to deeper water. Chicken liver, shrimp or crawlers.",
+          "when": "After dark",
+          "night": true
+        },
+        {
+          "id": "white-crappie",
+          "where": "Shallow flats. Small jigs or worms under a bobber.",
+          "when": "Morning",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Rocky banks warming in the sun. Tubes and jerkbaits.",
+          "when": "Afternoon",
+          "night": false
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "id": "channel-catfish",
+          "where": "Flats next to deeper water. Chicken liver, shrimp or crawlers.",
+          "when": "After dark",
+          "night": true
+        },
+        {
+          "id": "white-crappie",
+          "where": "Shallow flats. Small jigs or worms under a bobber.",
+          "when": "Morning",
+          "night": false
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "id": "channel-catfish",
+          "where": "Flats near deeper water. Cut bait or crawlers.",
+          "when": "After dark",
+          "night": true
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Points and shallow flats chasing baitfish. Spinnerbaits and crankbaits.",
+          "when": "Afternoon",
+          "night": false
+        },
+        {
+          "id": "white-crappie",
+          "where": "Drop offs and deeper edges and baitfish schools. Jigs and minnows.",
+          "when": "Afternoon",
+          "night": false
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Drop offs and deeper edges and baitfish schools. Jigs and minnows.",
+          "when": "Afternoon",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Points and shallow flats chasing baitfish. Spinnerbaits and crankbaits.",
+          "when": "Afternoon",
+          "night": false
+        },
+        {
+          "id": "channel-catfish",
+          "where": "Flats near deeper water. Cut bait or crawlers.",
+          "when": "After dark",
+          "night": true
+        }
+      ]
+    },
+    {
+      "note": "Cold water and long nights. Wear a life jacket and tell someone your plan.",
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Drop offs and deeper edges and baitfish schools. Jigs and minnows.",
+          "when": "Afternoon",
+          "night": false
+        },
+        {
+          "id": "channel-catfish",
+          "where": "Flats near deeper water. Cut bait or crawlers.",
+          "when": "After dark",
+          "night": true
+        }
+      ]
+    },
+    {
+      "note": "Check ice and cold water safety before any winter trip.",
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Drop offs and deeper edges. Minnows or light jigs, very slow.",
+          "when": "Midday",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Deep drop offs. Slow jigs and blade baits.",
+          "when": "Midday",
+          "night": false
+        }
+      ]
+    }
+  ]
+};
+
+window.NightBiteBitingSpringfieldlake = {
+  "species": {
+    "black-crappie": "Crappie",
+    "bluegill": "Bluegill",
+    "channel-catfish": "Channel catfish",
+    "largemouth-bass": "Largemouth bass",
+    "smallmouth-bass": "Smallmouth bass",
+    "white-crappie": "Crappie",
+    "walleye": "Walleye"
+  },
+  "months": [
+    {
+      "note": "Check ice and cold water safety before any winter trip.",
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Drop offs and deeper edges. Minnows or light jigs, very slow.",
+          "when": "Midday",
+          "night": false
+        },
+        {
+          "id": "bluegill",
+          "where": "Drop offs near the deepest water. Small jigs and waxworms.",
+          "when": "Midday",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Deep drop offs. Slow jigs and blade baits.",
+          "when": "Midday",
+          "night": false
+        }
+      ]
+    },
+    {
+      "note": "Check ice and cold water safety before any winter trip.",
+      "picks": [
+        {
+          "id": "bluegill",
+          "where": "Drop offs near the deepest water. Small jigs and waxworms.",
+          "when": "Midday",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Deep drop offs. Slow jigs and blade baits.",
+          "when": "Midday",
+          "night": false
+        },
+        {
+          "id": "smallmouth-bass",
+          "where": "Rocky banks warming in the sun. Tubes and jerkbaits.",
+          "when": "Afternoon",
+          "night": false
+        }
+      ]
+    },
+    {
+      "note": "Cold water. Wear a life jacket on every early season trip.",
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Moving from deeper edges toward the shallows. Minnows under a float.",
+          "when": "Afternoon into dusk",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Banks warming in the sun. Jerkbaits and soft plastics.",
+          "when": "Afternoon",
+          "night": false
+        },
+        {
+          "id": "smallmouth-bass",
+          "where": "Rocky banks warming in the sun. Tubes and jerkbaits.",
+          "when": "Afternoon",
+          "night": false
+        }
+      ]
+    },
+    {
+      "note": "Cold water. Wear a life jacket on every early season trip.",
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Moving from deeper edges toward the shallows. Minnows under a float.",
+          "when": "Afternoon into dusk",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Banks warming in the sun. Jerkbaits and soft plastics.",
+          "when": "Afternoon",
+          "night": false
+        },
+        {
+          "id": "channel-catfish",
+          "where": "Shallow flats after the first warm days. Cut bait or crawlers.",
+          "when": "After dark",
+          "night": true
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Shallow flats and banks on the spawn. Minnows under a float.",
+          "when": "Morning and dusk",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Banks warming in the sun. Jerkbaits and soft plastics.",
+          "when": "Afternoon",
+          "night": false
+        },
+        {
+          "id": "bluegill",
+          "where": "Shallow flats warming in the sun. Small jigs or worms.",
+          "when": "Afternoon",
+          "night": false
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "id": "channel-catfish",
+          "where": "Flats next to deeper water. Chicken liver, shrimp or crawlers.",
+          "when": "After dark",
+          "night": true
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Points and shallow flats. Topwater early, plastics later.",
+          "when": "Dawn and dusk",
+          "night": false
+        },
+        {
+          "id": "bluegill",
+          "where": "Shallow flats. Small jigs or worms under a bobber.",
+          "when": "Morning",
+          "night": false
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "id": "channel-catfish",
+          "where": "Flats next to deeper water. Chicken liver, shrimp or crawlers.",
+          "when": "After dark",
+          "night": true
+        },
+        {
+          "id": "bluegill",
+          "where": "Shallow flats. Small jigs or worms under a bobber.",
+          "when": "Morning",
+          "night": false
+        },
+        {
+          "id": "smallmouth-bass",
+          "where": "Rocky banks warming in the sun. Tubes and jerkbaits.",
+          "when": "Afternoon",
+          "night": false
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "id": "channel-catfish",
+          "where": "Flats next to deeper water. Chicken liver, shrimp or crawlers.",
+          "when": "After dark",
+          "night": true
+        },
+        {
+          "id": "bluegill",
+          "where": "Shallow flats. Small jigs or worms under a bobber.",
+          "when": "Morning",
+          "night": false
+        },
+        {
+          "id": "white-crappie",
+          "where": "Drop offs and deeper edges and baitfish schools. Jigs and minnows.",
+          "when": "Afternoon",
+          "night": false
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "id": "channel-catfish",
+          "where": "Flats near deeper water. Cut bait or crawlers.",
+          "when": "After dark",
+          "night": true
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Points and shallow flats chasing baitfish. Spinnerbaits and crankbaits.",
+          "when": "Afternoon",
+          "night": false
+        },
+        {
+          "id": "white-crappie",
+          "where": "Drop offs and deeper edges and baitfish schools. Jigs and minnows.",
+          "when": "Afternoon",
+          "night": false
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Drop offs and deeper edges and baitfish schools. Jigs and minnows.",
+          "when": "Afternoon",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Points and shallow flats chasing baitfish. Spinnerbaits and crankbaits.",
+          "when": "Afternoon",
+          "night": false
+        },
+        {
+          "id": "channel-catfish",
+          "where": "Flats near deeper water. Cut bait or crawlers.",
+          "when": "After dark",
+          "night": true
+        }
+      ]
+    },
+    {
+      "note": "Cold water and long nights. Wear a life jacket and tell someone your plan.",
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Drop offs and deeper edges and baitfish schools. Jigs and minnows.",
+          "when": "Afternoon",
+          "night": false
+        },
+        {
+          "id": "bluegill",
+          "where": "Drop offs near the deepest water. Small jigs and waxworms.",
+          "when": "Midday",
+          "night": false
+        },
+        {
+          "id": "channel-catfish",
+          "where": "Flats near deeper water. Cut bait or crawlers.",
+          "when": "After dark",
+          "night": true
+        }
+      ]
+    },
+    {
+      "note": "Check ice and cold water safety before any winter trip.",
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Drop offs and deeper edges. Minnows or light jigs, very slow.",
+          "when": "Midday",
+          "night": false
+        },
+        {
+          "id": "bluegill",
+          "where": "Drop offs near the deepest water. Small jigs and waxworms.",
+          "when": "Midday",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Deep drop offs. Slow jigs and blade baits.",
+          "when": "Midday",
+          "night": false
+        }
+      ]
+    }
+  ]
+};
+
+window.NightBiteBitingRushcreek = {
+  "species": {
+    "black-crappie": "Crappie",
+    "bluegill": "Bluegill",
+    "channel-catfish": "Channel catfish",
+    "largemouth-bass": "Largemouth bass",
+    "white-crappie": "Crappie"
+  },
+  "months": [
+    {
+      "note": "Check ice and cold water safety before any winter trip.",
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Drop offs and deeper edges. Minnows or light jigs, very slow.",
+          "when": "Midday",
+          "night": false
+        },
+        {
+          "id": "bluegill",
+          "where": "Drop offs near the deepest water. Small jigs and waxworms.",
+          "when": "Midday",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Deep drop offs. Slow jigs and blade baits.",
+          "when": "Midday",
+          "night": false
+        }
+      ]
+    },
+    {
+      "note": "Check ice and cold water safety before any winter trip.",
+      "picks": [
+        {
+          "id": "bluegill",
+          "where": "Drop offs near the deepest water. Small jigs and waxworms.",
+          "when": "Midday",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Deep drop offs. Slow jigs and blade baits.",
+          "when": "Midday",
+          "night": false
+        }
+      ]
+    },
+    {
+      "note": "Cold water. Wear a life jacket on every early season trip.",
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Moving from deeper edges toward the shallows. Minnows under a float.",
+          "when": "Afternoon into dusk",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Banks warming in the sun. Jerkbaits and soft plastics.",
+          "when": "Afternoon",
+          "night": false
+        }
+      ]
+    },
+    {
+      "note": "Cold water. Wear a life jacket on every early season trip.",
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Moving from deeper edges toward the shallows. Minnows under a float.",
+          "when": "Afternoon into dusk",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Banks warming in the sun. Jerkbaits and soft plastics.",
+          "when": "Afternoon",
+          "night": false
+        },
+        {
+          "id": "channel-catfish",
+          "where": "Shallow flats after the first warm days. Cut bait or crawlers.",
+          "when": "After dark",
+          "night": true
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Shallow flats and banks on the spawn. Minnows under a float.",
+          "when": "Morning and dusk",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Banks warming in the sun. Jerkbaits and soft plastics.",
+          "when": "Afternoon",
+          "night": false
+        },
+        {
+          "id": "bluegill",
+          "where": "Shallow flats warming in the sun. Small jigs or worms.",
+          "when": "Afternoon",
+          "night": false
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "id": "channel-catfish",
+          "where": "Flats next to deeper water. Chicken liver, shrimp or crawlers.",
+          "when": "After dark",
+          "night": true
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Points and shallow flats. Topwater early, plastics later.",
+          "when": "Dawn and dusk",
+          "night": false
+        },
+        {
+          "id": "bluegill",
+          "where": "Shallow flats. Small jigs or worms under a bobber.",
+          "when": "Morning",
+          "night": false
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "id": "channel-catfish",
+          "where": "Flats next to deeper water. Chicken liver, shrimp or crawlers.",
+          "when": "After dark",
+          "night": true
+        },
+        {
+          "id": "bluegill",
+          "where": "Shallow flats. Small jigs or worms under a bobber.",
+          "when": "Morning",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Rocky banks warming in the sun. Tubes and jerkbaits.",
+          "when": "Afternoon",
+          "night": false
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "id": "channel-catfish",
+          "where": "Flats next to deeper water. Chicken liver, shrimp or crawlers.",
+          "when": "After dark",
+          "night": true
+        },
+        {
+          "id": "bluegill",
+          "where": "Shallow flats. Small jigs or worms under a bobber.",
+          "when": "Morning",
+          "night": false
+        },
+        {
+          "id": "white-crappie",
+          "where": "Drop offs and deeper edges and baitfish schools. Jigs and minnows.",
+          "when": "Afternoon",
+          "night": false
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "id": "channel-catfish",
+          "where": "Flats near deeper water. Cut bait or crawlers.",
+          "when": "After dark",
+          "night": true
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Points and shallow flats chasing baitfish. Spinnerbaits and crankbaits.",
+          "when": "Afternoon",
+          "night": false
+        },
+        {
+          "id": "white-crappie",
+          "where": "Drop offs and deeper edges and baitfish schools. Jigs and minnows.",
+          "when": "Afternoon",
+          "night": false
+        }
+      ]
+    },
+    {
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Drop offs and deeper edges and baitfish schools. Jigs and minnows.",
+          "when": "Afternoon",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Points and shallow flats chasing baitfish. Spinnerbaits and crankbaits.",
+          "when": "Afternoon",
+          "night": false
+        },
+        {
+          "id": "channel-catfish",
+          "where": "Flats near deeper water. Cut bait or crawlers.",
+          "when": "After dark",
+          "night": true
+        }
+      ]
+    },
+    {
+      "note": "Cold water and long nights. Wear a life jacket and tell someone your plan.",
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Drop offs and deeper edges and baitfish schools. Jigs and minnows.",
+          "when": "Afternoon",
+          "night": false
+        },
+        {
+          "id": "bluegill",
+          "where": "Drop offs near the deepest water. Small jigs and waxworms.",
+          "when": "Midday",
+          "night": false
+        },
+        {
+          "id": "channel-catfish",
+          "where": "Flats near deeper water. Cut bait or crawlers.",
+          "when": "After dark",
+          "night": true
+        }
+      ]
+    },
+    {
+      "note": "Check ice and cold water safety before any winter trip.",
+      "picks": [
+        {
+          "id": "white-crappie",
+          "where": "Drop offs and deeper edges. Minnows or light jigs, very slow.",
+          "when": "Midday",
+          "night": false
+        },
+        {
+          "id": "bluegill",
+          "where": "Drop offs near the deepest water. Small jigs and waxworms.",
+          "when": "Midday",
+          "night": false
+        },
+        {
+          "id": "largemouth-bass",
+          "where": "Deep drop offs. Slow jigs and blade baits.",
+          "when": "Midday",
+          "night": false
+        }
+      ]
+    }
+  ]
+};

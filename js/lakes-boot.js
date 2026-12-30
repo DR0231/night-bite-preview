@@ -77,7 +77,11 @@
     "belmontlake": "Belmont Lake",
     "chippewalake": "Chippewa Lake",
     "willscreek": "Wills Creek",
-    "findleylake": "Findley Lake"
+    "findleylake": "Findley Lake",
+    "lakesnowden": "Lake Snowden",
+    "forkedrun": "Forked Run",
+    "springfieldlake": "Springfield Lake",
+    "rushcreek": "Rush Creek"
   };
   /* /nb:lakes-boot-data */
 

@@ -2546,6 +2546,96 @@
       "sources": [
         "odnr-findleylake"
       ]
+    },
+    "lakesnowden": {
+      "name": "Lake Snowden",
+      "checked": "2026-12-29",
+      "items": [
+        {
+          "name": "Lake Snowden boat ramp",
+          "status": "unannounced",
+          "label": "No closure posted",
+          "note": "Boat ramp on the south shore off Lake Snowden Drive, beside the swim area (ODNR fishing map).",
+          "source": "hocking-lakesnowden"
+        }
+      ],
+      "history": "",
+      "history_url": "",
+      "calls": [],
+      "sources": [
+        "hocking-lakesnowden"
+      ]
+    },
+    "forkedrun": {
+      "name": "Forked Run Lake",
+      "checked": "2026-12-29",
+      "items": [
+        {
+          "name": "Boat ramp at the dam",
+          "status": "unannounced",
+          "label": "No closure posted",
+          "note": "Boat ramp at the dam, with tie-ups and a wheelchair accessible area (ODNR).",
+          "source": "odnr-forkedrun"
+        },
+        {
+          "name": "Curtis Hollow Road ramp",
+          "status": "unannounced",
+          "label": "No closure posted",
+          "note": "Curtis Hollow Road ramp, with no amenities (ODNR).",
+          "source": "odnr-forkedrun"
+        }
+      ],
+      "history": "",
+      "history_url": "",
+      "calls": [],
+      "sources": [
+        "odnr-forkedrun"
+      ]
+    },
+    "springfieldlake": {
+      "name": "Springfield Lake near Akron",
+      "checked": "2026-12-29",
+      "items": [
+        {
+          "name": "Dodds Lakefront Park ramp",
+          "status": "unannounced",
+          "label": "No closure posted",
+          "note": "Fee ramp on the south shore at Lakemore Park, James B Dodds Lakefront Park (ODNR facilities layer; ODNR fishing map).",
+          "source": "odnr-springfieldlake"
+        },
+        {
+          "name": "Springfield Lake northwest ramp",
+          "status": "unannounced",
+          "label": "No closure posted",
+          "note": "Fee ramp on the northwest shore at Danfield Road (ODNR facilities layer; ODNR fishing map).",
+          "source": "odnr-springfieldlake"
+        }
+      ],
+      "history": "",
+      "history_url": "",
+      "calls": [],
+      "sources": [
+        "odnr-springfieldlake"
+      ]
+    },
+    "rushcreek": {
+      "name": "Rush Creek Lake",
+      "checked": "2026-12-29",
+      "items": [
+        {
+          "name": "Rush Creek Lake boat ramp",
+          "status": "unannounced",
+          "label": "No closure posted",
+          "note": "Boat ramp and parking on the southwest side off Thornville Road (ODNR).",
+          "source": "odnr-rushcreek"
+        }
+      ],
+      "history": "",
+      "history_url": "",
+      "calls": [],
+      "sources": [
+        "odnr-rushcreek"
+      ]
     }
   },
   "watch": [
@@ -4090,6 +4180,82 @@
       "url": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/findley-state-park",
       "lakes": [
         "findleylake"
+      ],
+      "keywords": [
+        "dock",
+        "ramp",
+        "launch",
+        "drawdown",
+        "closed",
+        "closure",
+        "remov",
+        "alert",
+        "marina"
+      ]
+    },
+    {
+      "id": "hocking-lakesnowden",
+      "label": "Hocking College, Lake Snowden",
+      "url": "https://lakesnowden.hocking.edu/fishing-and-boating",
+      "lakes": [
+        "lakesnowden"
+      ],
+      "keywords": [
+        "dock",
+        "ramp",
+        "launch",
+        "drawdown",
+        "closed",
+        "closure",
+        "remov",
+        "alert",
+        "marina"
+      ]
+    },
+    {
+      "id": "odnr-forkedrun",
+      "label": "ODNR, Forked Run State Park",
+      "url": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/forked-run-state-park",
+      "lakes": [
+        "forkedrun"
+      ],
+      "keywords": [
+        "dock",
+        "ramp",
+        "launch",
+        "drawdown",
+        "closed",
+        "closure",
+        "remov",
+        "alert",
+        "marina"
+      ]
+    },
+    {
+      "id": "odnr-springfieldlake",
+      "label": "ODNR, Springfield Lake Fishing Area",
+      "url": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/springfield-lake-fishing-area",
+      "lakes": [
+        "springfieldlake"
+      ],
+      "keywords": [
+        "dock",
+        "ramp",
+        "launch",
+        "drawdown",
+        "closed",
+        "closure",
+        "remov",
+        "alert",
+        "marina"
+      ]
+    },
+    {
+      "id": "odnr-rushcreek",
+      "label": "ODNR, Rush Creek Lake Fishing Area",
+      "url": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/rush-creek-lake-fishing-area",
+      "lakes": [
+        "rushcreek"
       ],
       "keywords": [
         "dock",

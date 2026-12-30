@@ -889,3 +889,75 @@ Slug `findleylake`. Not pushed. Not Findlay Reservoirs (`/findlayreservoirs/`).
 - Bass: 4 a day, 2 less than 15 inches and 2 at 15 inches or longer (2026-27 rules).
 - Bait: verified shops already on the site near Findley Lake: Chet & Fran's Country Store and Chatham General Store. Drive minutes are the site estimate, rounded to 5.
 - Share card: `assets/og/og-findleylake.png`, the site art with the lake name.
+
+## Lake Snowden (local build, Dec. 29, 2026)
+
+Slug `lakesnowden`. Not pushed.
+
+- Shoreline: ODNR Division of Wildlife Lake Fishing map service, Lake Background layer, LAKE SNOWDEN. Pixel map and refined pool-card chart are drawn from that polygon.
+- Size: 143 acres on the fishing map; about 136 acres (Hocking College).
+- Shoreline length: 7.2 miles on the fishing map.
+- Depth: maximum depth 42 ft (ODNR).
+- Normal summer pool: 739 ft on the ODNR fishing map, revised 2010. No live gauge.
+- Ramp: Lake Snowden boat ramp on the south shore off Lake Snowden Drive, beside the swim area, 39.24423, -82.19272, from the ODNR facilities layer.
+- Motors: no horsepower limit (ODNR). Idle speed, no wake, at all times (Hocking College; state rule).
+- Night: Hocking College's Lake Snowden pages list no lake hours, so there's no official night rule to show; follow posted signs. No night access is claimed.
+- Species: ODNR Where to Fish lists channel catfish, largemouth bass, saugeye and white crappie.
+- Stocking: 3,650 channel catfish in 2025. No 2026 row.
+- Bass: 4 a day, split at 15 inches, plus the park request to return bass from 12 to 15 inches.
+- Bait: The Cabin at Athens Ace Hardware, already a verified shop on the site. Drive minutes are the site estimate, rounded to 5.
+- Share card: `assets/og/og-lakesnowden.png`, the site art with the lake name.
+
+## Forked Run Lake (local build, Dec. 29, 2026)
+
+Slug `forkedrun`. Not pushed.
+
+- Shoreline: Forked Run is not in the ODNR lake background layer, so the outline is OpenStreetMap way 261541770. Pixel map and refined pool-card chart are drawn from that polygon.
+- Size: 120 acres on the ODNR boating text; 102 acres in the park history; 107 surface acres on the fishing map.
+- Shoreline length: 8.5 miles on the fishing map.
+- Depth: maximum depth not published.
+- Normal summer pool: not published. No live gauge.
+- Ramps: boat ramp at the dam, 39.092, -81.76921, and Curtis Hollow Road ramp, 39.1027, -81.78631, from the ODNR facilities layer. The Ohio River access ramp is not a lake ramp.
+- Motors: no horsepower limit, but boats over 10 hp must run at no-wake speed (ODNR).
+- Night: park hours are 6 a.m. to 11 p.m.; ODNR allows legitimate recreation, like fishing, outside those hours.
+- Species: ODNR Where to Fish lists black crappie, channel catfish, largemouth bass and white crappie. Rainbow trout is from the ODNR stocking export.
+- Stocking: 502 rainbow trout in 2024. No 2025 or 2026 row.
+- Bass: statewide, 5 a day, 12 in minimum (2026-27 rules).
+- Bait: The Cabin at Athens Ace Hardware and Outdoorsmen's Cave, already verified shops on the site. Drive minutes are the site estimate, rounded to 5.
+- Share card: `assets/og/og-forkedrun.png`, the site art with the lake name.
+
+## Springfield Lake near Akron (local build, Dec. 29, 2026)
+
+Slug `springfieldlake`. Not pushed. Name keeps "near Akron".
+
+- Shoreline: ODNR Division of Wildlife Lake Fishing map service, Lake Background layer. Pixel map and refined pool-card chart are drawn from that polygon.
+- Size: 290 acres on the fishing map.
+- Shoreline length: 3.2 miles on the fishing map.
+- Depth: deepest contour label on the fishing map is 27 ft.
+- Normal summer pool: 1,075.37 ft on the ODNR fishing map. No live gauge.
+- Ramps: Dodds Lakefront Park ramp, 41.02305, -81.43909, and the northwest ramp, 41.03461, -81.4469, from the ODNR facilities layer.
+- Motors: 250 hp from 10 a.m. to 7 p.m.; 10 hp at all other times (ODNR). Idle or no wake from 7 p.m. to 10 a.m. (state rule).
+- Night: fishing from the Lakemore village park premises is not permitted between 10 p.m. and 6 a.m. without permission from the Lakemore Police Department (Village of Lakemore, https://lakemoreohio.org/village-park-rentals.html). Springfield Township park rules except quiet use of the lakefront for night fishing (Springfield Township, https://www.springfieldtownship.us/DocumentCenter/View/109/Parks-Rules-PDF). The ban is the village park, not the whole lake.
+- Species: ODNR Where to Fish lists black crappie, bluegill, channel catfish, largemouth bass, smallmouth bass, white crappie and walleye. The walleye row is from 2005.
+- Stocking: 1,469 channel catfish in 2020. No 2025 or 2026 row.
+- Bass: statewide, 5 a day, 12 in minimum (2026-27 rules).
+- Bait: Chappy's Cruise Thru, Mogadore Bait, Tackle & Marine Repair, Long Lake Bait & Tackle and The Pipe Rack, already verified shops on the site. Drive minutes are the site estimate, rounded to 5.
+- Share card: `assets/og/og-springfieldlake.png`, the site art with the lake name.
+
+## Rush Creek Lake (local build, Dec. 29, 2026)
+
+Slug `rushcreek`. Not pushed.
+
+- Shoreline: ODNR Division of Wildlife Lake Fishing map service, Lake Background layer. Pixel map and refined pool-card chart are drawn from that polygon.
+- Size: 289 acres on the fishing map; 300 acres on the ODNR fishing area page.
+- Shoreline length: 10.3 miles on the fishing map.
+- Depth: deepest contour label on the fishing map is 30 ft.
+- Normal summer pool: 930 ft on the ODNR fishing map. No live gauge.
+- Ramp: boat ramp and parking on the southwest side off Thornville Road, 39.79011, -82.4109, from the ODNR facilities layer.
+- Motors: 10 hp limit (ODNR).
+- Night: ODNR's Rush Creek Lake Fishing Area page lists no hours, so there's no official night rule to show; follow posted signs. No night access is claimed.
+- Species: ODNR Where to Fish lists black crappie, bluegill, channel catfish, largemouth bass and white crappie.
+- Stocking: no stocking row.
+- Bass: largemouth bass under 15 inches may not be kept.
+- Bait: Millersport Bait & Tackle, North Shore Bait & Tackle and R & R Bait and Tackle, already verified shops on the site. Drive minutes are the site estimate, rounded to 5.
+- Share card: `assets/og/og-rushcreek.png`, the site art with the lake name.

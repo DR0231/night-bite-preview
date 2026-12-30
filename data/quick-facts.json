@@ -2844,6 +2844,136 @@
           "https://codes.ohio.gov/ohio-administrative-code/rule-1501:46-7-01"
         ]
       ]
+    },
+    "lakesnowden": {
+      "checked": "2026-12-29",
+      "title": "Lake Snowden Fishing: Map, Ramp, Rules",
+      "description": "Lake Snowden fishing near Albany: no horsepower limit, idle speed only, one boat ramp, no live gauge. Unofficial.",
+      "motors": "No horsepower limit (ODNR). Idle speed, no wake, at all times (Hocking College; state rule).",
+      "ramps": "One boat ramp on the south shore off Lake Snowden Drive, beside the swim area (ODNR fishing map).",
+      "pool": "Normal summer pool is 739 ft, the level the ODNR fishing map is drawn at.",
+      "night": "Hocking College's Lake Snowden pages list no lake hours, so there's no official night rule to show; follow posted signs.",
+      "hours": {
+        "none": true,
+        "note": "No official page we found states hours for this water, so there's no night rule to show; follow posted signs.",
+        "checked": "2026-12-29"
+      },
+      "sources": [
+        [
+          "ODNR, Lake Snowden Fishing Area",
+          "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/lake-snowden-fishing-area"
+        ],
+        [
+          "ODNR Lake Snowden fishing map",
+          "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/lakesnowden2.pdf"
+        ],
+        [
+          "Hocking College, Lake Snowden fishing and boating",
+          "https://lakesnowden.hocking.edu/fishing-and-boating"
+        ],
+        [
+          "Ohio Administrative Code 1501:47-7-14",
+          "https://codes.ohio.gov/ohio-administrative-code/rule-1501:47-7-14"
+        ]
+      ]
+    },
+    "forkedrun": {
+      "checked": "2026-12-29",
+      "title": "Forked Run Lake Fishing: Map, Ramps, Rules",
+      "description": "Forked Run Lake fishing at Forked Run State Park: no wake over 10 hp, two boat ramps, night fishing allowed, no live gauge. Unofficial.",
+      "motors": "No horsepower limit, but boats over 10 hp must run at no-wake speed (ODNR).",
+      "ramps": "Boat ramp at the dam, with tie-ups, and the Curtis Hollow Road ramp, with no amenities (ODNR).",
+      "night": "Park hours are 6 a.m. to 11 p.m.; ODNR allows legitimate recreation, like fishing, outside those hours.",
+      "hours": {
+        "authority": "odnr",
+        "open": "06:00",
+        "close": "23:00",
+        "fishing_after_hours": true,
+        "chip": "Park hours end 11 p.m., fishing allowed after (ODNR)",
+        "source": [
+          "ODNR, Forked Run State Park",
+          "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/forked-run-state-park"
+        ],
+        "checked": "2026-12-29"
+      },
+      "sources": [
+        [
+          "ODNR, Forked Run State Park",
+          "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/forked-run-state-park"
+        ],
+        [
+          "ODNR Forked Run Lake fishing map",
+          "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/forkedrunlake1.pdf"
+        ],
+        [
+          "Ohio Administrative Code 1501:46-7-01",
+          "https://codes.ohio.gov/ohio-administrative-code/rule-1501:46-7-01"
+        ]
+      ]
+    },
+    "springfieldlake": {
+      "checked": "2026-12-29",
+      "title": "Springfield Lake near Akron Fishing: Map, Ramps, Rules",
+      "description": "Springfield Lake fishing near Akron: 250 hp from 10 a.m. to 7 p.m., two fee ramps, village park night rule, no live gauge. Unofficial.",
+      "motors": "250 hp from 10 a.m. to 7 p.m.; 10 hp at all other times (ODNR). Idle or no wake from 7 p.m. to 10 a.m. (state rule).",
+      "ramps": "Fee ramp on the south shore at Dodds Lakefront Park, and a fee ramp on the northwest shore at Danfield Road (ODNR facilities layer; ODNR fishing map).",
+      "pool": "Normal summer pool is 1,075.37 ft, the level the ODNR fishing map is drawn at.",
+      "night": "Fishing from the Lakemore village park premises is not permitted between 10 p.m. and 6 a.m. without permission from the Lakemore Police Department (Village of Lakemore). Springfield Township park rules except quiet use of the lakefront for night fishing (Springfield Township).",
+      "hours": {
+        "none": true,
+        "note": "No official page we found states hours for this water, so there's no night rule to show; follow posted signs.",
+        "checked": "2026-12-29"
+      },
+      "sources": [
+        [
+          "ODNR, Springfield Lake Fishing Area",
+          "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/springfield-lake-fishing-area"
+        ],
+        [
+          "ODNR Springfield Lake fishing map",
+          "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/springfieldlake2.pdf"
+        ],
+        [
+          "Village of Lakemore, park rentals and rules",
+          "https://lakemoreohio.org/village-park-rentals.html"
+        ],
+        [
+          "Springfield Township parks rules",
+          "https://www.springfieldtownship.us/DocumentCenter/View/109/Parks-Rules-PDF"
+        ],
+        [
+          "Ohio Administrative Code 1501:47-7-10",
+          "https://codes.ohio.gov/ohio-administrative-code/rule-1501:47-7-10"
+        ]
+      ]
+    },
+    "rushcreek": {
+      "checked": "2026-12-29",
+      "title": "Rush Creek Lake Fishing: Map, Ramp, Rules",
+      "description": "Rush Creek Lake fishing near Somerset: 10 hp limit, one boat ramp, 15 inch bass minimum, no live gauge. Unofficial.",
+      "motors": "10 hp limit (ODNR).",
+      "ramps": "Boat ramp and parking on the southwest side off Thornville Road (ODNR).",
+      "pool": "Normal summer pool is 930 ft, the level the ODNR fishing map is drawn at.",
+      "night": "ODNR's Rush Creek Lake Fishing Area page lists no hours, so there's no official night rule to show; follow posted signs.",
+      "hours": {
+        "none": true,
+        "note": "No official page we found states hours for this water, so there's no night rule to show; follow posted signs.",
+        "checked": "2026-12-29"
+      },
+      "sources": [
+        [
+          "ODNR, Rush Creek Lake Fishing Area",
+          "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/rush-creek-lake-fishing-area"
+        ],
+        [
+          "ODNR Rush Creek Lake fishing map",
+          "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/rushcreeklake2.pdf"
+        ],
+        [
+          "Ohio Administrative Code 1501:31-13-09",
+          "https://codes.ohio.gov/ohio-administrative-code/rule-1501:31-13-09"
+        ]
+      ]
     }
   }
 }

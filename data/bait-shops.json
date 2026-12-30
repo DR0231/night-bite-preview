@@ -1219,6 +1219,91 @@
     "lng": -82.023919,
     "q": "Chatham General Store 6403 Avon Lake Rd, Medina, OH"
    }
+  ],
+  "lakesnowden": [
+   {
+    "name": "The Cabin at Athens Ace Hardware",
+    "address": "470 Richland Ave, Athens, OH 45701",
+    "min": 15,
+    "lat": 39.3094358,
+    "lng": -82.1042824,
+    "q": "The Cabin at Athens Ace Hardware Athens, OH 45701"
+   }
+  ],
+  "forkedrun": [
+   {
+    "name": "The Cabin at Athens Ace Hardware",
+    "address": "470 Richland Ave, Athens, OH 45701",
+    "min": 35,
+    "lat": 39.3094358,
+    "lng": -82.1042824,
+    "q": "The Cabin at Athens Ace Hardware Athens, OH 45701"
+   },
+   {
+    "name": "Outdoorsmen's Cave",
+    "address": "14728 OH-554, Bidwell, OH",
+    "min": 45,
+    "lat": 38.9216091,
+    "lng": -82.2932279,
+    "q": "Outdoorsmen's Cave 14728 OH-554, Bidwell, OH"
+   }
+  ],
+  "springfieldlake": [
+   {
+    "name": "Chappy's Cruise Thru",
+    "address": "2379 Canfield Rd, Akron, OH",
+    "min": 5,
+    "lat": 41.0349427,
+    "lng": -81.4437466,
+    "q": "Chappy's Cruise Thru 2379 Canfield Rd, Akron, OH"
+   },
+   {
+    "name": "Mogadore Bait, Tackle & Marine Repair",
+    "address": "780 Randolph Rd, Mogadore, OH",
+    "min": 10,
+    "lat": 41.0473092,
+    "lng": -81.3652267,
+    "q": "Mogadore Bait, Tackle & Marine Repair 780 Randolph Rd, Mogadore, OH"
+   },
+   {
+    "name": "Long Lake Bait & Tackle",
+    "address": "855 Portage Lakes Dr, Akron, OH",
+    "min": 15,
+    "lat": 41.0036991,
+    "lng": -81.5446969,
+    "q": "Long Lake Bait & Tackle 855 Portage Lakes Dr, Akron, OH"
+   },
+   {
+    "name": "The Pipe Rack",
+    "address": "2200 Manchester Rd, Akron, OH 44314",
+    "min": 15,
+    "lat": 41.0387038,
+    "lng": -81.5466739,
+    "q": "The Pipe Rack 2200 Manchester Rd, Akron, OH 44314"
+   }
+  ],
+  "rushcreek": [
+   {
+    "name": "Millersport Bait & Tackle",
+    "address": "12325 Lancaster St, Millersport, OH 43046",
+    "min": 20,
+    "lat": 39.90329,
+    "lng": -82.5347576
+   },
+   {
+    "name": "North Shore Bait & Tackle",
+    "address": "5187 Walnut Rd, Buckeye Lake, OH 43008",
+    "min": 20,
+    "lat": 39.9311417,
+    "lng": -82.482129
+   },
+   {
+    "name": "R & R Bait and Tackle",
+    "address": "10905 Hebron Rd, Buckeye Lake, OH 43008",
+    "min": 20,
+    "lat": 39.9388087,
+    "lng": -82.4794104
+   }
   ]
  }
 }
