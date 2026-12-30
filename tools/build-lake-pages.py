@@ -804,3 +804,9 @@ if LASTMOD:
     if sm != SM.read_text():
         SM.write_text(sm)
         print(f"sitemap.xml: lastmod {today} for {len(LASTMOD)} changed page(s)")
+
+
+# Every water needs its own pool-card sizing rule, or the chart falls back to 286x96 and stretches.
+# Add any missing rules before the pages are checked.
+import subprocess as _pool_css_subprocess
+_pool_css_subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve().parent / "pool-chart-css.py")], check=True)

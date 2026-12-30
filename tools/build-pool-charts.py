@@ -24,6 +24,7 @@ Salt Fork, Acton and Clear Fork keep the sizes they were given first (CFG).
 import argparse
 import io
 import re
+import subprocess
 import sys
 
 import pathlib
@@ -351,6 +352,10 @@ def main():
         print(f"FAILED: pool card charts")
     else:
         print(f"OK: {len(ids)} refined pool card charts, smallest north mark gap {worst[0]} px ({worst[1]})")
+    if a.check:
+        rendered = subprocess.run(["node", str(root / "tools" / "check-pool-chart-render.cjs")], cwd=root)
+        if rendered.returncode:
+            bad = 1
     sys.exit(bad)
 
 
