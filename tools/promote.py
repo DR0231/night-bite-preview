@@ -60,7 +60,7 @@ TM_DIR = ".github/build-inputs/i18n-tm"
 WHATS_NEW_KEYS = frozenset({"id", "date", "tag", "title", "bullets", "links"})
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}$")
 FOOTER_RE = re.compile(r"[ \t]*<!-- nb:footer-social.*?<!-- /nb:footer-social -->\n", re.S)
-CLEAN_URL_RE = re.compile(r'[ \t]*<script src="(?:\.\./|/night-bite-preview/|/)?js/clean-url\.js[^"]*"></script>\n?')
+CLEAN_URL_RE = re.compile(r'[ \t]*<script src="(?:\.\./|/night-bite-preview/|/)?js/clean-url\.js[^"]*"(?: defer)?></script>\n?')
 V_STAMP_RE = re.compile(r"\?v=[A-Za-z0-9._-]+")
 DATA_UPDATES_RE = re.compile(r'data-updates="[^"]*"')
 UPDATES_BLOCK_RE = re.compile(r"<!-- updates:start -->.*?<!-- updates:end -->", re.S)
@@ -117,6 +117,7 @@ def live_page_shell(s, updates=False):
     s = V_STAMP_RE.sub("?v=", s)
     s = DATA_UPDATES_RE.sub('data-updates=""', s)
     s = CLEAN_URL_RE.sub("", s)
+    s = re.sub(r'[ \t]*<link rel="alternate" type="application/atom\+xml"[^>]*>\n?', "", s)
     s = FOOTER_RE.sub("", s)
     return s
 
@@ -489,7 +490,7 @@ def main(argv=None):
     # Live-only pages are never copied from preview, so the boot script has to be
     # inserted during the promote builds. Wording on those pages is left alone.
     clean_boot = re.compile(
-        r'<script src="js/clean-url\.js\?v=' + re.escape(sw_now) + r'"></script>\s*'
+        r'<script src="js/clean-url\.js\?v=' + re.escape(sw_now) + r'"(?: defer)?></script>\s*'
         r'<script src="js/a11y-boot\.js\?v=' + re.escape(sw_now) + r'"></script>'
     )
     for r in ("privacy.html", "updates.html"):
