@@ -2868,7 +2868,7 @@
     var pstat = document.createElement("p"); pstat.className = "meta log-io-status"; pstat.setAttribute("role", "status");
     var addLab = document.createElement("label"); addLab.className = "btn btn-ghost log-photo-pick"; addLab.textContent = "Add photos";
     var file = document.createElement("input"); file.type = "file"; file.accept = "image/*"; file.multiple = true; file.className = "log-photo-file"; file.tabIndex = -1;
-    var fid = "edit-photos-" + Math.random().toString(36).slice(2, 7); file.id = fid; addLab.htmlFor = fid; addLab.setAttribute("role", "button"); addLab.tabIndex = 0;
+    var fid = "edit-photos-" + Math.random().toString(36).slice(2, 7); file.id = fid; addLab.htmlFor = fid; addLab.tabIndex = 0;
     addLab.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); file.value = ""; file.click(); } });
     function drawPhotos() {
       grid.textContent = "";

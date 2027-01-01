@@ -130,6 +130,20 @@ def main():
             changed.append(f"{path}: {lm} -> {date}")
     if sm != SM.read_text():
         SM.write_text(sm)
+    # JSON-LD dateModified uses the sitemap lastmod, the content modification date, so the two stay equal.
+    synced = 0
+    for url, lm in re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([^<]*)</lastmod>", sm):
+        path = path_for(url)
+        fp = ROOT / path
+        if not fp.exists() or not lm:
+            continue
+        text = fp.read_text()
+        new_text, n = re.subn(r'"dateModified":\s*"[^"]*"', '"dateModified": "' + lm + '"', text)
+        if n and new_text != text:
+            fp.write_text(new_text)
+            synced += 1
+    if synced:
+        print(f"sitemap-lastmod: dateModified synced on {synced} page(s)")
     STATE.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n")
     print(f"sitemap-lastmod: {len(changed)} date(s) updated")
     for c in changed:

@@ -236,13 +236,34 @@ def night_chip(lake):
     )
 
 
+
+def sitemap_lastmods():
+    """Sitemap lastmod by page path, so JSON-LD dateModified can use the same content date."""
+    sm = root / "sitemap.xml"
+    if not sm.exists():
+        return {}
+    out = {}
+    for url, lm in re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([^<]*)</lastmod>", sm.read_text()):
+        path = url.replace(SITE, "").strip("/")
+        if path == "":
+            key = "index.html"
+        elif path.endswith(".html"):
+            key = path
+        else:
+            key = path + "/index.html"
+        if lm:
+            out[key] = lm
+    return out
+
+LASTMODS = sitemap_lastmods()
+
 def jsonld(lake, name, url, title):
     F = FACTS[lake]
     page = {
         "@context": "https://schema.org", "@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title,
         "isPartOf": {"@id": WEBSITE_ID},
         "about": {"@type": "Reservoir" if name.endswith("Reservoir") else "LakeBodyOfWater", "name": name},
-        "dateModified": F["checked"], "inLanguage": "en-US", "breadcrumb": {"@id": url + "#breadcrumb"},
+        "dateModified": LASTMODS.get(lake + "/index.html") or F["checked"], "inLanguage": "en-US", "breadcrumb": {"@id": url + "#breadcrumb"},
     }
     # Home (the water picker) > this water: the same trail the header's Pick your water link gives
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
@@ -740,7 +761,7 @@ def picker_chips():
 
 
 def root_jsonld(title):
-    checked = max((FACTS.get(i) or {}).get("checked", "") for i in REG["order"])
+    checked = LASTMODS.get("index.html") or max((FACTS.get(i) or {}).get("checked", "") for i in REG["order"])
     data = [
         {"@context": "https://schema.org", "@type": "WebSite", "@id": WEBSITE_ID, "name": "The Night Bite",
          "alternateName": ["Night Bite OH", "The Night Bite Ohio", "nightbiteoh.com"], "url": SITE,

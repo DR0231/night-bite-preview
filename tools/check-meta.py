@@ -191,6 +191,27 @@ for p in sorted(root.rglob("*.html")):
         elif any(int(n) != WATER_COUNT for n in nums):
             err(f"data-nb-water-count count does not match the registry ({WATER_COUNT} waters)")
 
+# Sitemap lastmod and JSON-LD dateModified must be the same content date.
+_sm = (root / "sitemap.xml").read_text()
+_lastmods = dict(re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([^<]*)</lastmod>", _sm))
+for _url, _lm in _lastmods.items():
+    _path = _url.replace("https://nightbiteoh.com", "").strip("/")
+    if _path == "":
+        _fp = root / "index.html"
+    elif _path.endswith(".html"):
+        _fp = root / _path
+    elif (root / _path).is_dir():
+        _fp = root / _path / "index.html"
+    elif (root / (_path + ".html")).exists():
+        _fp = root / (_path + ".html")
+    else:
+        continue
+    if not _fp.exists():
+        continue
+    _m = re.search(r'"dateModified":\s*"([^"]+)"', _fp.read_text())
+    if _m and _lm and _m.group(1) != _lm:
+        err(f"{_fp.relative_to(root)}: sitemap lastmod {_lm} differs from JSON-LD dateModified {_m.group(1)}")
+
 for w in warnings:
     print("warn:", w)
 for e in errors:
