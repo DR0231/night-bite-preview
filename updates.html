@@ -32,12 +32,18 @@
   <link rel="preload" href="assets/fonts/pixelify-sans-latin.woff2?v=9c367c6a9e26" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/night-bite-pixel-regular.woff2?v=1458fee0d42d" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2?v=88c3215f1779" as="font" type="font/woff2" crossorigin>
-  <script src="js/clean-url.js?v=v209-2027-01-01"></script>
-  <script src="js/a11y-boot.js?v=v209-2027-01-01"></script>
-  <link rel="stylesheet" href="css/styles.css?v=v209-2027-01-01">
-  <script src="js/updates-draft.js?v=v209-2027-01-01" defer></script>
-  <script src="js/lakes-boot.js?v=v209-2027-01-01"></script>
-  <script src="js/lakes.js?v=v209-2027-01-01" defer></script>
+  <script src="js/clean-url.js?v=v210-2027-01-01"></script>
+  <script src="js/a11y-boot.js?v=v210-2027-01-01"></script>
+  <link rel="stylesheet" href="css/styles.css?v=v210-2027-01-01">
+  <script src="js/updates-draft.js?v=v210-2027-01-01" defer></script>
+  <script src="js/lakes-boot.js?v=v210-2027-01-01"></script>
+  <script src="js/lakes.js?v=v210-2027-01-01" defer></script>
+  <!-- nb:jsonld (tools/build-schema.py) -->
+  <script type="application/ld+json">
+  [{"@context": "https://schema.org", "@type": "CollectionPage", "@id": "https://nightbiteoh.com/updates#webpage", "url": "https://nightbiteoh.com/updates", "name": "What’s new | The Night Bite", "description": "What’s new on The Night Bite: new features, improvements and fixes across 72 Ohio waters, newest first.", "isPartOf": {"@id": "https://nightbiteoh.com/#website"}, "inLanguage": "en-US", "breadcrumb": {"@id": "https://nightbiteoh.com/updates#breadcrumb"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "@id": "https://nightbiteoh.com/updates#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nightbiteoh.com/"}, {"@type": "ListItem", "position": 2, "name": "What's new", "item": "https://nightbiteoh.com/updates"}]}]
+  </script>
+  <!-- /nb:jsonld -->
+  <link rel="alternate" type="application/atom+xml" title="What&#8217;s new on The Night Bite" href="updates.xml">
 </head>
 <body>
   <a class="sr-only" href="#main">Skip to content</a>
@@ -96,7 +102,7 @@
           <ul class="update-list">
             <li>Pick Kiser Lake, Hargus Creek Lake, Stonelick Lake, Grant Lake, Lake White, Lake Rupert, Jackson Lake, Wolf Run Lake, Tycoon Lake, Lake Hope, Findlay Reservoirs, Bresler Reservoir or Ferguson and Metzger Reservoirs with the lake picker. Each has its own home page.</li>
             <li>Each water has its own map and ramps, lake rules, species notes, dock season and Bait nearby. None has a public level or water temp gauge, and each page says so.</li>
-            <li>Kiser, Hargus, Rupert, Wolf Run and Tycoon show today&#x27;s site bass rule with the <time datetime="2027-03-01">March 1, 2027</time> statewide change dated next to it, linked to ODNR&#x27;s news release.</li>
+            <li>Kiser, Hargus, Rupert, Wolf Run and Tycoon show today&#x27;s site bass rule with the March 1, 2027 statewide change dated next to it, linked to ODNR&#x27;s news release.</li>
             <li>Stocking &amp; surveys adds ten years of ODNR stocking where ODNR stocks these waters, from ODNR&#x27;s Fish Stocking dashboard.</li>
           </ul>
           <ul class="update-links" aria-label="Changed pages"><li><a href="water">Water</a></li><li><a href="stocking">Stocking &amp; surveys</a></li><li><a href="kiser/">Kiser Lake</a></li><li><a href="hargus/">Hargus Creek Lake</a></li><li><a href="stonelick/">Stonelick Lake</a></li><li><a href="grant/">Grant Lake</a></li><li><a href="lakewhite/">Lake White</a></li><li><a href="lakerupert/">Lake Rupert</a></li><li><a href="jackson/">Jackson Lake</a></li><li><a href="wolfrun/">Wolf Run Lake</a></li><li><a href="tycoon/">Tycoon Lake</a></li><li><a href="lakehope/">Lake Hope</a></li><li><a href="findlayreservoirs/">Findlay Reservoirs</a></li><li><a href="bresler/">Bresler Reservoir</a></li><li><a href="fergusonmetzger/">Ferguson and Metzger Reservoirs</a></li></ul>
@@ -160,7 +166,7 @@
           <ul class="update-list">
             <li>If a lake page can&#x27;t load its usual data, it no longer shows Hoover&#x27;s level or weather as if they belonged to that lake.</li>
             <li>The bite rating leaves out a pressure reading older than six hours or a water temp older than three hours. A lake level older than six hours is no longer tagged live, and a trend or weather cell that hasn&#x27;t refreshed no longer says Now.</li>
-            <li>The Corps said Berlin Lake&#x27;s Mill Creek Campground boat ramp would remain open until <time datetime="2026-11-23">Nov. 23, 2026</time>. It is now closed for the season. ODNR still lists it open to Nov. 25, and open again from Feb. 27 to <time datetime="2027-05-21">May 21, 2027</time>.</li>
+            <li>The Corps said Berlin Lake&#x27;s Mill Creek Campground boat ramp would remain open until Nov. 23, 2026. It is now closed for the season. ODNR still lists it open to Nov. 25, and open again from Feb. 27 to May 21, 2027.</li>
             <li>On a slow or dropped connection, lake data isn&#x27;t shown as current just because an older copy loaded first, and a page doesn&#x27;t mix an old copy of a file with a new one.</li>
           </ul>
           <ul class="update-links" aria-label="Changed pages"><li><a href="berlin/">Berlin Lake</a></li><li><a href="water">Water</a></li></ul>
@@ -172,10 +178,10 @@
             <time class="update-date" datetime="2026-11-10">November 10, 2026</time>
             <span class="update-tag update-tag-improved">Improved</span>
           </p>
-          <h2 class="update-title" id="2026-11-10-bass-rules-march-2027-title">Bass rules get simpler on <time datetime="2027-03-01">March 1, 2027</time></h2>
+          <h2 class="update-title" id="2026-11-10-bass-rules-march-2027-title">Bass rules get simpler on March 1, 2027</h2>
           <ul class="update-list">
-            <li>The Ohio Wildlife Council voted on <time datetime="2026-10-28">Oct. 28, 2026</time> to drop most lake-by-lake bass rules. From <time datetime="2027-03-01">March 1, 2027</time>, Knox Lake, Seneca Lake, Salt Fork, Burr Oak, Dow Lake, Paint Creek Lake, Cowan Lake, Acton Lake and Long Lake in the Portage Lakes go to the statewide 5 a day, 12 in minimum. Other Ohio waters are on ODNR&#x27;s list too.</li>
-            <li>Hoover&#x27;s crappie rule comes off the same day: no daily limit and no 9 in minimum from <time datetime="2027-03-01">March 1, 2027</time>. Every other 30 a day, 9 in crappie water keeps its rule, Paint Creek, Salt Fork, Seneca and the Portage Lakes included.</li>
+            <li>The Ohio Wildlife Council voted on Oct. 28, 2026 to drop most lake-by-lake bass rules. From March 1, 2027, Knox Lake, Seneca Lake, Salt Fork, Burr Oak, Dow Lake, Paint Creek Lake, Cowan Lake, Acton Lake and Long Lake in the Portage Lakes go to the statewide 5 a day, 12 in minimum. Other Ohio waters are on ODNR&#x27;s list too.</li>
+            <li>Hoover&#x27;s crappie rule comes off the same day: no daily limit and no 9 in minimum from March 1, 2027. Every other 30 a day, 9 in crappie water keeps its rule, Paint Creek, Salt Fork, Seneca and the Portage Lakes included.</li>
             <li>Until then the 2026–27 rules stand, and each lake page shows today&#x27;s rule with the change dated next to it, linked to ODNR&#x27;s news release.</li>
             <li>Fixed: the crappie and bass species pages now show the right 2026–27 rule for every lake.</li>
           </ul>
@@ -193,7 +199,7 @@
             <li>Pick Wingfoot Lake, East Branch Reservoir, Guilford Lake, Highlandtown Lake, Punderson Lake or Wellington Upground Reservoir under Northeast Ohio. Each has its own home page.</li>
             <li>Each lake has its own map and ramps, lake rules, species notes, dock season and Bait nearby. None of the six has a public level or water temp gauge, and each page says so.</li>
             <li>Guilford Lake is drawn down about 20 ft for ODNR dam rehabilitation, with refill expected by spring 2027; the page links ODNR&#x27;s project updates.</li>
-            <li>Wingfoot, Guilford and Highlandtown show today&#x27;s site bass rule with the <time datetime="2027-03-01">March 1, 2027</time> statewide change dated next to it, linked to ODNR&#x27;s news release.</li>
+            <li>Wingfoot, Guilford and Highlandtown show today&#x27;s site bass rule with the March 1, 2027 statewide change dated next to it, linked to ODNR&#x27;s news release.</li>
             <li>Stocking &amp; surveys adds ten years of ODNR stocking where ODNR stocks these waters, from ODNR&#x27;s Fish Stocking dashboard.</li>
           </ul>
           <ul class="update-links" aria-label="Changed pages"><li><a href="water">Water</a></li><li><a href="stocking">Stocking &amp; surveys</a></li><li><a href="wingfoot/">Wingfoot Lake</a></li><li><a href="eastbranch/">East Branch Reservoir</a></li><li><a href="guilford/">Guilford Lake</a></li><li><a href="highlandtown/">Highlandtown Lake</a></li><li><a href="punderson/">Punderson Lake</a></li><li><a href="wellington/">Wellington Upground Reservoir</a></li></ul>
@@ -448,13 +454,13 @@
       <p class="disclaimer-short">The Night Bite is unofficial and personal. Not affiliated with ODNR, the City of Columbus, USGS, or the US&nbsp;Army Corps of Engineers.</p>
     </div>
   </footer>
-  <script src="js/refresh.js?v=v209-2027-01-01" defer></script>
-  <script src="js/sw-update.js?v=v209-2027-01-01" defer></script>
-  <script src="js/alerts.js?v=v209-2027-01-01" defer></script>
-  <script src="js/nav.js?v=v209-2027-01-01" defer></script>
-  <script src="js/visits.js?v=v209-2027-01-01" defer></script>
-  <script src="js/lake-picker.js?v=v209-2027-01-01" defer></script>
+  <script src="js/refresh.js?v=v210-2027-01-01" defer></script>
+  <script src="js/sw-update.js?v=v210-2027-01-01" defer></script>
+  <script src="js/alerts.js?v=v210-2027-01-01" defer></script>
+  <script src="js/nav.js?v=v210-2027-01-01" defer></script>
+  <script src="js/visits.js?v=v210-2027-01-01" defer></script>
+  <script src="js/lake-picker.js?v=v210-2027-01-01" defer></script>
 
-  <script src="js/a11y.js?v=v209-2027-01-01" defer></script>
+  <script src="js/a11y.js?v=v210-2027-01-01" defer></script>
 </body>
 </html>

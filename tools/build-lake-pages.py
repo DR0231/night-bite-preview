@@ -257,12 +257,47 @@ def sitemap_lastmods():
 
 LASTMODS = sitemap_lastmods()
 
+
+def lake_coords(lake):
+    m = re.search(r"\b" + re.escape(lake) + r":\s*\{[\s\S]*?lat:\s*([-0-9.]+),\s*lng:\s*([-0-9.]+)", (root / "js" / "lakes.js").read_text())
+    if not m:
+        return None
+    return float(m.group(1)), float(m.group(2))
+
+def official_same_as(lake):
+    urls = []
+    for src in (FACTS.get(lake) or {}).get("sources") or []:
+        if not isinstance(src, list) or len(src) < 2 or not src[1]:
+            continue
+        u = src[1]
+        if any(h in u for h in ("ohiodnr.gov", "usace.army.mil")) and u not in urls:
+            urls.append(u)
+    return urls
+
+def lake_entity(lake, name, url):
+    ent = {
+        "@type": "Reservoir" if name.endswith("Reservoir") else "LakeBodyOfWater",
+        "name": name,
+        "url": url,
+    }
+    desc = (FACTS.get(lake) or {}).get("description")
+    if desc:
+        ent["description"] = desc
+    coords = lake_coords(lake)
+    if coords:
+        ent["geo"] = {"@type": "GeoCoordinates", "latitude": coords[0], "longitude": coords[1]}
+    ent["containedInPlace"] = {"@type": "State", "name": "Ohio"}
+    same = official_same_as(lake)
+    if same:
+        ent["sameAs"] = same if len(same) > 1 else same[0]
+    return ent
+
 def jsonld(lake, name, url, title):
     F = FACTS[lake]
     page = {
         "@context": "https://schema.org", "@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title,
         "isPartOf": {"@id": WEBSITE_ID},
-        "about": {"@type": "Reservoir" if name.endswith("Reservoir") else "LakeBodyOfWater", "name": name},
+        "about": lake_entity(lake, name, url),
         "dateModified": LASTMODS.get(lake + "/index.html") or F["checked"], "inLanguage": "en-US", "breadcrumb": {"@id": url + "#breadcrumb"},
     }
     # Home (the water picker) > this water: the same trail the header's Pick your water link gives

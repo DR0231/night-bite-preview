@@ -139,3 +139,44 @@ t = re.sub(r"(<loc>https://nightbiteoh\.com/updates</loc>\s*<lastmod>)[^<]*", la
 if t != s:
     sm.write_text(t)
 print(f"updates: {len(dated)} dated, {len(entries) - len(dated)} draft; newest {latest}; stamped links on {pages} pages")
+
+# ---- Atom feed of the dated What's new entries (drafts stay off the feed, as on the live page)
+from xml.sax.saxutils import escape as xml_escape
+feed_entries = []
+for e in dated:
+    body = " ".join(e.get("bullets") or [])
+    feed_entries.append(
+        "  <entry>\n"
+        f"    <title>{xml_escape(e['title'])}</title>\n"
+        f"    <id>https://nightbiteoh.com/updates#{xml_escape(e['id'])}</id>\n"
+        f"    <link href=\"https://nightbiteoh.com/updates#{xml_escape(e['id'])}\"/>\n"
+        f"    <updated>{e['date']}T12:00:00-05:00</updated>\n"
+        f"    <content type=\"text\">{xml_escape(body)}</content>\n"
+        "  </entry>"
+    )
+feed = (
+    '<?xml version="1.0" encoding="utf-8"?>\n'
+    '<feed xmlns="http://www.w3.org/2005/Atom">\n'
+    "  <title>What's new on The Night Bite</title>\n"
+    '  <link href="https://nightbiteoh.com/updates.xml" rel="self" type="application/atom+xml"/>\n'
+    '  <link href="https://nightbiteoh.com/updates"/>\n'
+    f"  <updated>{latest}T12:00:00-05:00</updated>\n"
+    "  <id>https://nightbiteoh.com/updates</id>\n"
+    + ("\n".join(feed_entries) + "\n" if feed_entries else "")
+    + "</feed>\n"
+)
+feed_path = root / "updates.xml"
+if not feed_path.exists() or feed_path.read_text() != feed:
+    feed_path.write_text(feed)
+
+alt = '  <link rel="alternate" type="application/atom+xml" title="What&#8217;s new on The Night Bite" href="updates.xml">\n'
+alt_home = alt
+for rel, href in (("index.html", "updates.xml"), ("updates.html", "updates.xml")):
+    page_path = root / rel
+    s = page_path.read_text()
+    if 'type="application/atom+xml"' in s:
+        continue
+    tag = f'  <link rel="alternate" type="application/atom+xml" title="What&#8217;s new on The Night Bite" href="{href}">\n'
+    if "</head>" not in s:
+        sys.exit(f"{rel}: no </head> for the feed link")
+    page_path.write_text(s.replace("</head>", tag + "</head>", 1))
