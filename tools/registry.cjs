@@ -12,7 +12,10 @@ const SITE = 'https://nightbiteoh.com/';
 
 function load(root) {
   root = root || path.join(__dirname, '..');
-  const src = fs.readFileSync(path.join(root, 'js', 'lakes.js'), 'utf8');
+  const srcPath = fs.existsSync(path.join(root, '.github', 'build-inputs', 'src', 'js', 'lakes.js'))
+    ? path.join(root, '.github', 'build-inputs', 'src', 'js', 'lakes.js')
+    : path.join(root, 'js', 'lakes.js');
+  const src = fs.readFileSync(srcPath, 'utf8');
   const a = src.indexOf('var LAKES = '), b = src.indexOf('var SPECIES = ');
   if (a < 0 || b < 0) throw new Error('registry: LAKES or SPECIES not found in js/lakes.js');
   const box = {};

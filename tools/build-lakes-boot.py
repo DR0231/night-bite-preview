@@ -28,7 +28,9 @@ def shorts_block(R):
 
 def main(argv):
     R = registry.load(root)
-    boot = root / "js" / "lakes-boot.js"
+    boot = root / ".github" / "build-inputs" / "src" / "js" / "lakes-boot.js"
+    if not boot.is_file():
+        boot = root / "js" / "lakes-boot.js"
     if not boot.is_file():
         sys.exit("build-lakes-boot: js/lakes-boot.js is missing")
     old = boot.read_text()

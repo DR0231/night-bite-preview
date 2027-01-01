@@ -70,7 +70,7 @@ def main():
         if t2 != t:
             changed.append(rel)
             if not check: f.write_text(t2)
-    f = ROOT / "js/lakes.js"; t = f.read_text()
+    f = ROOT / ".github/build-inputs/src/js/lakes.js" if (ROOT / ".github/build-inputs/src/js/lakes.js").is_file() else ROOT / "js/lakes.js"; t = f.read_text()
     js = "/* nb:hoover-ramps (tools/build-hoover-ramps.py) */ spots: %s, spotAliases: %s," % (
         json.dumps(names, ensure_ascii=False), json.dumps(ALIASES, ensure_ascii=False))
     t2, n = re.subn(r"/\* nb:hoover-ramps[^*]*\*/ spots: \[.*?\], spotAliases: \{.*?\},", lambda m: js, t, count=1)

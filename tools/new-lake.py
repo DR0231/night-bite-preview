@@ -63,11 +63,21 @@ def die(msg):
     sys.exit("new-lake: " + msg)
 
 
+def source_rel(rel):
+    """Readable CSS/JS sources live under .github/build-inputs/src; served copies are minified."""
+    if rel == "css/styles.css" or rel.startswith("js/"):
+        src = ".github/build-inputs/src/" + rel
+        if (ROOT / src).is_file():
+            return src
+    return rel
+
+
 def read(rel):
-    return (ROOT / rel).read_text()
+    return (ROOT / source_rel(rel)).read_text()
 
 
 def write(rel, text):
+    rel = source_rel(rel)
     if a.dry_run:
         print(f"  would write {rel}")
     else:

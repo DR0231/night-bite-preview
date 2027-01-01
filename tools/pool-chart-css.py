@@ -17,7 +17,9 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CSS = ROOT / "css" / "styles.css"
+CSS = ROOT / ".github" / "build-inputs" / "src" / "css" / "styles.css"
+if not CSS.is_file():
+    CSS = ROOT / "css" / "styles.css"
 
 # Largest drawn width that still fits the desktop pool panel beside or under the caption.
 DESKTOP_MAX = 400

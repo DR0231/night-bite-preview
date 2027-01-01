@@ -29,5 +29,6 @@ for page in sorted(root.rglob("*.html")):
 print(f"stamped {changed} pages with ?v={ver}")
 subprocess.run([sys.executable, str(root / "tools" / "stamp-assets.py")], check=True)
 subprocess.run([sys.executable, str(root / "tools" / "biting-split.py")], check=True)
+subprocess.run([sys.executable, str(root / "tools" / "minify-assets.py")], check=True)
 subprocess.run([sys.executable, str(root / "tools" / "sw-precache.py")], check=True)
 subprocess.run([sys.executable, str(root / "tools" / "sitemap-lastmod.py")], check=True)

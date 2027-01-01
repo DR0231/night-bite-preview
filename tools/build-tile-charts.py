@@ -33,7 +33,8 @@ TILE_LINE = re.compile(r'^  "assets/tiles/([a-z0-9]+)\.png",\n', re.M)
 
 
 def lake_ids(root):
-    src = (root / "js" / "lakes.js").read_text(encoding="utf-8")
+    src_path = root / ".github" / "build-inputs" / "src" / "js" / "lakes.js"
+    src = (src_path if src_path.is_file() else root / "js" / "lakes.js").read_text(encoding="utf-8")
     order = re.search(r"var ORDER = \[([^\]]*)\]", src)
     if not order:
         raise SystemExit("build-tile-charts: could not find ORDER in js/lakes.js")

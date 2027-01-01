@@ -21,7 +21,7 @@ BOOT = re.compile(
     r'\n([ \t]*)(<script src="((?:\.\./|/night-bite-preview/|/)?)js/a11y-boot\.js[^"]*"></script>)'
 )
 EXISTING = re.compile(
-    r'\n[ \t]*<script src="(?:\.\./|/night-bite-preview/|/)?js/clean-url\.js[^"]*"></script>'
+    r'\n[ \t]*<script src="(?:\.\./|/night-bite-preview/|/)?js/clean-url\.js[^"]*"(?: defer)?></script>'
 )
 
 
@@ -47,7 +47,7 @@ def pages():
 
 def wanted(ind, pre, version, stamp):
     q = ("?v=" + version) if stamp else ""
-    return f'\n{ind}<script src="{pre}js/clean-url.js{q}"></script>'
+    return f'\n{ind}<script src="{pre}js/clean-url.js{q}" defer></script>'
 
 
 def apply(src, version, stamp):

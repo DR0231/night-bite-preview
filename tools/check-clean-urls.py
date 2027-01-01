@@ -230,7 +230,7 @@ for p in public_pages():
         continue
     # Must appear immediately before a11y-boot
     pair = re.search(
-        r'<script src="((?:\.\./|/night-bite-preview/|/)?)js/clean-url\.js[^"]*"></script>\s*'
+        r'<script src="((?:\.\./|/night-bite-preview/|/)?)js/clean-url\.js[^"]*"(?: defer)?></script>\s*'
         r'<script src="((?:\.\./|/night-bite-preview/|/)?)js/a11y-boot\.js[^"]*"></script>',
         src,
     )

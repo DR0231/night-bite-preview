@@ -262,16 +262,21 @@ def transform(f, data, dst):
                 notes.append(f"CSP differs, kept live's: {f}")
                 out = out.replace(nc.group(1), lc.group(1), 1)
         return out.encode("utf-8")
-    if f == "css/styles.css":
+    if f in ("css/styles.css", ".github/build-inputs/src/css/styles.css"):
         s = data.decode("utf-8")
-        try:
-            i = s.index("/* ==========================================================================\n   Preview copy only")
+        marker = "/* ==========================================================================\n   Preview copy only"
+        if marker in s:
+            i = s.index(marker)
             j = s.index("/* ====", i + 10)
-        except ValueError:
-            raise AssertionError("css/styles.css: 'Preview copy only' block not found")
-        s = s[:i] + s[j:]
-        s = s.replace("   Preview features: conditions card", "   Live data features: conditions card")
-        s = s.replace(", .preview-chip-row,", ",")   # the print rule hides the chip row on preview; live has no chip
+            s = s[:i] + s[j:]
+            s = s.replace("   Preview features: conditions card", "   Live data features: conditions card")
+            s = s.replace(", .preview-chip-row,", ",")   # the print rule hides the chip row on preview; live has no chip
+        else:
+            # Minified served CSS has no comments. Drop the preview chip rules themselves.
+            s = re.sub(r"\.preview-chip-row\{[^}]*\}", "", s)
+            s = re.sub(r"\.preview-chip\{[^}]*\}", "", s)
+            s = s.replace(",.preview-chip-row,", ",")
+            s = s.replace(", .preview-chip-row,", ",")
         assert "preview-chip" not in s, f
         return s.encode("utf-8")
     if f == "sw.js":

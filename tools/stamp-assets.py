@@ -18,7 +18,7 @@ import hashlib, os, pathlib, posixpath, re, sys
 
 root = pathlib.Path(os.environ.get("NB_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
 EXTS = {".woff2", ".png", ".svg", ".ico", ".jpg", ".jpeg", ".webp"}
-SKIP_DIR = ("whisperwood", "previews/", "review/", ".git/", "node_modules/", "data/")
+SKIP_DIR = ("whisperwood", "previews/", "review/", ".git/", "node_modules/", "data/", ".github/build-inputs/src/")
 SCAN_EXT = {".html", ".css", ".js", ".webmanifest"}
 # a site font or image path, optional host / ../ prefix, optional existing ?v=
 ASSET_RE = re.compile(

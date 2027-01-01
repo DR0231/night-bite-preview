@@ -32,7 +32,8 @@ function sizedLakes(css) {
 }
 
 (async () => {
-  const css = fs.readFileSync(path.join(ROOT, 'css', 'styles.css'), 'utf8');
+  const cssSrc = path.join(ROOT, '.github', 'build-inputs', 'src', 'css', 'styles.css');
+  const css = fs.readFileSync(fs.existsSync(cssSrc) ? cssSrc : path.join(ROOT, 'css', 'styles.css'), 'utf8');
   const sized = sizedLakes(css);
   const lakes = R.order().filter(l => fs.existsSync(path.join(ROOT, 'assets', l + '-pool-chart.png')));
   let fails = 0;

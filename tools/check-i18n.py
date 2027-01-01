@@ -34,7 +34,8 @@ for k, v in en.items():
         if (k in GENERIC and f == "ramp") or prose(k): continue
         if re.search(r"(?<![A-Za-z])" + re.escape(f) + r"(?![A-Za-z])", v):
             errs.append(f"en.json {k}: holds a fact word '{f}' (lake, ramp or unit names stay out of the string files)")
-boot = (ROOT / "js" / "a11y-boot.js").read_text()
+boot_src = ROOT / ".github" / "build-inputs" / "src" / "js" / "a11y-boot.js"
+boot = (boot_src if boot_src.is_file() else ROOT / "js" / "a11y-boot.js").read_text()
 m = re.search(r"LANGS = \{([^}]*)\}", boot)
 listed = set(re.findall(r"(\w[\w-]*):", m.group(1))) if m else set()
 files = sorted(p.stem for p in D.glob("*.json") if not p.stem.lower().startswith("whisperwood"))  # Whisperwood is never translated

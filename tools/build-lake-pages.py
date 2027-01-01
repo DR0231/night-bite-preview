@@ -38,7 +38,7 @@ TEMPLATE = root / "tools" / "lake-home.html"
 src = TEMPLATE.read_text()
 SITE = "https://nightbiteoh.com/"
 FACTS = json.loads((root / "data" / "quick-facts.json").read_text())["lakes"]
-LAKES_JS = (root / "js" / "lakes.js").read_text()
+LAKES_JS = (root / ".github" / "build-inputs" / "src" / "js" / "lakes.js").read_text() if (root / ".github" / "build-inputs" / "src" / "js" / "lakes.js").is_file() else (root / "js" / "lakes.js").read_text()
 WEBSITE_ID = SITE + "#website"
 ORG_ID = SITE + "#organization"
 
@@ -259,7 +259,7 @@ LASTMODS = sitemap_lastmods()
 
 
 def lake_coords(lake):
-    m = re.search(r"\b" + re.escape(lake) + r":\s*\{[\s\S]*?lat:\s*([-0-9.]+),\s*lng:\s*([-0-9.]+)", (root / "js" / "lakes.js").read_text())
+    m = re.search(r"\b" + re.escape(lake) + r":\s*\{[\s\S]*?lat:\s*([-0-9.]+),\s*lng:\s*([-0-9.]+)", (root / ".github" / "build-inputs" / "src" / "js" / "lakes.js").read_text() if (root / ".github" / "build-inputs" / "src" / "js" / "lakes.js").is_file() else (root / "js" / "lakes.js").read_text())
     if not m:
         return None
     return float(m.group(1)), float(m.group(2))
